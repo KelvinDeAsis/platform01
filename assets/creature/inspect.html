@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LRT creature | GLB inspection</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#141819;color:#d6d8ce;font:14px system-ui}canvas{display:block;width:100vw;height:100vh}aside{position:absolute;left:28px;top:24px;max-width:350px;pointer-events:none}h1{font:500 21px system-ui;letter-spacing:.02em;margin:8px 0}p{color:#959b96;font-size:12px;line-height:1.7;margin:6px 0}small{color:#bfaa69;letter-spacing:.17em;font-size:10px}nav{position:absolute;left:28px;bottom:26px;display:flex;gap:8px;flex-wrap:wrap}button{background:#252c2b;border:1px solid #46504b;color:#d6d8ce;padding:9px 15px;font:12px system-ui;cursor:pointer}button:hover,button:focus-visible{background:#3e4942}#status{white-space:pre-line;color:#b1b9ac}.error{color:#ff8278!important}</style>
+<script type="importmap">{"imports":{"three":"./viewer/three.module.js"}}</script></head>
+<body><aside><small>LRT / CHARACTER ASSET</small><h1>Bloated Screamer</h1><p>Drag to orbit. Scroll to zoom.<br>Metres · +Y up · +Z forward · 23 bones</p><p id="status">Loading embedded GLB…</p></aside>
+<nav aria-label="Inspection views"><button data-view="threequarter">Three-quarter</button><button data-view="front">Front</button><button data-view="back">Back</button><button data-view="face">Face</button><button id="walk">Walk</button><button id="idle">Idle</button><button id="wire">Wireframe</button><button id="dark">Eyes in darkness</button></nav>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from './viewer/loaders/GLTFLoader.js';
+import {OrbitControls} from './viewer/controls/OrbitControls.js';
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;document.body.prepend(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#141819');
+const camera=new THREE.PerspectiveCamera(33,innerWidth/innerHeight,.01,50);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.minDistance=.25;controls.maxDistance=12;
+const hemi=new THREE.HemisphereLight(0xdbe7da,0x323638,1.1);scene.add(hemi);
+const key=new THREE.DirectionalLight(0xffebd1,2.1);key.position.set(3,4,5);scene.add(key);
+const fill=new THREE.DirectionalLight(0xc4d9ee,.8);fill.position.set(-3,2,2);scene.add(fill);
+const rim=new THREE.DirectionalLight(0xa4bba0,1.8);rim.position.set(-1,3,-3);scene.add(rim);
+let model,mixer,clips,previewAnimation=false,wire=false,dark=false;const clock=new THREE.Clock();
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-2.5,right:2.5,top:3.5,bottom:-2,near:.1,far:15});key.shadow.bias=-.0008;key.shadow.normalBias=.015;
+function view(name){
+ const views={threequarter:[[3.25,2.75,5.6],[0,1.5,0]],front:[[0,1.7,6.4],[0,1.48,0]],back:[[0,1.7,-6.4],[0,1.48,0]],face:[[.39,2.66,1.55],[.025,2.58,.1]]};
+ const [position,target]=views[name]||views.threequarter;camera.position.fromArray(position);controls.target.fromArray(target);controls.update();window.currentView=name;
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>view(b.dataset.view));
+document.querySelector('#wire').onclick=()=>{wire=!wire;model?.traverse(o=>{if(o.isMesh)o.material.wireframe=wire})};
+document.querySelector('#dark').onclick=()=>{dark=!dark;[key,fill,rim,hemi].forEach(l=>l.visible=!dark)};
+const loader=new GLTFLoader();
+loader.load('./lrt-game-creature.glb',gltf=>{
+ model=gltf.scene;scene.add(model);mixer=new THREE.AnimationMixer(model);clips=gltf.animations;window.creatureModel=model;window.creatureMixer=mixer;window.creatureClips=clips;const stats={meshes:0,triangles:0,skinnedMeshes:0,animations:gltf.animations.length,textures:[],emissiveMeshes:0};const textures=new Set();
+ model.traverse(o=>{if(!o.isMesh)return;stats.meshes++;stats.triangles+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;if(o.isSkinnedMesh)stats.skinnedMeshes++;if(o.material.emissive.getHex()!==0)stats.emissiveMeshes++;for(const key of ['map','normalMap','metalnessMap','roughnessMap','aoMap']){const t=o.material[key];if(t&&!textures.has(t.uuid)){textures.add(t.uuid);stats.textures.push({slot:key,width:t.image.width,height:t.image.height})}}});
+ window.assetValidation=stats;window.assetReady=true;window.setAssetView=view;document.querySelector('#status').textContent=`${stats.triangles.toLocaleString()} triangles · ${stats.meshes} mesh parts\n1024 × 1024 embedded PBR maps\n23 bones · Walk / Idle clips`;
+ view(new URLSearchParams(location.search).get('view')||'threequarter');
+ model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+ const rest=[];model.traverse(o=>{if(o.isBone)rest.push({o,p:o.position.clone(),q:o.quaternion.clone()})});
+ window.sampleCreaturePose=(name,time)=>{mixer.stopAllAction();for(const {o,p,q}of rest){o.position.copy(p);o.quaternion.copy(q);}const action=mixer.clipAction(clips.find(c=>c.name===name));action.reset().play();mixer.setTime(time);model.updateMatrixWorld(true);model.traverse(o=>{if(o.isSkinnedMesh){o.skeleton.update();o.computeBoundingSphere();}});};
+ document.querySelector('#walk').onclick=()=>{window.sampleCreaturePose('Walk',0);previewAnimation=true;clock.getDelta();};
+ document.querySelector('#idle').onclick=()=>{window.sampleCreaturePose('Idle',0);previewAnimation=true;clock.getDelta();};
+ const spriteCamera=new THREE.OrthographicCamera(-1.340689655,1.340689655,1.62,-1.62,.1,30);
+ window.renderCreatureSprite=(direction,phase,idle=false)=>{
+   renderer.setPixelRatio(1);renderer.setSize(144,174,false);scene.background=null;renderer.setClearColor(0x000000,0);
+   window.sampleCreaturePose(idle?'Idle':'Walk',idle?0:phase/(Math.PI*2));
+   const angle=direction*Math.PI/4;spriteCamera.position.set(Math.sin(angle)*6,1.45,.13+Math.cos(angle)*6);spriteCamera.lookAt(0,1.45,.13);
+   renderer.render(scene,spriteCamera);return renderer.domElement.toDataURL('image/png');
+ };
+ window.renderCreatureFace=()=>{
+   window.renderCreatureSprite(0,0,true);renderer.setSize(256,320,false);
+   const headCamera=new THREE.OrthographicCamera(-.27,.27,.3375,-.3375,.1,20);
+   headCamera.position.set(.023,2.625,5);headCamera.lookAt(.023,2.625,.15);
+   renderer.render(scene,headCamera);return renderer.domElement.toDataURL('image/png');
+ };
+},undefined,error=>{document.querySelector('#status').textContent='GLB import failed: '+error.message;document.querySelector('#status').className='error';window.assetError=String(error)});
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+renderer.setAnimationLoop(()=>{if(!window.stopInspection){const dt=Math.min(clock.getDelta(),.05);if(previewAnimation)mixer?.update(dt);controls.update();renderer.render(scene,camera)}});
+</script></body></html>

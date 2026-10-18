@@ -1,0 +1,13 @@
+{
+  "generator": "eSpeak NG 1.52.0 formant synthesizer",
+  "voice": "en+m2",
+  "actorSamples": false,
+  "sampleRate": 22050,
+  "duration": 28.118140589569162,
+  "staticStartsAt": 25.488163265306124,
+  "staticDuration": 2.45,
+  "staticRms": 0.07458687172442893,
+  "speechRms": 0.059406406137097155,
+  "peak": 0.6062220070091666,
+  "text": "Supervisor recording. Subject zero one was a detainee, not a volunteer. The containment programme did this to him. He follows light and footsteps now. They ordered the evacuation train held, then sealed the station with everyone still below. If you restore the emergency circuit, the containment locks will open. Take the civil-defence exit. Do not wait for orders."
+}

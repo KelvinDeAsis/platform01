@@ -1,0 +1,14 @@
+{
+  "introAfterPlay": true,
+  "simulationFrozenInIntro": true,
+  "pauseResume": true,
+  "skip": true,
+  "allFourShots": true,
+  "automaticCompletion": true,
+  "restart": true,
+  "posterAndBoothScreenshots": true,
+  "mobileNoOverflow": true,
+  "coldOfflineStart": true,
+  "pageErrors": [],
+  "voiceNote": "Speech uses installed local browser voices; unsupported languages retain captions."
+}

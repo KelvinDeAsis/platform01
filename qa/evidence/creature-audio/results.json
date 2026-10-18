@@ -1,0 +1,23 @@
+{
+  "scope": "Exact standalone media embedding, real FFmpeg decode and waveform checks; Web Audio behavior covered by mocks, not listening tests",
+  "results": [
+    {
+      "name": "breath",
+      "file": "dragon-studio-beast-growling-463211.mp3",
+      "embeddedBytes": 150528,
+      "sha256": "5174c382df04e35d9d190c55b19dcf919f2902463ed90aca404f82da81438839",
+      "decodedMonoSeconds": 4.704,
+      "loopSeconds": 4.644,
+      "loopPeak": 0.800000011920929,
+      "loopRms": 0.09908103365094902,
+      "seamDelta": 0.00035215323441661894
+    },
+    {
+      "name": "jumpscare",
+      "file": "fuzzy-jumpscare-80560.mp3",
+      "embeddedBytes": 152640,
+      "sha256": "6b0e86b43e61dc6c651c0908a26413c8ad420dadafbff182cdf0001f9e9dc21d",
+      "decodedMonoSeconds": 7.632
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+MACHINE · simulation 1.000 s · phase playing · fuses 0/3 · power OFF · stamina 100.0
+player (14.965, 23.900) · creature (3.500, 11.500) · dormant · moving false · walkCycle 0.000 · frame 0 · view front-right · distance 16.888
+Unobstructed sight false · alert 0.00 · last-known empty · search 0.00 s
+Normal forward + Shift input for 1 simulated second. Travel 2.365 m; collision performs no coordinate snap.

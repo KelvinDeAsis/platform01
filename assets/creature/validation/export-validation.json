@@ -1,0 +1,44 @@
+{
+  "sha256": "af408c2637fb79e13af310deca21a1a90c9119f092b6779672c0c2d63d614d0e",
+  "glb_version": 2,
+  "triangles": 17784,
+  "embedded_pngs": [
+    {
+      "name": "BaseColor",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    },
+    {
+      "name": "Normal",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    },
+    {
+      "name": "OcclusionRoughnessMetallic",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "format": "PNG"
+    }
+  ],
+  "exported_body_connected_components": 1,
+  "exported_body_watertight": true,
+  "exported_body_boundary_edges": 0,
+  "exported_body_nonmanifold_edges": 0,
+  "degenerate_uv_triangles": 0,
+  "geometry_normals_tangents_and_uvs_checked_from_glb": true,
+  "external_texture_or_buffer_references": 0,
+  "skeletons": 1,
+  "verified_joint_count": 23,
+  "animation_clips": 2,
+  "exported_cameras": 0,
+  "exported_lights": 0,
+  "optional_extensions": []
+}

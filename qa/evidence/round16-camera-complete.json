@@ -1,0 +1,741 @@
+{
+  "scope": "Offline native Canvas; no live browser, pointer lock or browser FPS claims",
+  "label": "complete",
+  "wrapMaxError": 8.881784197001252e-16,
+  "results": [
+    {
+      "name": "spawn",
+      "fov": 60,
+      "resolution": [
+        640,
+        400
+      ],
+      "zeroSwitch": {
+        "meanChannelDelta": 0.0536,
+        "pixelsDeltaAbove12": 132,
+        "depthDeltaAbove3cm": 8,
+        "maxDepthDelta": 2.2472
+      },
+      "zeroSwitchNegative": {
+        "meanChannelDelta": 0.0529,
+        "pixelsDeltaAbove12": 120,
+        "depthDeltaAbove3cm": 6,
+        "maxDepthDelta": 1.3036
+      },
+      "wrappedYaw": {
+        "meanChannelDelta": 0,
+        "pixelsDeltaAbove12": 0,
+        "depthDeltaAbove3cm": 0,
+        "maxDepthDelta": 0
+      },
+      "pitches": [
+        {
+          "pitch": 0,
+          "medianMs": 13.086,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 0.000011,
+          "medianMs": 25.461,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 0.4,
+          "medianMs": 13.099,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": -1.3962634015954636,
+          "medianMs": 13.036,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 1.3962634015954636,
+          "medianMs": 9.406,
+          "blank": 0,
+          "invalidDepth": 0
+        }
+      ]
+    },
+    {
+      "name": "spawn",
+      "fov": 85,
+      "resolution": [
+        640,
+        400
+      ],
+      "zeroSwitch": {
+        "meanChannelDelta": 0.0478,
+        "pixelsDeltaAbove12": 181,
+        "depthDeltaAbove3cm": 5,
+        "maxDepthDelta": 1.2911
+      },
+      "zeroSwitchNegative": {
+        "meanChannelDelta": 0.0482,
+        "pixelsDeltaAbove12": 192,
+        "depthDeltaAbove3cm": 5,
+        "maxDepthDelta": 1.3221
+      },
+      "wrappedYaw": {
+        "meanChannelDelta": 0,
+        "pixelsDeltaAbove12": 0,
+        "depthDeltaAbove3cm": 0,
+        "maxDepthDelta": 0
+      },
+      "pitches": [
+        {
+          "pitch": 0,
+          "medianMs": 12.245,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 0.000011,
+          "medianMs": 20.964,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 0.4,
+          "medianMs": 21.188,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": -1.3962634015954636,
+          "medianMs": 12.359,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 1.3962634015954636,
+          "medianMs": 9.251,
+          "blank": 0,
+          "invalidDepth": 0
+        }
+      ]
+    },
+    {
+      "name": "spawn",
+      "fov": 110,
+      "resolution": [
+        640,
+        400
+      ],
+      "zeroSwitch": {
+        "meanChannelDelta": 0.0347,
+        "pixelsDeltaAbove12": 160,
+        "depthDeltaAbove3cm": 11,
+        "maxDepthDelta": 1.5607
+      },
+      "zeroSwitchNegative": {
+        "meanChannelDelta": 0.0369,
+        "pixelsDeltaAbove12": 187,
+        "depthDeltaAbove3cm": 6,
+        "maxDepthDelta": 1.373
+      },
+      "wrappedYaw": {
+        "meanChannelDelta": 0,
+        "pixelsDeltaAbove12": 0,
+        "depthDeltaAbove3cm": 0,
+        "maxDepthDelta": 0
+      },
+      "pitches": [
+        {
+          "pitch": 0,
+          "medianMs": 12.245,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 0.000011,
+          "medianMs": 18.12,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 0.4,
+          "medianMs": 19.256,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": -1.3962634015954636,
+          "medianMs": 13.129,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 1.3962634015954636,
+          "medianMs": 8.873,
+          "blank": 0,
+          "invalidDepth": 0
+        }
+      ]
+    },
+    {
+      "name": "booth",
+      "fov": 60,
+      "resolution": [
+        640,
+        400
+      ],
+      "zeroSwitch": {
+        "meanChannelDelta": 0.1658,
+        "pixelsDeltaAbove12": 15,
+        "depthDeltaAbove3cm": 2,
+        "maxDepthDelta": 0.629
+      },
+      "zeroSwitchNegative": {
+        "meanChannelDelta": 0.1654,
+        "pixelsDeltaAbove12": 12,
+        "depthDeltaAbove3cm": 2,
+        "maxDepthDelta": 0.7168
+      },
+      "wrappedYaw": {
+        "meanChannelDelta": 0,
+        "pixelsDeltaAbove12": 0,
+        "depthDeltaAbove3cm": 0,
+        "maxDepthDelta": 0
+      },
+      "pitches": [
+        {
+          "pitch": 0,
+          "medianMs": 21.669,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 0.000011,
+          "medianMs": 33.813,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 0.4,
+          "medianMs": 20.794,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": -1.3962634015954636,
+          "medianMs": 14.448,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 1.3962634015954636,
+          "medianMs": 10.349,
+          "blank": 0,
+          "invalidDepth": 0
+        }
+      ]
+    },
+    {
+      "name": "booth",
+      "fov": 85,
+      "resolution": [
+        640,
+        400
+      ],
+      "zeroSwitch": {
+        "meanChannelDelta": 0.2643,
+        "pixelsDeltaAbove12": 207,
+        "depthDeltaAbove3cm": 3,
+        "maxDepthDelta": 1.1285
+      },
+      "zeroSwitchNegative": {
+        "meanChannelDelta": 0.2231,
+        "pixelsDeltaAbove12": 31,
+        "depthDeltaAbove3cm": 0,
+        "maxDepthDelta": 0.0215
+      },
+      "wrappedYaw": {
+        "meanChannelDelta": 0,
+        "pixelsDeltaAbove12": 0,
+        "depthDeltaAbove3cm": 0,
+        "maxDepthDelta": 0
+      },
+      "pitches": [
+        {
+          "pitch": 0,
+          "medianMs": 19.46,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 0.000011,
+          "medianMs": 29.345,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 0.4,
+          "medianMs": 21.62,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": -1.3962634015954636,
+          "medianMs": 12.76,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 1.3962634015954636,
+          "medianMs": 8.551,
+          "blank": 0,
+          "invalidDepth": 0
+        }
+      ]
+    },
+    {
+      "name": "booth",
+      "fov": 110,
+      "resolution": [
+        640,
+        400
+      ],
+      "zeroSwitch": {
+        "meanChannelDelta": 0.1921,
+        "pixelsDeltaAbove12": 428,
+        "depthDeltaAbove3cm": 2,
+        "maxDepthDelta": 0.8688
+      },
+      "zeroSwitchNegative": {
+        "meanChannelDelta": 0.1487,
+        "pixelsDeltaAbove12": 113,
+        "depthDeltaAbove3cm": 0,
+        "maxDepthDelta": 0.0009
+      },
+      "wrappedYaw": {
+        "meanChannelDelta": 0,
+        "pixelsDeltaAbove12": 0,
+        "depthDeltaAbove3cm": 0,
+        "maxDepthDelta": 0
+      },
+      "pitches": [
+        {
+          "pitch": 0,
+          "medianMs": 14.964,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 0.000011,
+          "medianMs": 25.211,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 0.4,
+          "medianMs": 21.712,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": -1.3962634015954636,
+          "medianMs": 14.265,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 1.3962634015954636,
+          "medianMs": 8.35,
+          "blank": 0,
+          "invalidDepth": 0
+        }
+      ]
+    },
+    {
+      "name": "workbench",
+      "fov": 60,
+      "resolution": [
+        640,
+        400
+      ],
+      "zeroSwitch": {
+        "meanChannelDelta": 0.0017,
+        "pixelsDeltaAbove12": 0,
+        "depthDeltaAbove3cm": 0,
+        "maxDepthDelta": 0
+      },
+      "zeroSwitchNegative": {
+        "meanChannelDelta": 0.0051,
+        "pixelsDeltaAbove12": 0,
+        "depthDeltaAbove3cm": 0,
+        "maxDepthDelta": 0
+      },
+      "wrappedYaw": {
+        "meanChannelDelta": 0,
+        "pixelsDeltaAbove12": 0,
+        "depthDeltaAbove3cm": 0,
+        "maxDepthDelta": 0
+      },
+      "pitches": [
+        {
+          "pitch": 0,
+          "medianMs": 8.222,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 0.000011,
+          "medianMs": 20.945,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 0.4,
+          "medianMs": 16.123,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": -1.3962634015954636,
+          "medianMs": 15.002,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 1.3962634015954636,
+          "medianMs": 10.981,
+          "blank": 0,
+          "invalidDepth": 0
+        }
+      ]
+    },
+    {
+      "name": "workbench",
+      "fov": 85,
+      "resolution": [
+        640,
+        400
+      ],
+      "zeroSwitch": {
+        "meanChannelDelta": 0.0154,
+        "pixelsDeltaAbove12": 36,
+        "depthDeltaAbove3cm": 43,
+        "maxDepthDelta": 1.03
+      },
+      "zeroSwitchNegative": {
+        "meanChannelDelta": 0.0168,
+        "pixelsDeltaAbove12": 2,
+        "depthDeltaAbove3cm": 1,
+        "maxDepthDelta": 0.1666
+      },
+      "wrappedYaw": {
+        "meanChannelDelta": 0,
+        "pixelsDeltaAbove12": 0,
+        "depthDeltaAbove3cm": 0,
+        "maxDepthDelta": 0
+      },
+      "pitches": [
+        {
+          "pitch": 0,
+          "medianMs": 8.864,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 0.000011,
+          "medianMs": 20.418,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 0.4,
+          "medianMs": 16.42,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": -1.3962634015954636,
+          "medianMs": 14.9,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 1.3962634015954636,
+          "medianMs": 9.691,
+          "blank": 0,
+          "invalidDepth": 0
+        }
+      ]
+    },
+    {
+      "name": "workbench",
+      "fov": 110,
+      "resolution": [
+        640,
+        400
+      ],
+      "zeroSwitch": {
+        "meanChannelDelta": 0.0599,
+        "pixelsDeltaAbove12": 25,
+        "depthDeltaAbove3cm": 2,
+        "maxDepthDelta": 1.1034
+      },
+      "zeroSwitchNegative": {
+        "meanChannelDelta": 0.0606,
+        "pixelsDeltaAbove12": 24,
+        "depthDeltaAbove3cm": 0,
+        "maxDepthDelta": 0.001
+      },
+      "wrappedYaw": {
+        "meanChannelDelta": 0,
+        "pixelsDeltaAbove12": 0,
+        "depthDeltaAbove3cm": 0,
+        "maxDepthDelta": 0
+      },
+      "pitches": [
+        {
+          "pitch": 0,
+          "medianMs": 13.932,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 0.000011,
+          "medianMs": 24.538,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 0.4,
+          "medianMs": 17.951,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": -1.3962634015954636,
+          "medianMs": 18.641,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 1.3962634015954636,
+          "medianMs": 11.408,
+          "blank": 0,
+          "invalidDepth": 0
+        }
+      ]
+    },
+    {
+      "name": "concourse",
+      "fov": 60,
+      "resolution": [
+        640,
+        400
+      ],
+      "zeroSwitch": {
+        "meanChannelDelta": 0.0056,
+        "pixelsDeltaAbove12": 10,
+        "depthDeltaAbove3cm": 0,
+        "maxDepthDelta": 0.0005
+      },
+      "zeroSwitchNegative": {
+        "meanChannelDelta": 0.0098,
+        "pixelsDeltaAbove12": 19,
+        "depthDeltaAbove3cm": 0,
+        "maxDepthDelta": 0.0005
+      },
+      "wrappedYaw": {
+        "meanChannelDelta": 0,
+        "pixelsDeltaAbove12": 0,
+        "depthDeltaAbove3cm": 0,
+        "maxDepthDelta": 0
+      },
+      "pitches": [
+        {
+          "pitch": 0,
+          "medianMs": 6.023,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 0.000011,
+          "medianMs": 19.751,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 0.4,
+          "medianMs": 15.672,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": -1.3962634015954636,
+          "medianMs": 14.736,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 1.3962634015954636,
+          "medianMs": 10.593,
+          "blank": 0,
+          "invalidDepth": 0
+        }
+      ]
+    },
+    {
+      "name": "concourse",
+      "fov": 85,
+      "resolution": [
+        640,
+        400
+      ],
+      "zeroSwitch": {
+        "meanChannelDelta": 0.0101,
+        "pixelsDeltaAbove12": 60,
+        "depthDeltaAbove3cm": 0,
+        "maxDepthDelta": 0.0005
+      },
+      "zeroSwitchNegative": {
+        "meanChannelDelta": 0.0691,
+        "pixelsDeltaAbove12": 465,
+        "depthDeltaAbove3cm": 0,
+        "maxDepthDelta": 0.0005
+      },
+      "wrappedYaw": {
+        "meanChannelDelta": 0,
+        "pixelsDeltaAbove12": 0,
+        "depthDeltaAbove3cm": 0,
+        "maxDepthDelta": 0
+      },
+      "pitches": [
+        {
+          "pitch": 0,
+          "medianMs": 7.522,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 0.000011,
+          "medianMs": 20.489,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 0.4,
+          "medianMs": 17.552,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": -1.3962634015954636,
+          "medianMs": 14.523,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 1.3962634015954636,
+          "medianMs": 9.612,
+          "blank": 0,
+          "invalidDepth": 0
+        }
+      ]
+    },
+    {
+      "name": "concourse",
+      "fov": 110,
+      "resolution": [
+        640,
+        400
+      ],
+      "zeroSwitch": {
+        "meanChannelDelta": 0.0405,
+        "pixelsDeltaAbove12": 113,
+        "depthDeltaAbove3cm": 0,
+        "maxDepthDelta": 0.0005
+      },
+      "zeroSwitchNegative": {
+        "meanChannelDelta": 0.0363,
+        "pixelsDeltaAbove12": 80,
+        "depthDeltaAbove3cm": 0,
+        "maxDepthDelta": 0.0005
+      },
+      "wrappedYaw": {
+        "meanChannelDelta": 0,
+        "pixelsDeltaAbove12": 0,
+        "depthDeltaAbove3cm": 0,
+        "maxDepthDelta": 0
+      },
+      "pitches": [
+        {
+          "pitch": 0,
+          "medianMs": 6.626,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 0.000011,
+          "medianMs": 20.336,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 0.4,
+          "medianMs": 17.876,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": -1.3962634015954636,
+          "medianMs": 14.565,
+          "blank": 0,
+          "invalidDepth": 0
+        },
+        {
+          "pitch": 1.3962634015954636,
+          "medianMs": 9.828,
+          "blank": 0,
+          "invalidDepth": 0
+        }
+      ]
+    }
+  ],
+  "adaptive": [
+    {
+      "name": "spawn",
+      "pitch": 0.4,
+      "resolution": [
+        352,
+        220
+      ],
+      "medianMs": 9.625
+    },
+    {
+      "name": "booth",
+      "pitch": 0.4,
+      "resolution": [
+        352,
+        220
+      ],
+      "medianMs": 9.325
+    },
+    {
+      "name": "workbench",
+      "pitch": 0.4,
+      "resolution": [
+        352,
+        220
+      ],
+      "medianMs": 6.647
+    },
+    {
+      "name": "concourse",
+      "pitch": 0.4,
+      "resolution": [
+        352,
+        220
+      ],
+      "medianMs": 5.971
+    }
+  ]
+}

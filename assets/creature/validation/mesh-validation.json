@@ -1,0 +1,141 @@
+{
+  "asset": "lrt-game-creature.glb",
+  "triangles": 17784,
+  "vertices_after_uv_seams": 13436,
+  "body_triangles": 10500,
+  "size_bytes": 3702016,
+  "dimensions_metres": [
+    2.4425167723383963,
+    2.8653987373761027,
+    1.188928651821712
+  ],
+  "texture_resolution": [
+    1024,
+    1024
+  ],
+  "embedded_textures": 3,
+  "texture_channels": "Base color sRGB; tangent normal linear; ORM: R occlusion, G roughness, B metallic",
+  "rigged": true,
+  "skeletons": 1,
+  "animations": 2,
+  "pose": "Relaxed asymmetric A pose; static open-mouth expression",
+  "body_watertight": true,
+  "body_winding_consistent": true,
+  "body_connected_components": 1,
+  "body_euler_number": -4,
+  "parts": [
+    {
+      "name": "Connected skin",
+      "triangles": 10335,
+      "watertight": false,
+      "winding_consistent": true,
+      "degenerate_faces": 0,
+      "finite_vertices": true,
+      "unit_normals": true,
+      "unit_tangents": true,
+      "tangents_orthogonal_to_normals": true,
+      "uv_in_range": true
+    },
+    {
+      "name": "Recessed mouth cavity",
+      "triangles": 165,
+      "watertight": false,
+      "winding_consistent": true,
+      "degenerate_faces": 0,
+      "finite_vertices": true,
+      "unit_normals": true,
+      "unit_tangents": true,
+      "tangents_orthogonal_to_normals": true,
+      "uv_in_range": true
+    },
+    {
+      "name": "Amber emissive eyes",
+      "triangles": 576,
+      "watertight": true,
+      "winding_consistent": true,
+      "degenerate_faces": 0,
+      "finite_vertices": true,
+      "unit_normals": true,
+      "unit_tangents": true,
+      "tangents_orthogonal_to_normals": true,
+      "uv_in_range": true
+    },
+    {
+      "name": "Dark eyeballs and pupils",
+      "triangles": 1152,
+      "watertight": true,
+      "winding_consistent": true,
+      "degenerate_faces": 0,
+      "finite_vertices": true,
+      "unit_normals": true,
+      "unit_tangents": true,
+      "tangents_orthogonal_to_normals": true,
+      "uv_in_range": true
+    },
+    {
+      "name": "Twenty-six individual teeth",
+      "triangles": 1248,
+      "watertight": true,
+      "winding_consistent": true,
+      "degenerate_faces": 0,
+      "finite_vertices": true,
+      "unit_normals": true,
+      "unit_tangents": true,
+      "tangents_orthogonal_to_normals": true,
+      "uv_in_range": true
+    },
+    {
+      "name": "Ten hooked hand claws",
+      "triangles": 540,
+      "watertight": true,
+      "winding_consistent": true,
+      "degenerate_faces": 0,
+      "finite_vertices": true,
+      "unit_normals": true,
+      "unit_tangents": true,
+      "tangents_orthogonal_to_normals": true,
+      "uv_in_range": true
+    },
+    {
+      "name": "Gums and recessed tongue",
+      "triangles": 1328,
+      "watertight": true,
+      "winding_consistent": true,
+      "degenerate_faces": 0,
+      "finite_vertices": true,
+      "unit_normals": true,
+      "unit_tangents": true,
+      "tangents_orthogonal_to_normals": true,
+      "uv_in_range": true
+    },
+    {
+      "name": "Cropped ragged black hair",
+      "triangles": 640,
+      "watertight": false,
+      "winding_consistent": true,
+      "degenerate_faces": 0,
+      "finite_vertices": true,
+      "unit_normals": true,
+      "unit_tangents": true,
+      "tangents_orthogonal_to_normals": true,
+      "uv_in_range": true
+    },
+    {
+      "name": "Torn black top and ragged shorts",
+      "triangles": 1800,
+      "watertight": false,
+      "winding_consistent": true,
+      "degenerate_faces": 0,
+      "finite_vertices": true,
+      "unit_normals": true,
+      "unit_tangents": true,
+      "tangents_orthogonal_to_normals": true,
+      "uv_in_range": true
+    }
+  ],
+  "trimesh_import": {
+    "geometry_count": 9,
+    "triangles": 17784
+  },
+  "joints": 23
+}

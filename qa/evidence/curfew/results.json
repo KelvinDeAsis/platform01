@@ -1,0 +1,42 @@
+{
+  "scope": "Native Canvas scenes and actual cached creature; no browser DOM, live audio, hand decode, or browser FPS claim",
+  "scenes": [
+    "intro-city",
+    "intro-train",
+    "intro-attendant",
+    "intro-generator",
+    "intro-arrival",
+    "attendant-front",
+    "attendant-oblique",
+    "censored-map",
+    "curfew-poster",
+    "identity-wallet",
+    "surveillance",
+    "containment-report",
+    "supervisor-tape"
+  ],
+  "stateChecks": 312,
+  "failures": [],
+  "timings": [
+    {
+      "scene": "booth with actual creature",
+      "resolution": [
+        640,
+        400
+      ],
+      "beforeMedianMs": 35.766,
+      "afterMedianMs": 37.385
+    },
+    {
+      "scene": "booth with actual creature",
+      "resolution": [
+        352,
+        220
+      ],
+      "beforeMedianMs": 12.484,
+      "afterMedianMs": 12.901
+    }
+  ],
+  "geometry": 543,
+  "meshes": 28
+}

@@ -1,0 +1,43 @@
+{
+  "rigged": true,
+  "joints": 23,
+  "joint_names": [
+    "Hips",
+    "Spine",
+    "Chest",
+    "Neck",
+    "Head",
+    "LeftShoulder",
+    "LeftUpperArm",
+    "LeftForeArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightUpperArm",
+    "RightForeArm",
+    "RightHand",
+    "LeftThigh",
+    "LeftShin",
+    "LeftFoot",
+    "LeftToes",
+    "RightThigh",
+    "RightShin",
+    "RightFoot",
+    "RightToes",
+    "Jaw",
+    "Belly"
+  ],
+  "weighted_vertices": 13436,
+  "animation_clips": [
+    "Walk",
+    "Idle"
+  ],
+  "max_analytic_ik_error_metres": 9.238896857051836e-16,
+  "stance_ankle_height_range": [
+    0.172,
+    0.19022916666666664
+  ],
+  "gait_game_stride_metres": 0.52,
+  "size_bytes": 3702016,
+  "bind_pose": "A pose",
+  "scope": "Skeleton hierarchy, normalized weights, bind matrices and authored clips; browser deformation checks recorded separately"
+}

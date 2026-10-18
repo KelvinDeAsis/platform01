@@ -1,0 +1,95 @@
+{
+  "scope": "Native Canvas; excludes browser UI, device performance and audio listening",
+  "scenes": 22,
+  "completeFrames": 734,
+  "viewports": [
+    {
+      "viewport": [
+        360,
+        800
+      ],
+      "mode": "auto",
+      "resolution": [
+        288,
+        640
+      ]
+    },
+    {
+      "viewport": [
+        360,
+        800
+      ],
+      "mode": "low",
+      "resolution": [
+        173,
+        384
+      ]
+    },
+    {
+      "viewport": [
+        320,
+        900
+      ],
+      "mode": "auto",
+      "resolution": [
+        228,
+        641
+      ]
+    },
+    {
+      "viewport": [
+        320,
+        900
+      ],
+      "mode": "low",
+      "resolution": [
+        137,
+        385
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "mode": "auto",
+      "resolution": [
+        296,
+        641
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "mode": "low",
+      "resolution": [
+        177,
+        383
+      ]
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "mode": "auto",
+      "resolution": [
+        711,
+        400
+      ]
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "mode": "low",
+      "resolution": [
+        427,
+        240
+      ]
+    }
+  ]
+}

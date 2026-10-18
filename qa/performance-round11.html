@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LRT round 11 performance comparison</title>
+<style>
+:root{color-scheme:dark}body{background:#10150f;color:#dddcca;font:14px/1.45 monospace;margin:18px}h1{font-size:20px}button,select{padding:9px;background:#31412e;color:inherit;border:1px solid #819472;margin:3px;cursor:pointer}.viewport{overflow:auto}canvas{display:block;width:960px;height:540px;background:#000}.hidden{position:absolute;left:-10000px;top:0}pre{white-space:pre-wrap;font-size:12px}p{max-width:960px}button:disabled{opacity:.5}
+</style>
+<h1>LRT renderer — round 11</h1>
+<p>Fixed 711 × 400 render resolution, 85° FOV, full quality and active flashlight. Each scene warms both renderers for 12 frames, then alternates four batches of 12 measured frames per renderer. Timings include a canvas readback. The camera and creature are deterministic; gameplay is not advanced. Pixel differences compare identical poses. This measures rendering cost, not sustained gameplay FPS.</p>
+<button id="compare">Run interleaved comparison</button>
+<select id="scene" aria-label="Preview scene"></select>
+<button id="preview-old">Preview baseline</button><button id="preview-new">Preview optimized</button>
+<p id="status" role="status">Ready</p><div class="viewport"><canvas id="view" aria-label="Renderer preview"></canvas></div>
+<canvas id="baseline" class="hidden"></canvas><canvas id="optimized" class="hidden"></canvas>
+<pre id="result">No benchmark run yet.</pre>
+<script type="module">
+import {StationRenderer as Original} from './renderer-before-round11.js';
+import {StationRenderer as Current} from '../renderer.js';
+import {createGame} from '../simulation.js';
+
+const scenes=[
+ {name:'Normal spawn'},
+ {name:'Close booth',player:{x:9.6,y:20,yaw:-Math.PI/2}},
+ {name:'Close lockers',player:{x:10.4,y:2.15,yaw:0}},
+ {name:'Creature 0.75 m',player:{x:14.5,y:16.25,yaw:-Math.PI/2},creature:true},
+ {name:'Creature 0.4 m',player:{x:14.5,y:15.9,yaw:-Math.PI/2},creature:true},
+ {name:'Extended train',player:{x:7.3,y:28.5,yaw:Math.PI}},
+ {name:'Tunnel approach',player:{x:5.35,y:30.5,yaw:Math.PI/2}},
+ {name:'Tunnel interior',player:{x:5.35,y:40.9,yaw:Math.PI/2}},
+ {name:'Moving camera / creature gait',player:{x:14.5,y:17,yaw:-Math.PI/2},creature:true,motion:true},
+];
+const $=id=>document.getElementById(id),nextFrame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+const sceneSelect=$('scene');
+scenes.forEach((scene,index)=>{const option=document.createElement('option');option.value=index;option.textContent=scene.name;sceneSelect.append(option);});
+let renderers;
+function initialise(){
+ if(!renderers)renderers={baseline:new Original($('baseline')),optimized:new Current($('optimized'))};
+ for(const renderer of Object.values(renderers)){renderer.renderScale=1;renderer.setFov(85);renderer.resize();}
+ if(renderers.baseline.width!==renderers.optimized.width||renderers.baseline.height!==renderers.optimized.height)throw Error('Renderer resolutions differ');
+ return renderers;
+}
+function gameFor(scene){
+ const game=createGame();Object.assign(game.player,scene.player||{});game.elapsed=30;game.flashlight=true;
+ if(scene.creature)Object.assign(game.enemy,{x:14.5,y:15.5,yaw:Math.PI/2,moving:true,walkCycle:Math.PI/2});
+ return game;
+}
+function pose(game,scene,index){
+ if(!scene.motion)return;
+ game.player.x=14.5+Math.sin(index*Math.PI/6)*.12;
+ game.player.y=17+Math.cos(index*Math.PI/6)*.2;
+ game.player.yaw=-Math.PI/2+Math.sin(index*Math.PI/6)*.2;
+ game.enemy.walkCycle=index*Math.PI/6;
+ game.enemy.yaw=Math.PI/2+Math.sin(index*Math.PI/6)*.5;
+}
+function pixels(renderer){return renderer.ctx.getImageData(0,0,renderer.width,renderer.height).data;}
+function difference(a,b){
+ let total=0,max=0,changed=0;
+ for(let i=0;i<a.length;i+=4){let changedPixel=false;for(let c=0;c<3;c++){const delta=Math.abs(a[i+c]-b[i+c]);total+=delta;max=Math.max(max,delta);changedPixel||=delta>0;}if(changedPixel)changed++;}
+ return {meanRGB:+(total/(a.length*.75)).toFixed(5),maxChannel:max,changedPixels:changed,changedPercent:+(changed/(a.length/4)*100).toFixed(4)};
+}
+function statistics(values){const sorted=[...values].sort((a,b)=>a-b);return {medianMs:+((sorted[23]+sorted[24])/2).toFixed(3),p95Ms:+sorted[Math.ceil(sorted.length*.95)-1].toFixed(3),samples:sorted.length};}
+function show(renderer,label){
+ const canvas=$('view');canvas.width=renderer.width;canvas.height=renderer.height;canvas.getContext('2d').drawImage(renderer.canvas,0,0);
+ $('status').textContent=label;
+}
+function preview(label){const pair=initialise(),scene=scenes[+sceneSelect.value],game=gameFor(scene);pair[label].render(game,30);show(pair[label],`${label}: ${scene.name} | ${pair[label].width} × ${pair[label].height} | 85° FOV`);}
+async function run(){
+ const controls=[...document.querySelectorAll('button,select')];controls.forEach(control=>control.disabled=true);
+ const report={method:{warmup:12,batches:4,framesPerBatch:12,fov:85,renderScale:1,timing:'render plus synchronous canvas readback',interleaving:'AB BA AB BA; scene parity reverses first renderer'},rows:[]};
+ try{
+  const pair=initialise();report.method.resolution=[pair.baseline.width,pair.baseline.height];
+  for(let sceneIndex=0;sceneIndex<scenes.length;sceneIndex++){
+   const scene=scenes[sceneIndex],games={baseline:gameFor(scene),optimized:gameFor(scene)},samples={baseline:[],optimized:[]};
+   $('status').textContent=`Warming ${scene.name}`;await nextFrame();
+   for(let frame=0;frame<12;frame++)for(const label of ['baseline','optimized']){pose(games[label],scene,frame);pair[label].render(games[label],30);pixels(pair[label]);}
+   const batchMedians={baseline:[],optimized:[]};
+   for(let batch=0;batch<4;batch++){
+    $('status').textContent=`Measuring ${scene.name} | batch ${batch+1}/4`;await nextFrame();
+    const order=(batch+sceneIndex)%2?['optimized','baseline']:['baseline','optimized'];
+    for(const label of order){
+     const batchSamples=[];
+     for(let frame=0;frame<12;frame++){
+      pose(games[label],scene,frame);const start=performance.now();pair[label].render(games[label],30);pixels(pair[label]);
+      const elapsed=performance.now()-start;samples[label].push(elapsed);batchSamples.push(elapsed);
+     }
+     batchSamples.sort((a,b)=>a-b);batchMedians[label].push(+((batchSamples[5]+batchSamples[6])/2).toFixed(3));
+     await nextFrame();
+    }
+   }
+   const comparisons=[];
+   for(const frame of scene.motion?[0,3,6,9]:[0]){
+    for(const label of ['baseline','optimized']){pose(games[label],scene,frame);pair[label].render(games[label],30);}
+    comparisons.push({pose:frame,...difference(pixels(pair.baseline),pixels(pair.optimized))});
+   }
+   const row={scene:scene.name,baseline:statistics(samples.baseline),optimized:statistics(samples.optimized),batchMedians,pixelDifferences:comparisons};
+   row.medianReductionPercent=+(100*(1-row.optimized.medianMs/row.baseline.medianMs)).toFixed(1);report.rows.push(row);
+   $('result').textContent=JSON.stringify(report,null,2);show(pair.optimized,`Finished ${scene.name} (${sceneIndex+1}/${scenes.length})`);await nextFrame();
+  }
+  $('result').textContent='COMPLETE\n'+JSON.stringify(report,null,2);$('status').textContent='Comparison complete. Positive reduction percentages mean faster rendering.';
+ }catch(error){$('result').textContent='FAILED\n'+error.stack;$('status').textContent='Comparison failed';}
+ finally{controls.forEach(control=>control.disabled=false);}
+}
+$('compare').onclick=run;$('preview-old').onclick=()=>preview('baseline');$('preview-new').onclick=()=>preview('optimized');
+</script></html>

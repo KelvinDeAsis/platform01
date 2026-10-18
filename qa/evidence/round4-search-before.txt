@@ -1,0 +1,3 @@
+FORGET · simulation 31.000 s · phase playing · fuses 0/3 · power OFF · stamina 100.0
+player (14.500, 14.500) · creature (9.450, 14.500) · search · moving true · walkCycle 6.090 · frame 15 · view back · distance 5.050
+Unobstructed sight false · alert 0.20 · last-known (8.50, 14.50) · search 1.70 s

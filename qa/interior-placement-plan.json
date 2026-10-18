@@ -1,0 +1,7438 @@
+{
+  "status": "Proposed placement plan; implementation pending user approval",
+  "units": "metres; origin northwest; +x east; +y south",
+  "rooms": [
+    {
+      "id": "01",
+      "name": "Staff room",
+      "mood": "Interrupted break; worn wood, faded cream appliances, scattered personal belongings.",
+      "detail": "Duty roster and coat hooks on the partition; cups on the table, one fallen chair within the furniture group; fuse remains isolated from clutter.",
+      "lighting": "Reuse ambient light; one proposed weak static kitchenette pool, subject to timing review.",
+      "route": "Security doorway at (6.5,5.5) to fuse (3.5,2.5); leave the centre and doorway clear."
+    },
+    {
+      "id": "02",
+      "name": "Security",
+      "mood": "Abandoned surveillance post; charcoal equipment and muted green cabinets.",
+      "detail": "Two dark monitor housings, radio and incident folders on desk; shallow wall key board. Retain existing east lockers.",
+      "lighting": "Existing security light; tiny static standby indicator, no animated screens.",
+      "route": "Main entrance (12.5,4.5) to staff doorway (6.5,5.5); retain a central turning space."
+    },
+    {
+      "id": "03",
+      "name": "Maintenance / workshop",
+      "mood": "Electrical repair workspace; rusted steel, cable insulation and stained worktops.",
+      "detail": "Spare parts on shelving, cable reel near south wall; shallow pegboard above existing workbench. Retain tools, empty boxes and lockers.",
+      "lighting": "Existing maintenance source; restrained static power-status indicators.",
+      "route": "Keep (16.5,4.5), workshop doorway (21.5,5.5), bench frontage and generator approach (26.5,2.5) open."
+    },
+    {
+      "id": "04",
+      "name": "Ticket office",
+      "mood": "Back-office accounting area; ledgers, ticket stock and interrupted paperwork.",
+      "detail": "Receipt printer and cash tray on desk, ledger storage at south wall; distinguish from public booth.",
+      "lighting": "Dim static desk-side accent, no flickering light added in first pass.",
+      "route": "Preserve creature spawn (3.5,11.5), its departure to doorway (5.5,13.5), and warning-note access."
+    },
+    {
+      "id": "05",
+      "name": "Waiting area",
+      "mood": "Public waiting room; faded advertisements, abandoned luggage and scuffed tile.",
+      "detail": "Timetable and poster frames against walls; luggage in southwest corner. Retain facing benches and open undersides.",
+      "lighting": "Existing room spill; vending display remains dark.",
+      "route": "Keep aisle between opposing benches and passage between ticket-office doorway and main concourse."
+    },
+    {
+      "id": "06",
+      "name": "Signal control",
+      "mood": "Rail operations equipment; dark control surfaces, oxidised metal and aged labels.",
+      "detail": "Sloped console, physical switches, restrained status lamps and wall line diagram; cable trays lead to equipment.",
+      "lighting": "Existing signal light; no monitor video or additional dynamic sources.",
+      "route": "Preserve main doorway (16.5,12.5), inner opening (25.5,12.5), and second fuse (26.5,10.5)."
+    },
+    {
+      "id": "07",
+      "name": "Ticket concourse / booth",
+      "mood": "Public fare area with abandoned staffed booth.",
+      "detail": "One short queue rail with routes around both ends, wall information board, receipt tray on existing booth counter. Keep slumped body and entrance intact.",
+      "lighting": "Existing concourse and booth sources; preserve glass transparency and counter occlusion.",
+      "route": "Do not obstruct spawn (10.8,23.4), patrol point (9.5,22.5), station note, booth side entrance, or central concourse connection."
+    },
+    {
+      "id": "08",
+      "name": "Platform 01 / extension",
+      "mood": "Rail platform, not a bus bay; repeated station fixtures and a long clear view of the train.",
+      "detail": "Platform signs, timetable cases, speakers, safety line and emergency equipment; one bin on widened platform, no new freestanding furniture in narrow tunnel.",
+      "lighting": "Reuse platform light; tunnel remains dark.",
+      "route": "Preserve clear east-side platform and existing side clearances beside both carriages."
+    },
+    {
+      "id": "09",
+      "name": "Platform service",
+      "mood": "Utility bay; cleaning supplies, old equipment and a stained sink.",
+      "detail": "Compact maintenance cart, east-wall shelf and south-wall sink; small containers remain on shelves.",
+      "lighting": "Existing blue-green service-room source.",
+      "route": "Preserve opening (22.5,22.5), bench approach and fuse (25.5,24.5)."
+    },
+    {
+      "id": "10",
+      "name": "Service aisle",
+      "mood": "Exposed infrastructure; damp wall bases, pipes and electrical labels.",
+      "detail": "Wall-adjacent pipes and ceiling cable tray only; localized stains stay shallow, with no floor obstacles.",
+      "lighting": "Reuse existing spill; no new pulsing sources.",
+      "route": "Retain full existing floor width from (16.5,21.5) to (22.5,22.5)."
+    },
+    {
+      "id": "11",
+      "name": "Main concourse",
+      "mood": "Consistent station wayfinding and readable escape circulation.",
+      "detail": "Three overhead signs at y=8.5,16.5,20; bottoms at least 2.38m, tops below 2.65m ceiling. Shallow wall map and ceiling fixtures.",
+      "lighting": "Reuse existing light positions and baked lightmap.",
+      "route": "No new floor furniture in x=13..16; keep branch mouths at y=4,12,21 clear."
+    },
+    {
+      "id": "12",
+      "name": "North exit",
+      "mood": "Clearly identifiable emergency exit; aged evacuation markings and robust hardware.",
+      "detail": "Existing gate receives conduit, wall emergency fixture and worn floor markings. Keep panic bars and gate faces coherent.",
+      "lighting": "Reuse current exit and power-state response.",
+      "route": "No floor additions in exit bay; final gate approach remains open."
+    },
+    {
+      "id": "13",
+      "name": "Southern tunnel",
+      "mood": "Repeating railway infrastructure fading into darkness.",
+      "detail": "Flush structural bands, rail continuation, cable runs and shallow service-recess treatment. No narrowing of existing train-side passages.",
+      "lighting": "Retain dark tunnel falloff; no new lights revealing its distant end.",
+      "route": "Protect existing usable side strips; no new solid supports between train and wall."
+    }
+  ],
+  "items": [
+    {
+      "room": "01",
+      "id": "A1",
+      "name": "Kitchen counter",
+      "x1": 1.15,
+      "y1": 1.3,
+      "x2": 1.8,
+      "y2": 3.7,
+      "height": 0.9,
+      "base": 0,
+      "solid": true,
+      "type": "proposed-furniture"
+    },
+    {
+      "room": "01",
+      "id": "A2",
+      "name": "Refrigerator",
+      "x1": 1.15,
+      "y1": 6.3,
+      "x2": 1.85,
+      "y2": 7.35,
+      "height": 1.75,
+      "base": 0,
+      "solid": true,
+      "type": "proposed-furniture"
+    },
+    {
+      "room": "01",
+      "id": "A3",
+      "name": "Break table",
+      "x1": 2.35,
+      "y1": 6.3,
+      "x2": 4.45,
+      "y2": 7.15,
+      "height": 0.76,
+      "base": 0,
+      "solid": true,
+      "type": "proposed-furniture"
+    },
+    {
+      "room": "01",
+      "id": "A4",
+      "name": "Chair group",
+      "x1": 2.35,
+      "y1": 5.55,
+      "x2": 3,
+      "y2": 6,
+      "height": 0.85,
+      "base": 0,
+      "solid": true,
+      "type": "proposed-furniture"
+    },
+    {
+      "room": "01",
+      "id": "A5",
+      "name": "Employee cubbies",
+      "x1": 4.45,
+      "y1": 1.15,
+      "x2": 5.8,
+      "y2": 1.6,
+      "height": 1.65,
+      "base": 0,
+      "solid": true,
+      "type": "proposed-furniture"
+    },
+    {
+      "room": "02",
+      "id": "B1",
+      "name": "Security desk",
+      "x1": 7.3,
+      "y1": 1.3,
+      "x2": 9.75,
+      "y2": 2.05,
+      "height": 0.76,
+      "base": 0,
+      "solid": true,
+      "type": "proposed-furniture"
+    },
+    {
+      "room": "02",
+      "id": "B2",
+      "name": "Operator chair",
+      "x1": 8.2,
+      "y1": 2.3,
+      "x2": 8.8,
+      "y2": 2.9,
+      "height": 0.95,
+      "base": 0,
+      "solid": true,
+      "type": "proposed-furniture"
+    },
+    {
+      "room": "02",
+      "id": "B3",
+      "name": "Filing cabinet",
+      "x1": 7.2,
+      "y1": 6,
+      "x2": 7.85,
+      "y2": 7.4,
+      "height": 1.25,
+      "base": 0,
+      "solid": true,
+      "type": "proposed-furniture"
+    },
+    {
+      "room": "03",
+      "id": "C1",
+      "name": "Parts shelf",
+      "x1": 17.2,
+      "y1": 3.1,
+      "x2": 19.5,
+      "y2": 3.65,
+      "height": 1.8,
+      "base": 0,
+      "solid": true,
+      "type": "proposed-furniture"
+    },
+    {
+      "room": "03",
+      "id": "C2",
+      "name": "Cable reel",
+      "x1": 25,
+      "y1": 4.1,
+      "x2": 25.65,
+      "y2": 4.75,
+      "height": 0.65,
+      "base": 0,
+      "solid": true,
+      "type": "proposed-furniture"
+    },
+    {
+      "room": "03",
+      "id": "C3",
+      "name": "Workshop shelf",
+      "x1": 27.05,
+      "y1": 7.05,
+      "x2": 27.7,
+      "y2": 7.8,
+      "height": 1.65,
+      "base": 0,
+      "solid": true,
+      "type": "proposed-furniture"
+    },
+    {
+      "room": "04",
+      "id": "D1",
+      "name": "Ticket office desk",
+      "x1": 1.2,
+      "y1": 9.25,
+      "x2": 2.9,
+      "y2": 10,
+      "height": 0.76,
+      "base": 0,
+      "solid": true,
+      "type": "proposed-furniture"
+    },
+    {
+      "room": "04",
+      "id": "D2",
+      "name": "Ledger cabinet",
+      "x1": 1.2,
+      "y1": 12,
+      "x2": 1.8,
+      "y2": 13.25,
+      "height": 1.35,
+      "base": 0,
+      "solid": true,
+      "type": "proposed-furniture"
+    },
+    {
+      "room": "04",
+      "id": "D3",
+      "name": "Ticket stock shelves",
+      "x1": 3.2,
+      "y1": 15.2,
+      "x2": 4.65,
+      "y2": 15.75,
+      "height": 1.65,
+      "base": 0,
+      "solid": true,
+      "type": "proposed-furniture"
+    },
+    {
+      "room": "05",
+      "id": "E1",
+      "name": "Vending machine",
+      "x1": 10.9,
+      "y1": 9.3,
+      "x2": 11.6,
+      "y2": 10.15,
+      "height": 1.85,
+      "base": 0,
+      "solid": true,
+      "type": "proposed-furniture"
+    },
+    {
+      "room": "05",
+      "id": "E2",
+      "name": "Waiting room bin",
+      "x1": 10.8,
+      "y1": 14.9,
+      "x2": 11.4,
+      "y2": 15.5,
+      "height": 0.75,
+      "base": 0,
+      "solid": true,
+      "type": "proposed-furniture"
+    },
+    {
+      "room": "05",
+      "id": "E3",
+      "name": "Luggage group",
+      "x1": 6.3,
+      "y1": 14.8,
+      "x2": 6.9,
+      "y2": 15.45,
+      "height": 0.5,
+      "base": 0,
+      "solid": true,
+      "type": "proposed-furniture"
+    },
+    {
+      "room": "06",
+      "id": "F1",
+      "name": "Control console",
+      "x1": 23.15,
+      "y1": 9.25,
+      "x2": 24.9,
+      "y2": 9.95,
+      "height": 1.1,
+      "base": 0,
+      "solid": true,
+      "type": "proposed-furniture"
+    },
+    {
+      "room": "06",
+      "id": "F2",
+      "name": "Control chair",
+      "x1": 23.8,
+      "y1": 10.25,
+      "x2": 24.35,
+      "y2": 10.8,
+      "height": 0.9,
+      "base": 0,
+      "solid": true,
+      "type": "proposed-furniture"
+    },
+    {
+      "room": "06",
+      "id": "F3",
+      "name": "Equipment rack",
+      "x1": 27.1,
+      "y1": 13.4,
+      "x2": 27.7,
+      "y2": 14.8,
+      "height": 1.9,
+      "base": 0,
+      "solid": true,
+      "type": "proposed-furniture"
+    },
+    {
+      "room": "07",
+      "id": "G1",
+      "name": "Queue rail",
+      "x1": 8,
+      "y1": 20.5,
+      "x2": 9.5,
+      "y2": 20.58,
+      "height": 1,
+      "base": 0,
+      "solid": true,
+      "type": "proposed-furniture"
+    },
+    {
+      "room": "08",
+      "id": "H1",
+      "name": "Extension bin",
+      "x1": 7.9,
+      "y1": 30.2,
+      "x2": 8.45,
+      "y2": 30.75,
+      "height": 0.75,
+      "base": 0,
+      "solid": true,
+      "type": "proposed-furniture"
+    },
+    {
+      "room": "09",
+      "id": "I1",
+      "name": "Maintenance cart",
+      "x1": 26.3,
+      "y1": 18.5,
+      "x2": 27.15,
+      "y2": 19.2,
+      "height": 0.9,
+      "base": 0,
+      "solid": true,
+      "type": "proposed-furniture"
+    },
+    {
+      "room": "09",
+      "id": "I2",
+      "name": "Utility shelf",
+      "x1": 27.2,
+      "y1": 21.7,
+      "x2": 27.8,
+      "y2": 23.4,
+      "height": 1.75,
+      "base": 0,
+      "solid": true,
+      "type": "proposed-furniture"
+    },
+    {
+      "room": "09",
+      "id": "I3",
+      "name": "Utility sink",
+      "x1": 23.15,
+      "y1": 25.15,
+      "x2": 24.25,
+      "y2": 25.75,
+      "height": 0.9,
+      "base": 0,
+      "solid": true,
+      "type": "proposed-furniture"
+    }
+  ],
+  "world": {
+    "map": [
+      "#############################",
+      "#.....#.....#...#...........#",
+      "#.....#.....#...#...........#",
+      "#.....#.....#...#...........#",
+      "#.....#.....................#",
+      "#...........#...#####.#######",
+      "#.....#.....#...#...........#",
+      "#.....#.....#...#...........#",
+      "#############...#############",
+      "#....#......#...#...........#",
+      "#....#......#...#...........#",
+      "#....#......#...#...........#",
+      "#....#..............#####.###",
+      "#...........#...#...........#",
+      "#....#......#...#...........#",
+      "#....#......#...#...........#",
+      "#############...#############",
+      "#...............#.....#.....#",
+      "#...............#.....#.....#",
+      "#...............#.....#.....#",
+      "#...............#.....#.....#",
+      "#.....................#.....#",
+      "#...............#...........#",
+      "#...............#.....#.....#",
+      "#...............#.....#.....#",
+      "#...............#.....#.....#",
+      "#........####################",
+      "#........####################",
+      "#........####################",
+      "#........####################",
+      "#........####################",
+      "#........####################",
+      "#.....#######################",
+      "#.....#######################",
+      "#.....#######################",
+      "#.....#######################",
+      "#.....#######################",
+      "#.....#######################",
+      "#.....#######################",
+      "#.....#######################",
+      "#.....#######################",
+      "#.....#######################",
+      "#.....#######################",
+      "#.....#######################",
+      "#.....#######################",
+      "#.....#######################",
+      "#.....#######################",
+      "#############################"
+    ],
+    "geometry": [
+      {
+        "id": "abandoned-train",
+        "type": "train",
+        "name": "LRT 017 — carriage 1",
+        "x1": 2.15,
+        "y1": 18.1,
+        "x2": 4.75,
+        "y2": 28.900000000000002,
+        "base": 0.22000000000000003,
+        "height": 2.2880000000000003,
+        "solid": true
+      },
+      {
+        "id": "train-carriage-02",
+        "type": "train",
+        "name": "LRT 017 — carriage 2",
+        "x1": 2.15,
+        "y1": 29.25,
+        "x2": 4.75,
+        "y2": 40.05,
+        "base": 0.22000000000000003,
+        "height": 2.2880000000000003,
+        "solid": true
+      },
+      {
+        "id": "train-articulation",
+        "type": "train-bellows",
+        "name": "train bellows",
+        "x1": 2.29,
+        "y1": 28.9,
+        "x2": 4.61,
+        "y2": 29.25,
+        "base": 0.3,
+        "height": 2.02,
+        "solid": true
+      },
+      {
+        "id": "train-bogie-0",
+        "type": "train-bogie",
+        "name": "train bogie",
+        "x1": 2.19,
+        "y1": 19.4,
+        "x2": 4.71,
+        "y2": 20.65,
+        "base": 0,
+        "height": 0.42,
+        "solid": true
+      },
+      {
+        "id": "train-bogie-1",
+        "type": "train-bogie",
+        "name": "train bogie",
+        "x1": 2.19,
+        "y1": 26.7,
+        "x2": 4.71,
+        "y2": 27.95,
+        "base": 0,
+        "height": 0.42,
+        "solid": true
+      },
+      {
+        "id": "train-bogie-2",
+        "type": "train-bogie",
+        "name": "train bogie",
+        "x1": 2.19,
+        "y1": 30.55,
+        "x2": 4.71,
+        "y2": 31.8,
+        "base": 0,
+        "height": 0.42,
+        "solid": true
+      },
+      {
+        "id": "train-bogie-3",
+        "type": "train-bogie",
+        "name": "train bogie",
+        "x1": 2.19,
+        "y1": 37.85,
+        "x2": 4.71,
+        "y2": 39.1,
+        "base": 0,
+        "height": 0.42,
+        "solid": true
+      },
+      {
+        "id": "tunnel-rib-0-left",
+        "type": "tunnel-rib",
+        "name": "tunnel rib",
+        "x1": 1,
+        "y1": 31.8,
+        "x2": 1.19,
+        "y2": 32.05,
+        "base": 0,
+        "height": 2.65,
+        "solid": true
+      },
+      {
+        "id": "tunnel-rib-0-right",
+        "type": "tunnel-rib",
+        "name": "tunnel rib",
+        "x1": 5.81,
+        "y1": 31.8,
+        "x2": 6,
+        "y2": 32.05,
+        "base": 0,
+        "height": 2.65,
+        "solid": true
+      },
+      {
+        "id": "tunnel-rib-0-head",
+        "type": "tunnel-rib",
+        "name": "tunnel rib",
+        "x1": 1.19,
+        "y1": 31.8,
+        "x2": 5.81,
+        "y2": 32.05,
+        "base": 2.56,
+        "height": 0.09,
+        "solid": false
+      },
+      {
+        "id": "tunnel-rib-1-left",
+        "type": "tunnel-rib",
+        "name": "tunnel rib",
+        "x1": 1,
+        "y1": 35.4,
+        "x2": 1.19,
+        "y2": 35.65,
+        "base": 0,
+        "height": 2.65,
+        "solid": true
+      },
+      {
+        "id": "tunnel-rib-1-right",
+        "type": "tunnel-rib",
+        "name": "tunnel rib",
+        "x1": 5.81,
+        "y1": 35.4,
+        "x2": 6,
+        "y2": 35.65,
+        "base": 0,
+        "height": 2.65,
+        "solid": true
+      },
+      {
+        "id": "tunnel-rib-1-head",
+        "type": "tunnel-rib",
+        "name": "tunnel rib",
+        "x1": 1.19,
+        "y1": 35.4,
+        "x2": 5.81,
+        "y2": 35.65,
+        "base": 2.56,
+        "height": 0.09,
+        "solid": false
+      },
+      {
+        "id": "tunnel-rib-2-left",
+        "type": "tunnel-rib",
+        "name": "tunnel rib",
+        "x1": 1,
+        "y1": 39,
+        "x2": 1.19,
+        "y2": 39.25,
+        "base": 0,
+        "height": 2.65,
+        "solid": true
+      },
+      {
+        "id": "tunnel-rib-2-right",
+        "type": "tunnel-rib",
+        "name": "tunnel rib",
+        "x1": 5.81,
+        "y1": 39,
+        "x2": 6,
+        "y2": 39.25,
+        "base": 0,
+        "height": 2.65,
+        "solid": true
+      },
+      {
+        "id": "tunnel-rib-2-head",
+        "type": "tunnel-rib",
+        "name": "tunnel rib",
+        "x1": 1.19,
+        "y1": 39,
+        "x2": 5.81,
+        "y2": 39.25,
+        "base": 2.56,
+        "height": 0.09,
+        "solid": false
+      },
+      {
+        "id": "tunnel-rib-3-left",
+        "type": "tunnel-rib",
+        "name": "tunnel rib",
+        "x1": 1,
+        "y1": 42.6,
+        "x2": 1.19,
+        "y2": 42.85,
+        "base": 0,
+        "height": 2.65,
+        "solid": true
+      },
+      {
+        "id": "tunnel-rib-3-right",
+        "type": "tunnel-rib",
+        "name": "tunnel rib",
+        "x1": 5.81,
+        "y1": 42.6,
+        "x2": 6,
+        "y2": 42.85,
+        "base": 0,
+        "height": 2.65,
+        "solid": true
+      },
+      {
+        "id": "tunnel-rib-3-head",
+        "type": "tunnel-rib",
+        "name": "tunnel rib",
+        "x1": 1.19,
+        "y1": 42.6,
+        "x2": 5.81,
+        "y2": 42.85,
+        "base": 2.56,
+        "height": 0.09,
+        "solid": false
+      },
+      {
+        "id": "tunnel-rib-4-left",
+        "type": "tunnel-rib",
+        "name": "tunnel rib",
+        "x1": 1,
+        "y1": 46.2,
+        "x2": 1.19,
+        "y2": 46.45,
+        "base": 0,
+        "height": 2.65,
+        "solid": true
+      },
+      {
+        "id": "tunnel-rib-4-right",
+        "type": "tunnel-rib",
+        "name": "tunnel rib",
+        "x1": 5.81,
+        "y1": 46.2,
+        "x2": 6,
+        "y2": 46.45,
+        "base": 0,
+        "height": 2.65,
+        "solid": true
+      },
+      {
+        "id": "tunnel-rib-4-head",
+        "type": "tunnel-rib",
+        "name": "tunnel rib",
+        "x1": 1.19,
+        "y1": 46.2,
+        "x2": 5.81,
+        "y2": 46.45,
+        "base": 2.56,
+        "height": 0.09,
+        "solid": false
+      },
+      {
+        "id": "tunnel-warning",
+        "type": "sign",
+        "name": "TUNNEL 01",
+        "x1": 6.05,
+        "y1": 31.96,
+        "x2": 7.95,
+        "y2": 31.98,
+        "base": 1.65,
+        "height": 0.28,
+        "solid": false,
+        "face": "north",
+        "detail": "NO PUBLIC ACCESS / LIVE RAIL"
+      },
+      {
+        "id": "ticket-booth",
+        "type": "booth",
+        "name": "booth",
+        "x1": 8.1,
+        "y1": 19.28,
+        "x2": 11.1,
+        "y2": 19.45,
+        "base": 0,
+        "height": 0.9889999999999999,
+        "solid": true
+      },
+      {
+        "id": "booth-counter",
+        "type": "countertop",
+        "name": "countertop",
+        "x1": 8.08,
+        "y1": 19.31,
+        "x2": 11.12,
+        "y2": 19.5,
+        "base": 0.9889999999999999,
+        "height": 0.1265,
+        "solid": true
+      },
+      {
+        "id": "booth-left",
+        "type": "booth-wall",
+        "name": "booth wall",
+        "x1": 8.1,
+        "y1": 17.8,
+        "x2": 8.2,
+        "y2": 19.45,
+        "base": 0,
+        "height": 2.162,
+        "solid": true
+      },
+      {
+        "id": "booth-right-front",
+        "type": "booth-wall",
+        "name": "booth wall",
+        "x1": 11,
+        "y1": 18.95,
+        "x2": 11.1,
+        "y2": 19.45,
+        "base": 0,
+        "height": 2.162,
+        "solid": true
+      },
+      {
+        "id": "booth-right-back",
+        "type": "booth-wall",
+        "name": "booth wall",
+        "x1": 11,
+        "y1": 17.8,
+        "x2": 11.1,
+        "y2": 18.12,
+        "base": 0,
+        "height": 2.162,
+        "solid": true
+      },
+      {
+        "id": "booth-entry-header",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 11,
+        "y1": 18.12,
+        "x2": 11.1,
+        "y2": 18.95,
+        "base": 2.0469999999999997,
+        "height": 0.11499999999999999,
+        "solid": false
+      },
+      {
+        "id": "booth-back",
+        "type": "booth-interior",
+        "name": "booth interior",
+        "x1": 8.2,
+        "y1": 17.8,
+        "x2": 11,
+        "y2": 17.9,
+        "base": 0,
+        "height": 2.162,
+        "solid": true
+      },
+      {
+        "id": "booth-glass",
+        "type": "glass",
+        "name": "glass",
+        "x1": 8.2,
+        "y1": 19.36,
+        "x2": 11,
+        "y2": 19.41,
+        "base": 1.196,
+        "height": 0.782,
+        "solid": false,
+        "opacity": 0.25
+      },
+      {
+        "id": "booth-mullion",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 9.57,
+        "y1": 19.34,
+        "x2": 9.63,
+        "y2": 19.43,
+        "base": 1.1155,
+        "height": 1.0465,
+        "solid": true
+      },
+      {
+        "id": "booth-roof",
+        "type": "booth-wall",
+        "name": "booth wall",
+        "x1": 8.08,
+        "y1": 17.78,
+        "x2": 11.12,
+        "y2": 19.47,
+        "base": 2.162,
+        "height": 0.0805,
+        "solid": false
+      },
+      {
+        "id": "booth-title",
+        "type": "booth-title",
+        "name": "booth title",
+        "x1": 8.95,
+        "y1": 19.42,
+        "x2": 10.25,
+        "y2": 19.44,
+        "base": 1.8859999999999997,
+        "height": 0.2645,
+        "solid": false,
+        "face": "south",
+        "label": "TICKETS"
+      },
+      {
+        "id": "corpse-chair-seat",
+        "type": "bench-seat",
+        "name": "bench seat",
+        "x1": 8.65,
+        "y1": 18.1,
+        "x2": 9.22,
+        "y2": 18.7,
+        "base": 0.84,
+        "height": 0.08,
+        "solid": true
+      },
+      {
+        "id": "corpse-chair-back",
+        "type": "bench-slat",
+        "name": "bench slat",
+        "x1": 8.65,
+        "y1": 18.1,
+        "x2": 9.22,
+        "y2": 18.18,
+        "base": 0.92,
+        "height": 0.73,
+        "solid": true
+      },
+      {
+        "id": "corpse-chair-leg-0",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 8.72,
+        "y1": 18.17,
+        "x2": 8.780000000000001,
+        "y2": 18.64,
+        "base": 0,
+        "height": 0.84,
+        "solid": true
+      },
+      {
+        "id": "corpse-chair-leg-1",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 9.1,
+        "y1": 18.17,
+        "x2": 9.16,
+        "y2": 18.64,
+        "base": 0,
+        "height": 0.84,
+        "solid": true
+      },
+      {
+        "id": "corpse-torso",
+        "type": "corpse-cloth",
+        "name": "corpse cloth",
+        "x1": 8.72,
+        "y1": 18.25,
+        "x2": 9.17,
+        "y2": 18.66,
+        "base": 0.92,
+        "height": 0.24,
+        "solid": true,
+        "render": false
+      },
+      {
+        "id": "corpse-upper-torso",
+        "type": "corpse-cloth",
+        "name": "corpse cloth",
+        "x1": 8.72,
+        "y1": 18.42,
+        "x2": 9.17,
+        "y2": 18.85,
+        "base": 1.16,
+        "height": 0.23,
+        "solid": true,
+        "render": false
+      },
+      {
+        "id": "corpse-shoulders",
+        "type": "corpse-cloth",
+        "name": "corpse cloth",
+        "x1": 8.67,
+        "y1": 18.6,
+        "x2": 9.22,
+        "y2": 18.97,
+        "base": 1.32,
+        "height": 0.16,
+        "solid": true,
+        "render": false
+      },
+      {
+        "id": "corpse-neck",
+        "type": "corpse-skin",
+        "name": "corpse skin",
+        "x1": 8.96,
+        "y1": 18.84,
+        "x2": 9.09,
+        "y2": 19.02,
+        "base": 1.43,
+        "height": 0.07,
+        "solid": true,
+        "render": false
+      },
+      {
+        "id": "corpse-head",
+        "type": "corpse-head",
+        "name": "corpse head",
+        "x1": 8.96,
+        "y1": 18.89,
+        "x2": 9.2,
+        "y2": 19.18,
+        "base": 1.41,
+        "height": 0.21,
+        "solid": true,
+        "render": false
+      },
+      {
+        "id": "corpse-arm-0",
+        "type": "corpse-cloth",
+        "name": "corpse cloth",
+        "x1": 8.67,
+        "y1": 18.45,
+        "x2": 8.77,
+        "y2": 18.84,
+        "base": 1.21,
+        "height": 0.28,
+        "solid": true,
+        "render": false
+      },
+      {
+        "id": "corpse-hand-0",
+        "type": "corpse-skin",
+        "name": "corpse skin",
+        "x1": 8.67,
+        "y1": 18.77,
+        "x2": 8.78,
+        "y2": 18.92,
+        "base": 1.13,
+        "height": 0.12,
+        "solid": true,
+        "render": false
+      },
+      {
+        "id": "corpse-thigh-0",
+        "type": "corpse-cloth",
+        "name": "corpse cloth",
+        "x1": 8.69,
+        "y1": 18.63,
+        "x2": 8.83,
+        "y2": 19.03,
+        "base": 0.76,
+        "height": 0.22,
+        "solid": true,
+        "render": false
+      },
+      {
+        "id": "corpse-shin-0",
+        "type": "corpse-cloth",
+        "name": "corpse cloth",
+        "x1": 8.69,
+        "y1": 18.91,
+        "x2": 8.83,
+        "y2": 19.05,
+        "base": 0.18,
+        "height": 0.6,
+        "solid": true,
+        "render": false
+      },
+      {
+        "id": "corpse-shoe-0",
+        "type": "corpse-shoe",
+        "name": "corpse shoe",
+        "x1": 8.67,
+        "y1": 18.88,
+        "x2": 8.85,
+        "y2": 19.16,
+        "base": 0.01,
+        "height": 0.17,
+        "solid": true,
+        "render": false
+      },
+      {
+        "id": "corpse-arm-1",
+        "type": "corpse-cloth",
+        "name": "corpse cloth",
+        "x1": 9.13,
+        "y1": 18.45,
+        "x2": 9.23,
+        "y2": 18.84,
+        "base": 1.21,
+        "height": 0.28,
+        "solid": true,
+        "render": false
+      },
+      {
+        "id": "corpse-hand-1",
+        "type": "corpse-skin",
+        "name": "corpse skin",
+        "x1": 9.13,
+        "y1": 18.77,
+        "x2": 9.24,
+        "y2": 18.92,
+        "base": 1.13,
+        "height": 0.12,
+        "solid": true,
+        "render": false
+      },
+      {
+        "id": "corpse-thigh-1",
+        "type": "corpse-cloth",
+        "name": "corpse cloth",
+        "x1": 9.15,
+        "y1": 18.63,
+        "x2": 9.290000000000001,
+        "y2": 19.03,
+        "base": 0.76,
+        "height": 0.22,
+        "solid": true,
+        "render": false
+      },
+      {
+        "id": "corpse-shin-1",
+        "type": "corpse-cloth",
+        "name": "corpse cloth",
+        "x1": 9.15,
+        "y1": 18.91,
+        "x2": 9.290000000000001,
+        "y2": 19.05,
+        "base": 0.18,
+        "height": 0.6,
+        "solid": true,
+        "render": false
+      },
+      {
+        "id": "corpse-shoe-1",
+        "type": "corpse-shoe",
+        "name": "corpse shoe",
+        "x1": 9.13,
+        "y1": 18.88,
+        "x2": 9.31,
+        "y2": 19.16,
+        "base": 0.01,
+        "height": 0.17,
+        "solid": true,
+        "render": false
+      },
+      {
+        "id": "guard-blood",
+        "type": "guard-blood",
+        "x1": 8.37,
+        "y1": 18.27,
+        "x2": 9.72,
+        "y2": 19.87,
+        "base": 0.012,
+        "height": 0.002,
+        "solid": false,
+        "render": false
+      },
+      {
+        "id": "waiting-bench-north-seat",
+        "type": "bench-seat",
+        "name": "Waiting bench",
+        "x1": 7.2,
+        "y1": 10.1,
+        "x2": 9.4,
+        "y2": 10.65,
+        "base": 0.4,
+        "height": 0.085,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "waiting-bench-north-lower-slat",
+        "type": "bench-slat",
+        "name": "Waiting bench",
+        "x1": 7.28,
+        "y1": 10.1,
+        "x2": 9.32,
+        "y2": 10.174999999999999,
+        "base": 0.56,
+        "height": 0.075,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "waiting-bench-north-upper-slat",
+        "type": "bench-slat",
+        "name": "Waiting bench",
+        "x1": 7.28,
+        "y1": 10.1,
+        "x2": 9.32,
+        "y2": 10.174999999999999,
+        "base": 0.72,
+        "height": 0.085,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "waiting-bench-north-left-leg",
+        "type": "bench-frame",
+        "name": "Waiting bench",
+        "x1": 7.3,
+        "y1": 10.450000000000001,
+        "x2": 7.4,
+        "y2": 10.58,
+        "base": 0,
+        "height": 0.4,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "waiting-bench-north-right-leg",
+        "type": "bench-frame",
+        "name": "Waiting bench",
+        "x1": 9.200000000000001,
+        "y1": 10.450000000000001,
+        "x2": 9.3,
+        "y2": 10.58,
+        "base": 0,
+        "height": 0.4,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "waiting-bench-north-left-backpost",
+        "type": "bench-frame",
+        "name": "Waiting bench",
+        "x1": 7.3,
+        "y1": 10.1,
+        "x2": 7.4,
+        "y2": 10.174999999999999,
+        "base": 0.4,
+        "height": 0.42,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "waiting-bench-north-right-backpost",
+        "type": "bench-frame",
+        "name": "Waiting bench",
+        "x1": 9.200000000000001,
+        "y1": 10.1,
+        "x2": 9.3,
+        "y2": 10.174999999999999,
+        "base": 0.4,
+        "height": 0.42,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "waiting-bench-north-footrail",
+        "type": "bench-frame",
+        "name": "Waiting bench",
+        "x1": 7.36,
+        "y1": 10.52,
+        "x2": 9.24,
+        "y2": 10.56,
+        "base": 0.09,
+        "height": 0.045,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "waiting-bench-south-seat",
+        "type": "bench-seat",
+        "name": "Waiting bench",
+        "x1": 7.2,
+        "y1": 13.7,
+        "x2": 9.4,
+        "y2": 14.25,
+        "base": 0.4,
+        "height": 0.085,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "waiting-bench-south-lower-slat",
+        "type": "bench-slat",
+        "name": "Waiting bench",
+        "x1": 7.28,
+        "y1": 14.175,
+        "x2": 9.32,
+        "y2": 14.25,
+        "base": 0.56,
+        "height": 0.075,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "waiting-bench-south-upper-slat",
+        "type": "bench-slat",
+        "name": "Waiting bench",
+        "x1": 7.28,
+        "y1": 14.175,
+        "x2": 9.32,
+        "y2": 14.25,
+        "base": 0.72,
+        "height": 0.085,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "waiting-bench-south-left-leg",
+        "type": "bench-frame",
+        "name": "Waiting bench",
+        "x1": 7.3,
+        "y1": 13.77,
+        "x2": 7.4,
+        "y2": 13.899999999999999,
+        "base": 0,
+        "height": 0.4,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "waiting-bench-south-right-leg",
+        "type": "bench-frame",
+        "name": "Waiting bench",
+        "x1": 9.200000000000001,
+        "y1": 13.77,
+        "x2": 9.3,
+        "y2": 13.899999999999999,
+        "base": 0,
+        "height": 0.4,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "waiting-bench-south-left-backpost",
+        "type": "bench-frame",
+        "name": "Waiting bench",
+        "x1": 7.3,
+        "y1": 14.175,
+        "x2": 7.4,
+        "y2": 14.25,
+        "base": 0.4,
+        "height": 0.42,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "waiting-bench-south-right-backpost",
+        "type": "bench-frame",
+        "name": "Waiting bench",
+        "x1": 9.200000000000001,
+        "y1": 14.175,
+        "x2": 9.3,
+        "y2": 14.25,
+        "base": 0.4,
+        "height": 0.42,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "waiting-bench-south-footrail",
+        "type": "bench-frame",
+        "name": "Waiting bench",
+        "x1": 7.36,
+        "y1": 13.79,
+        "x2": 9.24,
+        "y2": 13.83,
+        "base": 0.09,
+        "height": 0.045,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "staff-lockers",
+        "type": "cabinet",
+        "name": "cabinet",
+        "x1": 11.1,
+        "y1": 1.2,
+        "x2": 11.75,
+        "y2": 1.815,
+        "base": 0.06825,
+        "height": 1.755,
+        "solid": true,
+        "frontAxis": "x"
+      },
+      {
+        "id": "locker-door-0",
+        "type": "locker-door",
+        "name": "locker door",
+        "x1": 11.075,
+        "y1": 1.214,
+        "x2": 11.105,
+        "y2": 1.801,
+        "base": 0.0975,
+        "height": 1.70625,
+        "solid": true,
+        "frontAxis": "x",
+        "face": "west",
+        "label": "01"
+      },
+      {
+        "id": "locker-foot-0",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 11.22,
+        "y1": 1.27,
+        "x2": 11.65,
+        "y2": 1.7449999999999999,
+        "base": 0,
+        "height": 0.06825,
+        "solid": true
+      },
+      {
+        "id": "staff-lockers-body-1",
+        "type": "cabinet",
+        "name": "cabinet",
+        "x1": 11.1,
+        "y1": 1.835,
+        "x2": 11.75,
+        "y2": 2.45,
+        "base": 0.06825,
+        "height": 1.755,
+        "solid": true,
+        "frontAxis": "x"
+      },
+      {
+        "id": "locker-door-1",
+        "type": "locker-door",
+        "name": "locker door",
+        "x1": 11.075,
+        "y1": 1.849,
+        "x2": 11.105,
+        "y2": 2.4360000000000004,
+        "base": 0.0975,
+        "height": 1.70625,
+        "solid": true,
+        "frontAxis": "x",
+        "face": "west",
+        "label": "02"
+      },
+      {
+        "id": "locker-foot-1",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 11.22,
+        "y1": 1.905,
+        "x2": 11.65,
+        "y2": 2.3800000000000003,
+        "base": 0,
+        "height": 0.06825,
+        "solid": true
+      },
+      {
+        "id": "staff-lockers-body-2",
+        "type": "cabinet",
+        "name": "cabinet",
+        "x1": 11.1,
+        "y1": 2.4699999999999998,
+        "x2": 11.75,
+        "y2": 3.085,
+        "base": 0.06825,
+        "height": 1.755,
+        "solid": true,
+        "frontAxis": "x"
+      },
+      {
+        "id": "locker-door-2",
+        "type": "locker-door",
+        "name": "locker door",
+        "x1": 11.075,
+        "y1": 2.4839999999999995,
+        "x2": 11.105,
+        "y2": 3.071,
+        "base": 0.0975,
+        "height": 1.70625,
+        "solid": true,
+        "frontAxis": "x",
+        "face": "west",
+        "label": "03"
+      },
+      {
+        "id": "locker-foot-2",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 11.22,
+        "y1": 2.5399999999999996,
+        "x2": 11.65,
+        "y2": 3.015,
+        "base": 0,
+        "height": 0.06825,
+        "solid": true
+      },
+      {
+        "id": "signal-relays",
+        "type": "cabinet",
+        "name": "Signal relays",
+        "x1": 20.4,
+        "y1": 9.15,
+        "x2": 22.4,
+        "y2": 9.75,
+        "base": 0,
+        "height": 1.794,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "control-cabinet",
+        "type": "cabinet",
+        "name": "Electrical cabinet",
+        "x1": 20.4,
+        "y1": 15.15,
+        "x2": 22,
+        "y2": 15.75,
+        "base": 0,
+        "height": 1.794,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "platform-crate",
+        "type": "crate",
+        "name": "Maintenance crate",
+        "x1": 6.05,
+        "y1": 17.2,
+        "x2": 6.8,
+        "y2": 17.95,
+        "base": 0,
+        "height": 0.46,
+        "solid": true
+      },
+      {
+        "id": "concourse-crate",
+        "type": "crate",
+        "name": "Cable supplies",
+        "x1": 11.8,
+        "y1": 25.15,
+        "x2": 12.6,
+        "y2": 25.8,
+        "base": 0,
+        "height": 0.46,
+        "solid": true
+      },
+      {
+        "id": "platform-bench-seat",
+        "type": "bench-seat",
+        "name": "Service platform bench",
+        "x1": 24,
+        "y1": 17.2,
+        "x2": 26.2,
+        "y2": 17.8,
+        "base": 0.4,
+        "height": 0.085,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "platform-bench-lower-slat",
+        "type": "bench-slat",
+        "name": "Service platform bench",
+        "x1": 24.08,
+        "y1": 17.2,
+        "x2": 26.12,
+        "y2": 17.275,
+        "base": 0.56,
+        "height": 0.075,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "platform-bench-upper-slat",
+        "type": "bench-slat",
+        "name": "Service platform bench",
+        "x1": 24.08,
+        "y1": 17.2,
+        "x2": 26.12,
+        "y2": 17.275,
+        "base": 0.72,
+        "height": 0.085,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "platform-bench-left-leg",
+        "type": "bench-frame",
+        "name": "Service platform bench",
+        "x1": 24.1,
+        "y1": 17.6,
+        "x2": 24.2,
+        "y2": 17.73,
+        "base": 0,
+        "height": 0.4,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "platform-bench-right-leg",
+        "type": "bench-frame",
+        "name": "Service platform bench",
+        "x1": 26,
+        "y1": 17.6,
+        "x2": 26.099999999999998,
+        "y2": 17.73,
+        "base": 0,
+        "height": 0.4,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "platform-bench-left-backpost",
+        "type": "bench-frame",
+        "name": "Service platform bench",
+        "x1": 24.1,
+        "y1": 17.2,
+        "x2": 24.2,
+        "y2": 17.275,
+        "base": 0.4,
+        "height": 0.42,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "platform-bench-right-backpost",
+        "type": "bench-frame",
+        "name": "Service platform bench",
+        "x1": 26,
+        "y1": 17.2,
+        "x2": 26.099999999999998,
+        "y2": 17.275,
+        "base": 0.4,
+        "height": 0.42,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "platform-bench-footrail",
+        "type": "bench-frame",
+        "name": "Service platform bench",
+        "x1": 24.16,
+        "y1": 17.67,
+        "x2": 26.04,
+        "y2": 17.71,
+        "base": 0.09,
+        "height": 0.045,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "platform-intercom",
+        "type": "kiosk",
+        "name": "Emergency intercom",
+        "label": "INTERCOM",
+        "x1": 17.1,
+        "y1": 18.1,
+        "x2": 17.65,
+        "y2": 18.8,
+        "base": 0,
+        "height": 1.7289999999999999,
+        "solid": true,
+        "frontAxis": "x"
+      },
+      {
+        "id": "ticket-machine",
+        "type": "kiosk",
+        "name": "Ticket machine",
+        "x1": 15.15,
+        "y1": 23.5,
+        "x2": 15.75,
+        "y2": 24.3,
+        "base": 0,
+        "height": 1.748,
+        "solid": true,
+        "frontAxis": "x",
+        "face": "west"
+      },
+      {
+        "id": "maintenance-crate",
+        "type": "crate",
+        "name": "Service equipment",
+        "x1": 26.15,
+        "y1": 6.05,
+        "x2": 26.9,
+        "y2": 6.8,
+        "base": 0,
+        "height": 0.46,
+        "solid": true
+      },
+      {
+        "id": "workbench-top",
+        "type": "worktop",
+        "name": "worktop",
+        "x1": 23.25,
+        "y1": 6.7,
+        "x2": 25.7,
+        "y2": 7.430000000000001,
+        "base": 0.765,
+        "height": 0.11900000000000001,
+        "solid": true
+      },
+      {
+        "id": "workbench-leg-0-0",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 23.34,
+        "y1": 6.800000000000001,
+        "x2": 23.455,
+        "y2": 6.905000000000001,
+        "base": 0,
+        "height": 0.765,
+        "solid": true
+      },
+      {
+        "id": "workbench-leg-0-1",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 23.34,
+        "y1": 7.25,
+        "x2": 23.455,
+        "y2": 7.355,
+        "base": 0,
+        "height": 0.765,
+        "solid": true
+      },
+      {
+        "id": "workbench-leg-1-0",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 25.48,
+        "y1": 6.800000000000001,
+        "x2": 25.595,
+        "y2": 6.905000000000001,
+        "base": 0,
+        "height": 0.765,
+        "solid": true
+      },
+      {
+        "id": "workbench-leg-1-1",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 25.48,
+        "y1": 7.25,
+        "x2": 25.595,
+        "y2": 7.355,
+        "base": 0,
+        "height": 0.765,
+        "solid": true
+      },
+      {
+        "id": "workbench-rail",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 23.4,
+        "y1": 7.28,
+        "x2": 25.55,
+        "y2": 7.340000000000001,
+        "base": 0.255,
+        "height": 0.0765,
+        "solid": true
+      },
+      {
+        "id": "workbench-vice-base",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 24.97,
+        "y1": 6.79,
+        "x2": 25.27,
+        "y2": 7.050000000000001,
+        "base": 0.884,
+        "height": 0.0765,
+        "solid": true
+      },
+      {
+        "id": "workbench-vice-fixed",
+        "type": "vice",
+        "name": "vice",
+        "x1": 25.06,
+        "y1": 6.8500000000000005,
+        "x2": 25.26,
+        "y2": 6.970000000000001,
+        "base": 0.9604999999999999,
+        "height": 0.204,
+        "solid": true
+      },
+      {
+        "id": "workbench-vice-jaw",
+        "type": "vice",
+        "name": "vice",
+        "x1": 24.94,
+        "y1": 6.8500000000000005,
+        "x2": 25.02,
+        "y2": 6.970000000000001,
+        "base": 0.9604999999999999,
+        "height": 0.204,
+        "solid": true
+      },
+      {
+        "id": "workbench-vice-screw",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 24.77,
+        "y1": 6.885000000000001,
+        "x2": 25.09,
+        "y2": 6.915,
+        "base": 1.003,
+        "height": 0.047599999999999996,
+        "solid": true
+      },
+      {
+        "id": "workbench-wrench",
+        "type": "tool-steel",
+        "name": "tool steel",
+        "x1": 24.08,
+        "y1": 6.99,
+        "x2": 24.55,
+        "y2": 7.050000000000001,
+        "base": 0.8857,
+        "height": 0.030599999999999995,
+        "solid": false
+      },
+      {
+        "id": "workbench-wrench-jaw-left",
+        "type": "tool-steel",
+        "name": "tool steel",
+        "x1": 24.48,
+        "y1": 6.96,
+        "x2": 24.6,
+        "y2": 6.99,
+        "base": 0.8857,
+        "height": 0.0357,
+        "solid": false
+      },
+      {
+        "id": "workbench-wrench-jaw-right",
+        "type": "tool-steel",
+        "name": "tool steel",
+        "x1": 24.48,
+        "y1": 7.050000000000001,
+        "x2": 24.6,
+        "y2": 7.08,
+        "base": 0.8857,
+        "height": 0.0357,
+        "solid": false
+      },
+      {
+        "id": "workbench-driver-shaft",
+        "type": "tool-steel",
+        "name": "tool steel",
+        "x1": 24.12,
+        "y1": 7.23,
+        "x2": 24.46,
+        "y2": 7.255000000000001,
+        "base": 0.8857,
+        "height": 0.023799999999999998,
+        "solid": false
+      },
+      {
+        "id": "workbench-driver-grip",
+        "type": "tool-handle",
+        "name": "tool handle",
+        "x1": 23.94,
+        "y1": 7.205,
+        "x2": 24.15,
+        "y2": 7.28,
+        "base": 0.8857,
+        "height": 0.06459999999999999,
+        "solid": false
+      },
+      {
+        "id": "workbench-rag",
+        "type": "rag",
+        "name": "rag",
+        "x1": 24.56,
+        "y1": 7.11,
+        "x2": 24.86,
+        "y2": 7.300000000000001,
+        "base": 0.8857,
+        "height": 0.015299999999999998,
+        "solid": false
+      },
+      {
+        "id": "table-empty-box-bottom",
+        "type": "cardboard",
+        "name": "cardboard",
+        "x1": 23.4,
+        "y1": 6.7700000000000005,
+        "x2": 23.82,
+        "y2": 7.130000000000001,
+        "base": 0.884,
+        "height": 0.025,
+        "solid": true,
+        "metres": true
+      },
+      {
+        "id": "table-empty-box-left",
+        "type": "cardboard",
+        "name": "cardboard",
+        "x1": 23.4,
+        "y1": 6.7700000000000005,
+        "x2": 23.424999999999997,
+        "y2": 7.130000000000001,
+        "base": 0.909,
+        "height": 0.22,
+        "solid": true,
+        "metres": true,
+        "frontAxis": "x",
+        "face": "west"
+      },
+      {
+        "id": "table-empty-box-right",
+        "type": "cardboard",
+        "name": "cardboard",
+        "x1": 23.795,
+        "y1": 6.7700000000000005,
+        "x2": 23.82,
+        "y2": 7.130000000000001,
+        "base": 0.909,
+        "height": 0.22,
+        "solid": true,
+        "metres": true,
+        "frontAxis": "x",
+        "face": "east"
+      },
+      {
+        "id": "table-empty-box-back",
+        "type": "cardboard",
+        "name": "cardboard",
+        "x1": 23.424999999999997,
+        "y1": 6.7700000000000005,
+        "x2": 23.795,
+        "y2": 6.795000000000001,
+        "base": 0.909,
+        "height": 0.22,
+        "solid": true,
+        "metres": true,
+        "face": "north"
+      },
+      {
+        "id": "table-empty-box-front",
+        "type": "cardboard",
+        "name": "cardboard",
+        "x1": 23.424999999999997,
+        "y1": 7.105,
+        "x2": 23.795,
+        "y2": 7.130000000000001,
+        "base": 0.909,
+        "height": 0.22,
+        "solid": true,
+        "metres": true,
+        "face": "south"
+      },
+      {
+        "id": "table-empty-box-flap",
+        "type": "cardboard",
+        "name": "cardboard",
+        "x1": 23.299999999999997,
+        "y1": 6.7700000000000005,
+        "x2": 23.424999999999997,
+        "y2": 7.130000000000001,
+        "base": 1.129,
+        "height": 0.012,
+        "solid": false,
+        "metres": true
+      },
+      {
+        "id": "maintenance-empty-box-1-bottom",
+        "type": "cardboard",
+        "name": "cardboard",
+        "x1": 19.32,
+        "y1": 7.25,
+        "x2": 19.87,
+        "y2": 7.8,
+        "base": 0,
+        "height": 0.025,
+        "solid": true,
+        "metres": true
+      },
+      {
+        "id": "maintenance-empty-box-1-left",
+        "type": "cardboard",
+        "name": "cardboard",
+        "x1": 19.32,
+        "y1": 7.25,
+        "x2": 19.345,
+        "y2": 7.8,
+        "base": 0.025,
+        "height": 0.38,
+        "solid": true,
+        "metres": true,
+        "frontAxis": "x",
+        "face": "west"
+      },
+      {
+        "id": "maintenance-empty-box-1-right",
+        "type": "cardboard",
+        "name": "cardboard",
+        "x1": 19.845000000000002,
+        "y1": 7.25,
+        "x2": 19.87,
+        "y2": 7.8,
+        "base": 0.025,
+        "height": 0.38,
+        "solid": true,
+        "metres": true,
+        "frontAxis": "x",
+        "face": "east"
+      },
+      {
+        "id": "maintenance-empty-box-1-back",
+        "type": "cardboard",
+        "name": "cardboard",
+        "x1": 19.345,
+        "y1": 7.25,
+        "x2": 19.845000000000002,
+        "y2": 7.275,
+        "base": 0.025,
+        "height": 0.38,
+        "solid": true,
+        "metres": true,
+        "face": "north"
+      },
+      {
+        "id": "maintenance-empty-box-1-front",
+        "type": "cardboard",
+        "name": "cardboard",
+        "x1": 19.345,
+        "y1": 7.7749999999999995,
+        "x2": 19.845000000000002,
+        "y2": 7.8,
+        "base": 0.025,
+        "height": 0.38,
+        "solid": true,
+        "metres": true,
+        "face": "south"
+      },
+      {
+        "id": "maintenance-empty-box-1-flap",
+        "type": "cardboard",
+        "name": "cardboard",
+        "x1": 19.22,
+        "y1": 7.25,
+        "x2": 19.345,
+        "y2": 7.8,
+        "base": 0.405,
+        "height": 0.012,
+        "solid": false,
+        "metres": true
+      },
+      {
+        "id": "maintenance-empty-box-2-bottom",
+        "type": "cardboard",
+        "name": "cardboard",
+        "x1": 20.02,
+        "y1": 7.37,
+        "x2": 20.48,
+        "y2": 7.85,
+        "base": 0,
+        "height": 0.025,
+        "solid": true,
+        "metres": true
+      },
+      {
+        "id": "maintenance-empty-box-2-left",
+        "type": "cardboard",
+        "name": "cardboard",
+        "x1": 20.02,
+        "y1": 7.37,
+        "x2": 20.044999999999998,
+        "y2": 7.85,
+        "base": 0.025,
+        "height": 0.28,
+        "solid": true,
+        "metres": true,
+        "frontAxis": "x",
+        "face": "west"
+      },
+      {
+        "id": "maintenance-empty-box-2-right",
+        "type": "cardboard",
+        "name": "cardboard",
+        "x1": 20.455000000000002,
+        "y1": 7.37,
+        "x2": 20.48,
+        "y2": 7.85,
+        "base": 0.025,
+        "height": 0.28,
+        "solid": true,
+        "metres": true,
+        "frontAxis": "x",
+        "face": "east"
+      },
+      {
+        "id": "maintenance-empty-box-2-back",
+        "type": "cardboard",
+        "name": "cardboard",
+        "x1": 20.044999999999998,
+        "y1": 7.37,
+        "x2": 20.455000000000002,
+        "y2": 7.3950000000000005,
+        "base": 0.025,
+        "height": 0.28,
+        "solid": true,
+        "metres": true,
+        "face": "north"
+      },
+      {
+        "id": "maintenance-empty-box-2-front",
+        "type": "cardboard",
+        "name": "cardboard",
+        "x1": 20.044999999999998,
+        "y1": 7.824999999999999,
+        "x2": 20.455000000000002,
+        "y2": 7.85,
+        "base": 0.025,
+        "height": 0.28,
+        "solid": true,
+        "metres": true,
+        "face": "south"
+      },
+      {
+        "id": "maintenance-empty-box-2-flap",
+        "type": "cardboard",
+        "name": "cardboard",
+        "x1": 19.919999999999998,
+        "y1": 7.37,
+        "x2": 20.044999999999998,
+        "y2": 7.85,
+        "base": 0.30500000000000005,
+        "height": 0.012,
+        "solid": false,
+        "metres": true
+      },
+      {
+        "id": "maintenance-locker-0",
+        "type": "cabinet",
+        "name": "cabinet",
+        "x1": 17.2,
+        "y1": 7.38,
+        "x2": 17.8,
+        "y2": 7.93,
+        "base": 0.055,
+        "height": 1.78,
+        "solid": true,
+        "metres": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "maintenance-locker-door-0",
+        "type": "locker-door",
+        "name": "locker door",
+        "x1": 17.214,
+        "y1": 7.35,
+        "x2": 17.785999999999998,
+        "y2": 7.385,
+        "base": 0.075,
+        "height": 1.74,
+        "solid": true,
+        "metres": true,
+        "face": "north",
+        "frontAxis": "y",
+        "label": "M1"
+      },
+      {
+        "id": "maintenance-locker-foot-0",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 17.259999999999998,
+        "y1": 7.44,
+        "x2": 17.74,
+        "y2": 7.84,
+        "base": 0,
+        "height": 0.055,
+        "solid": true,
+        "metres": true
+      },
+      {
+        "id": "maintenance-locker-1",
+        "type": "cabinet",
+        "name": "cabinet",
+        "x1": 17.86,
+        "y1": 7.38,
+        "x2": 18.46,
+        "y2": 7.93,
+        "base": 0.055,
+        "height": 1.78,
+        "solid": true,
+        "metres": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "maintenance-locker-door-1",
+        "type": "locker-door",
+        "name": "locker door",
+        "x1": 17.874,
+        "y1": 7.35,
+        "x2": 18.445999999999998,
+        "y2": 7.385,
+        "base": 0.075,
+        "height": 1.74,
+        "solid": true,
+        "metres": true,
+        "face": "north",
+        "frontAxis": "y",
+        "label": "M2"
+      },
+      {
+        "id": "maintenance-locker-foot-1",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 17.919999999999998,
+        "y1": 7.44,
+        "x2": 18.4,
+        "y2": 7.84,
+        "base": 0,
+        "height": 0.055,
+        "solid": true,
+        "metres": true
+      },
+      {
+        "id": "maintenance-locker-2",
+        "type": "cabinet",
+        "name": "cabinet",
+        "x1": 18.52,
+        "y1": 7.38,
+        "x2": 19.12,
+        "y2": 7.93,
+        "base": 0.055,
+        "height": 1.78,
+        "solid": true,
+        "metres": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "maintenance-locker-door-2",
+        "type": "locker-door",
+        "name": "locker door",
+        "x1": 18.534,
+        "y1": 7.35,
+        "x2": 19.105999999999998,
+        "y2": 7.385,
+        "base": 0.075,
+        "height": 1.74,
+        "solid": true,
+        "metres": true,
+        "face": "north",
+        "frontAxis": "y",
+        "label": "M3"
+      },
+      {
+        "id": "maintenance-locker-foot-2",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 18.58,
+        "y1": 7.44,
+        "x2": 19.06,
+        "y2": 7.84,
+        "base": 0,
+        "height": 0.055,
+        "solid": true,
+        "metres": true
+      },
+      {
+        "id": "damaged-door",
+        "type": "door-metal",
+        "name": "door metal",
+        "x1": 10.35,
+        "y1": 15.78,
+        "x2": 11.75,
+        "y2": 15.89,
+        "base": 0,
+        "height": 1.04,
+        "solid": true
+      },
+      {
+        "id": "damaged-door-left",
+        "type": "door-metal",
+        "name": "door metal",
+        "x1": 10.35,
+        "y1": 15.78,
+        "x2": 10.7,
+        "y2": 15.89,
+        "base": 1.04,
+        "height": 0.84,
+        "solid": true
+      },
+      {
+        "id": "damaged-door-right",
+        "type": "door-metal",
+        "name": "door metal",
+        "x1": 11.42,
+        "y1": 15.78,
+        "x2": 11.75,
+        "y2": 15.89,
+        "base": 1.04,
+        "height": 0.84,
+        "solid": true
+      },
+      {
+        "id": "damaged-door-head",
+        "type": "door-metal",
+        "name": "door metal",
+        "x1": 10.7,
+        "y1": 15.78,
+        "x2": 11.42,
+        "y2": 15.89,
+        "base": 1.7,
+        "height": 0.18,
+        "solid": true
+      },
+      {
+        "id": "damaged-door-frame-left",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 10.27,
+        "y1": 15.75,
+        "x2": 10.35,
+        "y2": 15.96,
+        "base": 0,
+        "height": 2.04,
+        "solid": true
+      },
+      {
+        "id": "damaged-door-frame-right",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 11.75,
+        "y1": 15.75,
+        "x2": 11.83,
+        "y2": 15.96,
+        "base": 0,
+        "height": 2.04,
+        "solid": true
+      },
+      {
+        "id": "damaged-door-frame-top",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 10.27,
+        "y1": 15.75,
+        "x2": 11.83,
+        "y2": 15.96,
+        "base": 1.96,
+        "height": 0.08,
+        "solid": false
+      },
+      {
+        "id": "damaged-door-handle",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 11.52,
+        "y1": 15.72,
+        "x2": 11.67,
+        "y2": 15.78,
+        "base": 0.88,
+        "height": 0.045,
+        "solid": true
+      },
+      {
+        "id": "damaged-door-hinge-0",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 10.31,
+        "y1": 15.73,
+        "x2": 10.42,
+        "y2": 15.8,
+        "base": 0.28,
+        "height": 0.14,
+        "solid": true
+      },
+      {
+        "id": "damaged-door-hinge-1",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 10.31,
+        "y1": 15.73,
+        "x2": 10.42,
+        "y2": 15.8,
+        "base": 1.48,
+        "height": 0.14,
+        "solid": true
+      },
+      {
+        "id": "boarded-store-door",
+        "type": "door-metal",
+        "name": "door metal",
+        "x1": 27.84,
+        "y1": 20,
+        "x2": 27.96,
+        "y2": 21.4,
+        "base": 0,
+        "height": 2.05,
+        "solid": true,
+        "frontAxis": "x",
+        "face": "west"
+      },
+      {
+        "id": "boarded-frame-0",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 27.72,
+        "y1": 20,
+        "x2": 27.97,
+        "y2": 20.08,
+        "base": 0,
+        "height": 2.17,
+        "solid": true
+      },
+      {
+        "id": "boarded-frame-1",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 27.72,
+        "y1": 21.32,
+        "x2": 27.97,
+        "y2": 21.4,
+        "base": 0,
+        "height": 2.17,
+        "solid": true
+      },
+      {
+        "id": "boarded-frame-head",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 27.72,
+        "y1": 20,
+        "x2": 27.97,
+        "y2": 21.4,
+        "base": 2.09,
+        "height": 0.08,
+        "solid": false
+      },
+      {
+        "id": "boarded-plank-0",
+        "type": "plank",
+        "name": "plank",
+        "x1": 27.65,
+        "y1": 20.04,
+        "x2": 27.84,
+        "y2": 21.36,
+        "base": 0.62,
+        "height": 0.15,
+        "solid": true,
+        "frontAxis": "x"
+      },
+      {
+        "id": "boarded-plank-1",
+        "type": "plank",
+        "name": "plank",
+        "x1": 27.637999999999998,
+        "y1": 20.09,
+        "x2": 27.84,
+        "y2": 21.325,
+        "base": 1.17,
+        "height": 0.15,
+        "solid": true,
+        "frontAxis": "x"
+      },
+      {
+        "id": "boarded-plank-2",
+        "type": "plank",
+        "name": "plank",
+        "x1": 27.625999999999998,
+        "y1": 20.14,
+        "x2": 27.84,
+        "y2": 21.29,
+        "base": 1.71,
+        "height": 0.15,
+        "solid": true,
+        "frontAxis": "x"
+      },
+      {
+        "id": "boarded-handle",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 27.79,
+        "y1": 21.16,
+        "x2": 27.84,
+        "y2": 21.29,
+        "base": 0.88,
+        "height": 0.045,
+        "solid": true
+      },
+      {
+        "id": "loose-plank-1",
+        "type": "plank",
+        "name": "Loose platform plank",
+        "x1": 17.1,
+        "y1": 25.76,
+        "x2": 19.3,
+        "y2": 25.89,
+        "base": 0,
+        "height": 0.045,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "loose-plank-2",
+        "type": "plank",
+        "name": "Loose platform plank",
+        "x1": 17.27,
+        "y1": 25.65,
+        "x2": 19.18,
+        "y2": 25.78,
+        "base": 0.058,
+        "height": 0.045,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "loose-plank-3",
+        "type": "plank",
+        "name": "Loose platform plank",
+        "x1": 17.16,
+        "y1": 25.77,
+        "x2": 19.08,
+        "y2": 25.9,
+        "base": 0.116,
+        "height": 0.045,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "loose-plank-4",
+        "type": "plank",
+        "name": "Loose platform plank",
+        "x1": 17.4,
+        "y1": 25.67,
+        "x2": 19.03,
+        "y2": 25.8,
+        "base": 0.174,
+        "height": 0.045,
+        "solid": true,
+        "frontAxis": "y"
+      },
+      {
+        "id": "generator",
+        "type": "generator",
+        "name": "Emergency generator",
+        "x1": 27.55,
+        "y1": 1.8,
+        "x2": 27.93,
+        "y2": 3.2,
+        "base": 0,
+        "height": 1.7575,
+        "solid": true,
+        "frontAxis": "x",
+        "face": "west"
+      },
+      {
+        "id": "power-fuse-slot-0",
+        "type": "fuse-slot",
+        "name": "fuse slot",
+        "x1": 27.525,
+        "y1": 2,
+        "x2": 27.55,
+        "y2": 2.22,
+        "base": 0.7400000000000001,
+        "height": 0.40700000000000003,
+        "solid": false,
+        "face": "west",
+        "frontAxis": "x"
+      },
+      {
+        "id": "power-fuse-slot-1",
+        "type": "fuse-slot",
+        "name": "fuse slot",
+        "x1": 27.525,
+        "y1": 2.34,
+        "x2": 27.55,
+        "y2": 2.56,
+        "base": 0.7400000000000001,
+        "height": 0.40700000000000003,
+        "solid": false,
+        "face": "west",
+        "frontAxis": "x"
+      },
+      {
+        "id": "power-fuse-slot-2",
+        "type": "fuse-slot",
+        "name": "fuse slot",
+        "x1": 27.525,
+        "y1": 2.68,
+        "x2": 27.55,
+        "y2": 2.9000000000000004,
+        "base": 0.7400000000000001,
+        "height": 0.40700000000000003,
+        "solid": false,
+        "face": "west",
+        "frontAxis": "x"
+      },
+      {
+        "id": "power-status",
+        "type": "power-status",
+        "name": "power status",
+        "x1": 27.52,
+        "y1": 2.03,
+        "x2": 27.55,
+        "y2": 2.2,
+        "base": 1.369,
+        "height": 0.111,
+        "solid": false,
+        "face": "west",
+        "frontAxis": "x"
+      },
+      {
+        "id": "power-lever",
+        "type": "lever",
+        "name": "lever",
+        "x1": 27.48,
+        "y1": 2.97,
+        "x2": 27.57,
+        "y2": 3.075,
+        "base": 0.2775,
+        "height": 0.40700000000000003,
+        "solid": true,
+        "face": "west",
+        "frontAxis": "x"
+      },
+      {
+        "id": "exit",
+        "type": "exit-panel",
+        "name": "exit panel",
+        "x1": 13.25,
+        "y1": 1.06,
+        "x2": 14.48,
+        "y2": 1.14,
+        "base": 0,
+        "height": 2.15,
+        "solid": true,
+        "metres": true,
+        "frontAxis": "y",
+        "face": "south"
+      },
+      {
+        "id": "exit-right",
+        "type": "exit-panel",
+        "name": "exit panel",
+        "x1": 14.51,
+        "y1": 1.06,
+        "x2": 15.75,
+        "y2": 1.14,
+        "base": 0,
+        "height": 2.15,
+        "solid": true,
+        "metres": true,
+        "frontAxis": "y",
+        "face": "south"
+      },
+      {
+        "id": "exit-jamb-0",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 13.17,
+        "y1": 1,
+        "x2": 13.25,
+        "y2": 1.22,
+        "base": 0,
+        "height": 2.32,
+        "solid": true,
+        "metres": true
+      },
+      {
+        "id": "exit-jamb-1",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 15.75,
+        "y1": 1,
+        "x2": 15.83,
+        "y2": 1.22,
+        "base": 0,
+        "height": 2.32,
+        "solid": true,
+        "metres": true
+      },
+      {
+        "id": "exit-frame-head",
+        "type": "metal-frame",
+        "name": "metal frame",
+        "x1": 13.17,
+        "y1": 1,
+        "x2": 15.83,
+        "y2": 1.22,
+        "base": 2.24,
+        "height": 0.08,
+        "solid": false,
+        "metres": true
+      },
+      {
+        "id": "exit-sign",
+        "type": "exit-sign",
+        "name": "exit sign",
+        "x1": 13.88,
+        "y1": 1.145,
+        "x2": 15.12,
+        "y2": 1.175,
+        "base": 1.87,
+        "height": 0.26,
+        "solid": false,
+        "metres": true,
+        "face": "south"
+      },
+      {
+        "id": "exit-panic-bar-0",
+        "type": "tool-steel",
+        "name": "tool steel",
+        "x1": 13.42,
+        "y1": 1.145,
+        "x2": 14.27,
+        "y2": 1.2,
+        "base": 0.96,
+        "height": 0.07,
+        "solid": true,
+        "metres": true
+      },
+      {
+        "id": "exit-hinge-0-0",
+        "type": "tool-steel",
+        "name": "tool steel",
+        "x1": 13.28,
+        "y1": 1.14,
+        "x2": 13.35,
+        "y2": 1.185,
+        "base": 0.3,
+        "height": 0.14,
+        "solid": true,
+        "metres": true
+      },
+      {
+        "id": "exit-hinge-0-1",
+        "type": "tool-steel",
+        "name": "tool steel",
+        "x1": 13.28,
+        "y1": 1.14,
+        "x2": 13.35,
+        "y2": 1.185,
+        "base": 1.61,
+        "height": 0.14,
+        "solid": true,
+        "metres": true
+      },
+      {
+        "id": "exit-panic-bar-1",
+        "type": "tool-steel",
+        "name": "tool steel",
+        "x1": 14.7,
+        "y1": 1.145,
+        "x2": 15.549999999999999,
+        "y2": 1.2,
+        "base": 0.96,
+        "height": 0.07,
+        "solid": true,
+        "metres": true
+      },
+      {
+        "id": "exit-hinge-1-0",
+        "type": "tool-steel",
+        "name": "tool steel",
+        "x1": 15.66,
+        "y1": 1.14,
+        "x2": 15.73,
+        "y2": 1.185,
+        "base": 0.3,
+        "height": 0.14,
+        "solid": true,
+        "metres": true
+      },
+      {
+        "id": "exit-hinge-1-1",
+        "type": "tool-steel",
+        "name": "tool steel",
+        "x1": 15.66,
+        "y1": 1.14,
+        "x2": 15.73,
+        "y2": 1.185,
+        "base": 1.61,
+        "height": 0.14,
+        "solid": true,
+        "metres": true
+      },
+      {
+        "id": "wall-hearing",
+        "type": "wall-message",
+        "name": "IT CAN HEAR YOU",
+        "label": "IT CAN|HEAR YOU",
+        "x1": 6.008,
+        "x2": 6.027,
+        "y1": 10.8,
+        "y2": 12.7,
+        "base": 1.16,
+        "height": 0.56,
+        "solid": false,
+        "face": "east",
+        "frontAxis": "x"
+      },
+      {
+        "id": "sign-platform",
+        "type": "sign",
+        "name": "PLATFORM 01",
+        "detail": "LINE 01 / SERVICE SUSPENDED",
+        "x1": 6,
+        "y1": 17.01,
+        "x2": 7.65,
+        "y2": 17.035,
+        "base": 1.65,
+        "height": 0.23,
+        "solid": false,
+        "face": "south",
+        "frontAxis": "y"
+      },
+      {
+        "id": "sign-north",
+        "type": "sign",
+        "name": "NORTH EXIT ↑",
+        "detail": "LRT / EMERGENCY EXIT",
+        "x1": 13.01,
+        "y1": 14.15,
+        "x2": 13.035,
+        "y2": 15.65,
+        "base": 1.65,
+        "height": 0.23,
+        "solid": false,
+        "face": "east",
+        "frontAxis": "x"
+      },
+      {
+        "id": "sign-staff",
+        "type": "sign",
+        "name": "STAFF ONLY",
+        "detail": "LRT / LINE 01",
+        "x1": 7.5,
+        "y1": 1.01,
+        "x2": 9.15,
+        "y2": 1.035,
+        "base": 1.65,
+        "height": 0.23,
+        "solid": false,
+        "face": "south",
+        "frontAxis": "y"
+      },
+      {
+        "id": "sign-control",
+        "type": "sign",
+        "name": "SIGNAL CONTROL",
+        "detail": "AUTHORISED STAFF",
+        "x1": 24.7,
+        "y1": 9.01,
+        "x2": 26.7,
+        "y2": 9.035,
+        "base": 1.65,
+        "height": 0.23,
+        "solid": false,
+        "face": "south",
+        "frontAxis": "y"
+      },
+      {
+        "id": "sign-maintenance",
+        "type": "sign",
+        "name": "MAINTENANCE",
+        "detail": "EMERGENCY CIRCUIT",
+        "x1": 27.965,
+        "y1": 2.3,
+        "x2": 27.99,
+        "y2": 3.85,
+        "base": 2.1,
+        "height": 0.23,
+        "solid": false,
+        "face": "west",
+        "frontAxis": "x"
+      },
+      {
+        "id": "fuse-staff-body",
+        "type": "fuse-body",
+        "name": "fuse body",
+        "x1": 3.38,
+        "y1": 2.445,
+        "x2": 3.62,
+        "y2": 2.555,
+        "base": 0.018,
+        "height": 0.09,
+        "solid": false,
+        "pickupId": "fuse-staff",
+        "pickupType": "fuse"
+      },
+      {
+        "id": "fuse-staff-ridge",
+        "type": "fuse-body",
+        "name": "fuse body",
+        "x1": 3.38,
+        "y1": 2.465,
+        "x2": 3.62,
+        "y2": 2.535,
+        "base": 0.108,
+        "height": 0.015,
+        "solid": false,
+        "pickupId": "fuse-staff",
+        "pickupType": "fuse"
+      },
+      {
+        "id": "fuse-staff-cap-0",
+        "type": "fuse-metal",
+        "name": "fuse metal",
+        "x1": 3.32,
+        "y1": 2.44,
+        "x2": 3.38,
+        "y2": 2.56,
+        "base": 0.012,
+        "height": 0.11,
+        "solid": false,
+        "pickupId": "fuse-staff",
+        "pickupType": "fuse"
+      },
+      {
+        "id": "fuse-staff-cap-1",
+        "type": "fuse-metal",
+        "name": "fuse metal",
+        "x1": 3.62,
+        "y1": 2.44,
+        "x2": 3.68,
+        "y2": 2.56,
+        "base": 0.012,
+        "height": 0.11,
+        "solid": false,
+        "pickupId": "fuse-staff",
+        "pickupType": "fuse"
+      },
+      {
+        "id": "fuse-staff-shadow",
+        "type": "pickup-shadow",
+        "name": "pickup shadow",
+        "x1": 3.3,
+        "y1": 2.42,
+        "x2": 3.7,
+        "y2": 2.58,
+        "base": 0.003,
+        "height": 0.003,
+        "solid": false,
+        "pickupId": "fuse-staff",
+        "pickupType": "fuse",
+        "opacity": 0.32
+      },
+      {
+        "id": "fuse-staff-indicator-0",
+        "type": "pickup-indicator",
+        "name": "pickup indicator",
+        "x1": 3.29,
+        "y1": 2.4,
+        "x2": 3.71,
+        "y2": 2.412,
+        "base": 0.008,
+        "height": 0.003,
+        "solid": false,
+        "pickupId": "fuse-staff",
+        "pickupType": "fuse",
+        "glowFor": "fuse-staff",
+        "emissive": true,
+        "opacity": 0.65
+      },
+      {
+        "id": "fuse-staff-indicator-1",
+        "type": "pickup-indicator",
+        "name": "pickup indicator",
+        "x1": 3.29,
+        "y1": 2.588,
+        "x2": 3.71,
+        "y2": 2.6,
+        "base": 0.008,
+        "height": 0.003,
+        "solid": false,
+        "pickupId": "fuse-staff",
+        "pickupType": "fuse",
+        "glowFor": "fuse-staff",
+        "emissive": true,
+        "opacity": 0.65
+      },
+      {
+        "id": "fuse-staff-indicator-2",
+        "type": "pickup-indicator",
+        "name": "pickup indicator",
+        "x1": 3.29,
+        "y1": 2.412,
+        "x2": 3.302,
+        "y2": 2.588,
+        "base": 0.008,
+        "height": 0.003,
+        "solid": false,
+        "pickupId": "fuse-staff",
+        "pickupType": "fuse",
+        "glowFor": "fuse-staff",
+        "emissive": true,
+        "opacity": 0.65
+      },
+      {
+        "id": "fuse-staff-indicator-3",
+        "type": "pickup-indicator",
+        "name": "pickup indicator",
+        "x1": 3.698,
+        "y1": 2.412,
+        "x2": 3.71,
+        "y2": 2.588,
+        "base": 0.008,
+        "height": 0.003,
+        "solid": false,
+        "pickupId": "fuse-staff",
+        "pickupType": "fuse",
+        "glowFor": "fuse-staff",
+        "emissive": true,
+        "opacity": 0.65
+      },
+      {
+        "id": "fuse-control-body",
+        "type": "fuse-body",
+        "name": "fuse body",
+        "x1": 26.38,
+        "y1": 10.445,
+        "x2": 26.62,
+        "y2": 10.555,
+        "base": 0.018,
+        "height": 0.09,
+        "solid": false,
+        "pickupId": "fuse-control",
+        "pickupType": "fuse"
+      },
+      {
+        "id": "fuse-control-ridge",
+        "type": "fuse-body",
+        "name": "fuse body",
+        "x1": 26.38,
+        "y1": 10.465,
+        "x2": 26.62,
+        "y2": 10.535,
+        "base": 0.108,
+        "height": 0.015,
+        "solid": false,
+        "pickupId": "fuse-control",
+        "pickupType": "fuse"
+      },
+      {
+        "id": "fuse-control-cap-0",
+        "type": "fuse-metal",
+        "name": "fuse metal",
+        "x1": 26.32,
+        "y1": 10.44,
+        "x2": 26.38,
+        "y2": 10.56,
+        "base": 0.012,
+        "height": 0.11,
+        "solid": false,
+        "pickupId": "fuse-control",
+        "pickupType": "fuse"
+      },
+      {
+        "id": "fuse-control-cap-1",
+        "type": "fuse-metal",
+        "name": "fuse metal",
+        "x1": 26.62,
+        "y1": 10.44,
+        "x2": 26.68,
+        "y2": 10.56,
+        "base": 0.012,
+        "height": 0.11,
+        "solid": false,
+        "pickupId": "fuse-control",
+        "pickupType": "fuse"
+      },
+      {
+        "id": "fuse-control-shadow",
+        "type": "pickup-shadow",
+        "name": "pickup shadow",
+        "x1": 26.3,
+        "y1": 10.42,
+        "x2": 26.7,
+        "y2": 10.58,
+        "base": 0.003,
+        "height": 0.003,
+        "solid": false,
+        "pickupId": "fuse-control",
+        "pickupType": "fuse",
+        "opacity": 0.32
+      },
+      {
+        "id": "fuse-control-indicator-0",
+        "type": "pickup-indicator",
+        "name": "pickup indicator",
+        "x1": 26.29,
+        "y1": 10.4,
+        "x2": 26.71,
+        "y2": 10.412,
+        "base": 0.008,
+        "height": 0.003,
+        "solid": false,
+        "pickupId": "fuse-control",
+        "pickupType": "fuse",
+        "glowFor": "fuse-control",
+        "emissive": true,
+        "opacity": 0.65
+      },
+      {
+        "id": "fuse-control-indicator-1",
+        "type": "pickup-indicator",
+        "name": "pickup indicator",
+        "x1": 26.29,
+        "y1": 10.588,
+        "x2": 26.71,
+        "y2": 10.6,
+        "base": 0.008,
+        "height": 0.003,
+        "solid": false,
+        "pickupId": "fuse-control",
+        "pickupType": "fuse",
+        "glowFor": "fuse-control",
+        "emissive": true,
+        "opacity": 0.65
+      },
+      {
+        "id": "fuse-control-indicator-2",
+        "type": "pickup-indicator",
+        "name": "pickup indicator",
+        "x1": 26.29,
+        "y1": 10.412,
+        "x2": 26.302,
+        "y2": 10.588,
+        "base": 0.008,
+        "height": 0.003,
+        "solid": false,
+        "pickupId": "fuse-control",
+        "pickupType": "fuse",
+        "glowFor": "fuse-control",
+        "emissive": true,
+        "opacity": 0.65
+      },
+      {
+        "id": "fuse-control-indicator-3",
+        "type": "pickup-indicator",
+        "name": "pickup indicator",
+        "x1": 26.698,
+        "y1": 10.412,
+        "x2": 26.71,
+        "y2": 10.588,
+        "base": 0.008,
+        "height": 0.003,
+        "solid": false,
+        "pickupId": "fuse-control",
+        "pickupType": "fuse",
+        "glowFor": "fuse-control",
+        "emissive": true,
+        "opacity": 0.65
+      },
+      {
+        "id": "fuse-platform-body",
+        "type": "fuse-body",
+        "name": "fuse body",
+        "x1": 25.38,
+        "y1": 24.445,
+        "x2": 25.62,
+        "y2": 24.555,
+        "base": 0.018,
+        "height": 0.09,
+        "solid": false,
+        "pickupId": "fuse-platform",
+        "pickupType": "fuse"
+      },
+      {
+        "id": "fuse-platform-ridge",
+        "type": "fuse-body",
+        "name": "fuse body",
+        "x1": 25.38,
+        "y1": 24.465,
+        "x2": 25.62,
+        "y2": 24.535,
+        "base": 0.108,
+        "height": 0.015,
+        "solid": false,
+        "pickupId": "fuse-platform",
+        "pickupType": "fuse"
+      },
+      {
+        "id": "fuse-platform-cap-0",
+        "type": "fuse-metal",
+        "name": "fuse metal",
+        "x1": 25.32,
+        "y1": 24.44,
+        "x2": 25.38,
+        "y2": 24.56,
+        "base": 0.012,
+        "height": 0.11,
+        "solid": false,
+        "pickupId": "fuse-platform",
+        "pickupType": "fuse"
+      },
+      {
+        "id": "fuse-platform-cap-1",
+        "type": "fuse-metal",
+        "name": "fuse metal",
+        "x1": 25.62,
+        "y1": 24.44,
+        "x2": 25.68,
+        "y2": 24.56,
+        "base": 0.012,
+        "height": 0.11,
+        "solid": false,
+        "pickupId": "fuse-platform",
+        "pickupType": "fuse"
+      },
+      {
+        "id": "fuse-platform-shadow",
+        "type": "pickup-shadow",
+        "name": "pickup shadow",
+        "x1": 25.3,
+        "y1": 24.42,
+        "x2": 25.7,
+        "y2": 24.58,
+        "base": 0.003,
+        "height": 0.003,
+        "solid": false,
+        "pickupId": "fuse-platform",
+        "pickupType": "fuse",
+        "opacity": 0.32
+      },
+      {
+        "id": "fuse-platform-indicator-0",
+        "type": "pickup-indicator",
+        "name": "pickup indicator",
+        "x1": 25.29,
+        "y1": 24.4,
+        "x2": 25.71,
+        "y2": 24.412,
+        "base": 0.008,
+        "height": 0.003,
+        "solid": false,
+        "pickupId": "fuse-platform",
+        "pickupType": "fuse",
+        "glowFor": "fuse-platform",
+        "emissive": true,
+        "opacity": 0.65
+      },
+      {
+        "id": "fuse-platform-indicator-1",
+        "type": "pickup-indicator",
+        "name": "pickup indicator",
+        "x1": 25.29,
+        "y1": 24.588,
+        "x2": 25.71,
+        "y2": 24.6,
+        "base": 0.008,
+        "height": 0.003,
+        "solid": false,
+        "pickupId": "fuse-platform",
+        "pickupType": "fuse",
+        "glowFor": "fuse-platform",
+        "emissive": true,
+        "opacity": 0.65
+      },
+      {
+        "id": "fuse-platform-indicator-2",
+        "type": "pickup-indicator",
+        "name": "pickup indicator",
+        "x1": 25.29,
+        "y1": 24.412,
+        "x2": 25.302,
+        "y2": 24.588,
+        "base": 0.008,
+        "height": 0.003,
+        "solid": false,
+        "pickupId": "fuse-platform",
+        "pickupType": "fuse",
+        "glowFor": "fuse-platform",
+        "emissive": true,
+        "opacity": 0.65
+      },
+      {
+        "id": "fuse-platform-indicator-3",
+        "type": "pickup-indicator",
+        "name": "pickup indicator",
+        "x1": 25.698,
+        "y1": 24.412,
+        "x2": 25.71,
+        "y2": 24.588,
+        "base": 0.008,
+        "height": 0.003,
+        "solid": false,
+        "pickupId": "fuse-platform",
+        "pickupType": "fuse",
+        "glowFor": "fuse-platform",
+        "emissive": true,
+        "opacity": 0.65
+      },
+      {
+        "id": "note-reception-sheet",
+        "type": "note-paper",
+        "name": "note paper",
+        "x1": 11.44,
+        "y1": 17.060000000000002,
+        "x2": 11.76,
+        "y2": 17.5,
+        "base": 0.006,
+        "height": 0.007,
+        "solid": false,
+        "pickupId": "note-reception",
+        "pickupType": "note"
+      },
+      {
+        "id": "note-reception-indicator-0",
+        "type": "pickup-indicator",
+        "name": "pickup indicator",
+        "x1": 11.41,
+        "y1": 17.03,
+        "x2": 11.79,
+        "y2": 17.042,
+        "base": 0.008,
+        "height": 0.003,
+        "solid": false,
+        "pickupId": "note-reception",
+        "pickupType": "note",
+        "glowFor": "note-reception",
+        "emissive": true,
+        "opacity": 0.65
+      },
+      {
+        "id": "note-reception-indicator-1",
+        "type": "pickup-indicator",
+        "name": "pickup indicator",
+        "x1": 11.41,
+        "y1": 17.518,
+        "x2": 11.79,
+        "y2": 17.53,
+        "base": 0.008,
+        "height": 0.003,
+        "solid": false,
+        "pickupId": "note-reception",
+        "pickupType": "note",
+        "glowFor": "note-reception",
+        "emissive": true,
+        "opacity": 0.65
+      },
+      {
+        "id": "note-reception-indicator-2",
+        "type": "pickup-indicator",
+        "name": "pickup indicator",
+        "x1": 11.41,
+        "y1": 17.042,
+        "x2": 11.421999999999999,
+        "y2": 17.518,
+        "base": 0.008,
+        "height": 0.003,
+        "solid": false,
+        "pickupId": "note-reception",
+        "pickupType": "note",
+        "glowFor": "note-reception",
+        "emissive": true,
+        "opacity": 0.65
+      },
+      {
+        "id": "note-reception-indicator-3",
+        "type": "pickup-indicator",
+        "name": "pickup indicator",
+        "x1": 11.778,
+        "y1": 17.042,
+        "x2": 11.79,
+        "y2": 17.518,
+        "base": 0.008,
+        "height": 0.003,
+        "solid": false,
+        "pickupId": "note-reception",
+        "pickupType": "note",
+        "glowFor": "note-reception",
+        "emissive": true,
+        "opacity": 0.65
+      },
+      {
+        "id": "note-ward-sheet",
+        "type": "note-paper",
+        "name": "note paper",
+        "x1": 1.12,
+        "y1": 14.229999999999999,
+        "x2": 1.44,
+        "y2": 14.67,
+        "base": 0.006,
+        "height": 0.007,
+        "solid": false,
+        "pickupId": "note-ward",
+        "pickupType": "note"
+      },
+      {
+        "id": "note-ward-indicator-0",
+        "type": "pickup-indicator",
+        "name": "pickup indicator",
+        "x1": 1.09,
+        "y1": 14.2,
+        "x2": 1.47,
+        "y2": 14.212,
+        "base": 0.008,
+        "height": 0.003,
+        "solid": false,
+        "pickupId": "note-ward",
+        "pickupType": "note",
+        "glowFor": "note-ward",
+        "emissive": true,
+        "opacity": 0.65
+      },
+      {
+        "id": "note-ward-indicator-1",
+        "type": "pickup-indicator",
+        "name": "pickup indicator",
+        "x1": 1.09,
+        "y1": 14.687999999999999,
+        "x2": 1.47,
+        "y2": 14.7,
+        "base": 0.008,
+        "height": 0.003,
+        "solid": false,
+        "pickupId": "note-ward",
+        "pickupType": "note",
+        "glowFor": "note-ward",
+        "emissive": true,
+        "opacity": 0.65
+      },
+      {
+        "id": "note-ward-indicator-2",
+        "type": "pickup-indicator",
+        "name": "pickup indicator",
+        "x1": 1.09,
+        "y1": 14.212,
+        "x2": 1.102,
+        "y2": 14.687999999999999,
+        "base": 0.008,
+        "height": 0.003,
+        "solid": false,
+        "pickupId": "note-ward",
+        "pickupType": "note",
+        "glowFor": "note-ward",
+        "emissive": true,
+        "opacity": 0.65
+      },
+      {
+        "id": "note-ward-indicator-3",
+        "type": "pickup-indicator",
+        "name": "pickup indicator",
+        "x1": 1.458,
+        "y1": 14.212,
+        "x2": 1.47,
+        "y2": 14.687999999999999,
+        "base": 0.008,
+        "height": 0.003,
+        "solid": false,
+        "pickupId": "note-ward",
+        "pickupType": "note",
+        "glowFor": "note-ward",
+        "emissive": true,
+        "opacity": 0.65
+      },
+      {
+        "id": "note-maintenance-sheet",
+        "type": "note-paper",
+        "name": "note paper",
+        "x1": 18.34,
+        "y1": 1.06,
+        "x2": 18.66,
+        "y2": 1.5,
+        "base": 0.006,
+        "height": 0.007,
+        "solid": false,
+        "pickupId": "note-maintenance",
+        "pickupType": "note"
+      },
+      {
+        "id": "note-maintenance-indicator-0",
+        "type": "pickup-indicator",
+        "name": "pickup indicator",
+        "x1": 18.31,
+        "y1": 1.03,
+        "x2": 18.69,
+        "y2": 1.042,
+        "base": 0.008,
+        "height": 0.003,
+        "solid": false,
+        "pickupId": "note-maintenance",
+        "pickupType": "note",
+        "glowFor": "note-maintenance",
+        "emissive": true,
+        "opacity": 0.65
+      },
+      {
+        "id": "note-maintenance-indicator-1",
+        "type": "pickup-indicator",
+        "name": "pickup indicator",
+        "x1": 18.31,
+        "y1": 1.518,
+        "x2": 18.69,
+        "y2": 1.53,
+        "base": 0.008,
+        "height": 0.003,
+        "solid": false,
+        "pickupId": "note-maintenance",
+        "pickupType": "note",
+        "glowFor": "note-maintenance",
+        "emissive": true,
+        "opacity": 0.65
+      },
+      {
+        "id": "note-maintenance-indicator-2",
+        "type": "pickup-indicator",
+        "name": "pickup indicator",
+        "x1": 18.31,
+        "y1": 1.042,
+        "x2": 18.322,
+        "y2": 1.518,
+        "base": 0.008,
+        "height": 0.003,
+        "solid": false,
+        "pickupId": "note-maintenance",
+        "pickupType": "note",
+        "glowFor": "note-maintenance",
+        "emissive": true,
+        "opacity": 0.65
+      },
+      {
+        "id": "note-maintenance-indicator-3",
+        "type": "pickup-indicator",
+        "name": "pickup indicator",
+        "x1": 18.678,
+        "y1": 1.042,
+        "x2": 18.69,
+        "y2": 1.518,
+        "base": 0.008,
+        "height": 0.003,
+        "solid": false,
+        "pickupId": "note-maintenance",
+        "pickupType": "note",
+        "glowFor": "note-maintenance",
+        "emissive": true,
+        "opacity": 0.65
+      }
+    ],
+    "objects": [
+      {
+        "id": "fuse-staff",
+        "type": "fuse",
+        "x": 3.5,
+        "y": 2.5,
+        "name": "Staff room fuse",
+        "color": "#e9bd57"
+      },
+      {
+        "id": "fuse-control",
+        "type": "fuse",
+        "x": 26.5,
+        "y": 10.5,
+        "name": "Signal control fuse",
+        "color": "#e9bd57"
+      },
+      {
+        "id": "fuse-platform",
+        "type": "fuse",
+        "x": 25.5,
+        "y": 24.5,
+        "name": "Platform fuse",
+        "color": "#e9bd57"
+      },
+      {
+        "id": "generator",
+        "type": "generator",
+        "x": 27.25,
+        "y": 2.5,
+        "name": "Emergency generator",
+        "color": "#578276"
+      },
+      {
+        "id": "exit",
+        "type": "exit",
+        "x": 14.5,
+        "y": 1.4,
+        "name": "North exit gate",
+        "color": "#58baa2"
+      },
+      {
+        "id": "note-reception",
+        "type": "note",
+        "x": 11.6,
+        "y": 17.28,
+        "name": "Station closure notice",
+        "text": "LRT — EMERGENCY STATION CLOSURE\n\nThe north exit gate runs on the emergency circuit. Find the three ceramic fuses in the staff room, signal control, and platform service bay. Bring them to the generator in the north maintenance room. Then leave through the north exit.\n\nDo not run unless you have to. Sound carries through the tunnels.",
+        "color": "#ccbfa5"
+      },
+      {
+        "id": "note-ward",
+        "type": "note",
+        "x": 1.28,
+        "y": 14.45,
+        "name": "A guard’s warning",
+        "text": "It stopped outside the ticket office again.\n\nI switched off the torch, crouched behind the partition, and held still. It passed.\n\nIt follows light. It follows footsteps. Break its line of sight before you hide. A corner is worth more than a locked door.\n\nI can still hear it breathing.",
+        "color": "#ccbfa5"
+      },
+      {
+        "id": "note-maintenance",
+        "type": "note",
+        "x": 18.5,
+        "y": 1.28,
+        "name": "Maintenance log",
+        "text": "EMERGENCY CIRCUIT — THREE FUSES REQUIRED\n\nThe generator will unlock the north exit gate. The startup relay is loud. Once the power is on, leave immediately.\n\nTorch cells recover slowly while switched off. The platform lights will not keep you safe.",
+        "color": "#ccbfa5"
+      }
+    ],
+    "spawn": {
+      "x": 10.8,
+      "y": 23.4,
+      "yaw": -2.55
+    },
+    "enemySpawn": {
+      "x": 3.5,
+      "y": 11.5
+    }
+  },
+  "warnings": [],
+  "routes": [
+    {
+      "radius": 0.18,
+      "target": "staff fuse",
+      "reachable": true,
+      "path": [
+        {
+          "x": 10.5,
+          "y": 23.5
+        },
+        {
+          "x": 10.5,
+          "y": 22.5
+        },
+        {
+          "x": 10.5,
+          "y": 21.5
+        },
+        {
+          "x": 10.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 19.5
+        },
+        {
+          "x": 11.5,
+          "y": 18.5
+        },
+        {
+          "x": 11.5,
+          "y": 17.5
+        },
+        {
+          "x": 12.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 16.5
+        },
+        {
+          "x": 13.5,
+          "y": 15.5
+        },
+        {
+          "x": 13.5,
+          "y": 14.5
+        },
+        {
+          "x": 13.5,
+          "y": 13.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 11.5
+        },
+        {
+          "x": 13.5,
+          "y": 10.5
+        },
+        {
+          "x": 13.5,
+          "y": 9.5
+        },
+        {
+          "x": 13.5,
+          "y": 8.5
+        },
+        {
+          "x": 13.5,
+          "y": 7.5
+        },
+        {
+          "x": 13.5,
+          "y": 6.5
+        },
+        {
+          "x": 13.5,
+          "y": 5.5
+        },
+        {
+          "x": 13.5,
+          "y": 4.5
+        },
+        {
+          "x": 12.5,
+          "y": 4.5
+        },
+        {
+          "x": 11.5,
+          "y": 4.5
+        },
+        {
+          "x": 11.5,
+          "y": 5.5
+        },
+        {
+          "x": 10.5,
+          "y": 5.5
+        },
+        {
+          "x": 9.5,
+          "y": 5.5
+        },
+        {
+          "x": 8.5,
+          "y": 5.5
+        },
+        {
+          "x": 7.5,
+          "y": 5.5
+        },
+        {
+          "x": 6.5,
+          "y": 5.5
+        },
+        {
+          "x": 5.5,
+          "y": 5.5
+        },
+        {
+          "x": 5.5,
+          "y": 4.5
+        },
+        {
+          "x": 5.5,
+          "y": 3.5
+        },
+        {
+          "x": 5.5,
+          "y": 2.5
+        },
+        {
+          "x": 4.5,
+          "y": 2.5
+        },
+        {
+          "x": 3.5,
+          "y": 2.5
+        }
+      ]
+    },
+    {
+      "radius": 0.18,
+      "target": "control fuse",
+      "reachable": true,
+      "path": [
+        {
+          "x": 10.5,
+          "y": 23.5
+        },
+        {
+          "x": 10.5,
+          "y": 22.5
+        },
+        {
+          "x": 10.5,
+          "y": 21.5
+        },
+        {
+          "x": 10.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 19.5
+        },
+        {
+          "x": 11.5,
+          "y": 18.5
+        },
+        {
+          "x": 11.5,
+          "y": 17.5
+        },
+        {
+          "x": 12.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 16.5
+        },
+        {
+          "x": 13.5,
+          "y": 15.5
+        },
+        {
+          "x": 13.5,
+          "y": 14.5
+        },
+        {
+          "x": 13.5,
+          "y": 13.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 14.5,
+          "y": 12.5
+        },
+        {
+          "x": 15.5,
+          "y": 12.5
+        },
+        {
+          "x": 16.5,
+          "y": 12.5
+        },
+        {
+          "x": 17.5,
+          "y": 12.5
+        },
+        {
+          "x": 17.5,
+          "y": 11.5
+        },
+        {
+          "x": 18.5,
+          "y": 11.5
+        },
+        {
+          "x": 19.5,
+          "y": 11.5
+        },
+        {
+          "x": 20.5,
+          "y": 11.5
+        },
+        {
+          "x": 21.5,
+          "y": 11.5
+        },
+        {
+          "x": 22.5,
+          "y": 11.5
+        },
+        {
+          "x": 23.5,
+          "y": 11.5
+        },
+        {
+          "x": 24.5,
+          "y": 11.5
+        },
+        {
+          "x": 25.5,
+          "y": 11.5
+        },
+        {
+          "x": 25.5,
+          "y": 10.5
+        },
+        {
+          "x": 26.5,
+          "y": 10.5
+        }
+      ]
+    },
+    {
+      "radius": 0.18,
+      "target": "platform fuse",
+      "reachable": true,
+      "path": [
+        {
+          "x": 10.5,
+          "y": 23.5
+        },
+        {
+          "x": 10.5,
+          "y": 22.5
+        },
+        {
+          "x": 10.5,
+          "y": 21.5
+        },
+        {
+          "x": 11.5,
+          "y": 21.5
+        },
+        {
+          "x": 12.5,
+          "y": 21.5
+        },
+        {
+          "x": 13.5,
+          "y": 21.5
+        },
+        {
+          "x": 14.5,
+          "y": 21.5
+        },
+        {
+          "x": 15.5,
+          "y": 21.5
+        },
+        {
+          "x": 16.5,
+          "y": 21.5
+        },
+        {
+          "x": 17.5,
+          "y": 21.5
+        },
+        {
+          "x": 18.5,
+          "y": 21.5
+        },
+        {
+          "x": 19.5,
+          "y": 21.5
+        },
+        {
+          "x": 20.5,
+          "y": 21.5
+        },
+        {
+          "x": 21.5,
+          "y": 21.5
+        },
+        {
+          "x": 21.5,
+          "y": 22.5
+        },
+        {
+          "x": 22.5,
+          "y": 22.5
+        },
+        {
+          "x": 23.5,
+          "y": 22.5
+        },
+        {
+          "x": 24.5,
+          "y": 22.5
+        },
+        {
+          "x": 25.5,
+          "y": 22.5
+        },
+        {
+          "x": 25.5,
+          "y": 23.5
+        },
+        {
+          "x": 25.5,
+          "y": 24.5
+        }
+      ]
+    },
+    {
+      "radius": 0.18,
+      "target": "power approach",
+      "reachable": true,
+      "path": [
+        {
+          "x": 10.5,
+          "y": 23.5
+        },
+        {
+          "x": 10.5,
+          "y": 22.5
+        },
+        {
+          "x": 10.5,
+          "y": 21.5
+        },
+        {
+          "x": 10.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 19.5
+        },
+        {
+          "x": 11.5,
+          "y": 18.5
+        },
+        {
+          "x": 11.5,
+          "y": 17.5
+        },
+        {
+          "x": 12.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 16.5
+        },
+        {
+          "x": 13.5,
+          "y": 15.5
+        },
+        {
+          "x": 13.5,
+          "y": 14.5
+        },
+        {
+          "x": 13.5,
+          "y": 13.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 11.5
+        },
+        {
+          "x": 13.5,
+          "y": 10.5
+        },
+        {
+          "x": 13.5,
+          "y": 9.5
+        },
+        {
+          "x": 13.5,
+          "y": 8.5
+        },
+        {
+          "x": 13.5,
+          "y": 7.5
+        },
+        {
+          "x": 13.5,
+          "y": 6.5
+        },
+        {
+          "x": 13.5,
+          "y": 5.5
+        },
+        {
+          "x": 13.5,
+          "y": 4.5
+        },
+        {
+          "x": 14.5,
+          "y": 4.5
+        },
+        {
+          "x": 15.5,
+          "y": 4.5
+        },
+        {
+          "x": 16.5,
+          "y": 4.5
+        },
+        {
+          "x": 17.5,
+          "y": 4.5
+        },
+        {
+          "x": 18.5,
+          "y": 4.5
+        },
+        {
+          "x": 19.5,
+          "y": 4.5
+        },
+        {
+          "x": 20.5,
+          "y": 4.5
+        },
+        {
+          "x": 20.5,
+          "y": 3.5
+        },
+        {
+          "x": 20.5,
+          "y": 2.5
+        },
+        {
+          "x": 21.5,
+          "y": 2.5
+        },
+        {
+          "x": 22.5,
+          "y": 2.5
+        },
+        {
+          "x": 23.5,
+          "y": 2.5
+        },
+        {
+          "x": 24.5,
+          "y": 2.5
+        },
+        {
+          "x": 25.5,
+          "y": 2.5
+        },
+        {
+          "x": 26.5,
+          "y": 2.5
+        }
+      ]
+    },
+    {
+      "radius": 0.18,
+      "target": "exit approach",
+      "reachable": true,
+      "path": [
+        {
+          "x": 10.5,
+          "y": 23.5
+        },
+        {
+          "x": 10.5,
+          "y": 22.5
+        },
+        {
+          "x": 10.5,
+          "y": 21.5
+        },
+        {
+          "x": 10.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 19.5
+        },
+        {
+          "x": 11.5,
+          "y": 18.5
+        },
+        {
+          "x": 11.5,
+          "y": 17.5
+        },
+        {
+          "x": 12.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 16.5
+        },
+        {
+          "x": 13.5,
+          "y": 15.5
+        },
+        {
+          "x": 13.5,
+          "y": 14.5
+        },
+        {
+          "x": 13.5,
+          "y": 13.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 11.5
+        },
+        {
+          "x": 13.5,
+          "y": 10.5
+        },
+        {
+          "x": 13.5,
+          "y": 9.5
+        },
+        {
+          "x": 13.5,
+          "y": 8.5
+        },
+        {
+          "x": 13.5,
+          "y": 7.5
+        },
+        {
+          "x": 13.5,
+          "y": 6.5
+        },
+        {
+          "x": 13.5,
+          "y": 5.5
+        },
+        {
+          "x": 13.5,
+          "y": 4.5
+        },
+        {
+          "x": 13.5,
+          "y": 3.5
+        },
+        {
+          "x": 13.5,
+          "y": 2.5
+        },
+        {
+          "x": 14.5,
+          "y": 2.5
+        }
+      ]
+    },
+    {
+      "radius": 0.18,
+      "target": "staff entrance",
+      "reachable": true,
+      "path": [
+        {
+          "x": 10.5,
+          "y": 23.5
+        },
+        {
+          "x": 10.5,
+          "y": 22.5
+        },
+        {
+          "x": 10.5,
+          "y": 21.5
+        },
+        {
+          "x": 10.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 19.5
+        },
+        {
+          "x": 11.5,
+          "y": 18.5
+        },
+        {
+          "x": 11.5,
+          "y": 17.5
+        },
+        {
+          "x": 12.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 16.5
+        },
+        {
+          "x": 13.5,
+          "y": 15.5
+        },
+        {
+          "x": 13.5,
+          "y": 14.5
+        },
+        {
+          "x": 13.5,
+          "y": 13.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 11.5
+        },
+        {
+          "x": 13.5,
+          "y": 10.5
+        },
+        {
+          "x": 13.5,
+          "y": 9.5
+        },
+        {
+          "x": 13.5,
+          "y": 8.5
+        },
+        {
+          "x": 13.5,
+          "y": 7.5
+        },
+        {
+          "x": 13.5,
+          "y": 6.5
+        },
+        {
+          "x": 13.5,
+          "y": 5.5
+        },
+        {
+          "x": 13.5,
+          "y": 4.5
+        },
+        {
+          "x": 12.5,
+          "y": 4.5
+        },
+        {
+          "x": 11.5,
+          "y": 4.5
+        },
+        {
+          "x": 11.5,
+          "y": 5.5
+        },
+        {
+          "x": 10.5,
+          "y": 5.5
+        },
+        {
+          "x": 9.5,
+          "y": 5.5
+        },
+        {
+          "x": 8.5,
+          "y": 5.5
+        },
+        {
+          "x": 7.5,
+          "y": 5.5
+        },
+        {
+          "x": 6.5,
+          "y": 5.5
+        }
+      ]
+    },
+    {
+      "radius": 0.18,
+      "target": "maintenance entrance",
+      "reachable": true,
+      "path": [
+        {
+          "x": 10.5,
+          "y": 23.5
+        },
+        {
+          "x": 10.5,
+          "y": 22.5
+        },
+        {
+          "x": 10.5,
+          "y": 21.5
+        },
+        {
+          "x": 10.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 19.5
+        },
+        {
+          "x": 11.5,
+          "y": 18.5
+        },
+        {
+          "x": 11.5,
+          "y": 17.5
+        },
+        {
+          "x": 12.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 16.5
+        },
+        {
+          "x": 13.5,
+          "y": 15.5
+        },
+        {
+          "x": 13.5,
+          "y": 14.5
+        },
+        {
+          "x": 13.5,
+          "y": 13.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 11.5
+        },
+        {
+          "x": 13.5,
+          "y": 10.5
+        },
+        {
+          "x": 13.5,
+          "y": 9.5
+        },
+        {
+          "x": 13.5,
+          "y": 8.5
+        },
+        {
+          "x": 13.5,
+          "y": 7.5
+        },
+        {
+          "x": 13.5,
+          "y": 6.5
+        },
+        {
+          "x": 13.5,
+          "y": 5.5
+        },
+        {
+          "x": 13.5,
+          "y": 4.5
+        },
+        {
+          "x": 14.5,
+          "y": 4.5
+        },
+        {
+          "x": 15.5,
+          "y": 4.5
+        },
+        {
+          "x": 16.5,
+          "y": 4.5
+        }
+      ]
+    },
+    {
+      "radius": 0.18,
+      "target": "workshop entrance",
+      "reachable": true,
+      "path": [
+        {
+          "x": 10.5,
+          "y": 23.5
+        },
+        {
+          "x": 10.5,
+          "y": 22.5
+        },
+        {
+          "x": 10.5,
+          "y": 21.5
+        },
+        {
+          "x": 10.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 19.5
+        },
+        {
+          "x": 11.5,
+          "y": 18.5
+        },
+        {
+          "x": 11.5,
+          "y": 17.5
+        },
+        {
+          "x": 12.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 16.5
+        },
+        {
+          "x": 13.5,
+          "y": 15.5
+        },
+        {
+          "x": 13.5,
+          "y": 14.5
+        },
+        {
+          "x": 13.5,
+          "y": 13.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 11.5
+        },
+        {
+          "x": 13.5,
+          "y": 10.5
+        },
+        {
+          "x": 13.5,
+          "y": 9.5
+        },
+        {
+          "x": 13.5,
+          "y": 8.5
+        },
+        {
+          "x": 13.5,
+          "y": 7.5
+        },
+        {
+          "x": 13.5,
+          "y": 6.5
+        },
+        {
+          "x": 13.5,
+          "y": 5.5
+        },
+        {
+          "x": 13.5,
+          "y": 4.5
+        },
+        {
+          "x": 14.5,
+          "y": 4.5
+        },
+        {
+          "x": 15.5,
+          "y": 4.5
+        },
+        {
+          "x": 16.5,
+          "y": 4.5
+        },
+        {
+          "x": 17.5,
+          "y": 4.5
+        },
+        {
+          "x": 18.5,
+          "y": 4.5
+        },
+        {
+          "x": 19.5,
+          "y": 4.5
+        },
+        {
+          "x": 20.5,
+          "y": 4.5
+        },
+        {
+          "x": 21.5,
+          "y": 4.5
+        },
+        {
+          "x": 21.5,
+          "y": 5.5
+        }
+      ]
+    },
+    {
+      "radius": 0.18,
+      "target": "ticket doorway",
+      "reachable": true,
+      "path": [
+        {
+          "x": 10.5,
+          "y": 23.5
+        },
+        {
+          "x": 10.5,
+          "y": 22.5
+        },
+        {
+          "x": 10.5,
+          "y": 21.5
+        },
+        {
+          "x": 10.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 19.5
+        },
+        {
+          "x": 11.5,
+          "y": 18.5
+        },
+        {
+          "x": 11.5,
+          "y": 17.5
+        },
+        {
+          "x": 12.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 16.5
+        },
+        {
+          "x": 13.5,
+          "y": 15.5
+        },
+        {
+          "x": 13.5,
+          "y": 14.5
+        },
+        {
+          "x": 13.5,
+          "y": 13.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 12.5,
+          "y": 12.5
+        },
+        {
+          "x": 11.5,
+          "y": 12.5
+        },
+        {
+          "x": 11.5,
+          "y": 13.5
+        },
+        {
+          "x": 10.5,
+          "y": 13.5
+        },
+        {
+          "x": 9.5,
+          "y": 13.5
+        },
+        {
+          "x": 8.5,
+          "y": 13.5
+        },
+        {
+          "x": 7.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 13.5
+        },
+        {
+          "x": 5.5,
+          "y": 13.5
+        }
+      ]
+    },
+    {
+      "radius": 0.18,
+      "target": "control opening",
+      "reachable": true,
+      "path": [
+        {
+          "x": 10.5,
+          "y": 23.5
+        },
+        {
+          "x": 10.5,
+          "y": 22.5
+        },
+        {
+          "x": 10.5,
+          "y": 21.5
+        },
+        {
+          "x": 10.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 19.5
+        },
+        {
+          "x": 11.5,
+          "y": 18.5
+        },
+        {
+          "x": 11.5,
+          "y": 17.5
+        },
+        {
+          "x": 12.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 16.5
+        },
+        {
+          "x": 13.5,
+          "y": 15.5
+        },
+        {
+          "x": 13.5,
+          "y": 14.5
+        },
+        {
+          "x": 13.5,
+          "y": 13.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 14.5,
+          "y": 12.5
+        },
+        {
+          "x": 15.5,
+          "y": 12.5
+        },
+        {
+          "x": 16.5,
+          "y": 12.5
+        },
+        {
+          "x": 17.5,
+          "y": 12.5
+        },
+        {
+          "x": 17.5,
+          "y": 11.5
+        },
+        {
+          "x": 18.5,
+          "y": 11.5
+        },
+        {
+          "x": 19.5,
+          "y": 11.5
+        },
+        {
+          "x": 20.5,
+          "y": 11.5
+        },
+        {
+          "x": 21.5,
+          "y": 11.5
+        },
+        {
+          "x": 22.5,
+          "y": 11.5
+        },
+        {
+          "x": 23.5,
+          "y": 11.5
+        },
+        {
+          "x": 24.5,
+          "y": 11.5
+        },
+        {
+          "x": 25.5,
+          "y": 11.5
+        },
+        {
+          "x": 25.5,
+          "y": 12.5
+        }
+      ]
+    },
+    {
+      "radius": 0.18,
+      "target": "service entrance",
+      "reachable": true,
+      "path": [
+        {
+          "x": 10.5,
+          "y": 23.5
+        },
+        {
+          "x": 10.5,
+          "y": 22.5
+        },
+        {
+          "x": 10.5,
+          "y": 21.5
+        },
+        {
+          "x": 11.5,
+          "y": 21.5
+        },
+        {
+          "x": 12.5,
+          "y": 21.5
+        },
+        {
+          "x": 13.5,
+          "y": 21.5
+        },
+        {
+          "x": 14.5,
+          "y": 21.5
+        },
+        {
+          "x": 15.5,
+          "y": 21.5
+        },
+        {
+          "x": 16.5,
+          "y": 21.5
+        },
+        {
+          "x": 17.5,
+          "y": 21.5
+        },
+        {
+          "x": 18.5,
+          "y": 21.5
+        },
+        {
+          "x": 19.5,
+          "y": 21.5
+        },
+        {
+          "x": 20.5,
+          "y": 21.5
+        },
+        {
+          "x": 21.5,
+          "y": 21.5
+        },
+        {
+          "x": 21.5,
+          "y": 22.5
+        },
+        {
+          "x": 22.5,
+          "y": 22.5
+        }
+      ]
+    },
+    {
+      "radius": 0.18,
+      "target": "platform extension",
+      "reachable": true,
+      "path": [
+        {
+          "x": 10.5,
+          "y": 23.5
+        },
+        {
+          "x": 10.5,
+          "y": 24.5
+        },
+        {
+          "x": 10.5,
+          "y": 25.5
+        },
+        {
+          "x": 9.5,
+          "y": 25.5
+        },
+        {
+          "x": 8.5,
+          "y": 25.5
+        },
+        {
+          "x": 8.5,
+          "y": 26.5
+        },
+        {
+          "x": 8.5,
+          "y": 27.5
+        },
+        {
+          "x": 8.5,
+          "y": 28.5
+        },
+        {
+          "x": 8.5,
+          "y": 29.5
+        },
+        {
+          "x": 7.5,
+          "y": 29.5
+        }
+      ]
+    },
+    {
+      "radius": 0.18,
+      "target": "patrol 1",
+      "reachable": true,
+      "path": [
+        {
+          "x": 10.5,
+          "y": 23.5
+        },
+        {
+          "x": 10.5,
+          "y": 22.5
+        },
+        {
+          "x": 10.5,
+          "y": 21.5
+        },
+        {
+          "x": 10.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 19.5
+        },
+        {
+          "x": 11.5,
+          "y": 18.5
+        },
+        {
+          "x": 11.5,
+          "y": 17.5
+        },
+        {
+          "x": 12.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 16.5
+        },
+        {
+          "x": 13.5,
+          "y": 15.5
+        },
+        {
+          "x": 13.5,
+          "y": 14.5
+        },
+        {
+          "x": 13.5,
+          "y": 13.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 12.5,
+          "y": 12.5
+        },
+        {
+          "x": 11.5,
+          "y": 12.5
+        },
+        {
+          "x": 10.5,
+          "y": 12.5
+        },
+        {
+          "x": 9.5,
+          "y": 12.5
+        },
+        {
+          "x": 8.5,
+          "y": 12.5
+        }
+      ]
+    },
+    {
+      "radius": 0.18,
+      "target": "patrol 2",
+      "reachable": true,
+      "path": [
+        {
+          "x": 10.5,
+          "y": 23.5
+        },
+        {
+          "x": 10.5,
+          "y": 22.5
+        },
+        {
+          "x": 10.5,
+          "y": 21.5
+        },
+        {
+          "x": 10.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 19.5
+        },
+        {
+          "x": 11.5,
+          "y": 18.5
+        },
+        {
+          "x": 11.5,
+          "y": 17.5
+        },
+        {
+          "x": 12.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 16.5
+        },
+        {
+          "x": 13.5,
+          "y": 15.5
+        },
+        {
+          "x": 13.5,
+          "y": 14.5
+        },
+        {
+          "x": 13.5,
+          "y": 13.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 11.5
+        },
+        {
+          "x": 13.5,
+          "y": 10.5
+        },
+        {
+          "x": 13.5,
+          "y": 9.5
+        },
+        {
+          "x": 13.5,
+          "y": 8.5
+        },
+        {
+          "x": 13.5,
+          "y": 7.5
+        },
+        {
+          "x": 13.5,
+          "y": 6.5
+        },
+        {
+          "x": 13.5,
+          "y": 5.5
+        },
+        {
+          "x": 14.5,
+          "y": 5.5
+        }
+      ]
+    },
+    {
+      "radius": 0.18,
+      "target": "patrol 3",
+      "reachable": true,
+      "path": [
+        {
+          "x": 10.5,
+          "y": 23.5
+        },
+        {
+          "x": 10.5,
+          "y": 22.5
+        },
+        {
+          "x": 10.5,
+          "y": 21.5
+        },
+        {
+          "x": 10.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 19.5
+        },
+        {
+          "x": 11.5,
+          "y": 18.5
+        },
+        {
+          "x": 11.5,
+          "y": 17.5
+        },
+        {
+          "x": 12.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 16.5
+        },
+        {
+          "x": 13.5,
+          "y": 15.5
+        },
+        {
+          "x": 13.5,
+          "y": 14.5
+        },
+        {
+          "x": 13.5,
+          "y": 13.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 14.5,
+          "y": 12.5
+        },
+        {
+          "x": 15.5,
+          "y": 12.5
+        },
+        {
+          "x": 16.5,
+          "y": 12.5
+        },
+        {
+          "x": 17.5,
+          "y": 12.5
+        },
+        {
+          "x": 17.5,
+          "y": 11.5
+        },
+        {
+          "x": 17.5,
+          "y": 10.5
+        },
+        {
+          "x": 18.5,
+          "y": 10.5
+        },
+        {
+          "x": 19.5,
+          "y": 10.5
+        }
+      ]
+    },
+    {
+      "radius": 0.18,
+      "target": "patrol 4",
+      "reachable": true,
+      "path": [
+        {
+          "x": 10.5,
+          "y": 23.5
+        },
+        {
+          "x": 10.5,
+          "y": 22.5
+        },
+        {
+          "x": 10.5,
+          "y": 21.5
+        },
+        {
+          "x": 10.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 19.5
+        },
+        {
+          "x": 12.5,
+          "y": 19.5
+        },
+        {
+          "x": 13.5,
+          "y": 19.5
+        },
+        {
+          "x": 14.5,
+          "y": 19.5
+        }
+      ]
+    },
+    {
+      "radius": 0.18,
+      "target": "patrol 5",
+      "reachable": true,
+      "path": [
+        {
+          "x": 10.5,
+          "y": 23.5
+        },
+        {
+          "x": 10.5,
+          "y": 22.5
+        },
+        {
+          "x": 9.5,
+          "y": 22.5
+        }
+      ]
+    },
+    {
+      "radius": 0.18,
+      "target": "patrol 6",
+      "reachable": true,
+      "path": [
+        {
+          "x": 10.5,
+          "y": 23.5
+        },
+        {
+          "x": 10.5,
+          "y": 22.5
+        },
+        {
+          "x": 10.5,
+          "y": 21.5
+        },
+        {
+          "x": 10.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 20.5
+        },
+        {
+          "x": 11.5,
+          "y": 19.5
+        },
+        {
+          "x": 11.5,
+          "y": 18.5
+        },
+        {
+          "x": 11.5,
+          "y": 17.5
+        },
+        {
+          "x": 12.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 16.5
+        },
+        {
+          "x": 13.5,
+          "y": 15.5
+        },
+        {
+          "x": 13.5,
+          "y": 14.5
+        },
+        {
+          "x": 13.5,
+          "y": 13.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 14.5,
+          "y": 12.5
+        }
+      ]
+    },
+    {
+      "radius": 0.4,
+      "target": "staff fuse",
+      "reachable": true,
+      "path": [
+        {
+          "x": 3.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 12.5
+        },
+        {
+          "x": 4.5,
+          "y": 13.5
+        },
+        {
+          "x": 5.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 12.5
+        },
+        {
+          "x": 7.5,
+          "y": 12.5
+        },
+        {
+          "x": 8.5,
+          "y": 12.5
+        },
+        {
+          "x": 9.5,
+          "y": 12.5
+        },
+        {
+          "x": 10.5,
+          "y": 12.5
+        },
+        {
+          "x": 11.5,
+          "y": 12.5
+        },
+        {
+          "x": 12.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 11.5
+        },
+        {
+          "x": 13.5,
+          "y": 10.5
+        },
+        {
+          "x": 13.5,
+          "y": 9.5
+        },
+        {
+          "x": 13.5,
+          "y": 8.5
+        },
+        {
+          "x": 13.5,
+          "y": 7.5
+        },
+        {
+          "x": 13.5,
+          "y": 6.5
+        },
+        {
+          "x": 13.5,
+          "y": 5.5
+        },
+        {
+          "x": 13.5,
+          "y": 4.5
+        },
+        {
+          "x": 12.5,
+          "y": 4.5
+        },
+        {
+          "x": 11.5,
+          "y": 4.5
+        },
+        {
+          "x": 11.5,
+          "y": 5.5
+        },
+        {
+          "x": 10.5,
+          "y": 5.5
+        },
+        {
+          "x": 9.5,
+          "y": 5.5
+        },
+        {
+          "x": 8.5,
+          "y": 5.5
+        },
+        {
+          "x": 7.5,
+          "y": 5.5
+        },
+        {
+          "x": 6.5,
+          "y": 5.5
+        },
+        {
+          "x": 5.5,
+          "y": 5.5
+        },
+        {
+          "x": 5.5,
+          "y": 4.5
+        },
+        {
+          "x": 5.5,
+          "y": 3.5
+        },
+        {
+          "x": 5.5,
+          "y": 2.5
+        },
+        {
+          "x": 4.5,
+          "y": 2.5
+        },
+        {
+          "x": 3.5,
+          "y": 2.5
+        }
+      ]
+    },
+    {
+      "radius": 0.4,
+      "target": "control fuse",
+      "reachable": true,
+      "path": [
+        {
+          "x": 3.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 12.5
+        },
+        {
+          "x": 4.5,
+          "y": 13.5
+        },
+        {
+          "x": 5.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 12.5
+        },
+        {
+          "x": 7.5,
+          "y": 12.5
+        },
+        {
+          "x": 8.5,
+          "y": 12.5
+        },
+        {
+          "x": 9.5,
+          "y": 12.5
+        },
+        {
+          "x": 10.5,
+          "y": 12.5
+        },
+        {
+          "x": 11.5,
+          "y": 12.5
+        },
+        {
+          "x": 12.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 14.5,
+          "y": 12.5
+        },
+        {
+          "x": 15.5,
+          "y": 12.5
+        },
+        {
+          "x": 16.5,
+          "y": 12.5
+        },
+        {
+          "x": 17.5,
+          "y": 12.5
+        },
+        {
+          "x": 17.5,
+          "y": 11.5
+        },
+        {
+          "x": 18.5,
+          "y": 11.5
+        },
+        {
+          "x": 19.5,
+          "y": 11.5
+        },
+        {
+          "x": 20.5,
+          "y": 11.5
+        },
+        {
+          "x": 21.5,
+          "y": 11.5
+        },
+        {
+          "x": 22.5,
+          "y": 11.5
+        },
+        {
+          "x": 23.5,
+          "y": 11.5
+        },
+        {
+          "x": 24.5,
+          "y": 11.5
+        },
+        {
+          "x": 25.5,
+          "y": 11.5
+        },
+        {
+          "x": 25.5,
+          "y": 10.5
+        },
+        {
+          "x": 26.5,
+          "y": 10.5
+        }
+      ]
+    },
+    {
+      "radius": 0.4,
+      "target": "platform fuse",
+      "reachable": true,
+      "path": [
+        {
+          "x": 3.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 12.5
+        },
+        {
+          "x": 4.5,
+          "y": 13.5
+        },
+        {
+          "x": 5.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 12.5
+        },
+        {
+          "x": 7.5,
+          "y": 12.5
+        },
+        {
+          "x": 8.5,
+          "y": 12.5
+        },
+        {
+          "x": 9.5,
+          "y": 12.5
+        },
+        {
+          "x": 10.5,
+          "y": 12.5
+        },
+        {
+          "x": 11.5,
+          "y": 12.5
+        },
+        {
+          "x": 12.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 14.5,
+          "y": 12.5
+        },
+        {
+          "x": 15.5,
+          "y": 12.5
+        },
+        {
+          "x": 15.5,
+          "y": 13.5
+        },
+        {
+          "x": 15.5,
+          "y": 14.5
+        },
+        {
+          "x": 15.5,
+          "y": 15.5
+        },
+        {
+          "x": 15.5,
+          "y": 16.5
+        },
+        {
+          "x": 15.5,
+          "y": 17.5
+        },
+        {
+          "x": 15.5,
+          "y": 18.5
+        },
+        {
+          "x": 15.5,
+          "y": 19.5
+        },
+        {
+          "x": 15.5,
+          "y": 20.5
+        },
+        {
+          "x": 15.5,
+          "y": 21.5
+        },
+        {
+          "x": 16.5,
+          "y": 21.5
+        },
+        {
+          "x": 17.5,
+          "y": 21.5
+        },
+        {
+          "x": 18.5,
+          "y": 21.5
+        },
+        {
+          "x": 19.5,
+          "y": 21.5
+        },
+        {
+          "x": 20.5,
+          "y": 21.5
+        },
+        {
+          "x": 21.5,
+          "y": 21.5
+        },
+        {
+          "x": 21.5,
+          "y": 22.5
+        },
+        {
+          "x": 22.5,
+          "y": 22.5
+        },
+        {
+          "x": 23.5,
+          "y": 22.5
+        },
+        {
+          "x": 24.5,
+          "y": 22.5
+        },
+        {
+          "x": 25.5,
+          "y": 22.5
+        },
+        {
+          "x": 25.5,
+          "y": 23.5
+        },
+        {
+          "x": 25.5,
+          "y": 24.5
+        }
+      ]
+    },
+    {
+      "radius": 0.4,
+      "target": "power approach",
+      "reachable": true,
+      "path": [
+        {
+          "x": 3.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 12.5
+        },
+        {
+          "x": 4.5,
+          "y": 13.5
+        },
+        {
+          "x": 5.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 12.5
+        },
+        {
+          "x": 7.5,
+          "y": 12.5
+        },
+        {
+          "x": 8.5,
+          "y": 12.5
+        },
+        {
+          "x": 9.5,
+          "y": 12.5
+        },
+        {
+          "x": 10.5,
+          "y": 12.5
+        },
+        {
+          "x": 11.5,
+          "y": 12.5
+        },
+        {
+          "x": 12.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 11.5
+        },
+        {
+          "x": 13.5,
+          "y": 10.5
+        },
+        {
+          "x": 13.5,
+          "y": 9.5
+        },
+        {
+          "x": 13.5,
+          "y": 8.5
+        },
+        {
+          "x": 13.5,
+          "y": 7.5
+        },
+        {
+          "x": 13.5,
+          "y": 6.5
+        },
+        {
+          "x": 13.5,
+          "y": 5.5
+        },
+        {
+          "x": 13.5,
+          "y": 4.5
+        },
+        {
+          "x": 14.5,
+          "y": 4.5
+        },
+        {
+          "x": 15.5,
+          "y": 4.5
+        },
+        {
+          "x": 16.5,
+          "y": 4.5
+        },
+        {
+          "x": 17.5,
+          "y": 4.5
+        },
+        {
+          "x": 18.5,
+          "y": 4.5
+        },
+        {
+          "x": 19.5,
+          "y": 4.5
+        },
+        {
+          "x": 20.5,
+          "y": 4.5
+        },
+        {
+          "x": 20.5,
+          "y": 3.5
+        },
+        {
+          "x": 20.5,
+          "y": 2.5
+        },
+        {
+          "x": 21.5,
+          "y": 2.5
+        },
+        {
+          "x": 22.5,
+          "y": 2.5
+        },
+        {
+          "x": 23.5,
+          "y": 2.5
+        },
+        {
+          "x": 24.5,
+          "y": 2.5
+        },
+        {
+          "x": 25.5,
+          "y": 2.5
+        },
+        {
+          "x": 26.5,
+          "y": 2.5
+        }
+      ]
+    },
+    {
+      "radius": 0.4,
+      "target": "exit approach",
+      "reachable": true,
+      "path": [
+        {
+          "x": 3.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 12.5
+        },
+        {
+          "x": 4.5,
+          "y": 13.5
+        },
+        {
+          "x": 5.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 12.5
+        },
+        {
+          "x": 7.5,
+          "y": 12.5
+        },
+        {
+          "x": 8.5,
+          "y": 12.5
+        },
+        {
+          "x": 9.5,
+          "y": 12.5
+        },
+        {
+          "x": 10.5,
+          "y": 12.5
+        },
+        {
+          "x": 11.5,
+          "y": 12.5
+        },
+        {
+          "x": 12.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 11.5
+        },
+        {
+          "x": 13.5,
+          "y": 10.5
+        },
+        {
+          "x": 13.5,
+          "y": 9.5
+        },
+        {
+          "x": 13.5,
+          "y": 8.5
+        },
+        {
+          "x": 13.5,
+          "y": 7.5
+        },
+        {
+          "x": 13.5,
+          "y": 6.5
+        },
+        {
+          "x": 13.5,
+          "y": 5.5
+        },
+        {
+          "x": 13.5,
+          "y": 4.5
+        },
+        {
+          "x": 13.5,
+          "y": 3.5
+        },
+        {
+          "x": 13.5,
+          "y": 2.5
+        },
+        {
+          "x": 14.5,
+          "y": 2.5
+        }
+      ]
+    },
+    {
+      "radius": 0.4,
+      "target": "staff entrance",
+      "reachable": true,
+      "path": [
+        {
+          "x": 3.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 12.5
+        },
+        {
+          "x": 4.5,
+          "y": 13.5
+        },
+        {
+          "x": 5.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 12.5
+        },
+        {
+          "x": 7.5,
+          "y": 12.5
+        },
+        {
+          "x": 8.5,
+          "y": 12.5
+        },
+        {
+          "x": 9.5,
+          "y": 12.5
+        },
+        {
+          "x": 10.5,
+          "y": 12.5
+        },
+        {
+          "x": 11.5,
+          "y": 12.5
+        },
+        {
+          "x": 12.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 11.5
+        },
+        {
+          "x": 13.5,
+          "y": 10.5
+        },
+        {
+          "x": 13.5,
+          "y": 9.5
+        },
+        {
+          "x": 13.5,
+          "y": 8.5
+        },
+        {
+          "x": 13.5,
+          "y": 7.5
+        },
+        {
+          "x": 13.5,
+          "y": 6.5
+        },
+        {
+          "x": 13.5,
+          "y": 5.5
+        },
+        {
+          "x": 13.5,
+          "y": 4.5
+        },
+        {
+          "x": 12.5,
+          "y": 4.5
+        },
+        {
+          "x": 11.5,
+          "y": 4.5
+        },
+        {
+          "x": 11.5,
+          "y": 5.5
+        },
+        {
+          "x": 10.5,
+          "y": 5.5
+        },
+        {
+          "x": 9.5,
+          "y": 5.5
+        },
+        {
+          "x": 8.5,
+          "y": 5.5
+        },
+        {
+          "x": 7.5,
+          "y": 5.5
+        },
+        {
+          "x": 6.5,
+          "y": 5.5
+        }
+      ]
+    },
+    {
+      "radius": 0.4,
+      "target": "maintenance entrance",
+      "reachable": true,
+      "path": [
+        {
+          "x": 3.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 12.5
+        },
+        {
+          "x": 4.5,
+          "y": 13.5
+        },
+        {
+          "x": 5.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 12.5
+        },
+        {
+          "x": 7.5,
+          "y": 12.5
+        },
+        {
+          "x": 8.5,
+          "y": 12.5
+        },
+        {
+          "x": 9.5,
+          "y": 12.5
+        },
+        {
+          "x": 10.5,
+          "y": 12.5
+        },
+        {
+          "x": 11.5,
+          "y": 12.5
+        },
+        {
+          "x": 12.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 11.5
+        },
+        {
+          "x": 13.5,
+          "y": 10.5
+        },
+        {
+          "x": 13.5,
+          "y": 9.5
+        },
+        {
+          "x": 13.5,
+          "y": 8.5
+        },
+        {
+          "x": 13.5,
+          "y": 7.5
+        },
+        {
+          "x": 13.5,
+          "y": 6.5
+        },
+        {
+          "x": 13.5,
+          "y": 5.5
+        },
+        {
+          "x": 13.5,
+          "y": 4.5
+        },
+        {
+          "x": 14.5,
+          "y": 4.5
+        },
+        {
+          "x": 15.5,
+          "y": 4.5
+        },
+        {
+          "x": 16.5,
+          "y": 4.5
+        }
+      ]
+    },
+    {
+      "radius": 0.4,
+      "target": "workshop entrance",
+      "reachable": true,
+      "path": [
+        {
+          "x": 3.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 12.5
+        },
+        {
+          "x": 4.5,
+          "y": 13.5
+        },
+        {
+          "x": 5.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 12.5
+        },
+        {
+          "x": 7.5,
+          "y": 12.5
+        },
+        {
+          "x": 8.5,
+          "y": 12.5
+        },
+        {
+          "x": 9.5,
+          "y": 12.5
+        },
+        {
+          "x": 10.5,
+          "y": 12.5
+        },
+        {
+          "x": 11.5,
+          "y": 12.5
+        },
+        {
+          "x": 12.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 11.5
+        },
+        {
+          "x": 13.5,
+          "y": 10.5
+        },
+        {
+          "x": 13.5,
+          "y": 9.5
+        },
+        {
+          "x": 13.5,
+          "y": 8.5
+        },
+        {
+          "x": 13.5,
+          "y": 7.5
+        },
+        {
+          "x": 13.5,
+          "y": 6.5
+        },
+        {
+          "x": 13.5,
+          "y": 5.5
+        },
+        {
+          "x": 13.5,
+          "y": 4.5
+        },
+        {
+          "x": 14.5,
+          "y": 4.5
+        },
+        {
+          "x": 15.5,
+          "y": 4.5
+        },
+        {
+          "x": 16.5,
+          "y": 4.5
+        },
+        {
+          "x": 17.5,
+          "y": 4.5
+        },
+        {
+          "x": 18.5,
+          "y": 4.5
+        },
+        {
+          "x": 19.5,
+          "y": 4.5
+        },
+        {
+          "x": 20.5,
+          "y": 4.5
+        },
+        {
+          "x": 21.5,
+          "y": 4.5
+        },
+        {
+          "x": 21.5,
+          "y": 5.5
+        }
+      ]
+    },
+    {
+      "radius": 0.4,
+      "target": "ticket doorway",
+      "reachable": true,
+      "path": [
+        {
+          "x": 3.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 12.5
+        },
+        {
+          "x": 4.5,
+          "y": 13.5
+        },
+        {
+          "x": 5.5,
+          "y": 13.5
+        }
+      ]
+    },
+    {
+      "radius": 0.4,
+      "target": "control opening",
+      "reachable": true,
+      "path": [
+        {
+          "x": 3.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 12.5
+        },
+        {
+          "x": 4.5,
+          "y": 13.5
+        },
+        {
+          "x": 5.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 12.5
+        },
+        {
+          "x": 7.5,
+          "y": 12.5
+        },
+        {
+          "x": 8.5,
+          "y": 12.5
+        },
+        {
+          "x": 9.5,
+          "y": 12.5
+        },
+        {
+          "x": 10.5,
+          "y": 12.5
+        },
+        {
+          "x": 11.5,
+          "y": 12.5
+        },
+        {
+          "x": 12.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 14.5,
+          "y": 12.5
+        },
+        {
+          "x": 15.5,
+          "y": 12.5
+        },
+        {
+          "x": 16.5,
+          "y": 12.5
+        },
+        {
+          "x": 17.5,
+          "y": 12.5
+        },
+        {
+          "x": 17.5,
+          "y": 11.5
+        },
+        {
+          "x": 18.5,
+          "y": 11.5
+        },
+        {
+          "x": 19.5,
+          "y": 11.5
+        },
+        {
+          "x": 20.5,
+          "y": 11.5
+        },
+        {
+          "x": 21.5,
+          "y": 11.5
+        },
+        {
+          "x": 22.5,
+          "y": 11.5
+        },
+        {
+          "x": 23.5,
+          "y": 11.5
+        },
+        {
+          "x": 24.5,
+          "y": 11.5
+        },
+        {
+          "x": 25.5,
+          "y": 11.5
+        },
+        {
+          "x": 25.5,
+          "y": 12.5
+        }
+      ]
+    },
+    {
+      "radius": 0.4,
+      "target": "service entrance",
+      "reachable": true,
+      "path": [
+        {
+          "x": 3.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 12.5
+        },
+        {
+          "x": 4.5,
+          "y": 13.5
+        },
+        {
+          "x": 5.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 12.5
+        },
+        {
+          "x": 7.5,
+          "y": 12.5
+        },
+        {
+          "x": 8.5,
+          "y": 12.5
+        },
+        {
+          "x": 9.5,
+          "y": 12.5
+        },
+        {
+          "x": 10.5,
+          "y": 12.5
+        },
+        {
+          "x": 11.5,
+          "y": 12.5
+        },
+        {
+          "x": 12.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 14.5,
+          "y": 12.5
+        },
+        {
+          "x": 15.5,
+          "y": 12.5
+        },
+        {
+          "x": 15.5,
+          "y": 13.5
+        },
+        {
+          "x": 15.5,
+          "y": 14.5
+        },
+        {
+          "x": 15.5,
+          "y": 15.5
+        },
+        {
+          "x": 15.5,
+          "y": 16.5
+        },
+        {
+          "x": 15.5,
+          "y": 17.5
+        },
+        {
+          "x": 15.5,
+          "y": 18.5
+        },
+        {
+          "x": 15.5,
+          "y": 19.5
+        },
+        {
+          "x": 15.5,
+          "y": 20.5
+        },
+        {
+          "x": 15.5,
+          "y": 21.5
+        },
+        {
+          "x": 16.5,
+          "y": 21.5
+        },
+        {
+          "x": 17.5,
+          "y": 21.5
+        },
+        {
+          "x": 18.5,
+          "y": 21.5
+        },
+        {
+          "x": 19.5,
+          "y": 21.5
+        },
+        {
+          "x": 20.5,
+          "y": 21.5
+        },
+        {
+          "x": 21.5,
+          "y": 21.5
+        },
+        {
+          "x": 21.5,
+          "y": 22.5
+        },
+        {
+          "x": 22.5,
+          "y": 22.5
+        }
+      ]
+    },
+    {
+      "radius": 0.4,
+      "target": "platform extension",
+      "reachable": true,
+      "path": [
+        {
+          "x": 3.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 12.5
+        },
+        {
+          "x": 4.5,
+          "y": 13.5
+        },
+        {
+          "x": 5.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 12.5
+        },
+        {
+          "x": 7.5,
+          "y": 12.5
+        },
+        {
+          "x": 8.5,
+          "y": 12.5
+        },
+        {
+          "x": 9.5,
+          "y": 12.5
+        },
+        {
+          "x": 10.5,
+          "y": 12.5
+        },
+        {
+          "x": 11.5,
+          "y": 12.5
+        },
+        {
+          "x": 12.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 13.5
+        },
+        {
+          "x": 13.5,
+          "y": 14.5
+        },
+        {
+          "x": 13.5,
+          "y": 15.5
+        },
+        {
+          "x": 13.5,
+          "y": 16.5
+        },
+        {
+          "x": 13.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 18.5
+        },
+        {
+          "x": 13.5,
+          "y": 19.5
+        },
+        {
+          "x": 13.5,
+          "y": 20.5
+        },
+        {
+          "x": 13.5,
+          "y": 21.5
+        },
+        {
+          "x": 13.5,
+          "y": 22.5
+        },
+        {
+          "x": 13.5,
+          "y": 23.5
+        },
+        {
+          "x": 13.5,
+          "y": 24.5
+        },
+        {
+          "x": 12.5,
+          "y": 24.5
+        },
+        {
+          "x": 11.5,
+          "y": 24.5
+        },
+        {
+          "x": 10.5,
+          "y": 24.5
+        },
+        {
+          "x": 10.5,
+          "y": 25.5
+        },
+        {
+          "x": 9.5,
+          "y": 25.5
+        },
+        {
+          "x": 8.5,
+          "y": 25.5
+        },
+        {
+          "x": 8.5,
+          "y": 26.5
+        },
+        {
+          "x": 8.5,
+          "y": 27.5
+        },
+        {
+          "x": 8.5,
+          "y": 28.5
+        },
+        {
+          "x": 8.5,
+          "y": 29.5
+        },
+        {
+          "x": 7.5,
+          "y": 29.5
+        }
+      ]
+    },
+    {
+      "radius": 0.4,
+      "target": "patrol 1",
+      "reachable": true,
+      "path": [
+        {
+          "x": 3.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 12.5
+        },
+        {
+          "x": 4.5,
+          "y": 13.5
+        },
+        {
+          "x": 5.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 12.5
+        },
+        {
+          "x": 7.5,
+          "y": 12.5
+        },
+        {
+          "x": 8.5,
+          "y": 12.5
+        }
+      ]
+    },
+    {
+      "radius": 0.4,
+      "target": "patrol 2",
+      "reachable": true,
+      "path": [
+        {
+          "x": 3.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 12.5
+        },
+        {
+          "x": 4.5,
+          "y": 13.5
+        },
+        {
+          "x": 5.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 12.5
+        },
+        {
+          "x": 7.5,
+          "y": 12.5
+        },
+        {
+          "x": 8.5,
+          "y": 12.5
+        },
+        {
+          "x": 9.5,
+          "y": 12.5
+        },
+        {
+          "x": 10.5,
+          "y": 12.5
+        },
+        {
+          "x": 11.5,
+          "y": 12.5
+        },
+        {
+          "x": 12.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 11.5
+        },
+        {
+          "x": 13.5,
+          "y": 10.5
+        },
+        {
+          "x": 13.5,
+          "y": 9.5
+        },
+        {
+          "x": 13.5,
+          "y": 8.5
+        },
+        {
+          "x": 13.5,
+          "y": 7.5
+        },
+        {
+          "x": 13.5,
+          "y": 6.5
+        },
+        {
+          "x": 13.5,
+          "y": 5.5
+        },
+        {
+          "x": 14.5,
+          "y": 5.5
+        }
+      ]
+    },
+    {
+      "radius": 0.4,
+      "target": "patrol 3",
+      "reachable": true,
+      "path": [
+        {
+          "x": 3.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 12.5
+        },
+        {
+          "x": 4.5,
+          "y": 13.5
+        },
+        {
+          "x": 5.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 12.5
+        },
+        {
+          "x": 7.5,
+          "y": 12.5
+        },
+        {
+          "x": 8.5,
+          "y": 12.5
+        },
+        {
+          "x": 9.5,
+          "y": 12.5
+        },
+        {
+          "x": 10.5,
+          "y": 12.5
+        },
+        {
+          "x": 11.5,
+          "y": 12.5
+        },
+        {
+          "x": 12.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 14.5,
+          "y": 12.5
+        },
+        {
+          "x": 15.5,
+          "y": 12.5
+        },
+        {
+          "x": 16.5,
+          "y": 12.5
+        },
+        {
+          "x": 17.5,
+          "y": 12.5
+        },
+        {
+          "x": 17.5,
+          "y": 11.5
+        },
+        {
+          "x": 17.5,
+          "y": 10.5
+        },
+        {
+          "x": 18.5,
+          "y": 10.5
+        },
+        {
+          "x": 19.5,
+          "y": 10.5
+        }
+      ]
+    },
+    {
+      "radius": 0.4,
+      "target": "patrol 4",
+      "reachable": true,
+      "path": [
+        {
+          "x": 3.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 12.5
+        },
+        {
+          "x": 4.5,
+          "y": 13.5
+        },
+        {
+          "x": 5.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 12.5
+        },
+        {
+          "x": 7.5,
+          "y": 12.5
+        },
+        {
+          "x": 8.5,
+          "y": 12.5
+        },
+        {
+          "x": 9.5,
+          "y": 12.5
+        },
+        {
+          "x": 10.5,
+          "y": 12.5
+        },
+        {
+          "x": 11.5,
+          "y": 12.5
+        },
+        {
+          "x": 12.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 14.5,
+          "y": 12.5
+        },
+        {
+          "x": 14.5,
+          "y": 13.5
+        },
+        {
+          "x": 14.5,
+          "y": 14.5
+        },
+        {
+          "x": 14.5,
+          "y": 15.5
+        },
+        {
+          "x": 14.5,
+          "y": 16.5
+        },
+        {
+          "x": 14.5,
+          "y": 17.5
+        },
+        {
+          "x": 14.5,
+          "y": 18.5
+        },
+        {
+          "x": 14.5,
+          "y": 19.5
+        }
+      ]
+    },
+    {
+      "radius": 0.4,
+      "target": "patrol 5",
+      "reachable": true,
+      "path": [
+        {
+          "x": 3.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 12.5
+        },
+        {
+          "x": 4.5,
+          "y": 13.5
+        },
+        {
+          "x": 5.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 12.5
+        },
+        {
+          "x": 7.5,
+          "y": 12.5
+        },
+        {
+          "x": 8.5,
+          "y": 12.5
+        },
+        {
+          "x": 9.5,
+          "y": 12.5
+        },
+        {
+          "x": 10.5,
+          "y": 12.5
+        },
+        {
+          "x": 11.5,
+          "y": 12.5
+        },
+        {
+          "x": 12.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 13.5
+        },
+        {
+          "x": 13.5,
+          "y": 14.5
+        },
+        {
+          "x": 13.5,
+          "y": 15.5
+        },
+        {
+          "x": 13.5,
+          "y": 16.5
+        },
+        {
+          "x": 13.5,
+          "y": 17.5
+        },
+        {
+          "x": 13.5,
+          "y": 18.5
+        },
+        {
+          "x": 13.5,
+          "y": 19.5
+        },
+        {
+          "x": 13.5,
+          "y": 20.5
+        },
+        {
+          "x": 13.5,
+          "y": 21.5
+        },
+        {
+          "x": 13.5,
+          "y": 22.5
+        },
+        {
+          "x": 12.5,
+          "y": 22.5
+        },
+        {
+          "x": 11.5,
+          "y": 22.5
+        },
+        {
+          "x": 10.5,
+          "y": 22.5
+        },
+        {
+          "x": 9.5,
+          "y": 22.5
+        }
+      ]
+    },
+    {
+      "radius": 0.4,
+      "target": "patrol 6",
+      "reachable": true,
+      "path": [
+        {
+          "x": 3.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 11.5
+        },
+        {
+          "x": 4.5,
+          "y": 12.5
+        },
+        {
+          "x": 4.5,
+          "y": 13.5
+        },
+        {
+          "x": 5.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 13.5
+        },
+        {
+          "x": 6.5,
+          "y": 12.5
+        },
+        {
+          "x": 7.5,
+          "y": 12.5
+        },
+        {
+          "x": 8.5,
+          "y": 12.5
+        },
+        {
+          "x": 9.5,
+          "y": 12.5
+        },
+        {
+          "x": 10.5,
+          "y": 12.5
+        },
+        {
+          "x": 11.5,
+          "y": 12.5
+        },
+        {
+          "x": 12.5,
+          "y": 12.5
+        },
+        {
+          "x": 13.5,
+          "y": 12.5
+        },
+        {
+          "x": 14.5,
+          "y": 12.5
+        }
+      ]
+    },
+    {
+      "radius": 0.18,
+      "target": "note-reception",
+      "reachable": true,
+      "path": []
+    },
+    {
+      "radius": 0.4,
+      "target": "note-reception",
+      "reachable": true,
+      "path": []
+    },
+    {
+      "radius": 0.18,
+      "target": "note-ward",
+      "reachable": true,
+      "path": []
+    },
+    {
+      "radius": 0.4,
+      "target": "note-ward",
+      "reachable": true,
+      "path": []
+    },
+    {
+      "radius": 0.18,
+      "target": "note-maintenance",
+      "reachable": true,
+      "path": []
+    },
+    {
+      "radius": 0.4,
+      "target": "note-maintenance",
+      "reachable": true,
+      "path": []
+    }
+  ]
+}

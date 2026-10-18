@@ -1,0 +1,19 @@
+{
+  "width": 112,
+  "height": 160,
+  "views": 12,
+  "frames": 24,
+  "worldWidth": 1.855,
+  "worldHeight": 2.65,
+  "base": -0.15,
+  "decodedPixelBytes": 20643840,
+  "walkingFrames": 16,
+  "idleFrame": 16,
+  "idleFrames": 8,
+  "idleDuration": 3.2,
+  "strideDistance": 0.635,
+  "rigged": true,
+  "source": "Offline skinned GLB triangle bake: hunched posture, counter-swing arms, animated breathing",
+  "faceSource": "Same revised GLB and station palette",
+  "atlasBytes": 2872028
+}

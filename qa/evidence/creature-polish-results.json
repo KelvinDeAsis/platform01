@@ -1,0 +1,48 @@
+{
+  "scope": "Offline CPU scene rendering; no live browser play or browser FPS",
+  "poses": 288,
+  "visibleHeightRange": [
+    2.2525,
+    2.285625
+  ],
+  "edgePixels": 0,
+  "decodedPoseMiB": 19.6875,
+  "performanceResults": [
+    {
+      "resolution": [
+        640,
+        400
+      ],
+      "pitch": 0,
+      "baselineMedianMs": 20.63,
+      "revisedMedianMs": 21.297
+    },
+    {
+      "resolution": [
+        640,
+        400
+      ],
+      "pitch": 0.2,
+      "baselineMedianMs": 32.105,
+      "revisedMedianMs": 32.643
+    },
+    {
+      "resolution": [
+        352,
+        220
+      ],
+      "pitch": 0,
+      "baselineMedianMs": 6.659,
+      "revisedMedianMs": 6.571
+    },
+    {
+      "resolution": [
+        352,
+        220
+      ],
+      "pitch": 0.2,
+      "baselineMedianMs": 10.708,
+      "revisedMedianMs": 12.018
+    }
+  ]
+}

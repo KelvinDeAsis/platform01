@@ -1,0 +1,130 @@
+{
+  "scope": "Initialized offline native Canvas scenes, not browser FPS",
+  "enemySize": {
+    "width": 1.75,
+    "height": 2.5,
+    "base": -0.15
+  },
+  "ground": [
+    {
+      "frame": 0,
+      "footZ": 0.003
+    },
+    {
+      "frame": 1,
+      "footZ": 0.003
+    },
+    {
+      "frame": 2,
+      "footZ": 0.003
+    },
+    {
+      "frame": 3,
+      "footZ": 0.003
+    },
+    {
+      "frame": 4,
+      "footZ": 0.003
+    },
+    {
+      "frame": 5,
+      "footZ": 0.003
+    },
+    {
+      "frame": 6,
+      "footZ": 0.003
+    },
+    {
+      "frame": 7,
+      "footZ": 0.003
+    },
+    {
+      "frame": 8,
+      "footZ": 0.003
+    },
+    {
+      "frame": 9,
+      "footZ": 0.003
+    },
+    {
+      "frame": 10,
+      "footZ": 0.003
+    },
+    {
+      "frame": 11,
+      "footZ": 0.003
+    }
+  ],
+  "timings": [
+    {
+      "resolution": [
+        640,
+        400
+      ],
+      "pitch": 0,
+      "medianMs": 31.244
+    },
+    {
+      "resolution": [
+        640,
+        400
+      ],
+      "pitch": 0.2,
+      "medianMs": 41.513
+    },
+    {
+      "resolution": [
+        352,
+        220
+      ],
+      "pitch": 0,
+      "medianMs": 11.758
+    },
+    {
+      "resolution": [
+        352,
+        220
+      ],
+      "pitch": 0.2,
+      "medianMs": 14.74
+    }
+  ],
+  "playerMotion": [
+    {
+      "strafe": -1,
+      "locomotion": {
+        "phase": 3.749642844607219,
+        "distance": 0.9250000000000114,
+        "speed": 1.8500000000000227,
+        "forward": 0,
+        "strafe": -1,
+        "amount": 0.9990881180344454
+      },
+      "bob": 0.22864294591835427
+    },
+    {
+      "strafe": 0,
+      "locomotion": {
+        "phase": 3.749642844607219,
+        "distance": 0.9250000000000114,
+        "speed": 1.8500000000000227,
+        "forward": 1,
+        "strafe": 0,
+        "amount": 0.9990881180344454
+      },
+      "bob": 0.47804493074957843
+    },
+    {
+      "strafe": 1,
+      "locomotion": {
+        "phase": 3.749642844607219,
+        "distance": 0.9250000000000114,
+        "speed": 1.8500000000000227,
+        "forward": 0,
+        "strafe": 1,
+        "amount": 0.9990881180344454
+      },
+      "bob": 0.22864294591835427
+    }
+  ]
+}

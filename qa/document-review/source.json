@@ -1,0 +1,3401 @@
+{
+  "notes": [
+    {
+      "id": "note-reception",
+      "type": "note",
+      "x": 11.6,
+      "y": 17.28,
+      "name": "Station closure notice",
+      "text": "PLATFORM 01 — EMERGENCY STATION CLOSURE\n\nThe north civil-defence exit runs on the emergency circuit. Find the three ceramic fuses in the staff room, signal control, and platform service bay. Bring them to the generator in north maintenance, in the northeast corner.\n\nThis circuit also releases the station’s perimeter containment locks. Leave immediately after restoring power. Sound carries through the tunnels.",
+      "color": "#ccbfa5",
+      "reviewId": "N1"
+    },
+    {
+      "id": "note-ward",
+      "type": "note",
+      "x": 1.28,
+      "y": 14.45,
+      "name": "A guard’s warning",
+      "text": "It stopped outside the ticket office again.\n\nI switched off the torch, crouched behind the partition, and held still. It passed.\n\nIt follows light. It follows footsteps. Break its line of sight before you hide. A corner is worth more than a locked door.\n\nI can still hear it breathing.",
+      "color": "#ccbfa5",
+      "reviewId": "N2"
+    },
+    {
+      "id": "note-maintenance",
+      "type": "note",
+      "x": 18.5,
+      "y": 1.28,
+      "name": "Maintenance log",
+      "text": "EMERGENCY CIRCUIT — THREE FUSES REQUIRED\n\nThe generator unlocks the north civil-defence exit. Its startup relay is loud. The same circuit opens the perimeter containment locks. Leave immediately once the power is on.\n\nTorch cells recover slowly while switched off. The platform lights will not keep you safe.",
+      "color": "#ccbfa5",
+      "reviewId": "N3"
+    },
+    {
+      "id": "note-booth",
+      "type": "note",
+      "x": 10.24,
+      "y": 19.75,
+      "height": 1.43,
+      "mounted": true,
+      "name": "Attendant’s maintenance notice",
+      "text": "PLATFORM 01 — EMERGENCY CIRCUIT\n\nTHREE CERAMIC FUSES MISSING\n1. Staff room — northwest.\n2. Signal control — east wing.\n3. Platform service bay — southeast.\n\nGENERATOR ROOM: NORTH MAINTENANCE, NORTHEAST CORNER.\nFollow the main concourse north, then turn east.\n\nInstall all three fuses and engage the generator. This restores the emergency circuit and unlocks the north civil-defence exit.\n\nWARNING: perimeter containment locks share this circuit. Once powered, they release too. Leave immediately.",
+      "color": "#ccbfa5",
+      "reviewId": "N4"
+    },
+    {
+      "id": "note-identity",
+      "type": "note",
+      "x": 4.8,
+      "y": 6.5,
+      "name": "Ration cards and identity wallet",
+      "paperType": "story-documents",
+      "label": "CIVIL ID|ZONE 12",
+      "text": "CIVIL TRANSIT / DOCUMENT CHECK\n\nRation card: six meals remaining.\nIdentity permit: district name removed by order.\nTransport tag: DESTINATION ZONE 12.\n\nA handwritten line crosses the permit: \"They took us off the public timetable. Our names went next.\"\n\nThe evacuation luggage carries numbers instead of addresses.",
+      "color": "#ccbfa5",
+      "reviewId": "N5"
+    },
+    {
+      "id": "note-surveillance",
+      "type": "note",
+      "x": 10.2,
+      "y": 3.5,
+      "name": "Surveillance photographs",
+      "paperType": "story-photos",
+      "label": "ARCHIVE 017|BEFORE SEAL",
+      "text": "SURVEILLANCE ARCHIVE / PLATFORM 01\n\nFrame 017: an evacuation train arriving at a clean platform.\nFrame 018: uniformed staff escorting restrained passengers through a service door.\nFrame 019: one detainee strapped to a wheeled chair beneath the station.\n\nThe remaining photographs are covered by black censorship strips. On the transit map, every district linked to this line has been removed.\n\nFILE WITHDRAWN FROM PUBLIC RECORD.",
+      "color": "#ccbfa5",
+      "reviewId": "N6"
+    },
+    {
+      "id": "note-containment",
+      "type": "note",
+      "x": 24.6,
+      "y": 6.4,
+      "name": "Maintenance report 017",
+      "paperType": "story-log",
+      "label": "MAINTENANCE|REPORT 017",
+      "text": "MAINTENANCE REPORT 017 / RESTRICTED APPENDIX\n\nRelay inspection: containment programme suspended after subject deterioration.\nObserved changes: severe swelling, pale diseased skin, loss of speech. Amber eye response persists. Clothing restraints no longer fit.\n\nSubject orientates toward exposed light, moving silhouettes and footfall vibration. Obstruct sightlines. Reduce light and noise.\n\nThe civil-defence exit and perimeter seals share the emergency supply. Restoring power releases both. No remote isolation remains.\n\nPUBLIC COPY: replace all references to \"subject\" with \"ventilation equipment\".",
+      "color": "#ccbfa5",
+      "reviewId": "N7"
+    },
+    {
+      "id": "note-supervisor",
+      "type": "note",
+      "x": 25.35,
+      "y": 11,
+      "height": 0.12,
+      "mounted": true,
+      "name": "Supervisor’s reel recorder",
+      "audioSource": "SUPERVISOR TAPE",
+      "audioText": "Supervisor recording. Subject zero one was a detainee, not a volunteer. The containment programme did this to him. He follows light and footsteps now. They ordered the evacuation train held, then sealed the station with everyone still below. If you restore the emergency circuit, the containment locks will open. Take the civil-defence exit. Do not wait for orders.",
+      "text": "SUPERVISOR RECORDING / TAPE 017\n\n\"Subject zero one was a detainee, not a volunteer. The containment programme did this to him. He follows light and footsteps now.\n\nThey ordered the evacuation train held, then sealed the station with everyone still below.\n\nIf you restore the emergency circuit, the containment locks will open. Take the civil-defence exit. Do not wait for orders.\"\n\n[The reel ends in static.]",
+      "color": "#ccbfa5",
+      "reviewId": "N8"
+    }
+  ],
+  "signs": [
+    {
+      "id": "S01",
+      "category": "Signs and messages",
+      "name": "STAFF ONLY",
+      "x1": 7.5,
+      "y1": 1.01,
+      "x2": 9.15,
+      "y2": 1.035,
+      "x": 8.325,
+      "y": 1.0225,
+      "front": "south",
+      "detail": "PLATFORM 01",
+      "sourceId": "sign-staff",
+      "componentCount": 1,
+      "components": [
+        "sign-staff"
+      ],
+      "geometry": [
+        {
+          "id": "sign-staff",
+          "type": "sign",
+          "name": "STAFF ONLY",
+          "detail": "PLATFORM 01"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "category": "Signs and messages",
+      "name": "KEY REGISTER",
+      "x1": 7.55,
+      "y1": 1.018,
+      "x2": 9.75,
+      "y2": 1.045,
+      "x": 8.65,
+      "y": 1.0314999999999999,
+      "front": "south",
+      "detail": "SECURITY / INCIDENT LOG",
+      "sourceId": "interior-security-board",
+      "componentCount": 1,
+      "components": [
+        "interior-security-board"
+      ],
+      "geometry": [
+        {
+          "id": "interior-security-board",
+          "type": "interior-notice",
+          "name": "KEY REGISTER",
+          "detail": "SECURITY / INCIDENT LOG"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "category": "Signs and messages",
+      "name": "security wall map",
+      "x1": 10,
+      "y1": 1.018,
+      "x2": 10.8,
+      "y2": 1.045,
+      "x": 10.4,
+      "y": 1.0314999999999999,
+      "front": "south",
+      "detail": null,
+      "sourceId": "interior-security-wall-map",
+      "componentCount": 1,
+      "components": [
+        "interior-security-wall-map"
+      ],
+      "geometry": [
+        {
+          "id": "interior-security-wall-map",
+          "type": "story-map",
+          "name": "security wall map",
+          "label": "ARCHIVE MAP|DISTRICTS WITHHELD"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "category": "Signs and messages",
+      "name": "exit sign",
+      "x1": 13.88,
+      "y1": 1.145,
+      "x2": 15.12,
+      "y2": 1.175,
+      "x": 14.5,
+      "y": 1.1600000000000001,
+      "front": "south",
+      "detail": null,
+      "sourceId": "exit-sign",
+      "componentCount": 1,
+      "components": [
+        "exit-sign"
+      ],
+      "geometry": [
+        {
+          "id": "exit-sign",
+          "type": "exit-sign",
+          "name": "exit sign"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "category": "Signs and messages",
+      "name": "MAINTENANCE",
+      "x1": 27.965,
+      "y1": 2.3,
+      "x2": 27.99,
+      "y2": 3.85,
+      "x": 27.9775,
+      "y": 3.075,
+      "front": "west",
+      "detail": "EMERGENCY CIRCUIT",
+      "sourceId": "sign-maintenance",
+      "componentCount": 1,
+      "components": [
+        "sign-maintenance"
+      ],
+      "geometry": [
+        {
+          "id": "sign-maintenance",
+          "type": "sign",
+          "name": "MAINTENANCE",
+          "detail": "EMERGENCY CIRCUIT"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "category": "Signs and messages",
+      "name": "exit floor mark",
+      "x1": 13.45,
+      "y1": 3.3,
+      "x2": 15.55,
+      "y2": 3.45,
+      "x": 14.5,
+      "y": 3.375,
+      "front": null,
+      "detail": null,
+      "sourceId": "interior-exit-floor-mark",
+      "componentCount": 1,
+      "components": [
+        "interior-exit-floor-mark"
+      ],
+      "geometry": [
+        {
+          "id": "interior-exit-floor-mark",
+          "type": "interior-safety",
+          "name": "exit floor mark"
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "category": "Signs and messages",
+      "name": "staff roster",
+      "x1": 1.018,
+      "y1": 4,
+      "x2": 1.045,
+      "y2": 5.1,
+      "x": 1.0314999999999999,
+      "y": 4.55,
+      "front": "east",
+      "detail": null,
+      "sourceId": "interior-staff-roster",
+      "componentCount": 1,
+      "components": [
+        "interior-staff-roster"
+      ],
+      "geometry": [
+        {
+          "id": "interior-staff-roster",
+          "type": "interior-roster",
+          "name": "staff roster"
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "category": "Signs and messages",
+      "name": "REPAIR BAY",
+      "x1": 23.3,
+      "y1": 7.96,
+      "x2": 25.7,
+      "y2": 7.985,
+      "x": 24.5,
+      "y": 7.9725,
+      "front": "north",
+      "detail": "ISOLATE CIRCUIT BEFORE WORK",
+      "sourceId": "interior-workshop-board",
+      "componentCount": 1,
+      "components": [
+        "interior-workshop-board"
+      ],
+      "geometry": [
+        {
+          "id": "interior-workshop-board",
+          "type": "interior-notice",
+          "name": "REPAIR BAY",
+          "detail": "ISOLATE CIRCUIT BEFORE WORK"
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "category": "Signs and messages",
+      "name": "Overhead wayfinding sign 8.5 m",
+      "x1": 13.2,
+      "y1": 8.482,
+      "x2": 15.8,
+      "y2": 8.545,
+      "x": 14.5,
+      "y": 8.5135,
+      "front": "south",
+      "detail": "STAFF / MAINTENANCE",
+      "sourceId": "interior-wayfinding-8.5, interior-wayfinding-back-8.5, interior-sign-hanger-8.5-13.35, interior-sign-hanger-8.5-15.6",
+      "componentCount": 4,
+      "components": [
+        "interior-wayfinding-8.5",
+        "interior-wayfinding-back-8.5",
+        "interior-sign-hanger-8.5-13.35",
+        "interior-sign-hanger-8.5-15.6"
+      ],
+      "geometry": [
+        {
+          "id": "interior-wayfinding-8.5",
+          "type": "overhead-sign",
+          "name": "NORTH EXIT ↑",
+          "detail": "STAFF / MAINTENANCE"
+        },
+        {
+          "id": "interior-wayfinding-back-8.5",
+          "type": "overhead-sign",
+          "name": "PLATFORM 01",
+          "detail": "CIVIL TRANSIT / ZONE 01"
+        },
+        {
+          "id": "interior-sign-hanger-8.5-13.35",
+          "type": "metal-frame",
+          "name": "sign hanger 8.5 13.35"
+        },
+        {
+          "id": "interior-sign-hanger-8.5-15.6",
+          "type": "metal-frame",
+          "name": "sign hanger 8.5 15.6"
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "category": "Signs and messages",
+      "name": "SIGNAL CONTROL",
+      "x1": 24.7,
+      "y1": 9.01,
+      "x2": 26.7,
+      "y2": 9.035,
+      "x": 25.7,
+      "y": 9.0225,
+      "front": "south",
+      "detail": "AUTHORISED STAFF",
+      "sourceId": "sign-control",
+      "componentCount": 1,
+      "components": [
+        "sign-control"
+      ],
+      "geometry": [
+        {
+          "id": "sign-control",
+          "type": "sign",
+          "name": "SIGNAL CONTROL",
+          "detail": "AUTHORISED STAFF"
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "category": "Signs and messages",
+      "name": "DEPARTURES",
+      "x1": 8,
+      "y1": 9.018,
+      "x2": 10.3,
+      "y2": 9.045,
+      "x": 9.15,
+      "y": 9.031500000000001,
+      "front": "south",
+      "detail": "ALL SERVICES SUSPENDED",
+      "sourceId": "interior-waiting-timetable",
+      "componentCount": 1,
+      "components": [
+        "interior-waiting-timetable"
+      ],
+      "geometry": [
+        {
+          "id": "interior-waiting-timetable",
+          "type": "interior-notice",
+          "name": "DEPARTURES",
+          "detail": "ALL SERVICES SUSPENDED"
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "category": "Signs and messages",
+      "name": "CONTROL ROOM",
+      "x1": 20.5,
+      "y1": 9.018,
+      "x2": 22.3,
+      "y2": 9.045,
+      "x": 21.4,
+      "y": 9.031500000000001,
+      "front": "south",
+      "detail": "ROUTE INDICATIONS",
+      "sourceId": "interior-signal-board",
+      "componentCount": 1,
+      "components": [
+        "interior-signal-board"
+      ],
+      "geometry": [
+        {
+          "id": "interior-signal-board",
+          "type": "interior-notice",
+          "name": "CONTROL ROOM",
+          "detail": "ROUTE INDICATIONS"
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "category": "Signs and messages",
+      "name": "signal diagram",
+      "x1": 23.15,
+      "y1": 9.018,
+      "x2": 24.45,
+      "y2": 9.045,
+      "x": 23.799999999999997,
+      "y": 9.031500000000001,
+      "front": "south",
+      "detail": null,
+      "sourceId": "interior-signal-diagram",
+      "componentCount": 1,
+      "components": [
+        "interior-signal-diagram"
+      ],
+      "geometry": [
+        {
+          "id": "interior-signal-diagram",
+          "type": "interior-diagram",
+          "name": "signal diagram"
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "category": "Signs and messages",
+      "name": "waiting advert",
+      "x1": 6.02,
+      "y1": 10,
+      "x2": 6.045,
+      "y2": 10.7,
+      "x": 6.0325,
+      "y": 10.35,
+      "front": "east",
+      "detail": null,
+      "sourceId": "interior-waiting-advert",
+      "componentCount": 1,
+      "components": [
+        "interior-waiting-advert"
+      ],
+      "geometry": [
+        {
+          "id": "interior-waiting-advert",
+          "type": "story-curfew",
+          "name": "waiting advert",
+          "label": "CURFEW|REMAIN INDOORS"
+        }
+      ]
+    },
+    {
+      "id": "S15",
+      "category": "Signs and messages",
+      "name": "TICKET ACCOUNTS",
+      "x1": 1.018,
+      "y1": 10.3,
+      "x2": 1.045,
+      "y2": 11.3,
+      "x": 1.0314999999999999,
+      "y": 10.8,
+      "front": "east",
+      "detail": "SHIFT ENDED / UNCLAIMED STOCK",
+      "sourceId": "interior-office-records",
+      "componentCount": 1,
+      "components": [
+        "interior-office-records"
+      ],
+      "geometry": [
+        {
+          "id": "interior-office-records",
+          "type": "interior-notice",
+          "name": "TICKET ACCOUNTS",
+          "detail": "SHIFT ENDED / UNCLAIMED STOCK"
+        }
+      ]
+    },
+    {
+      "id": "S17",
+      "category": "Signs and messages",
+      "name": "NORTH EXIT ↑",
+      "x1": 13.01,
+      "y1": 14.15,
+      "x2": 13.035,
+      "y2": 15.65,
+      "x": 13.0225,
+      "y": 14.9,
+      "front": "east",
+      "detail": "CIVIL DEFENCE / EMERGENCY EXIT",
+      "sourceId": "sign-north",
+      "componentCount": 1,
+      "components": [
+        "sign-north"
+      ],
+      "geometry": [
+        {
+          "id": "sign-north",
+          "type": "sign",
+          "name": "NORTH EXIT ↑",
+          "detail": "CIVIL DEFENCE / EMERGENCY EXIT"
+        }
+      ]
+    },
+    {
+      "id": "S18",
+      "category": "Signs and messages",
+      "name": "Overhead wayfinding sign 16.5 m",
+      "x1": 13.2,
+      "y1": 16.482,
+      "x2": 15.8,
+      "y2": 16.545,
+      "x": 14.5,
+      "y": 16.5135,
+      "front": "south",
+      "detail": "SIGNAL CONTROL / WAITING",
+      "sourceId": "interior-wayfinding-16.5, interior-wayfinding-back-16.5, interior-sign-hanger-16.5-13.35, interior-sign-hanger-16.5-15.6",
+      "componentCount": 4,
+      "components": [
+        "interior-wayfinding-16.5",
+        "interior-wayfinding-back-16.5",
+        "interior-sign-hanger-16.5-13.35",
+        "interior-sign-hanger-16.5-15.6"
+      ],
+      "geometry": [
+        {
+          "id": "interior-wayfinding-16.5",
+          "type": "overhead-sign",
+          "name": "NORTH EXIT ↑",
+          "detail": "SIGNAL CONTROL / WAITING"
+        },
+        {
+          "id": "interior-wayfinding-back-16.5",
+          "type": "overhead-sign",
+          "name": "PLATFORM 01",
+          "detail": "CIVIL TRANSIT / ZONE 01"
+        },
+        {
+          "id": "interior-sign-hanger-16.5-13.35",
+          "type": "metal-frame",
+          "name": "sign hanger 16.5 13.35"
+        },
+        {
+          "id": "interior-sign-hanger-16.5-15.6",
+          "type": "metal-frame",
+          "name": "sign hanger 16.5 15.6"
+        }
+      ]
+    },
+    {
+      "id": "S19",
+      "category": "Signs and messages",
+      "name": "PLATFORM 01",
+      "x1": 6,
+      "y1": 17.01,
+      "x2": 7.65,
+      "y2": 17.035,
+      "x": 6.825,
+      "y": 17.0225,
+      "front": "south",
+      "detail": "LINE 01 / SERVICE SUSPENDED",
+      "sourceId": "sign-platform",
+      "componentCount": 1,
+      "components": [
+        "sign-platform"
+      ],
+      "geometry": [
+        {
+          "id": "sign-platform",
+          "type": "sign",
+          "name": "PLATFORM 01",
+          "detail": "LINE 01 / SERVICE SUSPENDED"
+        }
+      ]
+    },
+    {
+      "id": "S20",
+      "category": "Signs and messages",
+      "name": "STATION INFORMATION",
+      "x1": 10.15,
+      "y1": 17.018,
+      "x2": 11.75,
+      "y2": 17.045,
+      "x": 10.95,
+      "y": 17.0315,
+      "front": "south",
+      "detail": "STAFF - SIGNAL CONTROL - EXIT",
+      "sourceId": "interior-concourse-map",
+      "componentCount": 1,
+      "components": [
+        "interior-concourse-map"
+      ],
+      "geometry": [
+        {
+          "id": "interior-concourse-map",
+          "type": "story-map",
+          "name": "STATION INFORMATION",
+          "detail": "STAFF - SIGNAL CONTROL - EXIT",
+          "label": "PUBLIC TRANSIT|DISTRICT REMOVED"
+        }
+      ]
+    },
+    {
+      "id": "S21",
+      "category": "Signs and messages",
+      "name": "Ticket booth nameplate",
+      "x1": 8.95,
+      "y1": 19.42,
+      "x2": 10.25,
+      "y2": 19.44,
+      "x": 9.6,
+      "y": 19.43,
+      "front": "south",
+      "detail": null,
+      "sourceId": "booth-title",
+      "componentCount": 1,
+      "components": [
+        "booth-title"
+      ],
+      "geometry": [
+        {
+          "id": "booth-title",
+          "type": "booth-title",
+          "name": "booth title",
+          "label": "TICKETS"
+        }
+      ]
+    },
+    {
+      "id": "S22",
+      "category": "Signs and messages",
+      "name": "Overhead wayfinding sign 20 m",
+      "x1": 13.2,
+      "y1": 19.982,
+      "x2": 15.8,
+      "y2": 20.045,
+      "x": 14.5,
+      "y": 20.0135,
+      "front": "south",
+      "detail": "TICKETS / SERVICE BAY",
+      "sourceId": "interior-wayfinding-20, interior-wayfinding-back-20, interior-sign-hanger-20-13.35, interior-sign-hanger-20-15.6",
+      "componentCount": 4,
+      "components": [
+        "interior-wayfinding-20",
+        "interior-wayfinding-back-20",
+        "interior-sign-hanger-20-13.35",
+        "interior-sign-hanger-20-15.6"
+      ],
+      "geometry": [
+        {
+          "id": "interior-wayfinding-20",
+          "type": "overhead-sign",
+          "name": "PLATFORM 01",
+          "detail": "TICKETS / SERVICE BAY"
+        },
+        {
+          "id": "interior-wayfinding-back-20",
+          "type": "overhead-sign",
+          "name": "NORTH EXIT ↑",
+          "detail": "CIVIL TRANSIT / ZONE 01"
+        },
+        {
+          "id": "interior-sign-hanger-20-13.35",
+          "type": "metal-frame",
+          "name": "sign hanger 20 13.35"
+        },
+        {
+          "id": "interior-sign-hanger-20-15.6",
+          "type": "metal-frame",
+          "name": "sign hanger 20 15.6"
+        }
+      ]
+    },
+    {
+      "id": "S23",
+      "category": "Signs and messages",
+      "name": "service shift board",
+      "x1": 17.002,
+      "y1": 20.1,
+      "x2": 17.009,
+      "y2": 20.9,
+      "x": 17.005499999999998,
+      "y": 20.5,
+      "front": "east",
+      "detail": null,
+      "sourceId": "interior-service-shift-board",
+      "componentCount": 1,
+      "components": [
+        "interior-service-shift-board"
+      ],
+      "geometry": [
+        {
+          "id": "interior-service-shift-board",
+          "type": "interior-roster",
+          "name": "service shift board"
+        }
+      ]
+    },
+    {
+      "id": "S24",
+      "category": "Signs and messages",
+      "name": "platform line 24",
+      "x1": 5.65,
+      "y1": 24,
+      "x2": 5.74,
+      "y2": 25.4,
+      "x": 5.695,
+      "y": 24.7,
+      "front": null,
+      "detail": null,
+      "sourceId": "interior-platform-line-24",
+      "componentCount": 1,
+      "components": [
+        "interior-platform-line-24"
+      ],
+      "geometry": [
+        {
+          "id": "interior-platform-line-24",
+          "type": "interior-safety",
+          "name": "platform line 24"
+        }
+      ]
+    },
+    {
+      "id": "S25",
+      "category": "Signs and messages",
+      "name": "PLATFORM 01",
+      "x1": 8.97,
+      "y1": 26.8,
+      "x2": 8.99,
+      "y2": 28.3,
+      "x": 8.98,
+      "y": 27.55,
+      "front": "west",
+      "detail": "DO NOT CROSS THE SAFETY LINE",
+      "sourceId": "interior-platform-case",
+      "componentCount": 1,
+      "components": [
+        "interior-platform-case"
+      ],
+      "geometry": [
+        {
+          "id": "interior-platform-case",
+          "type": "interior-notice",
+          "name": "PLATFORM 01",
+          "detail": "DO NOT CROSS THE SAFETY LINE"
+        }
+      ]
+    },
+    {
+      "id": "S26",
+      "category": "Signs and messages",
+      "name": "platform line 28",
+      "x1": 5.65,
+      "y1": 28,
+      "x2": 5.74,
+      "y2": 29.4,
+      "x": 5.695,
+      "y": 28.7,
+      "front": null,
+      "detail": null,
+      "sourceId": "interior-platform-line-28",
+      "componentCount": 1,
+      "components": [
+        "interior-platform-line-28"
+      ],
+      "geometry": [
+        {
+          "id": "interior-platform-line-28",
+          "type": "interior-safety",
+          "name": "platform line 28"
+        }
+      ]
+    },
+    {
+      "id": "S27",
+      "category": "Signs and messages",
+      "name": "platform line 30.8",
+      "x1": 5.65,
+      "y1": 30.8,
+      "x2": 5.74,
+      "y2": 32.2,
+      "x": 5.695,
+      "y": 31.5,
+      "front": null,
+      "detail": null,
+      "sourceId": "interior-platform-line-30.8",
+      "componentCount": 1,
+      "components": [
+        "interior-platform-line-30.8"
+      ],
+      "geometry": [
+        {
+          "id": "interior-platform-line-30.8",
+          "type": "interior-safety",
+          "name": "platform line 30.8"
+        }
+      ]
+    },
+    {
+      "id": "S28",
+      "category": "Signs and messages",
+      "name": "TUNNEL 01",
+      "x1": 6.05,
+      "y1": 31.96,
+      "x2": 7.95,
+      "y2": 31.98,
+      "x": 7,
+      "y": 31.97,
+      "front": "north",
+      "detail": "NO PUBLIC ACCESS / LIVE RAIL",
+      "sourceId": "tunnel-warning",
+      "componentCount": 1,
+      "components": [
+        "tunnel-warning"
+      ],
+      "geometry": [
+        {
+          "id": "tunnel-warning",
+          "type": "sign",
+          "name": "TUNNEL 01",
+          "detail": "NO PUBLIC ACCESS / LIVE RAIL"
+        }
+      ]
+    },
+    {
+      "id": "S29",
+      "category": "Signs and messages",
+      "name": "ORDER IS SAFETY",
+      "x1": 6.008,
+      "y1": 10.8,
+      "x2": 6.027,
+      "y2": 12.7,
+      "x": 6.0175,
+      "y": 11.75,
+      "front": "east",
+      "detail": null,
+      "sourceId": "wall-order",
+      "componentCount": 1,
+      "components": [
+        "wall-order"
+      ],
+      "geometry": [
+        {
+          "id": "wall-order",
+          "type": "wall-message",
+          "name": "ORDER IS SAFETY",
+          "label": "ORDER|IS SAFETY"
+        }
+      ]
+    },
+    {
+      "id": "S30",
+      "category": "Signs and messages",
+      "name": "Emergency circuit notice",
+      "x1": 9.93,
+      "y1": 19.415,
+      "x2": 10.55,
+      "y2": 19.425,
+      "x": 10.24,
+      "y": 19.42,
+      "front": "south",
+      "detail": null,
+      "sourceId": "booth-maintenance-notice",
+      "componentCount": 1,
+      "components": [
+        "booth-maintenance-notice"
+      ],
+      "geometry": [
+        {
+          "id": "booth-maintenance-notice",
+          "type": "booth-notice",
+          "name": "Emergency circuit notice"
+        }
+      ]
+    }
+  ],
+  "intro": [
+    {
+      "duration": 6,
+      "tag": "CIVIL MAINTENANCE / CURFEW EXEMPTION",
+      "title": "02:17. The city is under curfew.",
+      "text": "Rain runs down the concrete above. Your work order sends you below, to restore a station erased from every public map.",
+      "camera": {
+        "x": 14.5,
+        "y": 24.5,
+        "yaw": -1.5707963267948966,
+        "pitch": 0.02
+      }
+    },
+    {
+      "duration": 6,
+      "tag": "PLATFORM 01 / EVACUATION SERVICE",
+      "title": "The last train never left.",
+      "text": "Numbered luggage. Empty carriages. An evacuation train stranded on a line that officially does not exist.",
+      "camera": {
+        "x": 7.5,
+        "y": 26.8,
+        "yaw": 2.03,
+        "pitch": 0.015
+      }
+    },
+    {
+      "duration": 6,
+      "tag": "ATTENDANT BOOTH / DOOR SEALED",
+      "title": "Someone tried to warn you.",
+      "text": "The attendant is dead behind the glass. A bloodied hand points toward a maintenance notice. The radio repeats the final lockdown order.",
+      "radio": true,
+      "camera": {
+        "x": 9.6,
+        "y": 21.25,
+        "yaw": -1.6107963267948966,
+        "pitch": -0.08
+      }
+    },
+    {
+      "duration": 6,
+      "tag": "EMERGENCY CIRCUIT / NORTH MAINTENANCE",
+      "title": "Three fuses. One way out.",
+      "text": "Recover the fuses from the staff room, signal control and platform service bay. Restore this generator to unlock the civil-defence exit.",
+      "camera": {
+        "x": 26.4,
+        "y": 4.1,
+        "yaw": -1.08,
+        "pitch": -0.07
+      }
+    },
+    {
+      "duration": 6,
+      "tag": "SECURITY CIRCUIT / ENTRY SEALED",
+      "title": "The entrance locks behind you.",
+      "text": "Something moves through the tunnels. The exit and the containment locks share a circuit. Restoring power will open both.",
+      "camera": {
+        "x": 10.8,
+        "y": 23.4,
+        "yaw": -2.55,
+        "pitch": 0
+      }
+    }
+  ],
+  "announcements": [
+    "Curfew remains in effect. Citizens must remain indoors.",
+    "For your safety, remain inside your assigned district. Keep identity documents ready for inspection.",
+    "All evacuation services are suspended. Do not approach sealed transit entrances."
+  ],
+  "catalog": [
+    {
+      "id": "A1",
+      "category": "Furniture",
+      "name": "Kitchen counter",
+      "x1": 1.15,
+      "y1": 1.3,
+      "x2": 1.8,
+      "y2": 3.7,
+      "front": "east",
+      "componentCount": 19,
+      "components": [
+        "interior-A1-collision",
+        "interior-A1-body",
+        "interior-A1-front",
+        "interior-A1-door-0",
+        "interior-A1-handle-0",
+        "interior-A1-door-1",
+        "interior-A1-handle-1",
+        "interior-A1-door-2",
+        "interior-A1-handle-2",
+        "interior-A1-top-l",
+        "interior-A1-top-r",
+        "interior-A1-top-a",
+        "interior-A1-top-b",
+        "interior-A1-sink-base",
+        "interior-A1-sink-l",
+        "interior-A1-sink-r",
+        "interior-A1-sink-a",
+        "interior-A1-sink-b",
+        "interior-A1-tap"
+      ]
+    },
+    {
+      "id": "A2",
+      "category": "Furniture",
+      "name": "Refrigerator",
+      "x1": 1.15,
+      "y1": 6.3,
+      "x2": 1.85,
+      "y2": 7.35,
+      "front": "north",
+      "componentCount": 3,
+      "components": [
+        "interior-A2-collision",
+        "interior-A2-body",
+        "interior-A2-front"
+      ]
+    },
+    {
+      "id": "A3",
+      "category": "Furniture",
+      "name": "Break table",
+      "x1": 2.35,
+      "y1": 6.3,
+      "x2": 4.45,
+      "y2": 7.15,
+      "front": null,
+      "componentCount": 6,
+      "components": [
+        "interior-A3-collision",
+        "interior-A3-top",
+        "interior-A3-leg-0-0",
+        "interior-A3-leg-0-1",
+        "interior-A3-leg-1-0",
+        "interior-A3-leg-1-1"
+      ]
+    },
+    {
+      "id": "A4",
+      "category": "Furniture",
+      "name": "Fallen chair",
+      "x1": 2.35,
+      "y1": 5.55,
+      "x2": 3,
+      "y2": 6,
+      "front": null,
+      "componentCount": 4,
+      "components": [
+        "interior-A4-collision",
+        "interior-A4-seat",
+        "interior-A4-back",
+        "interior-A4-frame"
+      ]
+    },
+    {
+      "id": "A6",
+      "category": "Furniture",
+      "name": "Spare break chair",
+      "x1": 3.45,
+      "y1": 5.55,
+      "x2": 4.05,
+      "y2": 6,
+      "front": "south",
+      "componentCount": 9,
+      "components": [
+        "interior-A6-collision",
+        "interior-A6-seat",
+        "interior-A6-back",
+        "interior-A6-leg-0-0",
+        "interior-A6-leg-0-1",
+        "interior-A6-leg-1-0",
+        "interior-A6-leg-1-1",
+        "interior-A6-post-0",
+        "interior-A6-post-1"
+      ]
+    },
+    {
+      "id": "A5",
+      "category": "Furniture",
+      "name": "Employee cubbies",
+      "x1": 4.45,
+      "y1": 1.15,
+      "x2": 5.8,
+      "y2": 1.6,
+      "front": "south",
+      "componentCount": 13,
+      "components": [
+        "interior-A5-collision",
+        "interior-A5-back",
+        "interior-A5-post-0-0",
+        "interior-A5-post-0-1",
+        "interior-A5-post-1-0",
+        "interior-A5-post-1-1",
+        "interior-A5-shelf-0",
+        "interior-A5-stock-0",
+        "interior-A5-shelf-1",
+        "interior-A5-stock-1",
+        "interior-A5-shelf-2",
+        "interior-A5-stock-2",
+        "interior-A5-shelf-3"
+      ]
+    },
+    {
+      "id": "B1",
+      "category": "Furniture",
+      "name": "Security desk",
+      "x1": 7.3,
+      "y1": 1.3,
+      "x2": 9.75,
+      "y2": 2.05,
+      "front": null,
+      "componentCount": 7,
+      "components": [
+        "interior-B1-collision",
+        "interior-B1-top",
+        "interior-B1-leg-0-0",
+        "interior-B1-leg-0-1",
+        "interior-B1-leg-1-0",
+        "interior-B1-leg-1-1",
+        "interior-security-drawer-unit"
+      ]
+    },
+    {
+      "id": "B2",
+      "category": "Furniture",
+      "name": "Security chair",
+      "x1": 8.2,
+      "y1": 2.3,
+      "x2": 8.8,
+      "y2": 2.9,
+      "front": "north",
+      "componentCount": 9,
+      "components": [
+        "interior-B2-collision",
+        "interior-B2-seat",
+        "interior-B2-back",
+        "interior-B2-leg-0-0",
+        "interior-B2-leg-0-1",
+        "interior-B2-leg-1-0",
+        "interior-B2-leg-1-1",
+        "interior-B2-post-0",
+        "interior-B2-post-1"
+      ]
+    },
+    {
+      "id": "B3",
+      "category": "Furniture",
+      "name": "Filing cabinet",
+      "x1": 7.2,
+      "y1": 6,
+      "x2": 7.85,
+      "y2": 7.4,
+      "front": "east",
+      "componentCount": 3,
+      "components": [
+        "interior-B3-collision",
+        "interior-B3-body",
+        "interior-B3-front"
+      ]
+    },
+    {
+      "id": "C1",
+      "category": "Furniture",
+      "name": "Parts shelf",
+      "x1": 17.2,
+      "y1": 3.1,
+      "x2": 19.5,
+      "y2": 3.65,
+      "front": "south",
+      "componentCount": 13,
+      "components": [
+        "interior-C1-collision",
+        "interior-C1-back",
+        "interior-C1-post-0-0",
+        "interior-C1-post-0-1",
+        "interior-C1-post-1-0",
+        "interior-C1-post-1-1",
+        "interior-C1-shelf-0",
+        "interior-C1-stock-0",
+        "interior-C1-shelf-1",
+        "interior-C1-stock-1",
+        "interior-C1-shelf-2",
+        "interior-C1-stock-2",
+        "interior-C1-shelf-3"
+      ]
+    },
+    {
+      "id": "C2",
+      "category": "Furniture",
+      "name": "Cable reel",
+      "x1": 25,
+      "y1": 4.1,
+      "x2": 25.65,
+      "y2": 4.75,
+      "front": null,
+      "componentCount": 1,
+      "components": [
+        "interior-C2-collision"
+      ]
+    },
+    {
+      "id": "C3",
+      "category": "Furniture",
+      "name": "Workshop shelf",
+      "x1": 27.05,
+      "y1": 7.05,
+      "x2": 27.7,
+      "y2": 7.8,
+      "front": "west",
+      "componentCount": 13,
+      "components": [
+        "interior-C3-collision",
+        "interior-C3-back",
+        "interior-C3-post-0-0",
+        "interior-C3-post-0-1",
+        "interior-C3-post-1-0",
+        "interior-C3-post-1-1",
+        "interior-C3-shelf-0",
+        "interior-C3-stock-0",
+        "interior-C3-shelf-1",
+        "interior-C3-stock-1",
+        "interior-C3-shelf-2",
+        "interior-C3-stock-2",
+        "interior-C3-shelf-3"
+      ]
+    },
+    {
+      "id": "C4",
+      "category": "Furniture",
+      "name": "Electrical spares",
+      "x1": 23.1,
+      "y1": 1.2,
+      "x2": 24.3,
+      "y2": 1.8,
+      "front": "south",
+      "componentCount": 3,
+      "components": [
+        "interior-C4-collision",
+        "interior-C4-body",
+        "interior-C4-front"
+      ]
+    },
+    {
+      "id": "D1",
+      "category": "Furniture",
+      "name": "Ticket office desk",
+      "x1": 1.2,
+      "y1": 9.25,
+      "x2": 2.9,
+      "y2": 10,
+      "front": null,
+      "componentCount": 6,
+      "components": [
+        "interior-D1-collision",
+        "interior-D1-top",
+        "interior-D1-leg-0-0",
+        "interior-D1-leg-0-1",
+        "interior-D1-leg-1-0",
+        "interior-D1-leg-1-1"
+      ]
+    },
+    {
+      "id": "D2",
+      "category": "Furniture",
+      "name": "Ledger cabinet",
+      "x1": 1.2,
+      "y1": 12,
+      "x2": 1.8,
+      "y2": 13.25,
+      "front": "east",
+      "componentCount": 3,
+      "components": [
+        "interior-D2-collision",
+        "interior-D2-body",
+        "interior-D2-front"
+      ]
+    },
+    {
+      "id": "D3",
+      "category": "Furniture",
+      "name": "Ticket stock shelves",
+      "x1": 3.2,
+      "y1": 15.2,
+      "x2": 4.65,
+      "y2": 15.75,
+      "front": "north",
+      "componentCount": 13,
+      "components": [
+        "interior-D3-collision",
+        "interior-D3-back",
+        "interior-D3-post-0-0",
+        "interior-D3-post-0-1",
+        "interior-D3-post-1-0",
+        "interior-D3-post-1-1",
+        "interior-D3-shelf-0",
+        "interior-D3-stock-0",
+        "interior-D3-shelf-1",
+        "interior-D3-stock-1",
+        "interior-D3-shelf-2",
+        "interior-D3-stock-2",
+        "interior-D3-shelf-3"
+      ]
+    },
+    {
+      "id": "D4",
+      "category": "Furniture",
+      "name": "Ticket office chair",
+      "x1": 2.1,
+      "y1": 10.4,
+      "x2": 2.7,
+      "y2": 11,
+      "front": "north",
+      "componentCount": 9,
+      "components": [
+        "interior-D4-collision",
+        "interior-D4-seat",
+        "interior-D4-back",
+        "interior-D4-leg-0-0",
+        "interior-D4-leg-0-1",
+        "interior-D4-leg-1-0",
+        "interior-D4-leg-1-1",
+        "interior-D4-post-0",
+        "interior-D4-post-1"
+      ]
+    },
+    {
+      "id": "E1",
+      "category": "Furniture",
+      "name": "Vending machine",
+      "x1": 10.9,
+      "y1": 9.3,
+      "x2": 11.6,
+      "y2": 10.15,
+      "front": "south",
+      "componentCount": 3,
+      "components": [
+        "interior-E1-collision",
+        "interior-E1-body",
+        "interior-E1-front"
+      ]
+    },
+    {
+      "id": "E2",
+      "category": "Furniture",
+      "name": "Waiting room bin",
+      "x1": 10.8,
+      "y1": 14.9,
+      "x2": 11.4,
+      "y2": 15.5,
+      "front": "north",
+      "componentCount": 3,
+      "components": [
+        "interior-E2-collision",
+        "interior-E2-body",
+        "interior-E2-front"
+      ]
+    },
+    {
+      "id": "E4",
+      "category": "Furniture",
+      "name": "Lost property stand",
+      "x1": 6.3,
+      "y1": 9.2,
+      "x2": 6.85,
+      "y2": 9.7,
+      "front": "east",
+      "componentCount": 13,
+      "components": [
+        "interior-E4-collision",
+        "interior-E4-back",
+        "interior-E4-post-0-0",
+        "interior-E4-post-0-1",
+        "interior-E4-post-1-0",
+        "interior-E4-post-1-1",
+        "interior-E4-shelf-0",
+        "interior-E4-stock-0",
+        "interior-E4-shelf-1",
+        "interior-E4-stock-1",
+        "interior-E4-shelf-2",
+        "interior-E4-stock-2",
+        "interior-E4-shelf-3"
+      ]
+    },
+    {
+      "id": "E3",
+      "category": "Furniture",
+      "name": "Abandoned luggage",
+      "x1": 6.3,
+      "y1": 14.8,
+      "x2": 6.9,
+      "y2": 15.45,
+      "front": null,
+      "componentCount": 3,
+      "components": [
+        "interior-E3-collision",
+        "interior-E3-case",
+        "interior-E3-handle"
+      ]
+    },
+    {
+      "id": "F1",
+      "category": "Furniture",
+      "name": "Control console",
+      "x1": 23.15,
+      "y1": 9.25,
+      "x2": 24.9,
+      "y2": 9.95,
+      "front": "south",
+      "componentCount": 3,
+      "components": [
+        "interior-F1-collision",
+        "interior-F1-base",
+        "mesh:interior-console-slope"
+      ]
+    },
+    {
+      "id": "F2",
+      "category": "Furniture",
+      "name": "Control chair",
+      "x1": 23.8,
+      "y1": 10.25,
+      "x2": 24.35,
+      "y2": 10.8,
+      "front": "north",
+      "componentCount": 9,
+      "components": [
+        "interior-F2-collision",
+        "interior-F2-seat",
+        "interior-F2-back",
+        "interior-F2-leg-0-0",
+        "interior-F2-leg-0-1",
+        "interior-F2-leg-1-0",
+        "interior-F2-leg-1-1",
+        "interior-F2-post-0",
+        "interior-F2-post-1"
+      ]
+    },
+    {
+      "id": "F3",
+      "category": "Furniture",
+      "name": "Equipment rack",
+      "x1": 27.1,
+      "y1": 13.4,
+      "x2": 27.7,
+      "y2": 14.8,
+      "front": "west",
+      "componentCount": 3,
+      "components": [
+        "interior-F3-collision",
+        "interior-F3-body",
+        "interior-F3-front"
+      ]
+    },
+    {
+      "id": "G1",
+      "category": "Furniture",
+      "name": "Queue rail",
+      "x1": 8,
+      "y1": 20.5,
+      "x2": 9,
+      "y2": 20.58,
+      "front": null,
+      "componentCount": 6,
+      "components": [
+        "interior-G1-collision",
+        "interior-G1-post-8.04",
+        "interior-G1-foot-8.04",
+        "interior-G1-post-8.9",
+        "interior-G1-foot-8.9",
+        "interior-G1-rail"
+      ]
+    },
+    {
+      "id": "H1",
+      "category": "Furniture",
+      "name": "Platform bin",
+      "x1": 7.9,
+      "y1": 30.2,
+      "x2": 8.45,
+      "y2": 30.75,
+      "front": "north",
+      "componentCount": 3,
+      "components": [
+        "interior-H1-collision",
+        "interior-H1-body",
+        "interior-H1-front"
+      ]
+    },
+    {
+      "id": "I1",
+      "category": "Furniture",
+      "name": "Maintenance cart",
+      "x1": 26.3,
+      "y1": 18.5,
+      "x2": 27.15,
+      "y2": 19.2,
+      "front": null,
+      "componentCount": 8,
+      "components": [
+        "interior-I1-collision",
+        "interior-I1-tray",
+        "interior-I1-leg-0-0",
+        "interior-I1-leg-0-1",
+        "interior-I1-leg-1-0",
+        "interior-I1-leg-1-1",
+        "interior-I1-lower",
+        "interior-I1-bucket"
+      ]
+    },
+    {
+      "id": "I2",
+      "category": "Furniture",
+      "name": "Utility shelf",
+      "x1": 27.2,
+      "y1": 21.7,
+      "x2": 27.8,
+      "y2": 23.4,
+      "front": "west",
+      "componentCount": 13,
+      "components": [
+        "interior-I2-collision",
+        "interior-I2-back",
+        "interior-I2-post-0-0",
+        "interior-I2-post-0-1",
+        "interior-I2-post-1-0",
+        "interior-I2-post-1-1",
+        "interior-I2-shelf-0",
+        "interior-I2-stock-0",
+        "interior-I2-shelf-1",
+        "interior-I2-stock-1",
+        "interior-I2-shelf-2",
+        "interior-I2-stock-2",
+        "interior-I2-shelf-3"
+      ]
+    },
+    {
+      "id": "I3",
+      "category": "Furniture",
+      "name": "Utility sink",
+      "x1": 23.15,
+      "y1": 25.15,
+      "x2": 24.25,
+      "y2": 25.75,
+      "front": "north",
+      "componentCount": 9,
+      "components": [
+        "interior-I3-collision",
+        "interior-I3-base",
+        "interior-I3-bowl",
+        "interior-I3-rim-l",
+        "interior-I3-rim-r",
+        "interior-I3-rim-a",
+        "interior-I3-rim-b",
+        "interior-I3-tap",
+        "interior-utility-soap"
+      ]
+    },
+    {
+      "id": "J1",
+      "category": "Furniture",
+      "name": "Service storage",
+      "x1": 17.18,
+      "y1": 23,
+      "x2": 17.72,
+      "y2": 24.2,
+      "front": "east",
+      "componentCount": 13,
+      "components": [
+        "interior-J1-collision",
+        "interior-J1-back",
+        "interior-J1-post-0-0",
+        "interior-J1-post-0-1",
+        "interior-J1-post-1-0",
+        "interior-J1-post-1-1",
+        "interior-J1-shelf-0",
+        "interior-J1-stock-0",
+        "interior-J1-shelf-1",
+        "interior-J1-stock-1",
+        "interior-J1-shelf-2",
+        "interior-J1-stock-2",
+        "interior-J1-shelf-3"
+      ]
+    },
+    {
+      "id": "S01",
+      "category": "Signs and messages",
+      "name": "STAFF ONLY",
+      "x1": 7.5,
+      "y1": 1.01,
+      "x2": 9.15,
+      "y2": 1.035,
+      "x": 8.325,
+      "y": 1.0225,
+      "front": "south",
+      "detail": "PLATFORM 01",
+      "sourceId": "sign-staff",
+      "componentCount": 1,
+      "components": [
+        "sign-staff"
+      ]
+    },
+    {
+      "id": "S02",
+      "category": "Signs and messages",
+      "name": "KEY REGISTER",
+      "x1": 7.55,
+      "y1": 1.018,
+      "x2": 9.75,
+      "y2": 1.045,
+      "x": 8.65,
+      "y": 1.0314999999999999,
+      "front": "south",
+      "detail": "SECURITY / INCIDENT LOG",
+      "sourceId": "interior-security-board",
+      "componentCount": 1,
+      "components": [
+        "interior-security-board"
+      ]
+    },
+    {
+      "id": "S03",
+      "category": "Signs and messages",
+      "name": "security wall map",
+      "x1": 10,
+      "y1": 1.018,
+      "x2": 10.8,
+      "y2": 1.045,
+      "x": 10.4,
+      "y": 1.0314999999999999,
+      "front": "south",
+      "detail": null,
+      "sourceId": "interior-security-wall-map",
+      "componentCount": 1,
+      "components": [
+        "interior-security-wall-map"
+      ]
+    },
+    {
+      "id": "S04",
+      "category": "Signs and messages",
+      "name": "exit sign",
+      "x1": 13.88,
+      "y1": 1.145,
+      "x2": 15.12,
+      "y2": 1.175,
+      "x": 14.5,
+      "y": 1.1600000000000001,
+      "front": "south",
+      "detail": null,
+      "sourceId": "exit-sign",
+      "componentCount": 1,
+      "components": [
+        "exit-sign"
+      ]
+    },
+    {
+      "id": "S05",
+      "category": "Signs and messages",
+      "name": "MAINTENANCE",
+      "x1": 27.965,
+      "y1": 2.3,
+      "x2": 27.99,
+      "y2": 3.85,
+      "x": 27.9775,
+      "y": 3.075,
+      "front": "west",
+      "detail": "EMERGENCY CIRCUIT",
+      "sourceId": "sign-maintenance",
+      "componentCount": 1,
+      "components": [
+        "sign-maintenance"
+      ]
+    },
+    {
+      "id": "S06",
+      "category": "Signs and messages",
+      "name": "exit floor mark",
+      "x1": 13.45,
+      "y1": 3.3,
+      "x2": 15.55,
+      "y2": 3.45,
+      "x": 14.5,
+      "y": 3.375,
+      "front": null,
+      "detail": null,
+      "sourceId": "interior-exit-floor-mark",
+      "componentCount": 1,
+      "components": [
+        "interior-exit-floor-mark"
+      ]
+    },
+    {
+      "id": "S07",
+      "category": "Signs and messages",
+      "name": "staff roster",
+      "x1": 1.018,
+      "y1": 4,
+      "x2": 1.045,
+      "y2": 5.1,
+      "x": 1.0314999999999999,
+      "y": 4.55,
+      "front": "east",
+      "detail": null,
+      "sourceId": "interior-staff-roster",
+      "componentCount": 1,
+      "components": [
+        "interior-staff-roster"
+      ]
+    },
+    {
+      "id": "S08",
+      "category": "Signs and messages",
+      "name": "REPAIR BAY",
+      "x1": 23.3,
+      "y1": 7.96,
+      "x2": 25.7,
+      "y2": 7.985,
+      "x": 24.5,
+      "y": 7.9725,
+      "front": "north",
+      "detail": "ISOLATE CIRCUIT BEFORE WORK",
+      "sourceId": "interior-workshop-board",
+      "componentCount": 1,
+      "components": [
+        "interior-workshop-board"
+      ]
+    },
+    {
+      "id": "S09",
+      "category": "Signs and messages",
+      "name": "Overhead wayfinding sign 8.5 m",
+      "x1": 13.2,
+      "y1": 8.482,
+      "x2": 15.8,
+      "y2": 8.545,
+      "x": 14.5,
+      "y": 8.5135,
+      "front": "south",
+      "detail": "STAFF / MAINTENANCE",
+      "sourceId": "interior-wayfinding-8.5, interior-wayfinding-back-8.5, interior-sign-hanger-8.5-13.35, interior-sign-hanger-8.5-15.6",
+      "componentCount": 4,
+      "components": [
+        "interior-wayfinding-8.5",
+        "interior-wayfinding-back-8.5",
+        "interior-sign-hanger-8.5-13.35",
+        "interior-sign-hanger-8.5-15.6"
+      ]
+    },
+    {
+      "id": "S10",
+      "category": "Signs and messages",
+      "name": "SIGNAL CONTROL",
+      "x1": 24.7,
+      "y1": 9.01,
+      "x2": 26.7,
+      "y2": 9.035,
+      "x": 25.7,
+      "y": 9.0225,
+      "front": "south",
+      "detail": "AUTHORISED STAFF",
+      "sourceId": "sign-control",
+      "componentCount": 1,
+      "components": [
+        "sign-control"
+      ]
+    },
+    {
+      "id": "S11",
+      "category": "Signs and messages",
+      "name": "DEPARTURES",
+      "x1": 8,
+      "y1": 9.018,
+      "x2": 10.3,
+      "y2": 9.045,
+      "x": 9.15,
+      "y": 9.031500000000001,
+      "front": "south",
+      "detail": "ALL SERVICES SUSPENDED",
+      "sourceId": "interior-waiting-timetable",
+      "componentCount": 1,
+      "components": [
+        "interior-waiting-timetable"
+      ]
+    },
+    {
+      "id": "S12",
+      "category": "Signs and messages",
+      "name": "CONTROL ROOM",
+      "x1": 20.5,
+      "y1": 9.018,
+      "x2": 22.3,
+      "y2": 9.045,
+      "x": 21.4,
+      "y": 9.031500000000001,
+      "front": "south",
+      "detail": "ROUTE INDICATIONS",
+      "sourceId": "interior-signal-board",
+      "componentCount": 1,
+      "components": [
+        "interior-signal-board"
+      ]
+    },
+    {
+      "id": "S13",
+      "category": "Signs and messages",
+      "name": "signal diagram",
+      "x1": 23.15,
+      "y1": 9.018,
+      "x2": 24.45,
+      "y2": 9.045,
+      "x": 23.799999999999997,
+      "y": 9.031500000000001,
+      "front": "south",
+      "detail": null,
+      "sourceId": "interior-signal-diagram",
+      "componentCount": 1,
+      "components": [
+        "interior-signal-diagram"
+      ]
+    },
+    {
+      "id": "S14",
+      "category": "Signs and messages",
+      "name": "waiting advert",
+      "x1": 6.02,
+      "y1": 10,
+      "x2": 6.045,
+      "y2": 10.7,
+      "x": 6.0325,
+      "y": 10.35,
+      "front": "east",
+      "detail": null,
+      "sourceId": "interior-waiting-advert",
+      "componentCount": 1,
+      "components": [
+        "interior-waiting-advert"
+      ]
+    },
+    {
+      "id": "S15",
+      "category": "Signs and messages",
+      "name": "TICKET ACCOUNTS",
+      "x1": 1.018,
+      "y1": 10.3,
+      "x2": 1.045,
+      "y2": 11.3,
+      "x": 1.0314999999999999,
+      "y": 10.8,
+      "front": "east",
+      "detail": "SHIFT ENDED / UNCLAIMED STOCK",
+      "sourceId": "interior-office-records",
+      "componentCount": 1,
+      "components": [
+        "interior-office-records"
+      ]
+    },
+    {
+      "id": "S17",
+      "category": "Signs and messages",
+      "name": "NORTH EXIT ↑",
+      "x1": 13.01,
+      "y1": 14.15,
+      "x2": 13.035,
+      "y2": 15.65,
+      "x": 13.0225,
+      "y": 14.9,
+      "front": "east",
+      "detail": "CIVIL DEFENCE / EMERGENCY EXIT",
+      "sourceId": "sign-north",
+      "componentCount": 1,
+      "components": [
+        "sign-north"
+      ]
+    },
+    {
+      "id": "S18",
+      "category": "Signs and messages",
+      "name": "Overhead wayfinding sign 16.5 m",
+      "x1": 13.2,
+      "y1": 16.482,
+      "x2": 15.8,
+      "y2": 16.545,
+      "x": 14.5,
+      "y": 16.5135,
+      "front": "south",
+      "detail": "SIGNAL CONTROL / WAITING",
+      "sourceId": "interior-wayfinding-16.5, interior-wayfinding-back-16.5, interior-sign-hanger-16.5-13.35, interior-sign-hanger-16.5-15.6",
+      "componentCount": 4,
+      "components": [
+        "interior-wayfinding-16.5",
+        "interior-wayfinding-back-16.5",
+        "interior-sign-hanger-16.5-13.35",
+        "interior-sign-hanger-16.5-15.6"
+      ]
+    },
+    {
+      "id": "S19",
+      "category": "Signs and messages",
+      "name": "PLATFORM 01",
+      "x1": 6,
+      "y1": 17.01,
+      "x2": 7.65,
+      "y2": 17.035,
+      "x": 6.825,
+      "y": 17.0225,
+      "front": "south",
+      "detail": "LINE 01 / SERVICE SUSPENDED",
+      "sourceId": "sign-platform",
+      "componentCount": 1,
+      "components": [
+        "sign-platform"
+      ]
+    },
+    {
+      "id": "S20",
+      "category": "Signs and messages",
+      "name": "STATION INFORMATION",
+      "x1": 10.15,
+      "y1": 17.018,
+      "x2": 11.75,
+      "y2": 17.045,
+      "x": 10.95,
+      "y": 17.0315,
+      "front": "south",
+      "detail": "STAFF - SIGNAL CONTROL - EXIT",
+      "sourceId": "interior-concourse-map",
+      "componentCount": 1,
+      "components": [
+        "interior-concourse-map"
+      ]
+    },
+    {
+      "id": "S21",
+      "category": "Signs and messages",
+      "name": "Ticket booth nameplate",
+      "x1": 8.95,
+      "y1": 19.42,
+      "x2": 10.25,
+      "y2": 19.44,
+      "x": 9.6,
+      "y": 19.43,
+      "front": "south",
+      "detail": null,
+      "sourceId": "booth-title",
+      "componentCount": 1,
+      "components": [
+        "booth-title"
+      ]
+    },
+    {
+      "id": "S22",
+      "category": "Signs and messages",
+      "name": "Overhead wayfinding sign 20 m",
+      "x1": 13.2,
+      "y1": 19.982,
+      "x2": 15.8,
+      "y2": 20.045,
+      "x": 14.5,
+      "y": 20.0135,
+      "front": "south",
+      "detail": "TICKETS / SERVICE BAY",
+      "sourceId": "interior-wayfinding-20, interior-wayfinding-back-20, interior-sign-hanger-20-13.35, interior-sign-hanger-20-15.6",
+      "componentCount": 4,
+      "components": [
+        "interior-wayfinding-20",
+        "interior-wayfinding-back-20",
+        "interior-sign-hanger-20-13.35",
+        "interior-sign-hanger-20-15.6"
+      ]
+    },
+    {
+      "id": "S23",
+      "category": "Signs and messages",
+      "name": "service shift board",
+      "x1": 17.002,
+      "y1": 20.1,
+      "x2": 17.009,
+      "y2": 20.9,
+      "x": 17.005499999999998,
+      "y": 20.5,
+      "front": "east",
+      "detail": null,
+      "sourceId": "interior-service-shift-board",
+      "componentCount": 1,
+      "components": [
+        "interior-service-shift-board"
+      ]
+    },
+    {
+      "id": "S24",
+      "category": "Signs and messages",
+      "name": "platform line 24",
+      "x1": 5.65,
+      "y1": 24,
+      "x2": 5.74,
+      "y2": 25.4,
+      "x": 5.695,
+      "y": 24.7,
+      "front": null,
+      "detail": null,
+      "sourceId": "interior-platform-line-24",
+      "componentCount": 1,
+      "components": [
+        "interior-platform-line-24"
+      ]
+    },
+    {
+      "id": "S25",
+      "category": "Signs and messages",
+      "name": "PLATFORM 01",
+      "x1": 8.97,
+      "y1": 26.8,
+      "x2": 8.99,
+      "y2": 28.3,
+      "x": 8.98,
+      "y": 27.55,
+      "front": "west",
+      "detail": "DO NOT CROSS THE SAFETY LINE",
+      "sourceId": "interior-platform-case",
+      "componentCount": 1,
+      "components": [
+        "interior-platform-case"
+      ]
+    },
+    {
+      "id": "S26",
+      "category": "Signs and messages",
+      "name": "platform line 28",
+      "x1": 5.65,
+      "y1": 28,
+      "x2": 5.74,
+      "y2": 29.4,
+      "x": 5.695,
+      "y": 28.7,
+      "front": null,
+      "detail": null,
+      "sourceId": "interior-platform-line-28",
+      "componentCount": 1,
+      "components": [
+        "interior-platform-line-28"
+      ]
+    },
+    {
+      "id": "S27",
+      "category": "Signs and messages",
+      "name": "platform line 30.8",
+      "x1": 5.65,
+      "y1": 30.8,
+      "x2": 5.74,
+      "y2": 32.2,
+      "x": 5.695,
+      "y": 31.5,
+      "front": null,
+      "detail": null,
+      "sourceId": "interior-platform-line-30.8",
+      "componentCount": 1,
+      "components": [
+        "interior-platform-line-30.8"
+      ]
+    },
+    {
+      "id": "S28",
+      "category": "Signs and messages",
+      "name": "TUNNEL 01",
+      "x1": 6.05,
+      "y1": 31.96,
+      "x2": 7.95,
+      "y2": 31.98,
+      "x": 7,
+      "y": 31.97,
+      "front": "north",
+      "detail": "NO PUBLIC ACCESS / LIVE RAIL",
+      "sourceId": "tunnel-warning",
+      "componentCount": 1,
+      "components": [
+        "tunnel-warning"
+      ]
+    },
+    {
+      "id": "S29",
+      "category": "Signs and messages",
+      "name": "ORDER IS SAFETY",
+      "x1": 6.008,
+      "y1": 10.8,
+      "x2": 6.027,
+      "y2": 12.7,
+      "x": 6.0175,
+      "y": 11.75,
+      "front": "east",
+      "detail": null,
+      "sourceId": "wall-order",
+      "componentCount": 1,
+      "components": [
+        "wall-order"
+      ]
+    },
+    {
+      "id": "S30",
+      "category": "Signs and messages",
+      "name": "Emergency circuit notice",
+      "x1": 9.93,
+      "y1": 19.415,
+      "x2": 10.55,
+      "y2": 19.425,
+      "x": 10.24,
+      "y": 19.42,
+      "front": "south",
+      "detail": null,
+      "sourceId": "booth-maintenance-notice",
+      "componentCount": 1,
+      "components": [
+        "booth-maintenance-notice"
+      ]
+    },
+    {
+      "id": "P01",
+      "category": "Station props",
+      "name": "Security keys and tags",
+      "x1": 7.99,
+      "y1": 1.04,
+      "x2": 8.97,
+      "y2": 1.12,
+      "x": 8.48,
+      "y": 1.08,
+      "componentCount": 8,
+      "components": [
+        "interior-security-key-hook-0",
+        "interior-security-key-tag-0",
+        "interior-security-key-hook-1",
+        "interior-security-key-tag-1",
+        "interior-security-key-hook-2",
+        "interior-security-key-tag-2",
+        "interior-security-key-hook-3",
+        "interior-security-key-tag-3"
+      ]
+    },
+    {
+      "id": "P02",
+      "category": "Station props",
+      "name": "Security monitor left",
+      "x1": 7.6,
+      "y1": 1.51,
+      "x2": 8.08,
+      "y2": 1.77,
+      "x": 7.84,
+      "y": 1.6400000000000001,
+      "componentCount": 3,
+      "components": [
+        "interior-cctv-left-stand",
+        "interior-cctv-left-case",
+        "interior-cctv-left-screen"
+      ]
+    },
+    {
+      "id": "P03",
+      "category": "Station props",
+      "name": "Security monitor right",
+      "x1": 8.3,
+      "y1": 1.51,
+      "x2": 8.780000000000001,
+      "y2": 1.77,
+      "x": 8.540000000000001,
+      "y": 1.6400000000000001,
+      "componentCount": 3,
+      "components": [
+        "interior-cctv-right-stand",
+        "interior-cctv-right-case",
+        "interior-cctv-right-screen"
+      ]
+    },
+    {
+      "id": "P04",
+      "category": "Station props",
+      "name": "Security desk radio",
+      "x1": 9.1,
+      "y1": 1.55,
+      "x2": 9.53,
+      "y2": 1.86,
+      "x": 9.315,
+      "y": 1.705,
+      "componentCount": 1,
+      "components": [
+        "interior-desk-radio"
+      ]
+    },
+    {
+      "id": "P05",
+      "category": "Station props",
+      "name": "Exit emergency fixture",
+      "x1": 13.035,
+      "y1": 1.7,
+      "x2": 13.1,
+      "y2": 2.1,
+      "x": 13.067499999999999,
+      "y": 1.9,
+      "componentCount": 1,
+      "components": [
+        "interior-exit-emergency-fixture"
+      ]
+    },
+    {
+      "id": "P06",
+      "category": "Station props",
+      "name": "Security keyboard",
+      "x1": 7.85,
+      "y1": 1.84,
+      "x2": 8.4,
+      "y2": 2,
+      "x": 8.125,
+      "y": 1.92,
+      "componentCount": 1,
+      "components": [
+        "interior-security-keyboard"
+      ]
+    },
+    {
+      "id": "P07",
+      "category": "Station props",
+      "name": "Staff locker bank",
+      "x1": 11.075,
+      "y1": 1.2,
+      "x2": 11.75,
+      "y2": 3.085,
+      "x": 11.4125,
+      "y": 2.1425,
+      "componentCount": 9,
+      "components": [
+        "staff-lockers",
+        "locker-door-0",
+        "locker-foot-0",
+        "staff-lockers-body-1",
+        "locker-door-1",
+        "locker-foot-1",
+        "staff-lockers-body-2",
+        "locker-door-2",
+        "locker-foot-2"
+      ]
+    },
+    {
+      "id": "P08",
+      "category": "Station props",
+      "name": "Exit power conduit",
+      "x1": 15.91,
+      "y1": 1.35,
+      "x2": 15.96,
+      "y2": 3.2,
+      "x": 15.935,
+      "y": 2.2750000000000004,
+      "componentCount": 1,
+      "components": [
+        "interior-exit-conduit"
+      ]
+    },
+    {
+      "id": "P09",
+      "category": "Station props",
+      "name": "Staff coat and hooks",
+      "x1": 5.88,
+      "y1": 2.9,
+      "x2": 5.97,
+      "y2": 3.66,
+      "x": 5.925,
+      "y": 3.2800000000000002,
+      "componentCount": 5,
+      "components": [
+        "interior-coat-hook-0",
+        "interior-coat-hook-1",
+        "interior-coat-hook-2",
+        "interior-staff-hanging-coat",
+        "interior-staff-coat-sleeve"
+      ]
+    },
+    {
+      "id": "P10",
+      "category": "Station props",
+      "name": "Workshop cable reel",
+      "x1": 25.005,
+      "y1": 4.1206619147855506,
+      "x2": 25.645,
+      "y2": 4.729338085214449,
+      "x": 25.325,
+      "y": 4.425,
+      "componentCount": 3,
+      "components": [
+        "mesh:interior-cable-reel",
+        "mesh:interior-reel-top",
+        "mesh:interior-reel-bottom"
+      ]
+    },
+    {
+      "id": "P11",
+      "category": "Station props",
+      "name": "Break table folder",
+      "x1": 2.6,
+      "y1": 6.52,
+      "x2": 2.99,
+      "y2": 6.8,
+      "x": 2.795,
+      "y": 6.66,
+      "componentCount": 1,
+      "components": [
+        "interior-break-folder"
+      ]
+    },
+    {
+      "id": "P12",
+      "category": "Station props",
+      "name": "Break table cup",
+      "x1": 3.8,
+      "y1": 6.65,
+      "x2": 3.91,
+      "y2": 6.76,
+      "x": 3.855,
+      "y": 6.705,
+      "componentCount": 1,
+      "components": [
+        "interior-table-cup"
+      ]
+    },
+    {
+      "id": "P13",
+      "category": "Station props",
+      "name": "Workbench empty box",
+      "x1": 23.299999999999997,
+      "y1": 7.07,
+      "x2": 23.82,
+      "y2": 7.430000000000001,
+      "x": 23.56,
+      "y": 7.25,
+      "componentCount": 6,
+      "components": [
+        "table-empty-box-bottom",
+        "table-empty-box-left",
+        "table-empty-box-right",
+        "table-empty-box-back",
+        "table-empty-box-front",
+        "table-empty-box-flap"
+      ]
+    },
+    {
+      "id": "P14",
+      "category": "Station props",
+      "name": "Workbench and tools",
+      "x1": 23.25,
+      "y1": 7,
+      "x2": 25.7,
+      "y2": 7.73,
+      "x": 24.475,
+      "y": 7.365,
+      "componentCount": 16,
+      "components": [
+        "workbench-top",
+        "workbench-leg-0-0",
+        "workbench-leg-0-1",
+        "workbench-leg-1-0",
+        "workbench-leg-1-1",
+        "workbench-rail",
+        "workbench-vice-base",
+        "workbench-vice-fixed",
+        "workbench-vice-jaw",
+        "workbench-vice-screw",
+        "workbench-wrench",
+        "workbench-wrench-jaw-left",
+        "workbench-wrench-jaw-right",
+        "workbench-driver-shaft",
+        "workbench-driver-grip",
+        "workbench-rag"
+      ]
+    },
+    {
+      "id": "P15",
+      "category": "Station props",
+      "name": "Workshop crate",
+      "x1": 21.1,
+      "y1": 7.1,
+      "x2": 21.85,
+      "y2": 7.85,
+      "x": 21.475,
+      "y": 7.475,
+      "componentCount": 1,
+      "components": [
+        "maintenance-crate"
+      ]
+    },
+    {
+      "id": "P16",
+      "category": "Station props",
+      "name": "Workshop empty box 1",
+      "x1": 19.22,
+      "y1": 7.25,
+      "x2": 19.87,
+      "y2": 7.8,
+      "x": 19.545,
+      "y": 7.525,
+      "componentCount": 6,
+      "components": [
+        "maintenance-empty-box-1-bottom",
+        "maintenance-empty-box-1-left",
+        "maintenance-empty-box-1-right",
+        "maintenance-empty-box-1-back",
+        "maintenance-empty-box-1-front",
+        "maintenance-empty-box-1-flap"
+      ]
+    },
+    {
+      "id": "P17",
+      "category": "Station props",
+      "name": "Workshop empty box 2",
+      "x1": 19.919999999999998,
+      "y1": 7.37,
+      "x2": 20.48,
+      "y2": 7.85,
+      "x": 20.2,
+      "y": 7.609999999999999,
+      "componentCount": 6,
+      "components": [
+        "maintenance-empty-box-2-bottom",
+        "maintenance-empty-box-2-left",
+        "maintenance-empty-box-2-right",
+        "maintenance-empty-box-2-back",
+        "maintenance-empty-box-2-front",
+        "maintenance-empty-box-2-flap"
+      ]
+    },
+    {
+      "id": "P18",
+      "category": "Station props",
+      "name": "Maintenance locker 1",
+      "x1": 17.2,
+      "y1": 7.35,
+      "x2": 17.8,
+      "y2": 7.93,
+      "x": 17.5,
+      "y": 7.64,
+      "componentCount": 3,
+      "components": [
+        "maintenance-locker-0",
+        "maintenance-locker-door-0",
+        "maintenance-locker-foot-0"
+      ]
+    },
+    {
+      "id": "P19",
+      "category": "Station props",
+      "name": "Maintenance locker 2",
+      "x1": 17.86,
+      "y1": 7.35,
+      "x2": 18.46,
+      "y2": 7.93,
+      "x": 18.16,
+      "y": 7.64,
+      "componentCount": 3,
+      "components": [
+        "maintenance-locker-1",
+        "maintenance-locker-door-1",
+        "maintenance-locker-foot-1"
+      ]
+    },
+    {
+      "id": "P20",
+      "category": "Station props",
+      "name": "Maintenance locker 3",
+      "x1": 18.52,
+      "y1": 7.35,
+      "x2": 19.12,
+      "y2": 7.93,
+      "x": 18.82,
+      "y": 7.64,
+      "componentCount": 3,
+      "components": [
+        "maintenance-locker-2",
+        "maintenance-locker-door-2",
+        "maintenance-locker-foot-2"
+      ]
+    },
+    {
+      "id": "P21",
+      "category": "Station props",
+      "name": "Signal relay cabinet",
+      "x1": 20.4,
+      "y1": 9.15,
+      "x2": 22.4,
+      "y2": 9.75,
+      "x": 21.4,
+      "y": 9.45,
+      "componentCount": 1,
+      "components": [
+        "signal-relays"
+      ]
+    },
+    {
+      "id": "P22",
+      "category": "Station props",
+      "name": "Ticket office cash tray",
+      "x1": 2.26,
+      "y1": 9.33,
+      "x2": 2.7,
+      "y2": 9.7,
+      "x": 2.48,
+      "y": 9.515,
+      "componentCount": 5,
+      "components": [
+        "interior-office-cash-tray-base",
+        "interior-office-cash-divider-0",
+        "interior-office-cash-divider-1",
+        "interior-office-cash-divider-2",
+        "interior-office-cash-divider-3"
+      ]
+    },
+    {
+      "id": "P23",
+      "category": "Station props",
+      "name": "Ticket receipt printer",
+      "x1": 1.49,
+      "y1": 9.4,
+      "x2": 1.94,
+      "y2": 9.77,
+      "x": 1.7149999999999999,
+      "y": 9.585,
+      "componentCount": 1,
+      "components": [
+        "interior-receipt-printer"
+      ]
+    },
+    {
+      "id": "P24",
+      "category": "Station props",
+      "name": "Ticket office ledger",
+      "x1": 2.15,
+      "y1": 9.5,
+      "x2": 2.65,
+      "y2": 9.84,
+      "x": 2.4,
+      "y": 9.67,
+      "componentCount": 1,
+      "components": [
+        "interior-office-ledger"
+      ]
+    },
+    {
+      "id": "P25",
+      "category": "Station props",
+      "name": "Waiting bench north",
+      "x1": 7.2,
+      "y1": 10.1,
+      "x2": 9.4,
+      "y2": 10.65,
+      "x": 8.3,
+      "y": 10.375,
+      "componentCount": 8,
+      "components": [
+        "waiting-bench-north-seat",
+        "waiting-bench-north-lower-slat",
+        "waiting-bench-north-upper-slat",
+        "waiting-bench-north-left-leg",
+        "waiting-bench-north-right-leg",
+        "waiting-bench-north-left-backpost",
+        "waiting-bench-north-right-backpost",
+        "waiting-bench-north-footrail"
+      ]
+    },
+    {
+      "id": "P26",
+      "category": "Station props",
+      "name": "Waiting bench south",
+      "x1": 7.2,
+      "y1": 13.7,
+      "x2": 9.4,
+      "y2": 14.25,
+      "x": 8.3,
+      "y": 13.975,
+      "componentCount": 8,
+      "components": [
+        "waiting-bench-south-seat",
+        "waiting-bench-south-lower-slat",
+        "waiting-bench-south-upper-slat",
+        "waiting-bench-south-left-leg",
+        "waiting-bench-south-right-leg",
+        "waiting-bench-south-left-backpost",
+        "waiting-bench-south-right-backpost",
+        "waiting-bench-south-footrail"
+      ]
+    },
+    {
+      "id": "P27",
+      "category": "Station props",
+      "name": "Damp floor stains",
+      "x1": 1.8528145220237715,
+      "y1": 3.0729906095128694,
+      "x2": 24.727500000000003,
+      "y2": 25.692143279630265,
+      "x": 13.290157261011887,
+      "y": 14.382566944571568,
+      "componentCount": 6,
+      "components": [
+        "mesh:interior-damp-kitchen-core",
+        "mesh:interior-damp-kitchen-edge",
+        "mesh:interior-damp-service-core",
+        "mesh:interior-damp-service-edge",
+        "mesh:interior-damp-utility-core",
+        "mesh:interior-damp-utility-edge"
+      ]
+    },
+    {
+      "id": "P28",
+      "category": "Station props",
+      "name": "Control room cabinet",
+      "x1": 20.4,
+      "y1": 15.15,
+      "x2": 22,
+      "y2": 15.75,
+      "x": 21.2,
+      "y": 15.45,
+      "componentCount": 1,
+      "components": [
+        "control-cabinet"
+      ]
+    },
+    {
+      "id": "P29",
+      "category": "Station props",
+      "name": "Damaged door assembly",
+      "x1": 10.27,
+      "y1": 15.72,
+      "x2": 11.83,
+      "y2": 15.96,
+      "x": 11.05,
+      "y": 15.84,
+      "componentCount": 10,
+      "components": [
+        "damaged-door",
+        "damaged-door-left",
+        "damaged-door-right",
+        "damaged-door-head",
+        "damaged-door-frame-left",
+        "damaged-door-frame-right",
+        "damaged-door-frame-top",
+        "damaged-door-handle",
+        "damaged-door-hinge-0",
+        "damaged-door-hinge-1"
+      ]
+    },
+    {
+      "id": "P30",
+      "category": "Station props",
+      "name": "Platform bench",
+      "x1": 24,
+      "y1": 17.2,
+      "x2": 26.2,
+      "y2": 17.8,
+      "x": 25.1,
+      "y": 17.5,
+      "componentCount": 8,
+      "components": [
+        "platform-bench-seat",
+        "platform-bench-lower-slat",
+        "platform-bench-upper-slat",
+        "platform-bench-left-leg",
+        "platform-bench-right-leg",
+        "platform-bench-left-backpost",
+        "platform-bench-right-backpost",
+        "platform-bench-footrail"
+      ]
+    },
+    {
+      "id": "P31",
+      "category": "Station props",
+      "name": "Platform crate",
+      "x1": 6.05,
+      "y1": 17.2,
+      "x2": 6.8,
+      "y2": 17.95,
+      "x": 6.425,
+      "y": 17.575,
+      "componentCount": 1,
+      "components": [
+        "platform-crate"
+      ]
+    },
+    {
+      "id": "P32",
+      "category": "Station props",
+      "name": "Platform intercom",
+      "x1": 17.1,
+      "y1": 18.1,
+      "x2": 17.65,
+      "y2": 18.8,
+      "x": 17.375,
+      "y": 18.450000000000003,
+      "componentCount": 1,
+      "components": [
+        "platform-intercom"
+      ]
+    },
+    {
+      "id": "P33",
+      "category": "Station props",
+      "name": "Ticket booth shell",
+      "x1": 8.08,
+      "y1": 17.78,
+      "x2": 11.12,
+      "y2": 19.5,
+      "x": 9.6,
+      "y": 18.64,
+      "componentCount": 11,
+      "components": [
+        "ticket-booth",
+        "booth-counter",
+        "booth-left",
+        "booth-right-front",
+        "booth-right-back",
+        "booth-entry-header",
+        "booth-service-door",
+        "booth-back",
+        "booth-glass",
+        "booth-mullion",
+        "booth-roof"
+      ]
+    },
+    {
+      "id": "P34",
+      "category": "Station props",
+      "name": "Slumped body in booth",
+      "x1": 8.300098249926732,
+      "y1": 18.1,
+      "x2": 10.026343543612874,
+      "y2": 19.90925272140612,
+      "x": 9.163220896769804,
+      "y": 19.00462636070306,
+      "componentCount": 38,
+      "components": [
+        "corpse-chair-seat",
+        "corpse-chair-back",
+        "corpse-chair-leg-0",
+        "corpse-chair-leg-1",
+        "corpse-torso",
+        "corpse-upper-torso",
+        "corpse-shoulders",
+        "corpse-neck",
+        "corpse-head",
+        "corpse-arm-0",
+        "corpse-hand-0",
+        "corpse-thigh-0",
+        "corpse-shin-0",
+        "corpse-shoe-0",
+        "corpse-arm-1",
+        "corpse-hand-1",
+        "corpse-thigh-1",
+        "corpse-shin-1",
+        "corpse-shoe-1",
+        "guard-blood",
+        "mesh:body-pelvis",
+        "mesh:body-chest",
+        "mesh:body-head",
+        "mesh:body-neck",
+        "mesh:body-upper-arm-0",
+        "mesh:body-forearm-0",
+        "mesh:body-hand-0",
+        "mesh:body-thigh-0",
+        "mesh:body-shin-0",
+        "mesh:body-shoe-0",
+        "mesh:body-upper-arm-1",
+        "mesh:body-forearm-1",
+        "mesh:body-hand-1",
+        "mesh:body-thigh-1",
+        "mesh:body-shin-1",
+        "mesh:body-shoe-1",
+        "mesh:guard-blood-pool",
+        "mesh:body-pointing-finger"
+      ]
+    },
+    {
+      "id": "P35",
+      "category": "Station props",
+      "name": "Booth receipt tray",
+      "x1": 10.38,
+      "y1": 19.33,
+      "x2": 10.78,
+      "y2": 19.47,
+      "x": 10.58,
+      "y": 19.4,
+      "componentCount": 1,
+      "components": [
+        "interior-booth-receipt-tray"
+      ]
+    },
+    {
+      "id": "P36",
+      "category": "Station props",
+      "name": "Boarded store door",
+      "x1": 27.625999999999998,
+      "y1": 20,
+      "x2": 27.97,
+      "y2": 21.4,
+      "x": 27.798,
+      "y": 20.7,
+      "componentCount": 8,
+      "components": [
+        "boarded-store-door",
+        "boarded-frame-0",
+        "boarded-frame-1",
+        "boarded-frame-head",
+        "boarded-plank-0",
+        "boarded-plank-1",
+        "boarded-plank-2",
+        "boarded-handle"
+      ]
+    },
+    {
+      "id": "P37",
+      "category": "Station props",
+      "name": "Ticket machine",
+      "x1": 15.15,
+      "y1": 23.5,
+      "x2": 15.75,
+      "y2": 24.3,
+      "x": 15.45,
+      "y": 23.9,
+      "componentCount": 1,
+      "components": [
+        "ticket-machine"
+      ]
+    },
+    {
+      "id": "P38",
+      "category": "Station props",
+      "name": "Concourse crate",
+      "x1": 11.8,
+      "y1": 25.15,
+      "x2": 12.6,
+      "y2": 25.8,
+      "x": 12.2,
+      "y": 25.475,
+      "componentCount": 1,
+      "components": [
+        "concourse-crate"
+      ]
+    },
+    {
+      "id": "P39",
+      "category": "Station props",
+      "name": "Loose floor planks",
+      "x1": 17.1,
+      "y1": 25.65,
+      "x2": 19.3,
+      "y2": 25.9,
+      "x": 18.200000000000003,
+      "y": 25.775,
+      "componentCount": 4,
+      "components": [
+        "loose-plank-1",
+        "loose-plank-2",
+        "loose-plank-3",
+        "loose-plank-4"
+      ]
+    },
+    {
+      "id": "P40",
+      "category": "Station props",
+      "name": "Platform speaker",
+      "x1": 8.8,
+      "y1": 27.4,
+      "x2": 8.99,
+      "y2": 27.65,
+      "x": 8.895,
+      "y": 27.525,
+      "componentCount": 1,
+      "components": [
+        "interior-platform-speaker"
+      ]
+    },
+    {
+      "id": "P41",
+      "category": "Station props",
+      "name": "Abandoned LRT train",
+      "x1": 2.15,
+      "y1": 18.1,
+      "x2": 4.75,
+      "y2": 40.05,
+      "x": 3.45,
+      "y": 29.075,
+      "componentCount": 7,
+      "components": [
+        "abandoned-train",
+        "train-carriage-02",
+        "train-articulation",
+        "train-bogie-0",
+        "train-bogie-1",
+        "train-bogie-2",
+        "train-bogie-3"
+      ]
+    },
+    {
+      "id": "P42",
+      "category": "Station props",
+      "name": "Platform first aid box",
+      "x1": 8.92,
+      "y1": 29,
+      "x2": 8.99,
+      "y2": 29.6,
+      "x": 8.955,
+      "y": 29.3,
+      "componentCount": 1,
+      "components": [
+        "interior-platform-first-aid"
+      ]
+    },
+    {
+      "id": "P43",
+      "category": "Station props",
+      "name": "Tunnel rib 1",
+      "x1": 1,
+      "y1": 31.8,
+      "x2": 6,
+      "y2": 32.05,
+      "x": 3.5,
+      "y": 31.924999999999997,
+      "componentCount": 3,
+      "components": [
+        "tunnel-rib-0-left",
+        "tunnel-rib-0-right",
+        "tunnel-rib-0-head"
+      ]
+    },
+    {
+      "id": "P44",
+      "category": "Station props",
+      "name": "Tunnel ring 33.5 m",
+      "x1": 1.005,
+      "y1": 33.5,
+      "x2": 5.995,
+      "y2": 33.63,
+      "x": 3.5,
+      "y": 33.565,
+      "componentCount": 3,
+      "components": [
+        "interior-tunnel-west-33.5",
+        "interior-tunnel-east-33.5",
+        "interior-tunnel-crown-33.5"
+      ]
+    },
+    {
+      "id": "P45",
+      "category": "Station props",
+      "name": "Tunnel rib 2",
+      "x1": 1,
+      "y1": 35.4,
+      "x2": 6,
+      "y2": 35.65,
+      "x": 3.5,
+      "y": 35.525,
+      "componentCount": 3,
+      "components": [
+        "tunnel-rib-1-left",
+        "tunnel-rib-1-right",
+        "tunnel-rib-1-head"
+      ]
+    },
+    {
+      "id": "P46",
+      "category": "Station props",
+      "name": "Tunnel ring 37.5 m",
+      "x1": 1.005,
+      "y1": 37.5,
+      "x2": 5.995,
+      "y2": 37.63,
+      "x": 3.5,
+      "y": 37.565,
+      "componentCount": 3,
+      "components": [
+        "interior-tunnel-west-37.5",
+        "interior-tunnel-east-37.5",
+        "interior-tunnel-crown-37.5"
+      ]
+    },
+    {
+      "id": "P47",
+      "category": "Station props",
+      "name": "Tunnel rib 3",
+      "x1": 1,
+      "y1": 39,
+      "x2": 6,
+      "y2": 39.25,
+      "x": 3.5,
+      "y": 39.125,
+      "componentCount": 3,
+      "components": [
+        "tunnel-rib-2-left",
+        "tunnel-rib-2-right",
+        "tunnel-rib-2-head"
+      ]
+    },
+    {
+      "id": "P48",
+      "category": "Station props",
+      "name": "Tunnel cable",
+      "x1": 1.035,
+      "y1": 32,
+      "x2": 1.07,
+      "y2": 46.7,
+      "x": 1.0525,
+      "y": 39.35,
+      "componentCount": 1,
+      "components": [
+        "interior-tunnel-cable"
+      ]
+    },
+    {
+      "id": "P49",
+      "category": "Station props",
+      "name": "Tunnel ring 41.5 m",
+      "x1": 1.005,
+      "y1": 41.5,
+      "x2": 5.995,
+      "y2": 41.63,
+      "x": 3.5,
+      "y": 41.565,
+      "componentCount": 3,
+      "components": [
+        "interior-tunnel-west-41.5",
+        "interior-tunnel-east-41.5",
+        "interior-tunnel-crown-41.5"
+      ]
+    },
+    {
+      "id": "P50",
+      "category": "Station props",
+      "name": "Tunnel rib 4",
+      "x1": 1,
+      "y1": 42.6,
+      "x2": 6,
+      "y2": 42.85,
+      "x": 3.5,
+      "y": 42.725,
+      "componentCount": 3,
+      "components": [
+        "tunnel-rib-3-left",
+        "tunnel-rib-3-right",
+        "tunnel-rib-3-head"
+      ]
+    },
+    {
+      "id": "P51",
+      "category": "Station props",
+      "name": "Tunnel ring 45.5 m",
+      "x1": 1.005,
+      "y1": 45.5,
+      "x2": 5.995,
+      "y2": 45.63,
+      "x": 3.5,
+      "y": 45.565,
+      "componentCount": 3,
+      "components": [
+        "interior-tunnel-west-45.5",
+        "interior-tunnel-east-45.5",
+        "interior-tunnel-crown-45.5"
+      ]
+    },
+    {
+      "id": "P52",
+      "category": "Station props",
+      "name": "Tunnel rib 5",
+      "x1": 1,
+      "y1": 46.2,
+      "x2": 6,
+      "y2": 46.45,
+      "x": 3.5,
+      "y": 46.325,
+      "componentCount": 3,
+      "components": [
+        "tunnel-rib-4-left",
+        "tunnel-rib-4-right",
+        "tunnel-rib-4-head"
+      ]
+    },
+    {
+      "id": "P53",
+      "category": "Station props",
+      "name": "supervisor recorder",
+      "x1": 25.14,
+      "y1": 10.84,
+      "x2": 25.56,
+      "y2": 11.17,
+      "x": 25.35,
+      "y": 11.004999999999999,
+      "componentCount": 1,
+      "components": [
+        "interior-supervisor-recorder"
+      ]
+    },
+    {
+      "id": "P54",
+      "category": "Station props",
+      "name": "concourse clock",
+      "x1": 10.9,
+      "y1": 17.018,
+      "x2": 11.5,
+      "y2": 17.04,
+      "x": 11.2,
+      "y": 17.029,
+      "componentCount": 1,
+      "components": [
+        "interior-concourse-clock"
+      ]
+    },
+    {
+      "id": "P55",
+      "category": "Station props",
+      "name": "attendant radio",
+      "x1": 8.37,
+      "y1": 19.04,
+      "x2": 8.76,
+      "y2": 19.28,
+      "x": 8.565,
+      "y": 19.16,
+      "componentCount": 1,
+      "components": [
+        "interior-attendant-radio"
+      ]
+    },
+    {
+      "id": "N3",
+      "category": "Floor note",
+      "name": "Maintenance log",
+      "x1": 18.32,
+      "y1": 1.1,
+      "x2": 18.68,
+      "y2": 1.46,
+      "x": 18.5,
+      "y": 1.28,
+      "componentCount": 5,
+      "components": [
+        "note-maintenance-sheet",
+        "note-maintenance-indicator-0",
+        "note-maintenance-indicator-1",
+        "note-maintenance-indicator-2",
+        "note-maintenance-indicator-3"
+      ],
+      "sourceId": "note-maintenance",
+      "type": "note"
+    },
+    {
+      "id": "EXIT",
+      "category": "Objective",
+      "name": "Civil-defence exit",
+      "x1": 14.32,
+      "y1": 1.22,
+      "x2": 14.68,
+      "y2": 1.5799999999999998,
+      "x": 14.5,
+      "y": 1.4,
+      "componentCount": 11,
+      "components": [
+        "exit",
+        "exit-right",
+        "exit-jamb-0",
+        "exit-jamb-1",
+        "exit-frame-head",
+        "exit-panic-bar-0",
+        "exit-hinge-0-0",
+        "exit-hinge-0-1",
+        "exit-panic-bar-1",
+        "exit-hinge-1-0",
+        "exit-hinge-1-1"
+      ],
+      "sourceId": "exit",
+      "type": "exit"
+    },
+    {
+      "id": "FU1",
+      "category": "Fuse",
+      "name": "Staff room fuse",
+      "x1": 3.32,
+      "y1": 2.32,
+      "x2": 3.68,
+      "y2": 2.68,
+      "x": 3.5,
+      "y": 2.5,
+      "componentCount": 9,
+      "components": [
+        "fuse-staff-body",
+        "fuse-staff-ridge",
+        "fuse-staff-cap-0",
+        "fuse-staff-cap-1",
+        "fuse-staff-shadow",
+        "fuse-staff-indicator-0",
+        "fuse-staff-indicator-1",
+        "fuse-staff-indicator-2",
+        "fuse-staff-indicator-3"
+      ],
+      "sourceId": "fuse-staff",
+      "type": "fuse"
+    },
+    {
+      "id": "GEN",
+      "category": "Objective",
+      "name": "Emergency generator",
+      "x1": 27.07,
+      "y1": 2.32,
+      "x2": 27.43,
+      "y2": 2.68,
+      "x": 27.25,
+      "y": 2.5,
+      "componentCount": 6,
+      "components": [
+        "generator",
+        "power-fuse-slot-0",
+        "power-fuse-slot-1",
+        "power-fuse-slot-2",
+        "power-status",
+        "power-lever"
+      ],
+      "sourceId": "generator",
+      "type": "generator"
+    },
+    {
+      "id": "N6",
+      "category": "Floor note",
+      "name": "Surveillance photographs",
+      "x1": 10.02,
+      "y1": 3.32,
+      "x2": 10.379999999999999,
+      "y2": 3.68,
+      "x": 10.2,
+      "y": 3.5,
+      "componentCount": 5,
+      "components": [
+        "note-surveillance-sheet",
+        "note-surveillance-indicator-0",
+        "note-surveillance-indicator-1",
+        "note-surveillance-indicator-2",
+        "note-surveillance-indicator-3"
+      ],
+      "sourceId": "note-surveillance",
+      "type": "note"
+    },
+    {
+      "id": "N7",
+      "category": "Floor note",
+      "name": "Maintenance report 017",
+      "x1": 24.42,
+      "y1": 6.220000000000001,
+      "x2": 24.78,
+      "y2": 6.58,
+      "x": 24.6,
+      "y": 6.4,
+      "componentCount": 5,
+      "components": [
+        "note-containment-sheet",
+        "note-containment-indicator-0",
+        "note-containment-indicator-1",
+        "note-containment-indicator-2",
+        "note-containment-indicator-3"
+      ],
+      "sourceId": "note-containment",
+      "type": "note"
+    },
+    {
+      "id": "N5",
+      "category": "Floor note",
+      "name": "Ration cards and identity wallet",
+      "x1": 4.62,
+      "y1": 6.32,
+      "x2": 4.9799999999999995,
+      "y2": 6.68,
+      "x": 4.8,
+      "y": 6.5,
+      "componentCount": 5,
+      "components": [
+        "note-identity-sheet",
+        "note-identity-indicator-0",
+        "note-identity-indicator-1",
+        "note-identity-indicator-2",
+        "note-identity-indicator-3"
+      ],
+      "sourceId": "note-identity",
+      "type": "note"
+    },
+    {
+      "id": "FU2",
+      "category": "Fuse",
+      "name": "Signal control fuse",
+      "x1": 26.32,
+      "y1": 10.32,
+      "x2": 26.68,
+      "y2": 10.68,
+      "x": 26.5,
+      "y": 10.5,
+      "componentCount": 9,
+      "components": [
+        "fuse-control-body",
+        "fuse-control-ridge",
+        "fuse-control-cap-0",
+        "fuse-control-cap-1",
+        "fuse-control-shadow",
+        "fuse-control-indicator-0",
+        "fuse-control-indicator-1",
+        "fuse-control-indicator-2",
+        "fuse-control-indicator-3"
+      ],
+      "sourceId": "fuse-control",
+      "type": "fuse"
+    },
+    {
+      "id": "N8",
+      "category": "Floor note",
+      "name": "Supervisor’s reel recorder",
+      "x1": 25.17,
+      "y1": 10.82,
+      "x2": 25.53,
+      "y2": 11.18,
+      "x": 25.35,
+      "y": 11,
+      "componentCount": 0,
+      "components": [],
+      "sourceId": "note-supervisor",
+      "type": "note"
+    },
+    {
+      "id": "N2",
+      "category": "Floor note",
+      "name": "A guard’s warning",
+      "x1": 1.1,
+      "y1": 14.27,
+      "x2": 1.46,
+      "y2": 14.629999999999999,
+      "x": 1.28,
+      "y": 14.45,
+      "componentCount": 5,
+      "components": [
+        "note-ward-sheet",
+        "note-ward-indicator-0",
+        "note-ward-indicator-1",
+        "note-ward-indicator-2",
+        "note-ward-indicator-3"
+      ],
+      "sourceId": "note-ward",
+      "type": "note"
+    },
+    {
+      "id": "N1",
+      "category": "Floor note",
+      "name": "Station closure notice",
+      "x1": 11.42,
+      "y1": 17.1,
+      "x2": 11.78,
+      "y2": 17.46,
+      "x": 11.6,
+      "y": 17.28,
+      "componentCount": 5,
+      "components": [
+        "note-reception-sheet",
+        "note-reception-indicator-0",
+        "note-reception-indicator-1",
+        "note-reception-indicator-2",
+        "note-reception-indicator-3"
+      ],
+      "sourceId": "note-reception",
+      "type": "note"
+    },
+    {
+      "id": "N4",
+      "category": "Floor note",
+      "name": "Attendant’s maintenance notice",
+      "x1": 10.06,
+      "y1": 19.57,
+      "x2": 10.42,
+      "y2": 19.93,
+      "x": 10.24,
+      "y": 19.75,
+      "componentCount": 0,
+      "components": [],
+      "sourceId": "note-booth",
+      "type": "note"
+    },
+    {
+      "id": "FU3",
+      "category": "Fuse",
+      "name": "Platform fuse",
+      "x1": 25.32,
+      "y1": 24.32,
+      "x2": 25.68,
+      "y2": 24.68,
+      "x": 25.5,
+      "y": 24.5,
+      "componentCount": 9,
+      "components": [
+        "fuse-platform-body",
+        "fuse-platform-ridge",
+        "fuse-platform-cap-0",
+        "fuse-platform-cap-1",
+        "fuse-platform-shadow",
+        "fuse-platform-indicator-0",
+        "fuse-platform-indicator-1",
+        "fuse-platform-indicator-2",
+        "fuse-platform-indicator-3"
+      ],
+      "sourceId": "fuse-platform",
+      "type": "fuse"
+    }
+  ]
+}

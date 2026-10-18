@@ -1,0 +1,30 @@
+import {createRequire} from 'node:module';
+import {writeFileSync} from 'node:fs';
+const require=createRequire(import.meta.url);
+const {chromium}=require('C:/Users/KELVIN/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const page=await browser.newPage({viewport:{width:1200,height:1100},deviceScaleFactor:1});
+const errors=[];const requestFailures=[];page.on('pageerror',e=>errors.push(e.message));page.on('requestfailed',r=>requestFailures.push({url:r.url(),error:r.failure()?.errorText}));
+await page.goto('http://127.0.0.1:4189/assets/creature/inspect.html');
+await page.waitForFunction(()=>window.assetReady||window.assetError,{timeout:60000});
+const stats=await page.evaluate(()=>({stats:window.assetValidation,error:window.assetError}));
+if(stats.error)throw new Error(stats.error);
+for(const view of ['threequarter','front','back','face']){
+ await page.evaluate(name=>window.setAssetView(name),view);
+ await page.waitForTimeout(600);
+ await page.screenshot({path:`artifacts/creature/${view}.png`});
+}
+await page.locator('#dark').click();await page.waitForTimeout(400);
+await page.screenshot({path:'artifacts/creature/emission.png'});
+await page.locator('#dark').click();await page.locator('#wire').click();await page.waitForTimeout(400);
+await page.screenshot({path:'artifacts/creature/wireframe-face.png'});
+stats.pageErrors=errors;
+stats.requestFailures=requestFailures;
+await page.locator('#wire').click();
+await page.evaluate(()=>window.setAssetView('threequarter'));
+await page.addStyleTag({content:'aside,nav{display:none}'});await page.waitForTimeout(400);
+await page.screenshot({path:'assets/creature/preview.png'});
+writeFileSync('artifacts/creature/browser-validation.json',JSON.stringify(stats,null,2));
+console.log(JSON.stringify(stats,null,2));
+await browser.close();
+if(errors.length||requestFailures.length||stats.stats.skinnedMeshes!==9||stats.stats.animations!==2||stats.stats.emissiveMeshes!==1||stats.stats.textures.length!==3||stats.stats.textures.some(t=>t.width!==1024||t.height!==1024))process.exitCode=1;

@@ -1,0 +1,129 @@
+COMPLETE
+[
+  {
+    "scene": "Train",
+    "width": 681,
+    "height": 400,
+    "fov": 85,
+    "original": {
+      "median": 18.8,
+      "p95": 29.5
+    },
+    "optimized": {
+      "median": 10,
+      "p95": 10.5
+    },
+    "pixelDifference": {
+      "mean": 0,
+      "max": 0
+    }
+  },
+  {
+    "scene": "Booth",
+    "width": 681,
+    "height": 400,
+    "fov": 85,
+    "original": {
+      "median": 18.1,
+      "p95": 19.4
+    },
+    "optimized": {
+      "median": 9.7,
+      "p95": 17.6
+    },
+    "pixelDifference": {
+      "mean": 0,
+      "max": 0
+    }
+  },
+  {
+    "scene": "Control",
+    "width": 681,
+    "height": 400,
+    "fov": 85,
+    "original": {
+      "median": 13.4,
+      "p95": 14.2
+    },
+    "optimized": {
+      "median": 5.9,
+      "p95": 6.3
+    },
+    "pixelDifference": {
+      "mean": 0,
+      "max": 0
+    }
+  },
+  {
+    "scene": "Workbench",
+    "width": 681,
+    "height": 400,
+    "fov": 85,
+    "original": {
+      "median": 13.2,
+      "p95": 13.7
+    },
+    "optimized": {
+      "median": 6.1,
+      "p95": 9.5
+    },
+    "pixelDifference": {
+      "mean": 0,
+      "max": 0
+    }
+  },
+  {
+    "scene": "Floor",
+    "width": 681,
+    "height": 400,
+    "fov": 85,
+    "original": {
+      "median": 21.9,
+      "p95": 24
+    },
+    "optimized": {
+      "median": 7,
+      "p95": 7.2
+    },
+    "pixelDifference": {
+      "mean": 0,
+      "max": 0
+    }
+  },
+  {
+    "scene": "Creature",
+    "width": 681,
+    "height": 400,
+    "fov": 85,
+    "original": {
+      "median": 13.1,
+      "p95": 13.3
+    },
+    "optimized": {
+      "median": 6.1,
+      "p95": 10.3
+    },
+    "pixelDifference": {
+      "mean": 0,
+      "max": 1
+    }
+  },
+  {
+    "scene": "Wide booth",
+    "width": 681,
+    "height": 400,
+    "fov": 110,
+    "original": {
+      "median": 16,
+      "p95": 16.4
+    },
+    "optimized": {
+      "median": 8.7,
+      "p95": 15.8
+    },
+    "pixelDifference": {
+      "mean": 0,
+      "max": 0
+    }
+  }
+]

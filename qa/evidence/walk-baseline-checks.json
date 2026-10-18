@@ -1,0 +1,109 @@
+{
+  "scope": "Initialized offline native Canvas scenes, not browser FPS",
+  "enemySize": {
+    "width": 1.6551724137931034,
+    "height": 2,
+    "base": -0.12
+  },
+  "ground": [
+    {
+      "frame": 0,
+      "footZ": -0.00506
+    },
+    {
+      "frame": 1,
+      "footZ": -0.00506
+    },
+    {
+      "frame": 2,
+      "footZ": -0.00506
+    },
+    {
+      "frame": 3,
+      "footZ": -0.00506
+    },
+    {
+      "frame": 4,
+      "footZ": -0.00506
+    },
+    {
+      "frame": 5,
+      "footZ": -0.00506
+    },
+    {
+      "frame": 6,
+      "footZ": -0.00506
+    },
+    {
+      "frame": 7,
+      "footZ": -0.00506
+    },
+    {
+      "frame": 8,
+      "footZ": -0.00506
+    },
+    {
+      "frame": 9,
+      "footZ": -0.00506
+    },
+    {
+      "frame": 10,
+      "footZ": -0.00506
+    },
+    {
+      "frame": 11,
+      "footZ": -0.00506
+    }
+  ],
+  "timings": [
+    {
+      "resolution": [
+        640,
+        400
+      ],
+      "pitch": 0,
+      "medianMs": 11.822
+    },
+    {
+      "resolution": [
+        640,
+        400
+      ],
+      "pitch": 0.2,
+      "medianMs": 21.363
+    },
+    {
+      "resolution": [
+        352,
+        220
+      ],
+      "pitch": 0,
+      "medianMs": 3.896
+    },
+    {
+      "resolution": [
+        352,
+        220
+      ],
+      "pitch": 0.2,
+      "medianMs": 7.386
+    }
+  ],
+  "playerMotion": [
+    {
+      "strafe": -1,
+      "locomotion": null,
+      "bob": null
+    },
+    {
+      "strafe": 0,
+      "locomotion": null,
+      "bob": null
+    },
+    {
+      "strafe": 1,
+      "locomotion": null,
+      "bob": null
+    }
+  ]
+}

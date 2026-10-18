@@ -1,0 +1,57 @@
+{
+  "scope": "Native Canvas renderer CPU time; controlled creature scene, not browser FPS",
+  "metadata": {
+    "width": 144,
+    "height": 174,
+    "views": 8,
+    "frames": 13,
+    "worldWidth": 1.6551724137931034,
+    "worldHeight": 2,
+    "base": -0.12,
+    "decodedPixelBytes": 10423296,
+    "walkingFrames": 12,
+    "idleFrame": 12,
+    "strideDistance": 0.52,
+    "rigged": true,
+    "source": "Restored bloated GLB with 23-bone skin; Walk and Idle baked from AnimationMixer",
+    "faceSource": "Original wide-mouth monster geometry",
+    "atlasBytes": 1641558
+  },
+  "pixelCacheReductionPercent": 17.2,
+  "baseline": {
+    "level": {
+      "medianMs": 7.98,
+      "p95Ms": 11.4,
+      "resolution": [
+        640,
+        400
+      ]
+    },
+    "pitched": {
+      "medianMs": 19.55,
+      "p95Ms": 24.89,
+      "resolution": [
+        640,
+        400
+      ]
+    }
+  },
+  "restoredWithShadows": {
+    "level": {
+      "medianMs": 15.78,
+      "p95Ms": 20.42,
+      "resolution": [
+        640,
+        400
+      ]
+    },
+    "pitched": {
+      "medianMs": 29.72,
+      "p95Ms": 39.65,
+      "resolution": [
+        640,
+        400
+      ]
+    }
+  }
+}

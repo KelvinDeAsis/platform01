@@ -1,0 +1,355 @@
+{
+  "limitation": "CPU-only Node with synthetic position-encoded textures and no-op Canvas painting. Not real browser FPS or visual appearance validation.",
+  "resolution": [
+    711,
+    400
+  ],
+  "fov": 85,
+  "warmupFrames": 12,
+  "batches": 4,
+  "framesPerBatch": 12,
+  "rows": [
+    {
+      "scene": "Normal spawn",
+      "baseline": {
+        "medianMs": 12.111,
+        "p95Ms": 15.08,
+        "samples": 48
+      },
+      "optimized": {
+        "medianMs": 10.319,
+        "p95Ms": 13.507,
+        "samples": 48
+      },
+      "batchMedians": {
+        "baseline": [
+          12.056,
+          13.831,
+          11.501,
+          12.226
+        ],
+        "optimized": [
+          9.605,
+          10.831,
+          9.615,
+          11.334
+        ]
+      },
+      "pixelDifferences": [
+        {
+          "pose": 0,
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "meanRGB": 0
+        }
+      ],
+      "medianReductionPercent": 14.8
+    },
+    {
+      "scene": "Close booth",
+      "baseline": {
+        "medianMs": 25.375,
+        "p95Ms": 32.873,
+        "samples": 48
+      },
+      "optimized": {
+        "medianMs": 23.25,
+        "p95Ms": 33.437,
+        "samples": 48
+      },
+      "batchMedians": {
+        "baseline": [
+          24.15,
+          24.128,
+          27.623,
+          25.656
+        ],
+        "optimized": [
+          21.238,
+          22.596,
+          25.795,
+          24.536
+        ]
+      },
+      "pixelDifferences": [
+        {
+          "pose": 0,
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "meanRGB": 0
+        }
+      ],
+      "medianReductionPercent": 8.4
+    },
+    {
+      "scene": "Close lockers",
+      "baseline": {
+        "medianMs": 12.107,
+        "p95Ms": 15.747,
+        "samples": 48
+      },
+      "optimized": {
+        "medianMs": 10.596,
+        "p95Ms": 13.642,
+        "samples": 48
+      },
+      "batchMedians": {
+        "baseline": [
+          12.304,
+          11.85,
+          12.107,
+          12.021
+        ],
+        "optimized": [
+          11,
+          10.623,
+          10.504,
+          10.489
+        ]
+      },
+      "pixelDifferences": [
+        {
+          "pose": 0,
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "meanRGB": 0
+        }
+      ],
+      "medianReductionPercent": 12.5
+    },
+    {
+      "scene": "Creature 0.75 m",
+      "baseline": {
+        "medianMs": 8.94,
+        "p95Ms": 11.067,
+        "samples": 48
+      },
+      "optimized": {
+        "medianMs": 7.609,
+        "p95Ms": 9.013,
+        "samples": 48
+      },
+      "batchMedians": {
+        "baseline": [
+          8.636,
+          8.923,
+          8.936,
+          9.667
+        ],
+        "optimized": [
+          7.233,
+          7.941,
+          7.561,
+          7.485
+        ]
+      },
+      "pixelDifferences": [
+        {
+          "pose": 0,
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "meanRGB": 0
+        }
+      ],
+      "medianReductionPercent": 14.9
+    },
+    {
+      "scene": "Creature 0.4 m",
+      "baseline": {
+        "medianMs": 10.239,
+        "p95Ms": 13.101,
+        "samples": 48
+      },
+      "optimized": {
+        "medianMs": 8.673,
+        "p95Ms": 10.937,
+        "samples": 48
+      },
+      "batchMedians": {
+        "baseline": [
+          10.715,
+          10.011,
+          10.528,
+          10.224
+        ],
+        "optimized": [
+          8.611,
+          8.596,
+          8.563,
+          8.989
+        ]
+      },
+      "pixelDifferences": [
+        {
+          "pose": 0,
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "meanRGB": 0
+        }
+      ],
+      "medianReductionPercent": 15.3
+    },
+    {
+      "scene": "Extended train",
+      "baseline": {
+        "medianMs": 10.669,
+        "p95Ms": 13.159,
+        "samples": 48
+      },
+      "optimized": {
+        "medianMs": 9.529,
+        "p95Ms": 18.685,
+        "samples": 48
+      },
+      "batchMedians": {
+        "baseline": [
+          11.474,
+          10.955,
+          9.905,
+          10.434
+        ],
+        "optimized": [
+          9.459,
+          9.32,
+          14.732,
+          8.53
+        ]
+      },
+      "pixelDifferences": [
+        {
+          "pose": 0,
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "meanRGB": 0
+        }
+      ],
+      "medianReductionPercent": 10.7
+    },
+    {
+      "scene": "Tunnel approach",
+      "baseline": {
+        "medianMs": 9.786,
+        "p95Ms": 11.695,
+        "samples": 48
+      },
+      "optimized": {
+        "medianMs": 9.051,
+        "p95Ms": 10.615,
+        "samples": 48
+      },
+      "batchMedians": {
+        "baseline": [
+          9.758,
+          9.809,
+          9.55,
+          9.929
+        ],
+        "optimized": [
+          8.651,
+          8.91,
+          9.365,
+          9.323
+        ]
+      },
+      "pixelDifferences": [
+        {
+          "pose": 0,
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "meanRGB": 0
+        }
+      ],
+      "medianReductionPercent": 7.5
+    },
+    {
+      "scene": "Tunnel interior",
+      "baseline": {
+        "medianMs": 8.096,
+        "p95Ms": 9.92,
+        "samples": 48
+      },
+      "optimized": {
+        "medianMs": 7.615,
+        "p95Ms": 9.678,
+        "samples": 48
+      },
+      "batchMedians": {
+        "baseline": [
+          8.468,
+          7.998,
+          7.982,
+          8.241
+        ],
+        "optimized": [
+          7.443,
+          7.535,
+          7.671,
+          7.776
+        ]
+      },
+      "pixelDifferences": [
+        {
+          "pose": 0,
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "meanRGB": 0
+        }
+      ],
+      "medianReductionPercent": 5.9
+    },
+    {
+      "scene": "Moving creature",
+      "baseline": {
+        "medianMs": 8.562,
+        "p95Ms": 10.244,
+        "samples": 48
+      },
+      "optimized": {
+        "medianMs": 7.351,
+        "p95Ms": 9.453,
+        "samples": 48
+      },
+      "batchMedians": {
+        "baseline": [
+          8.604,
+          8.983,
+          8.377,
+          8.77
+        ],
+        "optimized": [
+          7.537,
+          7.664,
+          7.497,
+          7.183
+        ]
+      },
+      "pixelDifferences": [
+        {
+          "pose": 0,
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "meanRGB": 0
+        },
+        {
+          "pose": 3,
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "meanRGB": 0
+        },
+        {
+          "pose": 6,
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "meanRGB": 0
+        },
+        {
+          "pose": 9,
+          "changedPixels": 0,
+          "maxChannel": 0,
+          "meanRGB": 0
+        }
+      ],
+      "medianReductionPercent": 14.1
+    }
+  ]
+}

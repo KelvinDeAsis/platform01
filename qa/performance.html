@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>LRT renderer performance check</title>
+<style>body{background:#11150f;color:#dedcca;font:14px monospace;margin:20px}button{padding:12px;background:#344231;color:inherit;border:1px solid #829474;cursor:pointer}canvas{width:1280px;height:720px;max-width:100%;object-fit:contain}pre{white-space:pre-wrap}</style>
+<h1>LRT renderer performance check</h1><p>Isolated cameras. Fixed resolution, active flashlight, warm-up followed by 24 samples per scene. Timing includes sprite drawing. No gameplay changes.</p>
+<button id="baseline">Measure original renderer</button> <button id="compare">Compare original and optimized renderers</button>
+<pre id="result">Ready</pre><canvas id="view"></canvas>
+<script type="module">
+import {StationRenderer as Original} from './renderer-before-opt.js';
+import {StationRenderer as Current} from '../renderer.js';
+import {createGame} from '../simulation.js';
+const canvas=document.querySelector('canvas'),output=document.querySelector('#result');
+const scenarios=[
+ ['Train',null,85],['Booth',{x:12.7,y:21.8,yaw:Math.atan2(-3.2,-3.1)},85],
+ ['Control',{x:24,y:2.5,yaw:0},85],['Workbench',{x:21,y:6.2,yaw:Math.atan2(.7,3.5),pitch:-.22},85],
+ ['Floor',{x:19,y:23.3,yaw:Math.atan2(2.47,-.8),pitch:-.52},85],
+ ['Creature',{x:14.5,y:18.5,yaw:-Math.PI/2},85],['Wide booth',{x:12.7,y:21.8,yaw:Math.atan2(-3.2,-3.1)},110]
+];
+const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+async function run(compare){
+ document.querySelectorAll('button').forEach(b=>b.disabled=true);
+ const original=new Original(canvas),current=compare?new Current(canvas):null;
+ const rows=[];output.textContent='Measuring…';
+ for(const [name,player,fov] of scenarios){
+  const game=createGame();if(player)Object.assign(game.player,player);
+  game.elapsed=30;Object.assign(game.enemy,{x:14.5,y:15.5,yaw:Math.PI/2,moving:true,walkCycle:Math.PI/2});
+  const row={scene:name,width:original.width,height:original.height,fov};
+  let baselinePixels;
+  for(const [label,renderer] of [['original',original],['optimized',current]]){
+   if(!renderer)continue;renderer.setFov(fov);const samples=[];await frame();
+   for(let i=0;i<34;i++){
+    const begin=performance.now();renderer.render(game,30);
+    if(i>=10)samples.push(performance.now()-begin);
+   }
+   samples.sort((a,b)=>a-b);
+   row[label]={median:+samples[12].toFixed(2),p95:+samples[22].toFixed(2)};
+   if(label==='original')baselinePixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+   else{
+    const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+    let total=0,max=0;for(let i=0;i<pixels.length;i++){if(i%4===3)continue;const d=Math.abs(pixels[i]-baselinePixels[i]);total+=d;max=Math.max(max,d);}
+    row.pixelDifference={mean:+(total/(pixels.length*.75)).toFixed(3),max};
+   }
+  }
+  rows.push(row);output.textContent=JSON.stringify(rows,null,2);
+ }
+ output.textContent='COMPLETE\n'+JSON.stringify(rows,null,2);
+ document.querySelectorAll('button').forEach(b=>b.disabled=false);
+}
+document.querySelector('#baseline').onclick=()=>run(false);
+document.querySelector('#compare').onclick=()=>run(true);
+</script></html>

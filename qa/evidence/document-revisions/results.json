@@ -1,0 +1,13 @@
+{
+  "scenes": [
+    "N1-after-reading",
+    "N4-after-reading",
+    "N4-oblique-after-reading",
+    "N5-removed",
+    "N6-removed",
+    "N8-recorder-after-replay"
+  ],
+  "completeFrameChecks": 36,
+  "browserPlaybackVerified": false,
+  "audioListeningVerified": false
+}

@@ -1,0 +1,75 @@
+{
+  "scope": "Native Node/Canvas synthetic workload; not browser FPS, elapsed real gameplay, GPU memory or audio listening",
+  "artifactSha256": "c8fc6ac30eec25bb8a2e8af96f3276691675fdceec24e0cbea56ab674b8cd28a",
+  "simulation": {
+    "steps": 108000,
+    "simulatedSeconds": 3600,
+    "deathRestarts": 22
+  },
+  "render": {
+    "frames": 1800,
+    "timings": {
+      "auto": {
+        "frames": 900,
+        "medianMs": 7.560400000002119,
+        "p95Ms": 18.426699999999983
+      },
+      "low": {
+        "frames": 900,
+        "medianMs": 10.83860000000277,
+        "p95Ms": 16.095499999999447
+      }
+    },
+    "memory": [
+      {
+        "frame": 300,
+        "rss": 514895872,
+        "heapTotal": 83877888,
+        "heapUsed": 19199168,
+        "external": 172167389,
+        "arrayBuffers": 6043976
+      },
+      {
+        "frame": 600,
+        "rss": 531275776,
+        "heapTotal": 69459968,
+        "heapUsed": 19270784,
+        "external": 168066309,
+        "arrayBuffers": 6043976
+      },
+      {
+        "frame": 900,
+        "rss": 537358336,
+        "heapTotal": 71557120,
+        "heapUsed": 19349152,
+        "external": 168066309,
+        "arrayBuffers": 6043976
+      },
+      {
+        "frame": 1200,
+        "rss": 530653184,
+        "heapTotal": 63168512,
+        "heapUsed": 19329880,
+        "external": 168065194,
+        "arrayBuffers": 6043976
+      },
+      {
+        "frame": 1500,
+        "rss": 534007808,
+        "heapTotal": 63954944,
+        "heapUsed": 19333016,
+        "external": 168065194,
+        "arrayBuffers": 6043976
+      },
+      {
+        "frame": 1800,
+        "rss": 533020672,
+        "heapTotal": 64741376,
+        "heapUsed": 19354840,
+        "external": 168065194,
+        "arrayBuffers": 6043976
+      }
+    ]
+  },
+  "passed": true
+}

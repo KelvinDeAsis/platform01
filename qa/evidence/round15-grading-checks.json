@@ -1,0 +1,49 @@
+{
+  "scope": "Offline native Canvas; overlay costs include light sampling but exclude full scene render and browser presentation",
+  "prepareMs": 28.03,
+  "alphaPreserved": true,
+  "lightResponseChecked": true,
+  "cacheCount": 16,
+  "timings": [
+    {
+      "view": "standing",
+      "meanOverlayMs": 0.067,
+      "shade": 0.6214
+    },
+    {
+      "view": "off",
+      "meanOverlayMs": 0.0583,
+      "shade": 0.3214
+    },
+    {
+      "view": "powered",
+      "meanOverlayMs": 0.0572,
+      "shade": 0.8278
+    },
+    {
+      "view": "run",
+      "meanOverlayMs": 0.0637,
+      "shade": 0.6214
+    },
+    {
+      "view": "crouch",
+      "meanOverlayMs": 0.0701,
+      "shade": 0.6214
+    },
+    {
+      "view": "tunnel",
+      "meanOverlayMs": 0.0664,
+      "shade": 0.5062
+    },
+    {
+      "view": "tunnel-off",
+      "meanOverlayMs": 0.0682,
+      "shade": 0.2062
+    },
+    {
+      "view": "deep-tunnel-off",
+      "meanOverlayMs": 0.0599,
+      "shade": 0.0941
+    }
+  ]
+}

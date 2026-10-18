@@ -1,0 +1,187 @@
+{
+  "scope": "Native Canvas scene renders; excludes browser DOM, audio playback and CSS.",
+  "durationSeconds": 40,
+  "completeFrames": 30,
+  "results": [
+    {
+      "viewport": "desktop",
+      "shot": 1,
+      "progress": 0,
+      "renderMs": 89.01
+    },
+    {
+      "viewport": "desktop",
+      "shot": 1,
+      "progress": 0.5,
+      "renderMs": 55.64
+    },
+    {
+      "viewport": "desktop",
+      "shot": 1,
+      "progress": 1,
+      "renderMs": 30.88
+    },
+    {
+      "viewport": "desktop",
+      "shot": 2,
+      "progress": 0,
+      "renderMs": 26.14
+    },
+    {
+      "viewport": "desktop",
+      "shot": 2,
+      "progress": 0.5,
+      "renderMs": 24.81
+    },
+    {
+      "viewport": "desktop",
+      "shot": 2,
+      "progress": 1,
+      "renderMs": 24.79
+    },
+    {
+      "viewport": "desktop",
+      "shot": 3,
+      "progress": 0,
+      "renderMs": 39.53
+    },
+    {
+      "viewport": "desktop",
+      "shot": 3,
+      "progress": 0.5,
+      "renderMs": 37.48
+    },
+    {
+      "viewport": "desktop",
+      "shot": 3,
+      "progress": 1,
+      "renderMs": 38.74
+    },
+    {
+      "viewport": "desktop",
+      "shot": 4,
+      "progress": 0,
+      "renderMs": 36.21
+    },
+    {
+      "viewport": "desktop",
+      "shot": 4,
+      "progress": 0.5,
+      "renderMs": 35.7
+    },
+    {
+      "viewport": "desktop",
+      "shot": 4,
+      "progress": 1,
+      "renderMs": 40.82
+    },
+    {
+      "viewport": "desktop",
+      "shot": 5,
+      "progress": 0,
+      "renderMs": 96.02
+    },
+    {
+      "viewport": "desktop",
+      "shot": 5,
+      "progress": 0.5,
+      "renderMs": 69.17
+    },
+    {
+      "viewport": "desktop",
+      "shot": 5,
+      "progress": 1,
+      "renderMs": 19.78
+    },
+    {
+      "viewport": "mobile",
+      "shot": 1,
+      "progress": 0,
+      "renderMs": 109.29
+    },
+    {
+      "viewport": "mobile",
+      "shot": 1,
+      "progress": 0.5,
+      "renderMs": 24.26
+    },
+    {
+      "viewport": "mobile",
+      "shot": 1,
+      "progress": 1,
+      "renderMs": 16.14
+    },
+    {
+      "viewport": "mobile",
+      "shot": 2,
+      "progress": 0,
+      "renderMs": 13.9
+    },
+    {
+      "viewport": "mobile",
+      "shot": 2,
+      "progress": 0.5,
+      "renderMs": 15.18
+    },
+    {
+      "viewport": "mobile",
+      "shot": 2,
+      "progress": 1,
+      "renderMs": 13.22
+    },
+    {
+      "viewport": "mobile",
+      "shot": 3,
+      "progress": 0,
+      "renderMs": 19.16
+    },
+    {
+      "viewport": "mobile",
+      "shot": 3,
+      "progress": 0.5,
+      "renderMs": 19.95
+    },
+    {
+      "viewport": "mobile",
+      "shot": 3,
+      "progress": 1,
+      "renderMs": 18.41
+    },
+    {
+      "viewport": "mobile",
+      "shot": 4,
+      "progress": 0,
+      "renderMs": 21.53
+    },
+    {
+      "viewport": "mobile",
+      "shot": 4,
+      "progress": 0.5,
+      "renderMs": 27.95
+    },
+    {
+      "viewport": "mobile",
+      "shot": 4,
+      "progress": 1,
+      "renderMs": 16.98
+    },
+    {
+      "viewport": "mobile",
+      "shot": 5,
+      "progress": 0,
+      "renderMs": 59.18
+    },
+    {
+      "viewport": "mobile",
+      "shot": 5,
+      "progress": 0.5,
+      "renderMs": 20.91
+    },
+    {
+      "viewport": "mobile",
+      "shot": 5,
+      "progress": 1,
+      "renderMs": 13.5
+    }
+  ]
+}

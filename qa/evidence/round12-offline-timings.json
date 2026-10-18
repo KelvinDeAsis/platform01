@@ -1,0 +1,215 @@
+{
+  "scope": "Offline native Canvas; fixed resolution, not browser FPS",
+  "timings": [
+    {
+      "scene": "spawn",
+      "resolution": [
+        640,
+        400
+      ],
+      "fov": 85,
+      "medianMs": 12.49,
+      "p95Ms": 14.41
+    },
+    {
+      "scene": "fuse",
+      "resolution": [
+        640,
+        400
+      ],
+      "fov": 85,
+      "medianMs": 7.27,
+      "p95Ms": 8.81
+    },
+    {
+      "scene": "fuse-side",
+      "resolution": [
+        640,
+        400
+      ],
+      "fov": 85,
+      "medianMs": 9.1,
+      "p95Ms": 10.37
+    },
+    {
+      "scene": "note",
+      "resolution": [
+        640,
+        400
+      ],
+      "fov": 85,
+      "medianMs": 13.9,
+      "p95Ms": 16.52
+    },
+    {
+      "scene": "note-read",
+      "resolution": [
+        640,
+        400
+      ],
+      "fov": 85,
+      "medianMs": 13.32,
+      "p95Ms": 15.12
+    },
+    {
+      "scene": "booth",
+      "resolution": [
+        640,
+        400
+      ],
+      "fov": 85,
+      "medianMs": 27.37,
+      "p95Ms": 30.78
+    },
+    {
+      "scene": "booth-side",
+      "resolution": [
+        640,
+        400
+      ],
+      "fov": 85,
+      "medianMs": 28.79,
+      "p95Ms": 32.06
+    },
+    {
+      "scene": "bench",
+      "resolution": [
+        640,
+        400
+      ],
+      "fov": 100,
+      "medianMs": 23.4,
+      "p95Ms": 28.55
+    },
+    {
+      "scene": "door",
+      "resolution": [
+        640,
+        400
+      ],
+      "fov": 85,
+      "medianMs": 9.53,
+      "p95Ms": 15.67
+    },
+    {
+      "scene": "door-side",
+      "resolution": [
+        640,
+        400
+      ],
+      "fov": 85,
+      "medianMs": 27.74,
+      "p95Ms": 33.27
+    },
+    {
+      "scene": "boarded",
+      "resolution": [
+        640,
+        400
+      ],
+      "fov": 85,
+      "medianMs": 11.02,
+      "p95Ms": 13.4
+    },
+    {
+      "scene": "boarded-side",
+      "resolution": [
+        640,
+        400
+      ],
+      "fov": 85,
+      "medianMs": 28.98,
+      "p95Ms": 33.27
+    },
+    {
+      "scene": "creature",
+      "resolution": [
+        640,
+        400
+      ],
+      "fov": 85,
+      "medianMs": 24.75,
+      "p95Ms": 28.04
+    },
+    {
+      "scene": "down-60",
+      "resolution": [
+        640,
+        400
+      ],
+      "fov": 60,
+      "medianMs": 15.34,
+      "p95Ms": 17.88
+    },
+    {
+      "scene": "up-60",
+      "resolution": [
+        640,
+        400
+      ],
+      "fov": 60,
+      "medianMs": 13.27,
+      "p95Ms": 17.98
+    },
+    {
+      "scene": "down-85",
+      "resolution": [
+        640,
+        400
+      ],
+      "fov": 85,
+      "medianMs": 14.34,
+      "p95Ms": 18.54
+    },
+    {
+      "scene": "up-85",
+      "resolution": [
+        640,
+        400
+      ],
+      "fov": 85,
+      "medianMs": 11.01,
+      "p95Ms": 13.94
+    },
+    {
+      "scene": "down-110",
+      "resolution": [
+        640,
+        400
+      ],
+      "fov": 110,
+      "medianMs": 15.06,
+      "p95Ms": 18.65
+    },
+    {
+      "scene": "up-110",
+      "resolution": [
+        640,
+        400
+      ],
+      "fov": 110,
+      "medianMs": 9.04,
+      "p95Ms": 12.28
+    },
+    {
+      "scene": "booth / adaptive floor",
+      "resolution": [
+        352,
+        220
+      ],
+      "fov": 100,
+      "medianMs": 11.3,
+      "p95Ms": 13.2
+    },
+    {
+      "scene": "creature / adaptive floor",
+      "resolution": [
+        352,
+        220
+      ],
+      "fov": 100,
+      "medianMs": 9.24,
+      "p95Ms": 10.79
+    }
+  ]
+}

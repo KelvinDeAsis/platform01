@@ -1,0 +1,147 @@
+COMPLETE
+[
+  {
+    "scene": "Close booth",
+    "width": 681,
+    "height": 400,
+    "fov": 85,
+    "original": {
+      "median": 22.6,
+      "p95": 30.7
+    },
+    "optimized": {
+      "median": 15.9,
+      "p95": 19.1
+    },
+    "pixelDifference": {
+      "mean": 1.922,
+      "max": 23
+    }
+  },
+  {
+    "scene": "Close control",
+    "width": 681,
+    "height": 400,
+    "fov": 85,
+    "original": {
+      "median": 10.6,
+      "p95": 13.4
+    },
+    "optimized": {
+      "median": 7.6,
+      "p95": 9.4
+    },
+    "pixelDifference": {
+      "mean": 0,
+      "max": 0
+    }
+  },
+  {
+    "scene": "Close workbench",
+    "width": 681,
+    "height": 400,
+    "fov": 85,
+    "original": {
+      "median": 11.5,
+      "p95": 14.8
+    },
+    "optimized": {
+      "median": 9.4,
+      "p95": 12.8
+    },
+    "pixelDifference": {
+      "mean": 0,
+      "max": 0
+    }
+  },
+  {
+    "scene": "Close lockers",
+    "width": 681,
+    "height": 400,
+    "fov": 85,
+    "original": {
+      "median": 17.2,
+      "p95": 20.4
+    },
+    "optimized": {
+      "median": 8.2,
+      "p95": 12.1
+    },
+    "pixelDifference": {
+      "mean": 0,
+      "max": 0
+    }
+  },
+  {
+    "scene": "Creature 3 m",
+    "width": 681,
+    "height": 400,
+    "fov": 85,
+    "original": {
+      "median": 14,
+      "p95": 16.6
+    },
+    "optimized": {
+      "median": 7.4,
+      "p95": 9.9
+    },
+    "pixelDifference": {
+      "mean": 0.085,
+      "max": 84
+    }
+  },
+  {
+    "scene": "Creature 1.5 m",
+    "width": 681,
+    "height": 400,
+    "fov": 85,
+    "original": {
+      "median": 21.1,
+      "p95": 25.3
+    },
+    "optimized": {
+      "median": 8.1,
+      "p95": 13.1
+    },
+    "pixelDifference": {
+      "mean": 0.215,
+      "max": 87
+    }
+  },
+  {
+    "scene": "Creature 0.75 m",
+    "width": 681,
+    "height": 400,
+    "fov": 85,
+    "original": {
+      "median": 29.7,
+      "p95": 39.9
+    },
+    "optimized": {
+      "median": 8.9,
+      "p95": 14.5
+    },
+    "pixelDifference": {
+      "mean": 0.528,
+      "max": 108
+    }
+  },
+  {
+    "scene": "Creature 0.4 m",
+    "width": 681,
+    "height": 400,
+    "fov": 85,
+    "original": {
+      "median": 44.2,
+      "p95": 47.7
+    },
+    "optimized": {
+      "median": 11.4,
+      "p95": 13.8
+    },
+    "pixelDifference": {
+      "mean": 1.172,
+      "max": 122
+    }
+  }
+]

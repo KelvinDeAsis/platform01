@@ -1,0 +1,12 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import vm from 'node:vm';
+const bytes=readFileSync('LRT.html'),html=bytes.toString();
+const marker='<script type="module">',start=html.indexOf(marker),end=html.lastIndexOf('</script>');
+if(start<0||end<start)throw Error('Missing standalone script');
+new vm.Script(html.slice(start+marker.length,end));
+if(/<script[^>]+src=/.test(html)||/from ['"]\.\//.test(html.slice(start)))throw Error('Standalone still imports project files');
+if(!html.includes('Someone tried to warn you.')||!html.includes('SUPERVISOR RECORDING / TAPE 017'))throw Error('Standalone lacks the story implementation');
+if(/curfew-opening\.jpg|id="intro-image"|assets\/cinematics\//.test(html))throw Error('Standalone still references generated opening art');
+const result={bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex'),embeddedScriptParses:true,externalModules:false};
+writeFileSync('qa/evidence/curfew/standalone.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));

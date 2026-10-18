@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import {WORLD} from '../world.js';
+const catalog=JSON.parse(fs.readFileSync('artifacts/interior-artifact-index.json','utf8')).catalog;
+const main=fs.readFileSync('main.js','utf8');
+const audio=fs.readFileSync('audio.js','utf8');
+const notes=WORLD.objects.filter(o=>o.type==='note').map(o=>({...o,reviewId:catalog.find(c=>c.sourceId===o.id)?.id})).sort((a,b)=>a.reviewId.localeCompare(b.reviewId));
+const signs=catalog.filter(c=>c.category==='Signs and messages').map(c=>({...c,geometry:WORLD.geometry.filter(g=>c.components.includes(g.id)).map(g=>({id:g.id,type:g.type,name:g.name,detail:g.detail,label:g.label}))}));
+const intro=vm.runInNewContext(main.match(/const INTRO_SHOTS = (\[[\s\S]*?\n\]);/)[1]);
+const announcements=vm.runInNewContext(audio.match(/const announcements=(\[[^\n]*\]);/)[1]);
+fs.mkdirSync('qa/document-review',{recursive:true});
+fs.writeFileSync('qa/document-review/source.json',JSON.stringify({notes,signs,intro,announcements,catalog},null,2));
+console.log(`${notes.length} readable records, ${signs.length} sign groups, ${intro.length} intro shots`);

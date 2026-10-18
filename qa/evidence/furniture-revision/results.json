@@ -1,0 +1,94 @@
+{
+  "scope": "Offline native Canvas scenes and CPU timings; not live browser play or browser FPS",
+  "geometryBefore": 469,
+  "geometryAfter": 523,
+  "groups": 30,
+  "scenes": [
+    "staff",
+    "staff-break",
+    "security",
+    "maintenance",
+    "workshop",
+    "office",
+    "waiting",
+    "control",
+    "booth",
+    "platform",
+    "platform-service",
+    "service-aisle",
+    "concourse",
+    "exit",
+    "tunnel",
+    "ticket-shelves",
+    "workshop-shelf",
+    "control-rack",
+    "waiting-storage",
+    "service-storage",
+    "maintenance-spares",
+    "screenshot-wall"
+  ],
+  "stateChecks": 660,
+  "failures": [],
+  "timings": [
+    {
+      "scene": "security",
+      "resolution": [
+        640,
+        400
+      ],
+      "pitch": -0.13,
+      "beforeMedianMs": 52.766,
+      "afterMedianMs": 53.289
+    },
+    {
+      "scene": "security",
+      "resolution": [
+        352,
+        220
+      ],
+      "pitch": -0.13,
+      "beforeMedianMs": 19.867,
+      "afterMedianMs": 19.589
+    },
+    {
+      "scene": "workshop",
+      "resolution": [
+        640,
+        400
+      ],
+      "pitch": -0.13,
+      "beforeMedianMs": 55.688,
+      "afterMedianMs": 53.338
+    },
+    {
+      "scene": "workshop",
+      "resolution": [
+        352,
+        220
+      ],
+      "pitch": -0.13,
+      "beforeMedianMs": 20.32,
+      "afterMedianMs": 21.221
+    },
+    {
+      "scene": "signal",
+      "resolution": [
+        640,
+        400
+      ],
+      "pitch": -0.13,
+      "beforeMedianMs": 59.541,
+      "afterMedianMs": 62.403
+    },
+    {
+      "scene": "signal",
+      "resolution": [
+        352,
+        220
+      ],
+      "pitch": -0.13,
+      "beforeMedianMs": 23.609,
+      "afterMedianMs": 24.147
+    }
+  ]
+}

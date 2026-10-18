@@ -1,0 +1,61 @@
+{
+  "scope": "Offline native Canvas overlay draw cost, not browser FPS",
+  "timings": [
+    {
+      "view": "standing",
+      "resolution": [
+        640,
+        400
+      ],
+      "meanOverlayMs": 0.1083
+    },
+    {
+      "view": "walk",
+      "resolution": [
+        640,
+        400
+      ],
+      "meanOverlayMs": 0.1274
+    },
+    {
+      "view": "run",
+      "resolution": [
+        640,
+        400
+      ],
+      "meanOverlayMs": 0.1241
+    },
+    {
+      "view": "crouch",
+      "resolution": [
+        640,
+        400
+      ],
+      "meanOverlayMs": 0.1746
+    },
+    {
+      "view": "off",
+      "resolution": [
+        640,
+        400
+      ],
+      "meanOverlayMs": 0.1467
+    },
+    {
+      "view": "portrait",
+      "resolution": [
+        320,
+        640
+      ],
+      "meanOverlayMs": 0.137
+    },
+    {
+      "view": "wide",
+      "resolution": [
+        711,
+        400
+      ],
+      "meanOverlayMs": 0.1702
+    }
+  ]
+}

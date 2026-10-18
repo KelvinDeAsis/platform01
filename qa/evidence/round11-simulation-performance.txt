@@ -1,0 +1,8 @@
+Round 11 Node CPU benchmark (7 repetitions, median; navigation cache warm)
+441 navigation searches: baseline1768.61ms, optimized134.43ms (92.4% less CPU time)
+10000 random collision segments: baseline14.52ms, optimized15.64ms (small noisy workload; no claimed improvement)
+21600 active AI simulation ticks: baseline1272.18ms, optimized771.37ms (39.4% less CPU time)
+Exact equality:441 navigation routes,10000 collision results,21600 complete simulation states across3 scenarios.
+Mutation regression passed: insertion, in-place bounds edit, solid toggle, removal, map edit and restoration.
+This isolates simulation CPU work, not browser rendering or end-to-end frame rate.
+Reproduce: node qa/simulation-performance-round11.mjs

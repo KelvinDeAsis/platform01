@@ -1,0 +1,28 @@
+{
+  "stats": {
+    "meshes": 9,
+    "triangles": 17784,
+    "skinnedMeshes": 9,
+    "animations": 2,
+    "textures": [
+      {
+        "slot": "map",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "slot": "normalMap",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "slot": "metalnessMap",
+        "width": 1024,
+        "height": 1024
+      }
+    ],
+    "emissiveMeshes": 1
+  },
+  "pageErrors": [],
+  "requestFailures": []
+}

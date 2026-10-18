@@ -1,0 +1,141 @@
+{
+  "map": [
+    "#############################",
+    "#.....#.....#...#...........#",
+    "#.....#.....#...#...........#",
+    "#.....#.....#...#...........#",
+    "#.....#.....................#",
+    "#...........#...#####.#######",
+    "#.....#.....#...#...........#",
+    "#.....#.....#...#...........#",
+    "#############...#############",
+    "#....#......#...#...........#",
+    "#....#......#...#...........#",
+    "#....#......#...#...........#",
+    "#....#..............#####.###",
+    "#...........#...#...........#",
+    "#....#......#...#...........#",
+    "#....#......#...#...........#",
+    "#############...#############",
+    "#...............#.....#.....#",
+    "#...............#.....#.....#",
+    "#...............#.....#.....#",
+    "#...............#.....#.....#",
+    "#.....................#.....#",
+    "#...............#...........#",
+    "#...............#.....#.....#",
+    "#...............#.....#.....#",
+    "#...............#.....#.....#",
+    "#........####################",
+    "#........####################",
+    "#........####################",
+    "#........####################",
+    "#........####################",
+    "#........####################",
+    "#.....#######################",
+    "#.....#######################",
+    "#.....#######################",
+    "#.....#######################",
+    "#.....#######################",
+    "#.....#######################",
+    "#.....#######################",
+    "#.....#######################",
+    "#.....#######################",
+    "#.....#######################",
+    "#.....#######################",
+    "#.....#######################",
+    "#.....#######################",
+    "#.....#######################",
+    "#.....#######################",
+    "#############################"
+  ],
+  "objects": [
+    {
+      "id": "fuse-staff",
+      "type": "fuse",
+      "x": 3.5,
+      "y": 2.5,
+      "name": "Staff room fuse",
+      "color": "#e9bd57"
+    },
+    {
+      "id": "fuse-control",
+      "type": "fuse",
+      "x": 26.5,
+      "y": 10.5,
+      "name": "Signal control fuse",
+      "color": "#e9bd57"
+    },
+    {
+      "id": "fuse-platform",
+      "type": "fuse",
+      "x": 25.5,
+      "y": 24.5,
+      "name": "Platform fuse",
+      "color": "#e9bd57"
+    },
+    {
+      "id": "generator",
+      "type": "generator",
+      "x": 27.25,
+      "y": 2.5,
+      "name": "Emergency generator",
+      "color": "#578276"
+    },
+    {
+      "id": "exit",
+      "type": "exit",
+      "x": 14.5,
+      "y": 1.4,
+      "name": "North exit gate",
+      "color": "#58baa2"
+    },
+    {
+      "id": "note-reception",
+      "type": "note",
+      "x": 11.6,
+      "y": 17.28,
+      "name": "Station closure notice",
+      "text": "LRT — EMERGENCY STATION CLOSURE\n\nThe north exit gate runs on the emergency circuit. Find the three ceramic fuses in the staff room, signal control, and platform service bay. Bring them to the generator in the north maintenance room. Then leave through the north exit.\n\nDo not run unless you have to. Sound carries through the tunnels.",
+      "color": "#ccbfa5"
+    },
+    {
+      "id": "note-ward",
+      "type": "note",
+      "x": 1.28,
+      "y": 14.45,
+      "name": "A guard’s warning",
+      "text": "It stopped outside the ticket office again.\n\nI switched off the torch, crouched behind the partition, and held still. It passed.\n\nIt follows light. It follows footsteps. Break its line of sight before you hide. A corner is worth more than a locked door.\n\nI can still hear it breathing.",
+      "color": "#ccbfa5"
+    },
+    {
+      "id": "note-maintenance",
+      "type": "note",
+      "x": 18.5,
+      "y": 1.28,
+      "name": "Maintenance log",
+      "text": "EMERGENCY CIRCUIT — THREE FUSES REQUIRED\n\nThe generator will unlock the north exit gate. The startup relay is loud. Once the power is on, leave immediately.\n\nTorch cells recover slowly while switched off. The platform lights will not keep you safe.",
+      "color": "#ccbfa5"
+    }
+  ],
+  "spawn": {
+    "x": 10.8,
+    "y": 23.4,
+    "yaw": -2.55
+  },
+  "enemySpawn": {
+    "x": 3.5,
+    "y": 11.5
+  },
+  "enemyPhysics": {
+    "radius": 0.4,
+    "height": 2.3,
+    "acceleration": 2.8,
+    "braking": 5.5,
+    "turnRate": 2.5,
+    "gravity": 18,
+    "strideDistance": 0.635
+  },
+  "eyeHeight": 1.5,
+  "crouchEyeHeight": 0.95
+}

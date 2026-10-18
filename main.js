@@ -1,0 +1,444 @@
+import { WORLD } from './world.js';
+import { createGame, updateGame, interact, getTarget, drainEvents } from './simulation.js';
+import { StationRenderer } from './renderer.js';
+import { HorrorAudio } from './audio.js';
+import { applyLook } from './camera.js';
+
+const $ = id => document.getElementById(id);
+const canvas = $('scene');
+const renderer = new StationRenderer(canvas);
+const audio = new HorrorAudio();
+const keys = new Set();
+const coarse = matchMedia('(pointer: coarse)').matches;
+let game = createGame();
+let screen = 'menu';
+let muted = false;
+let sensitivity = 1;
+let fieldOfView = 85;
+let graphics = 'auto';
+let dragging = false;
+let lastMouse = null;
+let dragPointerId = null;
+let mouseClientX=null,mouseClientY=null;
+let mouseDeltaLimit=4096;
+refreshMouseDeltaLimit();
+const resetTouchPads = new Set();
+let noticeUntil = 0;
+let fallbackUntil = 0;
+let endingAt = 0;
+let previousTime = performance.now();
+let renderTime = 0;
+let renderDirty = true;
+let introElapsed = 0;
+let introShot = -1;
+let introPaused = false;
+let captionUntil = 0;
+const introGame = createGame();
+const INTRO_SHOTS = [
+  {duration:8,tag:'CIVIL MAINTENANCE / CURFEW EXEMPTION',title:'02:17. The city is under curfew.',text:'You are a maintenance worker with a night permit and one work order: restore power to Platform 01. The station has been erased from every public map.',camera:{x:14.5,y:24.5,yaw:-Math.PI/2,pitch:.02}},
+  {duration:8,tag:'PLATFORM 01 / EVACUATION SERVICE',title:'The last train never left.',text:'This was meant to be an evacuation stop. The carriages are empty. Numbered luggage waits on the platform. Beyond the stranded train, the tunnel disappears into darkness.',camera:{x:7.5,y:26.8,yaw:2.03,pitch:.015}},
+  {duration:8,tag:'ATTENDANT BOOTH / DOOR SEALED',title:'Someone tried to warn you.',text:'Behind the locked booth, the attendant lies murdered. His radio gives only static. Beside him, a handwritten notice lists three missing fuses and marks the generator room.',radio:true,camera:{x:9.6,y:21.25,yaw:-Math.PI/2-.04,pitch:-.08}},
+  {duration:8,tag:'EMERGENCY CIRCUIT / NORTH MAINTENANCE',title:'Three fuses. One way out.',text:'Find the fuses in the staff room, signal control and platform service bay. Restore the emergency circuit to unlock the north civil-defence exit.',camera:{x:26.4,y:4.1,yaw:-1.08,pitch:-.07}},
+  {duration:8,tag:'CONTAINMENT CIRCUIT / STATION SEALED',title:'They sealed something down here.',text:'Something still moves in the tunnels. The emergency circuit powers both the exit and the containment locks. Restoring it will open your escape—and release what the authorities sealed underground.',camera:{x:10.8,y:23.4,yaw:-2.55,pitch:0}},
+];
+const INTRO_DURATION=INTRO_SHOTS.reduce((seconds,shot)=>seconds+shot.duration,0);
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+audio.onCaption = (text,seconds=7) => { $('audio-caption').textContent=text;captionUntil=performance.now()+seconds*1000; };
+renderer.onAssetReady=()=>{renderDirty=true;};
+renderer.loadCreature();
+document.fonts?.load('25px "Station Hand"').then(()=>{renderer.refreshNoteSurfaces?.();renderDirty=true;}).catch(()=>{});
+let touchMove = {forward:0,strafe:0};
+let touchSprint = false;
+let touchCrouch = false;
+let hudTime = 0;
+let pointerAttempt = false;
+let menuGame = createGame();
+menuGame.player = {...WORLD.spawn,pitch:.02};
+document.body.dataset.screen = screen;
+
+try {
+  const saved = JSON.parse(localStorage.getItem('lrt-settings') || '{}');
+  sensitivity = Number.isFinite(saved.sensitivity) ? Math.max(.6,Math.min(2,saved.sensitivity)) : 1;
+  muted = saved.muted === true;
+  fieldOfView=Number.isFinite(saved.fov)?Math.max(60,Math.min(110,Math.round(saved.fov))):85;
+  graphics=saved.graphics==='low'?'low':'auto';
+  $('sensitivity').value = sensitivity;
+  $('volume').value = Number.isFinite(saved.volume) ? Math.max(0,Math.min(1,saved.volume)) : .5;
+} catch { /* Private browsing may deny persistent storage. */ }
+refreshFov();
+$('graphics').value=graphics;
+renderer.setGraphics?.(graphics);
+audio.setVolume(Number($('volume').value));
+audio.setMuted(muted);
+refreshMute();
+
+function saveSettings() {
+  try {localStorage.setItem('lrt-settings',JSON.stringify({sensitivity,muted,fov:fieldOfView,graphics,volume:Number($('volume').value)}));} catch {}
+}
+function refreshFov() {
+  renderer.setFov(fieldOfView);
+  renderDirty=true;
+  $('fov').value=fieldOfView;
+  $('fov-value').textContent=`${fieldOfView}°`;
+  $('fov').setAttribute('aria-valuetext',`${fieldOfView} degrees`);
+}
+function refreshMute() {
+  $('mute-button').textContent = muted ? 'SOUND OFF' : 'SOUND ON';
+  $('mute-button').setAttribute('aria-pressed',String(muted));
+}
+function notify(text,seconds=4) {
+  $('notification').textContent = text;
+  noticeUntil = performance.now() + seconds*1000;
+}
+function updatePlayerTip(){
+  if(noticeUntil&&performance.now()<noticeUntil)return;
+  noticeUntil=0;
+  const text=game.power
+    ? 'Follow NORTH EXIT signs to the civil-defence door. Leave now.'
+    : game.fuses===3
+      ? 'Find GENERATOR ROOM in north maintenance. Install the three fuses.'
+      : game.readNotes.has('note-booth')||game.readNotes.has('note-reception')
+        ? 'Follow the signs: STAFF ROOM, SIGNAL CONTROL, PLATFORM SERVICE BAY.'
+        : 'Read the maintenance notice at the TICKETS booth. Nearby notes show READ.';
+  if($('notification').textContent!==text)$('notification').textContent=text;
+}
+function showScreen(value) {
+  screen = value;
+  renderDirty=true;
+  document.body.dataset.screen = value;
+  $('menu').hidden = value !== 'menu';
+  $('intro').hidden = value !== 'intro';
+  $('hud').hidden = !['playing','pause','note','ending'].includes(value);
+  $('pause').hidden = value !== 'pause';
+  $('note').hidden = value !== 'note';
+  $('ending').hidden = value !== 'ending';
+  $('crosshair').hidden = value !== 'playing';
+  $('prompt').hidden = true;
+  keys.clear(); touchMove = {forward:0,strafe:0}; touchSprint = false; touchCrouch = false;
+  endMouseDrag();pointerAttempt=false;
+  for(const reset of resetTouchPads)reset();
+  $('touch-crouch').setAttribute('aria-pressed','false');
+  audio.setPaused(value === 'pause' || value === 'note');
+  if(value!=='playing'&&value!=='intro'){$('audio-caption').textContent='';captionUntil=0;audio.silenceSpeech?.();}
+}
+function pointerFallback() {
+  if (screen !== 'playing' || coarse) return;
+  $('fallback').textContent = 'Drag to look · Arrow keys turn · Esc pauses';
+  $('fallback').hidden = false;
+  fallbackUntil = performance.now() + 8500;
+}
+function captureMouse() {
+  if(screen!=='playing'||game.phase!=='playing'||document.pointerLockElement===canvas||pointerAttempt)return;
+  if (coarse || !canvas.requestPointerLock) {pointerFallback();return;}
+  pointerAttempt = true;
+  try {
+    const result = canvas.requestPointerLock();
+    if (result?.catch) result.catch(() => {pointerAttempt=false;pointerFallback();});
+  } catch { pointerAttempt=false;pointerFallback(); }
+}
+function releaseMouse() {
+  if (document.pointerLockElement) document.exitPointerLock?.();
+}
+function startGame() {
+  game = createGame();
+  endingAt = 0; noticeUntil = 0; hudTime = 0;
+  $('notification').textContent = '';
+  audio.resetStory?.();
+  introElapsed=0;introShot=-1;introPaused=false;
+  showScreen('intro');releaseMouse();
+  renderer.setFov(70);
+  $('intro-pause').textContent='PAUSE';
+  $('intro-pause').setAttribute('aria-pressed','false');
+  updateIntro(0);
+  audio.start();
+  previousTime=performance.now();
+  $('intro-skip').focus();
+}
+function beginGameplay() {
+  if(screen!=='intro')return;
+  audio.silenceSpeech?.();
+  $('audio-caption').textContent='';captionUntil=0;
+  showScreen('playing');
+  renderer.setFov(fieldOfView);
+  previousTime=performance.now();
+  captureMouse();
+  updateHUD();
+  updatePlayerTip();
+}
+function setIntroPaused(value){
+  if(screen!=='intro')return;
+  introPaused=value;audio.setPaused(value);
+  $('intro-pause').textContent=value?'RESUME':'PAUSE';
+  $('intro-pause').setAttribute('aria-pressed',String(value));
+  previousTime=performance.now();
+}
+function updateIntro(dt){
+  if(introPaused)return;
+  introElapsed+=dt;
+  let start=0,index=0;
+  while(index<INTRO_SHOTS.length&&introElapsed>=start+INTRO_SHOTS[index].duration){start+=INTRO_SHOTS[index].duration;index++;}
+  if(index===INTRO_SHOTS.length){beginGameplay();return;}
+  const shot=INTRO_SHOTS[index],progress=(introElapsed-start)/shot.duration;
+  if(index!==introShot){
+    introShot=index;$('intro-tag').textContent=shot.tag;$('intro-title').textContent=shot.title;$('intro-text').textContent=shot.text;
+    $('intro-counter').textContent=`${String(index+1).padStart(2,'0')} / ${String(INTRO_SHOTS.length).padStart(2,'0')}`;
+    if(shot.radio)audio.playBoothRadio?.();
+  }
+  // The preview framing is rendered by the game itself. A small eased pan
+  // stays at the verified camera position and stops when the film is paused.
+  const pan=reducedMotion?0:(progress*progress*(3-2*progress)-.5)*.035;
+  introGame.player={...shot.camera,yaw:shot.camera.yaw+pan};
+  introGame.elapsed=0;
+  $('intro-fade').style.opacity=String(Math.max(0,1-progress*shot.duration/.65,1-(1-progress)*shot.duration/.55));
+  $('intro-progress').style.width=`${introElapsed/INTRO_DURATION*100}%`;
+}
+function pause() {
+  if (screen !== 'playing') return;
+  showScreen('pause'); releaseMouse(); $('resume-button').focus();
+}
+function resume() {
+  if (screen !== 'pause' && screen !== 'note') return;
+  audio.silenceSpeech?.();
+  showScreen('playing'); audio.start(); captureMouse();
+  previousTime = performance.now();
+}
+function toggleLight() {
+  if (screen !== 'playing') return;
+  if (!game.flashlight && game.battery < 2) {notify('Battery recovering. Keep the torch off.',3);return;}
+  game.flashlight = !game.flashlight; audio.play('light'); updateHUD();
+}
+function openNote(event) {
+  $('note-title').textContent = event.title || 'Station log';
+  const escape=text=>text.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  $('note-body').innerHTML = (event.text||'').split(/\n\n/).map(text=>`<p>${escape(text)}</p>`).join('');
+  showScreen('note'); releaseMouse(); $('close-note').focus();
+}
+function finish() {
+  const won = game.phase === 'won';
+  $('ending-eyebrow').textContent = won ? 'EMERGENCY CIRCUIT RESTORED' : 'FIELD RECORDING LOST';
+  $('ending-title').textContent = won ? 'You made it out.' : 'You were not alone.';
+  const mins = Math.floor(game.elapsed / 60), secs = Math.floor(game.elapsed % 60).toString().padStart(2,'0');
+  $('ending-text').textContent = won
+    ? `The civil-defence gate opens onto cold rain.\nBehind you, the containment doors begin to open.\n\nThree fuses recovered · Escaped in ${mins}:${secs}`
+    : `It heard you before you heard it.\nBreak line of sight. Switch off the torch. Crouch.\n\nFuses recovered: ${game.fuses} / 3`;
+  showScreen('ending'); releaseMouse(); $('ending-restart').focus();
+}
+function handleEvents() {
+  for (const event of drainEvents(game)) {
+    if (event.type === 'note') {audio.play('note');openNote(event);}
+    else if (event.type === 'dead' || event.type === 'death') {
+      audio.play('death'); endingAt = performance.now() + 1050; releaseMouse(); keys.clear();
+    } else if (event.type === 'won') {audio.play('won');finish();}
+    else if (event.type === 'ambience') {audio.play('whisper');}
+    else if (event.type === 'danger') {audio.play('whisper');notify('Break line of sight. Switch off the torch, crouch and stay quiet.',8);}
+    else {audio.play(event.type);if(event.text)notify(event.text,event.type==='power'?8:4.5);}
+  }
+}
+function updateHUD() {
+  $('objective').textContent = game.power ? 'Escape through the civil-defence exit' : game.fuses === 3 ? 'Restore the emergency circuit in north maintenance' : 'Recover the station’s three fuses';
+  const room = game.player.x >= 13 && game.player.x <= 16 && game.player.y > 3 ? 'MAIN CONCOURSE'
+    : WORLD.rooms.reduce((nearest,current)=>Math.hypot(current.x-game.player.x,current.y-game.player.y)<Math.hypot(nearest.x-game.player.x,nearest.y-game.player.y)?current:nearest).name;
+  document.querySelector('.hud-brand-sub').textContent = room;
+  $('fuse-count').textContent = `FUSES   ${game.fuses} / 3`;
+  $('battery-value').textContent = `${Math.ceil(game.battery)}%${game.flashlight ? '' : ' · OFF'}`;
+  $('battery-fill').style.width = `${game.battery}%`;
+  $('stamina-fill').style.width = `${game.stamina}%`;
+  $('battery-fill').style.backgroundColor = game.battery < 20 ? '#b67555' : '';
+  const seconds = 2*3600 + 17*60 + Math.floor(game.elapsed);
+  $('clock').textContent = [Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60].map(n=>n.toString().padStart(2,'0')).join(':');
+  const target = screen === 'playing' ? getTarget(game) : null;
+  if (target) {
+    const action = {fuse:'Recover',note:target.audioText?'Listen':'Read',generator:game.power?'Inspect':'Restore power',exit:game.power?'Escape':'Inspect'}[target.type];
+    $('prompt').textContent = `[ E ]  ${action} · ${target.name}`; $('prompt').hidden = false;
+    $('crosshair').classList.add('active');
+  } else {$('prompt').hidden = true;$('crosshair').classList.remove('active');}
+}
+
+$('start-button').addEventListener('click',startGame);
+$('intro-skip').addEventListener('click',beginGameplay);
+$('intro-pause').addEventListener('click',()=>setIntroPaused(!introPaused));
+$('resume-button').addEventListener('click',resume);
+$('restart-button').addEventListener('click',startGame);
+$('ending-restart').addEventListener('click',startGame);
+$('close-note').addEventListener('click',resume);
+$('mute-button').addEventListener('click',()=>{muted=!muted;audio.setMuted(muted);refreshMute();saveSettings();});
+$('fullscreen-button').addEventListener('click',async()=>{
+  try {
+    if(document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch { $('fullscreen-button').textContent = 'FULLSCREEN UNAVAILABLE'; }
+});
+$('sensitivity').addEventListener('input',e=>{
+  const value=Number(e.target.value);sensitivity=Number.isFinite(value)?Math.max(.6,Math.min(2,value)):1;
+  e.target.value=sensitivity;saveSettings();
+});
+$('fov').addEventListener('input',e=>{const value=Number(e.target.value);fieldOfView=Number.isFinite(value)?Math.max(60,Math.min(110,Math.round(value))):85;refreshFov();saveSettings();});
+$('volume').addEventListener('input',e=>{audio.setVolume(Number(e.target.value));saveSettings();});
+$('graphics').addEventListener('change',e=>{
+  graphics=e.target.value==='low'?'low':'auto';e.target.value=graphics;
+  renderer.setGraphics?.(graphics);renderDirty=true;saveSettings();
+});
+
+window.addEventListener('keydown',e=>{
+  const code = e.code;
+  if(screen==='intro'){
+    if(!e.repeat&&code==='Escape')setIntroPaused(!introPaused);
+    else if(!e.repeat&&code==='Enter'&&e.target?.tagName!=='BUTTON')beginGameplay();
+    if(['Escape','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(code)||code==='Space'&&e.target?.tagName!=='BUTTON')e.preventDefault();
+    return;
+  }
+  if (code === 'Escape') {
+    if(e.repeat){e.preventDefault();return;}
+    if(screen==='playing')pause(); else if(screen==='pause'||screen==='note')resume();
+    e.preventDefault();return;
+  }
+  if (screen==='note' && (code==='KeyE'||code==='Enter') && !e.repeat) {e.preventDefault();resume();return;}
+  if (screen!=='playing'||game.phase!=='playing') return;
+  if (['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab'].includes(code)) e.preventDefault();
+  keys.add(code);
+  if (!e.repeat && code==='KeyE') {interact(game);handleEvents();updateHUD();}
+  if (!e.repeat && code==='KeyF') toggleLight();
+});
+window.addEventListener('keyup',e=>keys.delete(e.code));
+window.addEventListener('blur',()=>{audio.silenceSpeech?.();if(screen==='playing')pause();else if(screen==='intro')setIntroPaused(true);});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){audio.silenceSpeech?.();if(screen==='playing')pause();else if(screen==='intro')setIntroPaused(true);}previousTime=performance.now();});
+document.addEventListener('pointerlockchange',()=>{
+  endMouseDrag();
+  if(document.pointerLockElement===canvas){
+    pointerAttempt=false;
+    // Acquisition can finish after Escape, blur, or opening a note. Keep that
+    // late result from trapping the cursor in an inactive screen.
+    if(screen!=='playing'||game.phase!=='playing'){releaseMouse();return;}
+    $('fallback').hidden=true;
+  }
+  else if(screen==='playing'&&game.phase==='playing'&&!pointerAttempt)pause();
+});
+document.addEventListener('pointerlockerror',()=>{pointerAttempt=false;pointerFallback();});
+function look(dx,dy) {
+  if(screen!=='playing'||game.phase!=='playing')return;
+  applyLook(game.player,dx,dy,sensitivity);
+}
+function mouseLook(dx,dy){
+  // Keep fast, coalesced mouse packets intact, including the first locked
+  // packet. Only reject non-finite values or jumps beyond two full viewports;
+  // a fixed small cutoff also discards legitimate sweeps during a slow frame.
+  if(!Number.isFinite(dx)||!Number.isFinite(dy)||Math.max(Math.abs(dx),Math.abs(dy))>mouseDeltaLimit)return;
+  look(dx,dy);
+}
+function refreshMouseDeltaLimit(){
+  // Layout reads belong to resize, never to thousands of mouse packets/sec.
+  const viewport=Math.max(canvas.clientWidth||0,canvas.clientHeight||0,window.innerWidth||0,window.innerHeight||0)||1024;
+  mouseDeltaLimit=viewport*2;
+}
+function endMouseDrag(){dragging=false;lastMouse=null;dragPointerId=null;}
+document.addEventListener('mousemove',e=>{
+  const hasPosition=Number.isFinite(e.clientX)&&Number.isFinite(e.clientY);
+  // Locked mouse coordinates should stay fixed. Browser recentering/capture
+  // transitions can report the cursor warp as movement: rebase without turning.
+  const warped=document.pointerLockElement===canvas&&hasPosition&&mouseClientX!==null&&
+    Math.max(Math.abs(e.clientX-mouseClientX),Math.abs(e.clientY-mouseClientY))>1;
+  if(hasPosition){mouseClientX=e.clientX;mouseClientY=e.clientY;}
+  if(screen!=='playing'||game.phase!=='playing')return;
+  if(document.pointerLockElement===canvas){if(!warped)mouseLook(e.movementX,e.movementY);}
+  else if(dragging){
+    if(e.buttons===0){endMouseDrag();return;}
+    if(lastMouse)mouseLook(e.clientX-lastMouse.x,e.clientY-lastMouse.y);
+    if(lastMouse){lastMouse.x=e.clientX;lastMouse.y=e.clientY;}
+    else lastMouse={x:e.clientX,y:e.clientY};
+  }
+},{passive:true});
+canvas.addEventListener('pointerdown',e=>{
+  if(screen!=='playing'||game.phase!=='playing'||e.pointerType==='touch'||(e.button!==undefined&&e.button!==0))return;
+  if(Number.isFinite(e.clientX)&&Number.isFinite(e.clientY)){mouseClientX=e.clientX;mouseClientY=e.clientY;}
+  if(document.pointerLockElement===canvas)return;
+  e.preventDefault();dragging=true;dragPointerId=e.pointerId;lastMouse={x:e.clientX,y:e.clientY};
+  if(Number.isFinite(e.pointerId))canvas.setPointerCapture?.(e.pointerId);
+  if(document.pointerLockElement!==canvas)captureMouse();
+});
+const finishMouseDrag=e=>{if(dragPointerId==null||e.pointerId===undefined||e.pointerId===dragPointerId)endMouseDrag();};
+window.addEventListener('pointerup',finishMouseDrag);
+canvas.addEventListener('pointercancel',finishMouseDrag);
+canvas.addEventListener('lostpointercapture',finishMouseDrag);
+window.addEventListener('resize',()=>{refreshMouseDeltaLimit();renderer.resize();renderDirty=true;});
+
+function touchPad(id,isLook) {
+  const pad=$(id);let active=null,origin={x:0,y:0},last={x:0,y:0};
+  pad.addEventListener('pointerdown',e=>{
+    if(screen!=='playing'||active!==null)return;
+    e.preventDefault();active=e.pointerId;pad.setPointerCapture(active);origin=last={x:e.clientX,y:e.clientY};
+  });
+  pad.addEventListener('pointermove',e=>{
+    if(active!==e.pointerId||screen!=='playing')return;e.preventDefault();
+    if(isLook){mouseLook((e.clientX-last.x)*1.8,(e.clientY-last.y)*1.8);last={x:e.clientX,y:e.clientY};}
+    else {touchMove={forward:Math.max(-1,Math.min(1,(origin.y-e.clientY)/35)),strafe:Math.max(-1,Math.min(1,(e.clientX-origin.x)/35))};}
+  });
+  const end=()=>{active=null;if(!isLook)touchMove={forward:0,strafe:0};};
+  resetTouchPads.add(end);
+  for(const event of ['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(event,e=>{if(active===e.pointerId)end();});
+}
+touchPad('touch-move',false);touchPad('touch-look',true);
+$('touch-interact').addEventListener('click',()=>{if(screen==='playing'){interact(game);handleEvents();updateHUD();}});
+$('touch-light').addEventListener('click',toggleLight);
+$('touch-pause').addEventListener('click',pause);
+$('touch-crouch').addEventListener('click',()=>{if(screen==='playing'){touchCrouch=!touchCrouch;$('touch-crouch').setAttribute('aria-pressed',String(touchCrouch));}});
+let sprintPointer=null;
+const resetTouchSprint=()=>{sprintPointer=null;touchSprint=false;};
+resetTouchPads.add(resetTouchSprint);
+$('touch-run').addEventListener('pointerdown',e=>{
+  if(screen!=='playing'||game.phase!=='playing'||sprintPointer!==null)return;
+  e.preventDefault();sprintPointer=e.pointerId;touchSprint=true;
+  $('touch-run').setPointerCapture(e.pointerId);
+});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])$('touch-run').addEventListener(event,e=>{
+  if(e.pointerId===sprintPointer)resetTouchSprint();
+});
+
+function frame(now) {
+  const frameInterval=Math.max(0,now-previousTime),dt=Math.min(.1,frameInterval/1000);previousTime=now;
+  if(document.hidden){requestAnimationFrame(frame);return;}
+  const wasIntro=screen==='intro';
+  if(wasIntro)updateIntro(dt);
+  if(screen==='playing'&&!wasIntro&&game.phase==='playing') {
+    updateGame(game,dt,{
+      forward:(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0)+touchMove.forward,
+      strafe:(keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0)+touchMove.strafe,
+      turn:(keys.has('ArrowRight')?1:0)-(keys.has('ArrowLeft')?1:0),
+      sprint:keys.has('ShiftLeft')||keys.has('ShiftRight')||touchSprint,
+      crouch:keys.has('KeyC')||touchCrouch,
+    });
+    handleEvents();
+  }
+  if(endingAt&&now>=endingAt){endingAt=0;finish();}
+  if(screen==='playing'&&(!noticeUntil||now>=noticeUntil))updatePlayerTip();
+  if(fallbackUntil&&now>fallbackUntil){$('fallback').hidden=true;fallbackUntil=0;}
+  if(captionUntil&&now>captionUntil){$('audio-caption').textContent='';captionUntil=0;}
+  if(now-hudTime>90){if(screen==='playing')updateHUD();hudTime=now;}
+  // Keep controls at browser cadence. Spend the render budget on active play;
+  // paused/note/ending views only redraw when something actually changes.
+  const active=screen==='playing',animated=active||screen==='menu'||screen==='intro'&&!introPaused;
+  const interval=1000/(active?Math.min(60,renderer.targetFPS||60):15);
+  // Asset/resize redraw requests must not bypass the active-play frame cap.
+  if((!active&&renderDirty)||((animated||renderDirty)&&now-renderTime>=interval-.5)){
+    const renderStart=performance.now();
+    const cinematic=screen==='intro';
+    // Time zero disables the menu's idle camera sway; intro framing is driven
+    // solely by updateIntro, independently of gameplay time and saved FOV.
+    renderer.render(cinematic?introGame:screen==='menu'?menuGame:game,cinematic?0:screen==='menu'?now/1000:game.elapsed,{menu:screen==='menu'||cinematic});
+    const renderMs=performance.now()-renderStart;
+    canvas.dataset.renderMs=renderMs.toFixed(1);
+    if(animated)renderer.trackFrameTime(renderMs,now,active?frameInterval:0);
+    canvas.dataset.renderScale=renderer.renderScale?.toFixed(2)||'1.00';
+    // Use the same half-millisecond tolerance as the eligibility check.
+    // A floating-point remainder just below 33.333 otherwise repeats draws
+    // on consecutive browser frames and breaks the Low mode frame cap.
+    const periods=Math.floor((now-renderTime+.5)/interval);
+    renderTime=periods>0?Math.min(now,renderTime+periods*interval):now;renderDirty=false;
+  }
+  const fear=screen==='playing'?(game.chaseIntensity||0):0;
+  $('chase-overlay').style.opacity=String(fear*.72);
+  canvas.style.transform=reducedMotion||fear<.001?'none':`translate(${(Math.sin(now*.031)+Math.sin(now*.053)*.4)*fear*2.5}px,${Math.sin(now*.039)*fear*1.8}px) scale(1.012)`;
+  audio.update({...game,moving:screen==='playing'&&game.phase==='playing'&&game.moving,
+    phase:screen==='playing'||screen==='ending'?game.phase:screen},dt);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);

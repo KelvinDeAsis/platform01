@@ -1,0 +1,31 @@
+import { readFile, writeFile } from 'node:fs/promises';
+
+const root = new URL('.', import.meta.url);
+const read = name => readFile(new URL(name, root), 'utf8');
+const moduleBody = source => source.replace(/^import .*?;\r?\n/gm, '').replace(/^export /gm, '');
+const wrap = (names, source) => `const { ${names} } = (() => {\n${moduleBody(source)}\nreturn { ${names} };\n})();`;
+const [html,css,camera,interiors,world,simulation,torch,creature,renderer,audio,main] = await Promise.all([
+  'index.html','styles.css','camera.js','interiors.js','world.js','simulation.js','torch-asset.js','creature-asset.js','renderer.js','audio.js','main.js'
+].map(read));
+let embeddedAudio=audio;
+for(const name of ['dragon-studio-beast-growling-463211.mp3','fuzzy-jumpscare-80560.mp3']){
+  const data=(await readFile(new URL(name,root))).toString('base64');
+  embeddedAudio=embeddedAudio.replace(`'./${name}'`,`'data:audio/mpeg;base64,${data}'`);
+}
+const script = [
+  wrap('PITCH_LIMIT, wrapYaw, applyLook, cameraBasis, projectPoint',camera),
+  wrap('createInteriors',interiors),
+  wrap('WORLD, isWall, isSolid, canOccupy, bodyClearPath, raycastGeometry, clearSight, findPath',world),
+  wrap('createGame, updateGame, interact, getTarget, drainEvents',simulation),
+  wrap('TORCH_ASSET',torch),
+  wrap('CREATURE_META, CREATURE_ATLAS, CREATURE_FACE',creature),
+  wrap('StationRenderer, getEnemyFrame, getEnemyView, traceGeometryRay, projectGeometrySpan, geometryMaterialFace, orientTextureU',renderer),
+  wrap('HorrorAudio',embeddedAudio),
+  moduleBody(main)
+].join('\n\n');
+const result = html
+  .replace('<link rel="stylesheet" href="./styles.css" />', `<style>\n${css.replace('./assets/fonts/Caveat.ttf',`data:font/ttf;base64,${(await readFile(new URL('assets/fonts/Caveat.ttf',root))).toString('base64')}`)}\n</style>`)
+  .replace('<script type="module" src="./main.js"></script>', `<script type="module">\n${script.replace(/<\/script/gi,'<\\/script')}\n</script>`)
+  .replace('href="./"','href="#"');
+await writeFile(new URL('LRT.html',root),result+'\n<!-- Bundled Caveat font license:\n'+await read('assets/fonts/OFL.txt')+'\n-->','utf8');
+console.log('Created LRT.html — complete game, no downloads or server required.');

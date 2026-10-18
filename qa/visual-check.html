@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LRT — isolated visual QA and automated player</title>
+  <style>
+    :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#11150f;color:#d9dec9;font:12px/1.5 Arial,sans-serif}.fixture{display:flex;flex-direction:column;height:100vh;min-height:1100px;max-width:1000px;margin:auto}header{padding:14px 18px 10px;border-bottom:1px solid #69735a50}h1{margin:0 0 4px;font-size:15px;letter-spacing:.07em;font-weight:500}.notice{margin:0;color:#a9b499;font-size:11px}.controls{display:flex;flex-wrap:wrap;gap:7px;padding:10px 18px}button{border:1px solid #728066;background:#253021;color:#e0e6d2;padding:8px 11px;font:11px Arial;cursor:pointer}button:hover{background:#39482f}button:focus-visible{outline:2px solid #d7d2a3;outline-offset:3px}button:disabled{opacity:.4;cursor:default}.viewport{width:100%;flex:1;min-height:640px;background:#070b07}canvas{display:block;width:100%;height:100%}.readout{padding:9px 18px;background:#162010;border-top:1px solid #69735a50;font:11px/1.7 Consolas,monospace;white-space:pre-wrap;min-height:56px}.log{padding:8px 18px;margin:0;font:10px/1.65 Consolas,monospace;color:#a9b499;max-height:110px;overflow:auto}header,.controls,.readout,.log{flex-shrink:0}.result-pass{color:#b5df94}.result-fail{color:#ffb2a0}@media(max-width:600px){header,.controls,.readout,.log{padding-left:12px;padding-right:12px}button{padding:7px 9px;font-size:10px}.notice{font-size:10px}h1{font-size:13px}}
+  </style>
+</head>
+<body>
+  <main class="fixture">
+    <header><h1>ISOLATED QA FIXTURE — LRT</h1><p class="notice">Separate from ordinary gameplay. Visual scenarios initialise a camera and creature. Automated escape starts from the real spawn and uses relative mouse-look, movement, flashlight, and interact actions with active AI. Simulation is accelerated; real time is shown separately.</p></header>
+    <div class="controls"><button id="train">Train / real spawn</button><button id="booth">Booth / diagonal view</button><button id="machine">Solid ticket machine</button><button id="machine-side">Machine / side view</button><button id="cabinet">Staff lockers</button><button id="workbench">Maintenance workbench</button><button id="power">Power control</button><button id="power-toggle">Power state on / off</button><button id="door">Damaged door</button><button id="boarded">Boarded door</button><button id="bench">Waiting bench</button><button id="planks">Loose planks</button><button id="sign">Wall-mounted sign</button><button id="exit-view">Exit gate</button><button id="notice">Floor paper</button><button id="crate">Supply crate</button><button id="intercom">Intercom</button><button id="angle">Next asset angle</button><button id="crouch-view">Crouch view</button><button id="creature">Creature / reset</button><button id="heading">Creature heading +45°</button><button id="forget">Pursuit / lost sight</button><button id="reacquire">Pursuit / visible again</button><button id="advance">Advance 0.15 s</button><button id="second">Advance 1 s</button><button id="run">Run animation</button><button id="torch">Flashlight on</button><button id="approach">Run forward 1 s</button><button id="turn">Camera turn +45°</button><button id="escape">Run automated escape</button><button id="stop">Stop / freeze</button></div>
+    <div class="viewport"><canvas id="qa-scene" aria-label="Isolated LRT renderer QA scene"></canvas></div>
+    <div id="status" class="readout" aria-live="polite"></div><pre id="log" class="log"></pre>
+  </main>
+  <script type="module">
+    import { StationRenderer, getEnemyFrame, getEnemyView } from '../renderer.js';
+    import { WORLD, findPath, clearSight } from '../world.js';
+    import { createGame, updateGame, interact, drainEvents } from '../simulation.js';
+    import { applyLook } from '../camera.js';
+
+    // AUTOPLAYER_BEGIN
+    class RoutePlayer {
+      constructor(game) {
+        this.game = game;
+        this.order = ['fuse-control','fuse-platform','fuse-staff','generator','exit'];
+        this.stage = 0;
+        this.points = [];
+        this.point = 0;
+        this.steps = 0;
+        this.lastProgress = 0;
+        this.lastDistance = Infinity;
+        this.messages = ['Input F: flashlight switched off before navigation.','Navigation uses relative mouse-look and normal forward/sprint control ticks; AI remains active.'];
+        this.result = 'RUNNING';
+        this.setRoute();
+      }
+      setRoute() {
+        this.object = WORLD.objects.find(item => item.id === this.order[this.stage]);
+        if (!this.object) { this.result = this.game.phase === 'won' ? 'PASS' : 'FAIL: objectives exhausted'; return; }
+        const path = findPath(this.game.player, this.object);
+        this.points = path;
+        this.point = 0;
+        this.lastDistance = Infinity;
+        this.lastProgress = this.steps;
+        this.messages.push(`Navigate: ${this.object.name} (${path.length} floor cells).`);
+        if (!path.length) this.result = `FAIL: no route to ${this.object.id}`;
+      }
+      tick(dt = 1 / 60) {
+        if (this.result !== 'RUNNING') return;
+        const game = this.game;
+        if (game.phase !== 'playing') { this.result = game.phase === 'won' ? 'PASS' : 'FAIL: caught by active creature'; return; }
+        this.steps++;
+        if (this.steps > 24000) { this.result = 'FAIL: 400 simulated seconds exceeded'; return; }
+        let target = this.points[this.point];
+        let distance = target ? Math.hypot(target.x-game.player.x,target.y-game.player.y) : 0;
+        while (target && distance < .07) {
+          this.point++;
+          this.lastDistance = Infinity;
+          this.lastProgress = this.steps;
+          target = this.points[this.point];
+          distance = target ? Math.hypot(target.x-game.player.x,target.y-game.player.y) : 0;
+        }
+        if (!target) {
+          const face = Math.atan2(this.object.y-game.player.y,this.object.x-game.player.x);
+          const relativeLook = Math.atan2(Math.sin(face-game.player.yaw),Math.cos(face-game.player.yaw));
+          game.player.yaw += (relativeLook/.0026)*.0026;
+          const event = interact(game);
+          if (!event || !['pickup','power','won'].includes(event.type)) { this.result = `FAIL: interaction at ${this.object.id}: ${event?.type || 'no target'}`; return; }
+          this.messages.push(`Interact: ${event.type} — ${event.text}`);
+          drainEvents(game);
+          this.stage++;
+          if (event.type === 'won') { this.result = 'PASS'; return; }
+          this.setRoute();
+          return;
+        }
+        if (distance < this.lastDistance - .01) { this.lastDistance = distance; this.lastProgress = this.steps; }
+        if (this.steps-this.lastProgress > 600) { this.result = `FAIL: stuck on route to ${this.object.id}`; return; }
+        const desired = Math.atan2(target.y-game.player.y,target.x-game.player.x);
+        const error = Math.atan2(Math.sin(desired-game.player.yaw),Math.cos(desired-game.player.yaw));
+        // Same relative mouse-look conversion used by the normal game. Only
+        // camera yaw changes here; position advances exclusively in updateGame.
+        const mouseDelta = error/.0026;
+        game.player.yaw += mouseDelta*.0026;
+        updateGame(game,dt,{forward:1,sprint:true});
+        for (const event of drainEvents(game)) if (['dead','chase'].includes(event.type)) this.messages.push(`${event.type}: ${event.text}`);
+        if (game.phase === 'dead') this.result = 'FAIL: caught by active creature';
+        if (game.stamina !== 100) this.result = 'FAIL: sprint stamina fell below 100';
+      }
+    }
+    // AUTOPLAYER_END
+
+    const canvas = document.querySelector('#qa-scene');
+    const renderer = new StationRenderer(canvas);
+    const $ = id => document.getElementById(id);
+    let game, scenario = 'train', running = false, bot = null, previous = performance.now(), realStart = 0;
+    let lastRender = -Infinity,angleIndex=0;
+    function toggleTorch() { game.flashlight = !game.flashlight; $('torch').textContent = `Flashlight ${game.flashlight?'on':'off'}`; }
+    function select(name) {
+      running = false; bot = null; scenario = name; game = createGame();angleIndex=0;
+      if(name==='fuse-floor')Object.assign(game.player,{x:3.5,y:3.10,yaw:-Math.PI/2,pitch:-1.16});
+      if(name==='body')Object.assign(game.player,{x:9,y:20.8,yaw:-Math.PI/2,pitch:.04});
+      if (name === 'rail-platform') Object.assign(game.player,{x:7.8,y:25.5,yaw:Math.atan2(5,-3.3)});
+      if (name === 'rail-tunnel') Object.assign(game.player,{x:5.35,y:31,yaw:Math.PI/2});
+      if (name === 'rail-joint') Object.assign(game.player,{x:7.8,y:28.95,yaw:Math.PI});
+      if (name === 'booth') Object.assign(game.player,{x:12.7,y:21.8,yaw:Math.atan2(18.6-21.8,9.6-12.7)});
+      if (name === 'machine') Object.assign(game.player,{x:12.6,y:23.9,yaw:0});
+      if (name === 'machine-side') Object.assign(game.player,{x:13,y:21.8,yaw:Math.atan2(2.1,2.45)});
+      if (name === 'boarded') Object.assign(game.player,{x:25.8,y:19.5,yaw:Math.atan2(1.2,2.06)});
+      if (name === 'cabinet') Object.assign(game.player,{x:8,y:2.15,yaw:0});
+      if (name === 'workbench') Object.assign(game.player,{x:21,y:6.2,yaw:Math.atan2(.7,3.5)});
+      if (name === 'power') Object.assign(game.player,{x:24,y:2.5,yaw:0});
+      if (name === 'exit-view') Object.assign(game.player,{x:14.5,y:3,yaw:-Math.PI/2});
+      if (name === 'notice') Object.assign(game.player,{x:11.6,y:18.05,yaw:-Math.PI/2,pitch:-1.09});
+      if (name === 'crate') Object.assign(game.player,{x:10.3,y:24.2,yaw:Math.atan2(1.2,1.9)});
+      if (name === 'intercom') Object.assign(game.player,{x:19.4,y:19.7,yaw:Math.atan2(-1.3,-2)});
+      if (name === 'door') Object.assign(game.player,{x:9.5,y:14.4,yaw:Math.atan2(15.84-14.4,11.05-9.5)});
+      if (name === 'bench') Object.assign(game.player,{x:11.5,y:12.2,yaw:Math.PI,pitch:-.14});
+      if (name === 'planks') Object.assign(game.player,{x:19,y:23.3,yaw:Math.atan2(25.77-23.3,18.2-19)});
+      if (name === 'sign') Object.assign(game.player,{x:14.6,y:14.9,yaw:Math.PI});
+      if (name === 'creature') {
+        Object.assign(game.player,{x:14.5,y:18.5,yaw:-Math.PI/2});
+        Object.assign(game.enemy,{x:14.5,y:15.5,yaw:Math.PI/2,state:'patrol',walkCycle:0,moving:false});
+        game.elapsed = 30;
+      }
+      if (name === 'forget') {
+        Object.assign(game.player,{x:14.5,y:14.5,yaw:Math.PI});
+        Object.assign(game.enemy,{x:10.5,y:14.5,yaw:Math.PI,state:'chase',alert:1,lastKnown:{x:8.5,y:14.5},lastSeen:{x:8.5,y:14.5},searchTimer:2.7,path:[],pathTimer:0});
+        game.flashlight=false;game.elapsed=30;
+      }
+      if (name === 'reacquire') {
+        Object.assign(game.player,{x:14.5,y:18.5,yaw:-Math.PI/2});
+        Object.assign(game.enemy,{x:14.5,y:13.5,yaw:Math.PI/2,state:'patrol',alert:0,lastKnown:null,searchTimer:0,path:[],pathTimer:0});
+        game.elapsed=30;
+      }
+      if(['planks','workbench','crate'].includes(name))game.player.pitch=name==='planks'?-.52:-.22;
+      $('log').textContent = name === 'train' ? 'Real spawn and unmodified starting game state.' : `Initialised isolated ${name} scenario. Subsequent movement uses updateGame.`;
+      $('torch').textContent = `Flashlight ${game.flashlight?'on':'off'}`;
+      updateView();
+    }
+    function updateView() {
+      renderer.render(game,game.elapsed);
+      const e = game.enemy;
+      const distance = Math.hypot(e.x-game.player.x,e.y-game.player.y);
+      const real = bot ? (performance.now()-realStart)/1000 : 0;
+      const viewNames=['front','front-right','right','back-right','back','back-left','left','front-left'];
+      const visible=clearSight(e.x,e.y,game.player.x,game.player.y);
+      const memory=e.lastKnown?`(${e.lastKnown.x.toFixed(2)}, ${e.lastKnown.y.toFixed(2)})`:'empty';
+      const result = bot ? `\nAUTOPLAYER ${bot.result} · stage ${Math.min(bot.stage+1,5)}/5 · ${bot.steps} control ticks · real ${real.toFixed(2)} s` : '';
+      $('status').textContent = `${scenario.toUpperCase()} · simulation ${game.elapsed.toFixed(3)} s · phase ${game.phase} · fuses ${game.fuses}/3 · power ${game.power?'ON':'OFF'} · stamina ${game.stamina.toFixed(1)}\nplayer (${game.player.x.toFixed(3)}, ${game.player.y.toFixed(3)}) · creature (${e.x.toFixed(3)}, ${e.y.toFixed(3)}) · ${e.state} · moving ${e.moving} · walkCycle ${e.walkCycle.toFixed(3)} · frame ${getEnemyFrame(e)} · view ${viewNames[getEnemyView(e,game.player)]} · distance ${distance.toFixed(3)}\nUnobstructed sight ${visible} · alert ${e.alert.toFixed(2)} · last-known ${memory} · search ${(e.searchTimer||0).toFixed(2)} s${result}`;
+      $('status').className = `readout ${bot?.result === 'PASS'?'result-pass':bot?.result.startsWith('FAIL')?'result-fail':''}`;
+      $('run').textContent = running ? 'Pause animation' : 'Run animation';
+      $('advance').disabled = Boolean(bot);
+      $('second').disabled = Boolean(bot);
+      $('heading').disabled = Boolean(bot);
+      $('approach').disabled = Boolean(bot);$('turn').disabled = Boolean(bot);
+      if (bot) { $('log').textContent = bot.messages.join('\n'); $('log').scrollTop = $('log').scrollHeight; }
+    }
+    for (const name of ['train','booth','machine','machine-side','cabinet','workbench','power','exit-view','notice','crate','intercom','door','boarded','bench','planks','sign','creature','forget','reacquire']) $(name).addEventListener('click',()=>select(name));
+    for(const [id,label] of [['rail-platform','Long train / tunnel'],['rail-tunnel','Tunnel depth'],['rail-joint','Carriage joint']]){
+      const button=document.createElement('button');button.textContent=label;button.addEventListener('click',()=>select(id));document.querySelector('.controls').prepend(button);
+    }
+    for(const [id,label] of [['fuse-floor','Physical floor fuse'],['body','Booth body']]){
+      const button=document.createElement('button');button.textContent=label;button.addEventListener('click',()=>select(id));document.querySelector('.controls').prepend(button);
+    }
+    for(const [label,action] of [
+      ['Read / collect',()=>{interact(game);drainEvents(game);updateView();}],
+      ['Look down 80°',()=>{game.player.pitch=-80*Math.PI/180;updateView();}],
+      ['Look up 80°',()=>{game.player.pitch=80*Math.PI/180;updateView();}],
+      ['Turn 360°',()=>{for(let n=0;n<72;n++)applyLook(game.player,Math.PI/(36*.0026),0);updateView();}],
+      ...[60,85,110].map(fov=>[`FOV ${fov}°`,()=>{renderer.setFov(fov);updateView();}]),
+    ]){const button=document.createElement('button');button.textContent=label;button.addEventListener('click',action);document.querySelector('.controls').append(button);}
+    $('power-toggle').addEventListener('click',()=>{game.power=!game.power;updateView();});
+    $('crouch-view').addEventListener('click',()=>{game.crouching=!game.crouching;updateView();});
+    $('angle').addEventListener('click',()=>{
+      const views={booth:[[9.6,21.7,9.6,18.9],[11.8,18.65,9.6,18.65],[12.7,21.8,9.6,18.6]],bench:[[11.5,12.2,8.3,12.2],[8.3,12.0,8.3,10.3],[8.3,12.0,8.3,13.95]],planks:[[20.5,24.6,18.2,25.77],[18.5,24.8,18.4,25.8],[19,24,18.2,25.77]],workbench:[[24.4,6.24,24.4,6.9],[26.8,7.5,24.5,6.9],[22.1,6.4,24.5,6.9]],power:[[26.4,4.3,27.55,2.5],[26.6,2.5,27.55,2.5],[25.3,2.5,27.55,2.5]],cabinet:[[10,3.7,11.15,2],[10.4,2.15,11.1,2.15],[9,2.15,11.1,2.15]]}[scenario];
+      if(views){const [x,y,tx,ty]=views[angleIndex++%views.length];Object.assign(game.player,{x,y,yaw:Math.atan2(ty-y,tx-x)});game.crouching=false;game.player.pitch=['planks','bench','workbench'].includes(scenario)?-.42:0;updateView();}
+    });
+    $('approach').addEventListener('click',()=>{running=false;const before={...game.player};updateGame(game,1,{forward:1,sprint:true});drainEvents(game);$('log').textContent=`Normal forward + Shift input for 1 simulated second. Travel ${Math.hypot(game.player.x-before.x,game.player.y-before.y).toFixed(3)} m; collision performs no coordinate snap.`;updateView();});
+    $('turn').addEventListener('click',()=>{running=false;game.player.yaw+=Math.PI/4;updateView();});
+    $('heading').addEventListener('click',()=>{running=false;game.enemy.yaw+=Math.PI/4;updateView();});
+    $('second').addEventListener('click',()=>{running=false;updateGame(game,1,{});drainEvents(game);updateView();});
+    $('advance').addEventListener('click',()=>{running=false;updateGame(game,.15,{});drainEvents(game);updateView();});
+    $('run').addEventListener('click',()=>{running=!running;previous=performance.now();updateView();});
+    $('stop').addEventListener('click',()=>{running=false;updateView();});
+    $('torch').addEventListener('click',()=>{toggleTorch();updateView();});
+    $('escape').addEventListener('click',()=>{
+      select('automated escape');
+      toggleTorch();
+      bot = new RoutePlayer(game);
+      running = true; realStart = performance.now(); previous = realStart;
+      updateView();
+    });
+    function frame(now) {
+      const dt = Math.max(0,Math.min(.1,(now-previous)/1000));previous=now;
+      if (running) {
+        if (bot) {
+          // Accelerated normal control ticks make the script usable
+          // in throttled preview browsers. Simulated and real time stay labelled.
+          for (let i=0;i<240 && bot.result==='RUNNING';i++) bot.tick(1/60);
+          if (bot.result !== 'RUNNING') running=false;
+        } else { updateGame(game,dt,{}); drainEvents(game); if(game.phase!=='playing')running=false; }
+        if (now-lastRender>30 || !running) {updateView();lastRender=now;}
+      }
+      requestAnimationFrame(frame);
+    }
+    window.addEventListener('resize',()=>{renderer.resize();updateView();});
+    select('train');requestAnimationFrame(frame);
+  </script>
+</body>
+</html>

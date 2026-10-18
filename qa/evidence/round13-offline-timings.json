@@ -1,0 +1,176 @@
+{
+  "scope": "Offline native Canvas, not browser FPS",
+  "timings": [
+    {
+      "scene": "wall",
+      "resolution": [
+        640,
+        400
+      ],
+      "medianMs": 5.65,
+      "upperMs": 7.23
+    },
+    {
+      "scene": "wall-side",
+      "resolution": [
+        640,
+        400
+      ],
+      "medianMs": 20.56,
+      "upperMs": 27.07
+    },
+    {
+      "scene": "booth",
+      "resolution": [
+        640,
+        400
+      ],
+      "medianMs": 20.26,
+      "upperMs": 24.55
+    },
+    {
+      "scene": "booth-pitched",
+      "resolution": [
+        640,
+        400
+      ],
+      "medianMs": 24.23,
+      "upperMs": 33.67
+    },
+    {
+      "scene": "booth-side",
+      "resolution": [
+        640,
+        400
+      ],
+      "medianMs": 22.26,
+      "upperMs": 23.16
+    },
+    {
+      "scene": "booth-wall-occlusion",
+      "resolution": [
+        640,
+        400
+      ],
+      "medianMs": 15.57,
+      "upperMs": 20.68
+    },
+    {
+      "scene": "body-inside",
+      "resolution": [
+        640,
+        400
+      ],
+      "medianMs": 32.27,
+      "upperMs": 37.26
+    },
+    {
+      "scene": "workbench",
+      "resolution": [
+        640,
+        400
+      ],
+      "medianMs": 29.2,
+      "upperMs": 32.57
+    },
+    {
+      "scene": "workbench-side",
+      "resolution": [
+        640,
+        400
+      ],
+      "medianMs": 19.68,
+      "upperMs": 27.59
+    },
+    {
+      "scene": "storage",
+      "resolution": [
+        640,
+        400
+      ],
+      "medianMs": 29.29,
+      "upperMs": 31.09
+    },
+    {
+      "scene": "empty-boxes",
+      "resolution": [
+        640,
+        400
+      ],
+      "medianMs": 20.56,
+      "upperMs": 27.01
+    },
+    {
+      "scene": "exit",
+      "resolution": [
+        640,
+        400
+      ],
+      "medianMs": 29.98,
+      "upperMs": 36.23
+    },
+    {
+      "scene": "exit-side",
+      "resolution": [
+        640,
+        400
+      ],
+      "medianMs": 36.74,
+      "upperMs": 38.68
+    },
+    {
+      "scene": "hand-standing",
+      "resolution": [
+        640,
+        400
+      ],
+      "medianMs": 12.19,
+      "upperMs": 18.3
+    },
+    {
+      "scene": "hand-walk",
+      "resolution": [
+        640,
+        400
+      ],
+      "medianMs": 27.46,
+      "upperMs": 31.7
+    },
+    {
+      "scene": "hand-run",
+      "resolution": [
+        640,
+        400
+      ],
+      "medianMs": 22.99,
+      "upperMs": 27.61
+    },
+    {
+      "scene": "hand-crouch",
+      "resolution": [
+        640,
+        400
+      ],
+      "medianMs": 31.38,
+      "upperMs": 35.75
+    },
+    {
+      "scene": "booth adaptive floor",
+      "resolution": [
+        352,
+        220
+      ],
+      "medianMs": 7.45,
+      "upperMs": 11.46
+    },
+    {
+      "scene": "workbench adaptive floor",
+      "resolution": [
+        352,
+        220
+      ],
+      "medianMs": 8.72,
+      "upperMs": 11.88
+    }
+  ]
+}

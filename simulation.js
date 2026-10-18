@@ -1,0 +1,332 @@
+import { WORLD, canOccupy, bodyClearPath, clearSight, findPath } from './world.js';
+import { wrapYaw } from './camera.js';
+
+const PLAYER_RADIUS = 0.18;
+const PHYSICS = WORLD.enemyPhysics;
+const GRACE_SECONDS = 20;
+const PATROL = [
+  { x: 8.5, y: 12.5 }, { x: 14.5, y: 5.5 },
+  { x: 19.5, y: 10.5 }, { x: 14.5, y: 19.5 },
+  { x: 9.5, y: 22.5 }, { x: 14.5, y: 12.5 },
+];
+const AMBIENCE = [
+  'Something moves inside the walls.',
+  'A metal door slams somewhere upstairs.',
+  'You hear footsteps. They are not yours.',
+  'The ventilation falls silent.',
+  'A distant voice calls from an empty room.',
+];
+const finite = value => Number.isFinite(value) ? value : 0;
+const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+const distanceTo = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+
+export function createGame() {
+  return {
+    player: { ...WORLD.spawn, pitch: 0 },
+    phase: 'playing',
+    fuses: 0,
+    collected: new Set(),
+    readNotes: new Set(),
+    power: false,
+    flashlight: true,
+    battery: 100,
+    stamina: 100,
+    threat: 0,
+    chaseIntensity: 0,
+    elapsed: 0,
+    enemy: {
+      ...WORLD.enemySpawn, yaw: 0, state: 'dormant',
+      vx:0,vy:0,vz:0,z:0,grounded:true,radius:PHYSICS.radius,distanceTravelled:0,
+      path: [], pathTimer: 0, patrolIndex: 0, alert: 0,
+      lastKnown: null, lastSeen: null, searchTimer: 0, walkCycle: 0, moving: false, animationTime: 0,
+      investigateTarget: null, investigationTimer: 0, noiseCooldown: 0,
+    },
+    events: [],
+    crouching: false,
+    sprinting: false,
+    moving: false,
+    locomotion: {phase:0,distance:0,speed:0,forward:0,strafe:0,amount:0},
+    noise: 0,
+    _nextAmbience: 11,
+    _ambienceIndex: 0,
+    _chaseAnnounced: false,
+  };
+}
+
+function moveBody(body, dx, dy, radius, other=null, otherRadius=0) {
+  // Movement is only accumulated input displacement. Each small swept axis
+  // step can slide along a surface; no collision response snaps coordinates.
+  if(dx===0&&dy===0)return;
+  const steps=Math.max(1,Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))/.025));
+  const sx=dx/steps,sy=dy/steps;
+  const clear=point=>bodyClearPath(body,point,radius)&&(!other||Math.hypot(point.x-other.x,point.y-other.y)>=radius+otherRadius||Math.hypot(point.x-other.x,point.y-other.y)>distanceTo(body,other));
+  for(let index=0;index<steps;index++){
+    if(sx!==0&&clear({x:body.x+sx,y:body.y}))body.x+=sx;
+    if(sy!==0&&clear({x:body.x,y:body.y+sy}))body.y+=sy;
+  }
+}
+
+function movePlayer(game, dt, input) {
+  const player = game.player;
+  player.yaw = wrapYaw(player.yaw + clamp(finite(input.turn), -1, 1) * 1.85 * dt);
+  const forward = clamp(finite(input.forward), -1, 1);
+  const strafe = clamp(finite(input.strafe), -1, 1);
+  const magnitude = Math.hypot(forward, strafe);
+  const divisor = Math.max(1, magnitude);
+  game.moving = magnitude > 0.02;
+  game.crouching = Boolean(input.crouch);
+  game.stamina = 100;
+  game.sprinting = Boolean(input.sprint) && !game.crouching && game.moving;
+  const speed = game.crouching ? 0.95 : game.sprinting ? 3.3 : 1.85;
+  const cosine = Math.cos(player.yaw);
+  const sine = Math.sin(player.yaw);
+  const dx = (cosine * forward - sine * strafe) / divisor * speed * dt;
+  const dy = (sine * forward + cosine * strafe) / divisor * speed * dt;
+  const oldX = player.x;
+  const oldY = player.y;
+  moveBody(player, dx, dy, PLAYER_RADIUS,game.elapsed>=GRACE_SECONDS?game.enemy:null,PHYSICS.radius);
+  const travelledX=player.x-oldX,travelledY=player.y-oldY,travelled=Math.hypot(travelledX,travelledY);
+  game.moving = travelled > 0.00001;
+  const motion=game.locomotion;
+  motion.speed=travelled/dt;motion.distance+=travelled;
+  motion.phase=(motion.phase+travelled*Math.PI*2/1.55)%(Math.PI*2);
+  motion.forward=motion.speed>.001?(travelledX*cosine+travelledY*sine)/travelled:0;
+  motion.strafe=motion.speed>.001?(-travelledX*sine+travelledY*cosine)/travelled:0;
+  motion.amount+=(Math.min(1,motion.speed/speed)-motion.amount)*(1-Math.exp(-dt*14));
+  game.noise = !game.moving ? 0 : game.crouching ? 0.04 : game.sprinting ? 1 : 0.3;
+}
+
+function forgetEnemy(game) {
+  const enemy=game.enemy;
+  enemy.state='patrol';enemy.lastKnown=null;enemy.lastSeen=null;enemy.searchTimer=0;
+  enemy.investigateTarget=null;enemy.investigationTimer=0;enemy.alert=0;
+  enemy.path=[];enemy.pathTimer=0;enemy.noiseCooldown=5;game._chaseAnnounced=false;
+}
+
+function approximateSoundGoal(enemy, player) {
+  const distance=Math.max(.001,distanceTo(enemy,player));
+  const dx=(player.x-enemy.x)/distance,dy=(player.y-enemy.y)/distance;
+  for(const reach of [1.8,1.2,.6]){
+    const point={x:Math.floor(enemy.x+dx*reach)+.5,y:Math.floor(enemy.y+dy*reach)+.5};
+    if(canOccupy(point.x,point.y,PHYSICS.radius)&&bodyClearPath(enemy,point,PHYSICS.radius))return point;
+  }
+  return {x:enemy.x,y:enemy.y};
+}
+
+function enemyGoal(game, dt) {
+  const enemy = game.enemy;
+  const player = game.player;
+  const distance = distanceTo(enemy, player);
+  const lineOfSight = distance < 14 && clearSight(enemy.x, enemy.y, player.x, player.y);
+  const beamFacingEnemy = distance < 0.001 ||
+    ((enemy.x - player.x) * Math.cos(player.yaw) + (enemy.y - player.y) * Math.sin(player.yaw)) / distance > 0.55;
+  const detectionRange = game.flashlight ? (beamFacingEnemy ? 13 : 8)
+    : game.crouching ? 2.15 : 4.8;
+  const facingPlayer=distance<.001?1:((player.x-enemy.x)*Math.cos(enemy.yaw)+(player.y-enemy.y)*Math.sin(enemy.yaw))/distance;
+  const seesPlayer = lineOfSight && distance < detectionRange && (distance<1.65||facingPlayer>Math.cos(Math.PI*70/180));
+  const hearingRange = game.noise >= 0.8 ? 9 : game.noise >= 0.2 ? 3.8 : 0.8;
+  const hearsPlayer = game.noise > 0 && distance < hearingRange;
+  enemy.noiseCooldown=Math.max(0,enemy.noiseCooldown-dt);
+
+  if (seesPlayer) {
+    enemy.alert = clamp(enemy.alert + dt * (game.flashlight ? 1.25 : 0.9), 0, 1);
+    enemy.lastKnown = { x: player.x, y: player.y };
+    enemy.lastSeen = { ...enemy.lastKnown };
+    enemy.searchTimer = 2.7;
+    enemy.investigateTarget=null;enemy.investigationTimer=0;
+    enemy.state = distance < 5 || enemy.alert > 0.65 ? 'chase' : 'stalk';
+  } else if (enemy.lastSeen && enemy.searchTimer>0) {
+    // Sound never refreshes pursuit memory or reveals a moving hidden player.
+    enemy.searchTimer=Math.max(0,enemy.searchTimer-dt);
+    enemy.alert=Math.max(0,enemy.alert-dt*.8);
+    enemy.state = 'search';
+    enemy.lastKnown={...enemy.lastSeen};
+    if(enemy.searchTimer===0)forgetEnemy(game);
+  } else if(enemy.investigationTimer>0&&enemy.investigateTarget){
+    enemy.investigationTimer=Math.max(0,enemy.investigationTimer-dt);
+    enemy.state='investigate';
+    enemy.alert=Math.max(0,enemy.alert-dt*.15);
+    if(enemy.investigationTimer===0){enemy.investigateTarget=null;enemy.state='patrol';enemy.path=[];enemy.pathTimer=0;enemy.alert=0;}
+  } else if (hearsPlayer&&enemy.noiseCooldown===0) {
+    enemy.state='investigate';
+    enemy.investigateTarget=approximateSoundGoal(enemy,player);
+    enemy.investigationTimer=1.8;enemy.noiseCooldown=6;enemy.alert=.2;
+    enemy.path=[];enemy.pathTimer=0;
+  } else {
+    enemy.alert = 0;enemy.state='patrol';enemy.lastKnown=null;enemy.lastSeen=null;enemy.searchTimer=0;
+  }
+
+  if (enemy.state === 'chase' && !game._chaseAnnounced) {
+    game.events.push({ type: 'danger', text: 'It has seen you. Break line of sight.' });
+    game._chaseAnnounced = true;
+  } else if (enemy.state === 'patrol') game._chaseAnnounced = false;
+
+  if (enemy.state === 'patrol') {
+    if (distanceTo(enemy, PATROL[enemy.patrolIndex]) < 0.4) {
+      enemy.patrolIndex = (enemy.patrolIndex + 1) % PATROL.length;
+      enemy.pathTimer = 0;
+    }
+    return PATROL[enemy.patrolIndex];
+  }
+  return enemy.state==='investigate'?enemy.investigateTarget:enemy.lastKnown;
+}
+
+// A target beside a wall can fit the player but not this wider body. Find a
+// reachable contact point without moving the monster into solid geometry.
+function approachGoal(enemy,goal){
+  if(!goal||canOccupy(goal.x,goal.y,PHYSICS.radius))return goal;
+  const candidates=[];
+  for(const r of [.35,.5,.6])for(let i=0;i<16;i++){
+    const point={x:goal.x+Math.cos(i*Math.PI/8)*r,y:goal.y+Math.sin(i*Math.PI/8)*r};
+    if(canOccupy(point.x,point.y,PHYSICS.radius)&&clearSight(point.x,point.y,goal.x,goal.y))candidates.push(point);
+  }
+  candidates.sort((a,b)=>distanceTo(enemy,a)-distanceTo(enemy,b));
+  return candidates[0]||null;
+}
+function moveEnemy(game, dt) {
+  const enemy=game.enemy,radius=PHYSICS.radius;
+  enemy.animationTime=(finite(enemy.animationTime)+dt)%3200;
+  // This station has one flat floor. Gravity resolves the vertical body onto
+  // that floor; horizontal movement uses swept collision and surface sliding.
+  enemy.vz=finite(enemy.vz)-PHYSICS.gravity*dt;
+  enemy.z=Math.max(0,finite(enemy.z)+enemy.vz*dt);
+  enemy.grounded=enemy.z===0;if(enemy.grounded)enemy.vz=0;
+  if(game.elapsed<GRACE_SECONDS){enemy.state='dormant';enemy.moving=false;enemy.vx=enemy.vy=0;return;}
+  const goal=approachGoal(enemy,enemyGoal(game,dt));enemy.pathTimer-=dt;
+  if(goal&&(enemy.pathTimer<=0||!enemy.path.length)){
+    enemy.path=bodyClearPath(enemy,goal,radius)?[{x:goal.x,y:goal.y}]:findPath(enemy,goal,radius);
+    const last=enemy.path.at(-1);
+    if(last&&distanceTo(last,goal)>.0001&&bodyClearPath(last,goal,radius))enemy.path.push({...goal});
+    if(enemy.path.length>1&&bodyClearPath(enemy,enemy.path[1],radius))enemy.path.shift();
+    enemy.pathTimer=.55;
+  }
+  while(enemy.path.length&&distanceTo(enemy,enemy.path[0])<(enemy.path.length===1?.015:.06))enemy.path.shift();
+  const next=enemy.path[0],remaining=next?distanceTo(enemy,next):0;
+  const speed=(enemy.state==='chase'?2.35:enemy.state==='stalk'?1.04:enemy.state==='search'?1.05:.73)+game.fuses*.075;
+  // Turn before accelerating out of corners. The old velocity-first update
+  // let the creature travel sideways while its torso caught up with its path.
+  let alignment=1;
+  if(next&&remaining>.00001){
+    const turn=wrapYaw(Math.atan2(next.y-enemy.y,next.x-enemy.x)-enemy.yaw);
+    enemy.yaw=wrapYaw(enemy.yaw+clamp(turn,-PHYSICS.turnRate*dt,PHYSICS.turnRate*dt));
+    alignment=Math.max(.08,Math.cos(turn));
+  }
+  const desiredSpeed=next?Math.min(speed,Math.sqrt(2*PHYSICS.braking*remaining))*alignment:0;
+  const tx=next?(next.x-enemy.x)/remaining*desiredSpeed:0,ty=next?(next.y-enemy.y)/remaining*desiredSpeed:0;
+  const vx=finite(enemy.vx),vy=finite(enemy.vy),delta=Math.hypot(tx-vx,ty-vy);
+  const blend=delta?Math.min(1,(desiredSpeed<Math.hypot(vx,vy)?PHYSICS.braking:PHYSICS.acceleration)*dt/delta):1;
+  enemy.vx=vx+(tx-vx)*blend;enemy.vy=vy+(ty-vy)*blend;
+  const oldX=enemy.x,oldY=enemy.y;
+  const length=Math.hypot(enemy.vx,enemy.vy)*dt,limit=next&&length>remaining?remaining/length:1;
+  moveBody(enemy,enemy.vx*dt*limit,enemy.vy*dt*limit,radius,game.player,PLAYER_RADIUS);
+  const dx=enemy.x-oldX,dy=enemy.y-oldY,travelled=Math.hypot(dx,dy);
+  if(Math.abs(dx-enemy.vx*dt*limit)>.0001){enemy.vx=dx/dt;enemy.pathTimer=0;}
+  if(Math.abs(dy-enemy.vy*dt*limit)>.0001){enemy.vy=dy/dt;enemy.pathTimer=0;}
+  enemy.moving=travelled>.00001;
+  enemy.distanceTravelled=finite(enemy.distanceTravelled)+travelled;
+  enemy.walkCycle=(enemy.walkCycle+travelled*Math.PI*2/PHYSICS.strideDistance)%(Math.PI*2);
+  const distance = distanceTo(enemy, game.player);
+  const targetThreat = enemy.state === 'chase' ? 1 : enemy.state === 'stalk' ? 0.7
+    : enemy.state === 'search' ? 0.42 : clamp((7 - distance) / 12, 0, 0.35);
+  const pursuing=enemy.state==='chase';
+  game.chaseIntensity+=(Number(pursuing)-game.chaseIntensity)*(1-Math.exp(-dt/(pursuing?.28:2.8)));
+  game.threat += (targetThreat - game.threat) * Math.min(1, dt * 2.5);
+  if (distance < PHYSICS.radius+PLAYER_RADIUS+.045 && clearSight(enemy.x, enemy.y, game.player.x, game.player.y)) {
+    game.phase = 'dead';
+    game.events.push({ type: 'dead', text: 'The last train never left.' });
+  }
+}
+
+export function updateGame(game, dt, input = {}) {
+  if (game.phase !== 'playing' || !Number.isFinite(dt) || dt <= 0) return game;
+  // Small integration steps prevent tunnelling through walls during a slow
+  // frame. A long inactive tab cannot fast-forward into an unavoidable death.
+  let remaining = Math.min(dt, 2);
+  while (remaining > 0.000001 && game.phase === 'playing') {
+    const step = Math.min(1 / 60, remaining);
+    remaining -= step;
+    game.elapsed += step;
+    movePlayer(game, step, input);
+    if (game.flashlight) {
+      game.battery = Math.max(0, game.battery - 0.28 * step);
+      if (game.battery === 0) {
+        game.flashlight = false;
+        game.events.push({ type: 'light', text: 'Torch depleted. Leave it off to recover charge.' });
+      }
+    } else game.battery = Math.min(100, game.battery + 0.4 * step);
+    moveEnemy(game, step);
+    if (game.elapsed >= game._nextAmbience) {
+      game.events.push({ type: 'ambience', text: AMBIENCE[game._ambienceIndex % AMBIENCE.length] });
+      game._ambienceIndex++;
+      game._nextAmbience += 21 + (game._ambienceIndex % 3) * 4;
+    }
+  }
+  return game;
+}
+
+export function getTarget(game) {
+  if (game.phase !== 'playing') return null;
+  const player = game.player;
+  let closest = null;
+  let closestDistance = Infinity;
+  for (const object of WORLD.objects) {
+    if (!['fuse', 'generator', 'exit', 'note'].includes(object.type)) continue;
+    if (game.collected.has(object.id)||(game.readNotes.has(object.id)&&!object.repeatable)) continue;
+    const distance = distanceTo(player, object);
+    const range = ['generator', 'exit'].includes(object.type) ? 1.8 : 1.5;
+    if (distance > range || distance >= closestDistance) continue;
+    const floorObject=['fuse','note'].includes(object.type)&&!object.mounted;
+    const targetHeight=object.height??(floorObject?.06:object.type==='generator'?.95:1.15);
+    const dz=targetHeight-(game.crouching?WORLD.crouchEyeHeight:WORLD.eyeHeight);
+    const length=Math.hypot(distance,dz);
+    const horizontal=((object.x-player.x)*Math.cos(player.yaw)+(object.y-player.y)*Math.sin(player.yaw));
+    // A forgiving horizontal cone keeps keyboard-only play usable. At pitched
+    // views use the real 3D angle, so looking down targets the floor beneath us.
+    const facing=Math.abs(player.pitch||0)>.1
+      ? (horizontal*Math.cos(player.pitch)+dz*Math.sin(player.pitch))/length
+      : distance < .25 ? 1 : horizontal/distance;
+    if (facing < 0.68 || !clearSight(player.x, player.y, object.x, object.y)) continue;
+    closest = object;
+    closestDistance = distance;
+  }
+  return closest;
+}
+
+export function interact(game) {
+  const target = getTarget(game);
+  if (!target) return null;
+  let event;
+  if (target.type === 'fuse') {
+    game.collected.add(target.id);
+    game.fuses++;
+    event = { type: 'pickup', id: target.id, text: `Fuse recovered — ${game.fuses} / 3.` };
+  } else if (target.type === 'note') {
+    game.readNotes.add(target.id);
+    event = { type: 'note', id:target.id, title: target.name, text: target.text,
+      ...(target.audioText?{audioText:target.audioText,audioSource:target.audioSource}:{} ) };
+  } else if (target.type === 'generator') {
+    if (game.fuses < 3) event = { type: 'locked', text: `Generator requires 3 fuses. You have ${game.fuses}.` };
+    else if (game.power) event = { type: 'info', text: 'The generator is running. Leave through the north exit.' };
+    else {
+      game.power = true;
+      if(!['chase','stalk','search'].includes(game.enemy.state)){
+        game.enemy.investigateTarget={x:target.x,y:target.y};
+        game.enemy.investigationTimer=2.3;game.enemy.state='investigate';
+        game.enemy.pathTimer=0;game.enemy.path=[];
+      }
+      event = { type: 'power', text: 'Emergency circuit restored. Civil-defence exit unlocked. Containment locks released. Leave now.' };
+    }
+  } else if (target.type === 'exit') {
+    if (!game.power) event = { type: 'locked', text: 'Security lock has no power. Restore the emergency generator.' };
+    else {
+      game.phase = 'won';
+      event = { type: 'won', text: 'You escaped the station.' };
+    }
+  }
+  if (event) game.events.push(event);
+  return event ?? null;
+}
+
+export function drainEvents(game) {
+  return game.events.splice(0);
+}

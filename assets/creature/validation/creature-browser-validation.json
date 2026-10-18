@@ -1,0 +1,64 @@
+{
+  "scope": "Browser gameplay and controlled actual renderer snapshots from bundled LRT.html; test-only state access",
+  "ready": {
+    "creature": true,
+    "torch": true
+  },
+  "startMovementPauseResume": true,
+  "pausedGaitFrozen": true,
+  "offlineRendering": true,
+  "coldOfflineDocumentLoad": true,
+  "guardBloodViews": true,
+  "groundShadowView": true,
+  "mobileViewport": true,
+  "noRuntimeGLBOrThreeRequests": true,
+  "pageErrors": [],
+  "failedRequests": [],
+  "frames": [
+    {
+      "name": "front",
+      "ms": 44.79999999701977,
+      "width": 444,
+      "height": 283
+    },
+    {
+      "name": "walk",
+      "ms": 14.399999998509884,
+      "width": 444,
+      "height": 283
+    },
+    {
+      "name": "side",
+      "ms": 9.5,
+      "width": 444,
+      "height": 283
+    },
+    {
+      "name": "back",
+      "ms": 11.5,
+      "width": 444,
+      "height": 283
+    },
+    {
+      "name": "pitch",
+      "ms": 99.20000000298023,
+      "width": 444,
+      "height": 283
+    },
+    {
+      "name": "close",
+      "ms": 7.899999998509884,
+      "width": 444,
+      "height": 283
+    },
+    {
+      "name": "off",
+      "ms": 8.400000005960464,
+      "width": 444,
+      "height": 283
+    }
+  ],
+  "resourceRequests": [
+    "http://127.0.0.1:4189/LRT.html"
+  ]
+}

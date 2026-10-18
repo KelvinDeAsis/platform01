@@ -1,0 +1,147 @@
+{
+  "scope": "Native Canvas CPU timings on this host; excludes browser presentation, hardware emulation and audio. Same scenes and resolution for before/after. Low mode uses fewer pixels.",
+  "results": [
+    {
+      "scene": "objects",
+      "before": {
+        "medianMs": 33.99,
+        "p95Ms": 40.35
+      },
+      "after": {
+        "medianMs": 32.81,
+        "p95Ms": 35.39
+      },
+      "resolution": [
+        640,
+        400
+      ],
+      "differentPixels": 0,
+      "maxChannelError": 0,
+      "low": {
+        "medianMs": 12.86,
+        "p95Ms": 13.92,
+        "resolution": [
+          384,
+          240
+        ],
+        "frameCap": 30
+      }
+    },
+    {
+      "scene": "monster",
+      "before": {
+        "medianMs": 17.63,
+        "p95Ms": 22.76
+      },
+      "after": {
+        "medianMs": 17.87,
+        "p95Ms": 23.02
+      },
+      "resolution": [
+        640,
+        400
+      ],
+      "differentPixels": 0,
+      "maxChannelError": 0,
+      "low": {
+        "medianMs": 7.15,
+        "p95Ms": 8.84,
+        "resolution": [
+          384,
+          240
+        ],
+        "frameCap": 30
+      }
+    },
+    {
+      "scene": "monster-pitched",
+      "before": {
+        "medianMs": 38.47,
+        "p95Ms": 46.77
+      },
+      "after": {
+        "medianMs": 35.93,
+        "p95Ms": 53.28
+      },
+      "resolution": [
+        640,
+        400
+      ],
+      "differentPixels": 0,
+      "maxChannelError": 0,
+      "low": {
+        "medianMs": 14.36,
+        "p95Ms": 16.33,
+        "resolution": [
+          384,
+          240
+        ],
+        "frameCap": 30
+      }
+    },
+    {
+      "scene": "paper",
+      "before": {
+        "medianMs": 26.76,
+        "p95Ms": 28.08
+      },
+      "after": {
+        "medianMs": 27,
+        "p95Ms": 32.39
+      },
+      "resolution": [
+        640,
+        400
+      ],
+      "differentPixels": 0,
+      "maxChannelError": 0,
+      "low": {
+        "medianMs": 9.51,
+        "p95Ms": 10.83,
+        "resolution": [
+          384,
+          240
+        ],
+        "frameCap": 30
+      }
+    }
+  ],
+  "noteChecks": [
+    {
+      "id": "note-reception",
+      "markers": [
+        "note-reception"
+      ]
+    },
+    {
+      "id": "note-booth",
+      "markers": [
+        "note-booth"
+      ]
+    },
+    {
+      "id": "note-supervisor",
+      "markers": [
+        "note-supervisor"
+      ]
+    },
+    {
+      "id": "note-ward",
+      "markers": [
+        "note-ward"
+      ]
+    },
+    {
+      "id": "note-maintenance",
+      "markers": [
+        "note-maintenance"
+      ]
+    },
+    {
+      "id": "note-containment",
+      "markers": [
+        "note-containment"
+      ]
+    }
+  ]
+}

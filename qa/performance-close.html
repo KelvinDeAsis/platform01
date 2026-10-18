@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>LRT close-object performance check</title>
+<style>body{background:#11150f;color:#dedcca;font:14px monospace;margin:20px}button{padding:12px;background:#344231;color:inherit;border:1px solid #829474;cursor:pointer}canvas{width:1280px;height:720px;max-width:100%;object-fit:contain}pre{white-space:pre-wrap}</style>
+<h1>LRT close-object performance check</h1><p>Isolated near-object cameras. Fixed resolution, active flashlight, 10 warm-up and 24 measured frames. Timings include a canvas readback to finish filtered/GPU drawing.</p>
+<button id="baseline">Measure original renderer</button> <button id="compare">Compare original and optimized renderers</button>
+<button id="preview-old">Preview original booth</button> <button id="preview-booth">Preview optimized booth</button>
+<button id="preview-creature">Preview optimized creature</button> <button id="walk">Advance walking animation</button>
+<p id="preview-status">Isolated renderer preview</p><canvas id="view"></canvas><pre id="result">Ready</pre>
+<script type="module">
+import {StationRenderer as Original} from './renderer-before-close-opt.js';
+import {StationRenderer as Current} from '../renderer.js';
+import {createGame} from '../simulation.js';
+const canvas=document.querySelector('canvas'),output=document.querySelector('#result');
+const scenarios=[
+ ['Close booth',{x:9.6,y:20,yaw:-Math.PI/2},85],
+ ['Close control',{x:26.6,y:2.5,yaw:0},85],
+ ['Close workbench',{x:24.4,y:6.24,yaw:Math.PI/2,pitch:-.42},85],
+ ['Close lockers',{x:10.4,y:2.15,yaw:0},85],
+ ['Creature 3 m',{x:14.5,y:18.5,yaw:-Math.PI/2},85],
+ ['Creature 1.5 m',{x:14.5,y:17,yaw:-Math.PI/2},85],
+ ['Creature 0.75 m',{x:14.5,y:16.25,yaw:-Math.PI/2},85],
+ ['Creature 0.4 m',{x:14.5,y:15.9,yaw:-Math.PI/2},85]
+];
+const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+async function run(compare){
+ canvas.style.width='1280px';canvas.style.height='720px';
+ document.querySelectorAll('button').forEach(b=>b.disabled=true);
+ const original=new Original(canvas),current=compare?new Current(canvas):null;
+ const rows=[];output.textContent='Measuring…';
+ for(const [name,player,fov] of scenarios){
+  const game=createGame();if(player)Object.assign(game.player,player);
+  game.elapsed=30;Object.assign(game.enemy,{x:14.5,y:15.5,yaw:Math.PI/2,moving:true,walkCycle:Math.PI/2});
+  const row={scene:name,width:original.width,height:original.height,fov};
+  let baselinePixels;
+  for(const [label,renderer] of [['original',original],['optimized',current]]){
+   if(!renderer)continue;renderer.setFov(fov);const samples=[];await frame();
+   for(let i=0;i<34;i++){
+    const begin=performance.now();renderer.render(game,30);
+    canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height);
+    if(i>=10)samples.push(performance.now()-begin);
+   }
+   samples.sort((a,b)=>a-b);
+   row[label]={median:+samples[12].toFixed(2),p95:+samples[22].toFixed(2)};
+   if(label==='original')baselinePixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+   else{
+    const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+    let total=0,max=0;for(let i=0;i<pixels.length;i++){if(i%4===3)continue;const d=Math.abs(pixels[i]-baselinePixels[i]);total+=d;max=Math.max(max,d);}
+    row.pixelDifference={mean:+(total/(pixels.length*.75)).toFixed(3),max};
+   }
+  }
+  rows.push(row);output.textContent=JSON.stringify(rows,null,2);
+ }
+ output.textContent='COMPLETE\n'+JSON.stringify(rows,null,2);
+ document.querySelectorAll('button').forEach(b=>b.disabled=false);
+}
+document.querySelector('#baseline').onclick=()=>run(false);
+document.querySelector('#compare').onclick=()=>run(true);
+let previewRenderer,previewGame;
+function preview(booth,original=false){
+ canvas.style.width='850px';canvas.style.height='500px';
+ previewRenderer=new (original?Original:Current)(canvas);previewGame=createGame();previewGame.elapsed=30;
+ Object.assign(previewGame.player,booth?{x:9.6,y:20,yaw:-Math.PI/2}:{x:14.5,y:18.5,yaw:-Math.PI/2});
+ Object.assign(previewGame.enemy,{x:14.5,y:15.5,yaw:Math.PI/2,moving:true,walkCycle:0});
+ previewRenderer.render(previewGame,30);
+ document.querySelector('#preview-status').textContent=`ISOLATED ${original?'original':'optimized'} ${booth?'close booth':'full creature at 3 m'} · gait phase 0`;
+}
+document.querySelector('#preview-old').onclick=()=>preview(true,true);
+document.querySelector('#preview-booth').onclick=()=>preview(true);
+document.querySelector('#preview-creature').onclick=()=>preview(false);
+document.querySelector('#walk').onclick=()=>{
+ if(!previewGame)return;previewGame.enemy.walkCycle+=Math.PI/2;previewRenderer.render(previewGame,30);
+ document.querySelector('#preview-status').textContent=`ISOLATED animated creature preview · gait phase ${previewGame.enemy.walkCycle.toFixed(2)}`;
+};
+</script></html>
+

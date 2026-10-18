@@ -1,0 +1,4 @@
+AUTOMATED ESCAPE · simulation 46.833 s · phase won · fuses 3/3 · power ON · stamina 100.0
+player (14.565, 1.502) · creature (15.418, 3.356) · chase · moving true · walkCycle 3.625 · frame 9 · view front-left · distance 2.041
+Unobstructed sight true · alert 1.00 · last-known (14.57, 1.50) · search 2.70 s
+AUTOPLAYER PASS · stage 5/5 · 2815 control ticks · real 0.40 s

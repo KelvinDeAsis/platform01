@@ -1,0 +1,14 @@
+{
+  "name": "lrt-the-last-train",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A browser first-person horror game in an abandoned LRT station.",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node server.mjs",
+    "test": "node --test",
+    "qa": "node qa/run-checks.mjs",
+    "check": "node --check camera.js && node --check interiors.js && node --check world.js && node --check main.js && node --check torch-asset.js && node --check creature-asset.js && node --check recorder-asset.js && node --check renderer.js && node --check simulation.js && node --check audio.js && node --check build.mjs"
+  }
+}
