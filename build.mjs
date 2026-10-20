@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const root = new URL('.', import.meta.url);
 const read = name => readFile(new URL(name, root), 'utf8');
@@ -27,5 +27,10 @@ const result = html
   .replace('<link rel="stylesheet" href="./styles.css" />', `<style>\n${css.replace('./assets/fonts/Caveat.ttf',`data:font/ttf;base64,${(await readFile(new URL('assets/fonts/Caveat.ttf',root))).toString('base64')}`)}\n</style>`)
   .replace('<script type="module" src="./main.js"></script>', `<script type="module">\n${script.replace(/<\/script/gi,'<\\/script')}\n</script>`)
   .replace('href="./"','href="#"');
-await writeFile(new URL('LRT.html',root),result+'\n<!-- Bundled Caveat font license:\n'+await read('assets/fonts/OFL.txt')+'\n-->','utf8');
-console.log('Created LRT.html — complete game, no downloads or server required.');
+const bundle = result+'\n<!-- Bundled Caveat font license:\n'+await read('assets/fonts/OFL.txt')+'\n-->';
+await mkdir(new URL('github-public/',root),{recursive:true});
+await Promise.all([
+  writeFile(new URL('LRT.html',root),bundle,'utf8'),
+  writeFile(new URL('github-public/index.html',root),bundle,'utf8'),
+]);
+console.log('Created LRT.html and github-public/index.html — complete game, no downloads or server required.');
