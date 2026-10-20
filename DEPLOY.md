@@ -20,6 +20,9 @@ Cloudflare build. A successful deployment provides an HTTPS `workers.dev` URL.
 
 ## Other static hosts
 
+The included `vercel.json` configures the already-connected Vercel project to
+build the game and publish only `github-public`.
+
 Use build command `npm run build` and output directory `github-public`.
 For a manual static upload, upload the contents of `github-public`, with
 `index.html` at the site's root. Do not upload the whole development workspace.

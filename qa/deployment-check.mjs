@@ -11,6 +11,10 @@ assert.deepEqual(published, standalone, 'Published game is stale; run npm run bu
 const config = JSON.parse(configBytes.toString());
 assert.equal(config.name, 'platform01');
 assert.equal(config.assets.directory, './github-public');
+const vercel = JSON.parse((await read('vercel.json')).toString());
+assert.equal(vercel.framework, null);
+assert.equal(vercel.buildCommand, 'npm run build');
+assert.equal(vercel.outputDirectory, 'github-public');
 assert.deepEqual((await readdir(new URL('github-public/', root))).sort(), ['index.html'],
   'Deployment directory contains files other than the standalone game');
 const html = published.toString();
