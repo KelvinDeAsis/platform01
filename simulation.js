@@ -31,6 +31,8 @@ export function createGame() {
     flashlight: true,
     battery: 100,
     stamina: 100,
+    sprintExhausted: false,
+    _sprintHeld: false,
     threat: 0,
     chaseIntensity: 0,
     elapsed: 0,
@@ -75,9 +77,15 @@ function movePlayer(game, dt, input) {
   const divisor = Math.max(1, magnitude);
   game.moving = magnitude > 0.02;
   game.crouching = Boolean(input.crouch);
-  game.stamina = 100;
-  game.sprinting = Boolean(input.sprint) && !game.crouching && game.moving;
-  const speed = game.crouching ? 0.95 : game.sprinting ? 3.3 : 1.85;
+  game.stamina = clamp(finite(game.stamina), 0, 100);
+  if(game.stamina===0)game.sprintExhausted=true;
+  const sprintRequested = Boolean(input.sprint);
+  const sprintPressed = sprintRequested && !game._sprintHeld;
+  game._sprintHeld = sprintRequested;
+  if (game.sprintExhausted && game.stamina >= 25 && sprintPressed) game.sprintExhausted = false;
+  game.sprinting = sprintRequested && !game.sprintExhausted && game.stamina > 0 && !game.crouching && game.moving;
+  const sprintTime = game.sprinting ? Math.min(dt, game.stamina / 12.5) : 0;
+  const speed = game.crouching ? 0.95 : 1.85 + (3.3 - 1.85) * sprintTime / dt;
   const cosine = Math.cos(player.yaw);
   const sine = Math.sin(player.yaw);
   const dx = (cosine * forward - sine * strafe) / divisor * speed * dt;
@@ -87,6 +95,15 @@ function movePlayer(game, dt, input) {
   moveBody(player, dx, dy, PLAYER_RADIUS,game.elapsed>=GRACE_SECONDS?game.enemy:null,PHYSICS.radius);
   const travelledX=player.x-oldX,travelledY=player.y-oldY,travelled=Math.hypot(travelledX,travelledY);
   game.moving = travelled > 0.00001;
+  if (game.sprinting && game.moving) {
+    game.stamina = Math.max(0, game.stamina - 12.5 * sprintTime);
+    if (game.stamina < 1e-8) {
+      game.stamina = 0;
+      game.sprintExhausted = true;
+      game.events.push({type:'exhausted',text:'Recover stamina'});
+    }
+  } else game.stamina = Math.min(100, game.stamina + 10 * dt);
+  game.sprinting = game.sprinting && game.moving && !game.sprintExhausted;
   const motion=game.locomotion;
   motion.speed=travelled/dt;motion.distance+=travelled;
   motion.phase=(motion.phase+travelled*Math.PI*2/1.55)%(Math.PI*2);

@@ -12,7 +12,9 @@ class Element{
  constructor(){this.listeners=new Map();this.dataset={};this.style={};this.value='0.5';this.classList={add(){},remove(){}};this.captures=[];}
  addEventListener(type,fn){if(!this.listeners.has(type))this.listeners.set(type,[]);this.listeners.get(type).push(fn);}
  emit(type,event={}){for(const fn of this.listeners.get(type)||[])fn({preventDefault(){},...event});}
- setPointerCapture(id){this.captures.push(id);}setAttribute(){}focus(){}
+ setPointerCapture(id){this.captures.push(id);}releasePointerCapture(){}
+ getBoundingClientRect(){return {left:0,top:0,width:128,height:128};}
+ setAttribute(name,value){(this.attributes??={})[name]=value;}focus(){}
 }
 function controls({lock=true,coarse=false}={}){
  const elements=new Map(),element=id=>{if(!elements.has(id))elements.set(id,new Element());return elements.get(id);};
@@ -26,10 +28,10 @@ function controls({lock=true,coarse=false}={}){
   matchMedia:()=>({matches:coarse}),localStorage:{getItem:()=>null,setItem(){}},performance:{now:()=>clock},requestAnimationFrame:fn=>frame=fn,
   StationRenderer:class{setFov(){}resize(){}render(){renders++;}trackFrameTime(){}loadCreature(){return Promise.resolve(true);}},
   HorrorAudio:class{setVolume(){}setMuted(){}setPaused(){}start(){}play(){}update(){}},console};
- vm.createContext(context);vm.runInContext(source+'\nglobalThis.state=()=>({screen,yaw:game.player.yaw,pitch:game.player.pitch,touchSprint});',context);
+ vm.createContext(context);vm.runInContext(source+'\nglobalThis.state=()=>({screen,yaw:game.player.yaw,pitch:game.player.pitch,touchSprint,touchMove:{...touchMove},touchCrouch,stamina:game.stamina,elapsed:game.elapsed,x:game.player.x,y:game.player.y,phase:game.phase,fuses:game.fuses,battery:game.battery,endingAt});',context);
  element('start-button').emit('click');
  element('intro-skip').emit('click');
- return {element,document,window,canvas,get renders(){return renders;},state:()=>context.state(),lock(){document.pointerLockElement=canvas;document.emit('pointerlockchange');},
+ return {element,document,window,canvas,run:code=>vm.runInContext(code,context),get renders(){return renders;},state:()=>context.state(),lock(){document.pointerLockElement=canvas;document.emit('pointerlockchange');},
   move(dx,dy=0){document.emit('mousemove',{movementX:dx,movementY:dy});},frame(t){clock=t;frame(t);},get requests(){return requests;},get releases(){return releases;}};
 }
 const angleDelta=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
@@ -110,17 +112,54 @@ test('arrow turning and finite sensitivity survive pause and 360 degree crossing
  h.element('resume-button').emit('click');h.frame(5050);assert.equal(h.state().yaw,paused,'pause clears the held arrow');
 });
 
-test('touch sprint belongs to one pointer and clears on capture loss or pause',()=>{
- const h=controls({coarse:true}),button=h.element('touch-run');
- const down=id=>button.emit('pointerdown',{pointerId:id,target:button});
- down(7);assert.equal(h.state().touchSprint,true);
- down(8);button.emit('pointerup',{pointerId:8});
- assert.equal(h.state().touchSprint,true,'a second finger cannot release the held sprint');
- button.emit('lostpointercapture',{pointerId:7});assert.equal(h.state().touchSprint,false);
- down(9);h.window.emit('blur');assert.equal(h.state().touchSprint,false);
- down(10);assert.equal(h.state().touchSprint,false,'inactive screens cannot arm sprint');
- h.element('resume-button').emit('click');down(11);assert.equal(h.state().touchSprint,true);
- button.emit('pointercancel',{pointerId:11});assert.equal(h.state().touchSprint,false);
+test('mobile sprint toggles while moving and clears on stop, crouch, exhaustion, pause, or cancellation',()=>{
+ const h=controls({coarse:true}),pad=h.element('touch-move'),button=h.element('touch-run');
+ const move=()=>{pad.emit('pointerdown',{pointerId:7,clientX:64,clientY:64});pad.emit('pointermove',{pointerId:7,clientX:64,clientY:0});};
+ button.emit('click');assert.equal(h.state().touchSprint,false,'cannot arm while stopped');
+ move();button.emit('click');assert.equal(h.state().touchSprint,true);assert.equal(button.attributes['aria-pressed'],'true');
+ button.emit('click');assert.equal(h.state().touchSprint,false);
+ button.emit('click');h.element('touch-crouch').emit('click');assert.equal(h.state().touchSprint,false);
+ h.element('touch-crouch').emit('click');button.emit('click');pad.emit('pointerup',{pointerId:7});assert.equal(h.state().touchSprint,false);
+ move();button.emit('click');h.run('game.stamina=.01');h.frame(100);assert.equal(h.state().touchSprint,false);
+ h.window.emit('blur');assert.equal(h.state().touchSprint,false);button.emit('click');assert.equal(h.state().touchSprint,false);
+ h.element('resume-button').emit('click');move();button.emit('click');h.element('touch-controls').emit('pointercancel');assert.equal(h.state().touchSprint,false);
+});
+
+test('two touch pointers move and look independently with a radial dead zone and clamped diagonals',()=>{
+ const h=controls({coarse:true}),move=h.element('touch-move'),look=h.element('touch-look');
+ move.emit('pointerdown',{pointerId:1,clientX:65,clientY:64});assert.equal(Math.hypot(h.state().touchMove.forward,h.state().touchMove.strafe),0);
+ move.emit('pointermove',{pointerId:1,clientX:120,clientY:8});
+ assert.ok(Math.abs(Math.hypot(h.state().touchMove.forward,h.state().touchMove.strafe)-1)<1e-12);
+ assert.ok(h.element('touch-move-thumb').style.transform.includes('translate('));
+ const yaw=h.state().yaw;look.emit('pointerdown',{pointerId:2,clientX:220,clientY:180});
+ look.emit('pointermove',{pointerId:2,clientX:240,clientY:170});assert.ok(h.state().yaw!==yaw);assert.ok(h.state().pitch>0);
+ const vector=h.state().touchMove;look.emit('pointerup',{pointerId:3});h.frame(100);
+ assert.ok(h.state().elapsed>0);assert.equal(h.requests,0,'touch never requests pointer lock');
+ move.emit('pointerup',{pointerId:2});assert.deepEqual(h.state().touchMove,vector);
+ look.emit('pointercancel',{pointerId:2});const after=h.state().yaw;
+ look.emit('pointermove',{pointerId:2,clientX:300,clientY:180});assert.equal(h.state().yaw,after);
+ move.emit('pointercancel',{pointerId:1});assert.equal(Math.hypot(h.state().touchMove.forward,h.state().touchMove.strafe),0);
+});
+
+test('touch camera clamps pitch, reverses immediately, and keeps repeated full turns continuous',()=>{
+ const h=controls({coarse:true}),pad=h.element('touch-look');pad.emit('pointerdown',{pointerId:2,clientX:200,clientY:100});
+ let x=200,y=100;const start=h.state().yaw;
+ for(let i=0;i<300;i++)pad.emit('pointermove',{pointerId:2,clientX:x+=10,clientY:y+=10});
+ assert.ok(Math.abs(angleDelta(h.state().yaw,start)-angleDelta(300*10*1.8*.0026,0))<1e-10);
+ assert.equal(h.state().pitch,-PITCH_LIMIT);
+ pad.emit('pointermove',{pointerId:2,clientX:x,clientY:y-=10});assert.ok(h.state().pitch>-PITCH_LIMIT);
+ h.window.emit('orientationchange');const stopped=h.state().yaw;pad.emit('pointermove',{pointerId:2,clientX:x+50,clientY:y});assert.equal(h.state().yaw,stopped);
+});
+
+test('action buttons do not move or turn the player and touch cancellation does not leave stale movement',()=>{
+ const h=controls({coarse:true}),before=h.state();
+ for(const id of ['touch-interact','touch-light','touch-crouch'])h.element(id).emit('click');
+ assert.equal(h.state().yaw,before.yaw);assert.equal(h.state().x,before.x);assert.equal(h.state().y,before.y);
+ const pad=h.element('touch-move');pad.emit('pointerdown',{pointerId:5,clientX:64,clientY:0});
+ h.document.hidden=true;h.document.emit('visibilitychange');assert.equal(h.state().screen,'pause');
+ h.document.hidden=false;h.document.emit('visibilitychange');h.element('resume-button').emit('click');const at=h.state();h.frame(100);
+ assert.equal(h.state().x,at.x);assert.equal(h.state().y,at.y);
+ pad.emit('pointermove',{pointerId:5,clientX:0,clientY:0});assert.equal(Math.hypot(h.state().touchMove.forward,h.state().touchMove.strafe),0);
 });
 
 test('125–2000 Hz mouse input preserves turn distance at 30, 60 and 144 FPS',()=>{
@@ -179,4 +218,38 @@ test('active rendering stays at or below 60 FPS on fast displays even when every
   for(let n=1;n<=hz*2;n++){h.window.emit('resize');h.frame(n*1000/hz);}
   assert.ok(h.renders>=110&&h.renders<=120,`${hz} Hz: ${h.renders} renders in two seconds`);
  }
+});
+
+
+test('return-to-menu confirmation preserves progress on cancel and discards it only on confirm',()=>{
+ const h=controls();h.run("game.fuses=2;game.battery=35;game.stamina=40;game.readNotes.add('note-booth');fieldOfView=110");
+ h.window.emit('keydown',{code:'KeyW'});h.window.emit('keydown',{code:'Escape'});
+ const saved=h.state();h.element('pause-menu-button').emit('click');assert.equal(h.state().screen,'confirm-menu');
+ h.frame(500);assert.equal(h.state().stamina,saved.stamina);assert.equal(h.state().elapsed,saved.elapsed);
+ h.element('cancel-menu').emit('click');assert.equal(h.state().screen,'pause');assert.equal(h.state().fuses,2);
+ h.element('pause-menu-button').emit('click');h.window.emit('keydown',{code:'Escape'});assert.equal(h.state().screen,'pause');
+ h.element('resume-button').emit('click');const stopped=h.state();h.frame(600);assert.equal(h.state().y,stopped.y,'cancel must not restore stale keys');
+ h.window.emit('keydown',{code:'Escape'});h.element('pause-menu-button').emit('click');h.element('confirm-menu-button').emit('click');
+ assert.equal(h.state().screen,'menu');assert.equal(h.state().fuses,0);assert.equal(h.state().stamina,100);assert.equal(h.state().battery,100);
+ assert.equal(h.run('game.readNotes.size'),0);assert.equal(h.run('fieldOfView'),110);
+ assert.equal(h.element('hud').hidden,true);assert.equal(h.element('confirm-menu').hidden,true);
+ h.element('start-button').emit('click');assert.equal(h.state().screen,'intro');assert.equal(h.state().elapsed,0);
+});
+
+test('pending death cannot overwrite menu confirmation or a completed return to title',()=>{
+ const h=controls({coarse:true});h.run('game.phase="dead";game.events.push({type:"dead"});handleEvents()');assert.ok(h.state().endingAt>0);
+ h.element('touch-pause').emit('click');h.element('pause-menu-button').emit('click');h.frame(2000);assert.equal(h.state().screen,'confirm-menu');
+ h.element('confirm-menu-button').emit('click');h.frame(3000);assert.equal(h.state().screen,'menu');assert.equal(h.state().endingAt,0);
+ h.run('game.phase="won";finish()');h.element('ending-menu-button').emit('click');assert.equal(h.state().screen,'menu');
+});
+
+test('menu, intro, pause, notes, confirmation and endings never regenerate or drain gameplay stamina',()=>{
+ const h=controls();h.run('game.stamina=37');
+ h.window.emit('keydown',{code:'Escape'});h.frame(100);assert.equal(h.state().stamina,37);
+ h.element('pause-menu-button').emit('click');h.frame(200);assert.equal(h.state().stamina,37);
+ h.element('cancel-menu').emit('click');h.element('resume-button').emit('click');
+ h.run('openNote({title:"QA",text:"Pause fixture"})');h.frame(300);assert.equal(h.state().stamina,37);
+ h.run('game.phase="won";finish()');h.frame(400);assert.equal(h.state().stamina,37);
+ h.element('ending-menu-button').emit('click');h.run('game.stamina=37');h.frame(500);assert.equal(h.state().stamina,37);
+ h.element('start-button').emit('click');h.run('game.stamina=37');h.frame(600);assert.equal(h.state().stamina,37);
 });

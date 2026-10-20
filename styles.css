@@ -52,3 +52,54 @@ body:not([data-screen="playing"]) #player-tips{display:none}
 
 #chase-overlay{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 35%,#22070488 72%,#650d08df 100%);box-shadow:inset 0 0 8vw #09040388}
 .settings select{max-width:55%;padding:8px;background:#18201b;color:var(--paper);border:1px solid #626c51;font:10px var(--mono);border-radius:0}.settings select option{background:#18201b;color:#d0d4bf}
+
+/* Shared status and menu actions. */
+#stamina-value{font:9px var(--mono);color:#b4c39f}
+.stamina-meter{height:3px}
+.stamina-meter[data-exhausted="true"] span{background:#b67a5c}
+.stamina-meter[data-exhausted="true"]{background:#b67a5c45}
+.pause-menu-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.menu-button{min-height:48px;padding:12px 0;color:#c7c9b4}
+.ending-panel>.menu-button{display:block;margin:0 auto 20px}
+.ending-footer{display:block}
+.confirm-screen{z-index:12}
+.confirm-screen h2{font-size:clamp(32px,6vw,49px)}
+
+/* Two-thumb controls: the right swipe surface sits behind the action buttons. */
+.touch-controls{display:none;position:absolute;inset:0;pointer-events:none;user-select:none;-webkit-user-select:none;touch-action:none}
+.touch-look-area{position:absolute;left:48%;right:0;top:68px;bottom:0;pointer-events:auto;touch-action:none}
+.touch-look-area>span{position:absolute;right:24px;top:35%;color:#c2cbb159;font:8px var(--mono);letter-spacing:.12em;pointer-events:none}
+.touch-pad{left:max(12px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));width:124px;height:124px;pointer-events:auto;z-index:1;background:#10140c59}
+.touch-pad>span:first-child{top:12px;pointer-events:none}
+.touch-pad-center{width:40px;height:40px;background:#c1c8ac21;border-color:#c7d0ae80;pointer-events:none;will-change:transform}
+.touch-actions{right:max(12px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));width:min(228px,calc(100vw - 154px - env(safe-area-inset-left) - env(safe-area-inset-right)));max-width:none;grid-template-columns:repeat(3,minmax(48px,1fr));gap:6px;pointer-events:auto;z-index:2}
+.touch-actions button{min-width:48px;min-height:48px;height:48px;padding:0 5px;user-select:none;-webkit-user-select:none}
+.touch-actions button[aria-pressed="true"]{background:#81704bd9;border-color:#e4d5ab;color:#fff2cb}
+body:not([data-screen="playing"]) .touch-controls{display:none!important}
+@media(pointer:coarse){
+  html,body{height:100%;height:100dvh;overscroll-behavior:none}
+  body[data-screen="playing"] .touch-controls{display:block}
+  .hud-top{top:max(16px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right))}
+  .hud-bottom{bottom:calc(158px + env(safe-area-inset-bottom));left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));gap:14px}
+  .status-block{width:112px;min-width:100px}
+  .objective-block p{font-size:11px;max-width:190px}
+  .interaction-prompt{bottom:calc(221px + env(safe-area-inset-bottom));padding:9px 12px;max-width:90vw;min-width:0}
+  .pointer-fallback{display:none}
+  #player-tips{top:77px;left:max(16px,env(safe-area-inset-left));width:175px;max-width:44vw;padding:8px}
+  #notification{font-size:9px;line-height:1.4}
+  .audio-caption{bottom:calc(270px + env(safe-area-inset-bottom))}
+  .dialog-screen button,.intro-controls button,.menu-footer button{min-height:48px}
+}
+body[data-touch="true"][data-screen="playing"] .touch-controls{display:block}
+body[data-touch="true"] .hud-bottom{bottom:calc(158px + env(safe-area-inset-bottom))}
+body[data-touch="true"] .pointer-fallback{display:none}
+@media(pointer:coarse) and (max-height:500px){
+  .hud-bottom{top:65px;bottom:auto;align-items:flex-start}
+  .hud-label{font-size:7px}
+  .objective-block p{max-width:230px;margin:5px 0}
+  .status-row{margin-bottom:5px}
+  .stamina-label{margin-top:8px}
+  #player-tips{top:133px;max-width:27vw}
+  .interaction-prompt{bottom:130px;max-width:40vw}
+  .audio-caption{bottom:145px;max-width:40vw}
+}

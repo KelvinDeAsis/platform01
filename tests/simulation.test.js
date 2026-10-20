@@ -101,27 +101,61 @@ test('invalid times are ignored and substeps preserve motion during slow frames'
   assert.ok(Math.abs(game.battery - split.battery) < 1e-8);
 });
 
-test('Shift running remains at full speed without exhaustion while torch charge remains finite', () => {
+test('sprint lasts eight seconds, recovers only outside sprinting, and requires a fresh activation after exhaustion', () => {
   const game = createGame();
-  Object.assign(game.player, { x: 14.5, y: 24.5, yaw: -Math.PI / 2 });
-  for(let second=0;second<6;second++){
-    updateGame(game, 1, { forward: 1, sprint: true });
-    assert.equal(game.stamina,100);
-    assert.equal(game.sprinting,true);
-    assert.equal(game.noise,1);
+  Object.assign(game.player, {x:14.5,y:24.5,yaw:-Math.PI/2});
+  const run=(seconds,sprint)=>{
+    for(let frame=0;frame<Math.round(seconds*60);frame++){
+      if(game.player.y<7)game.player.yaw=Math.PI/2;
+      if(game.player.y>24)game.player.yaw=-Math.PI/2;
+      updateGame(game,1/60,{forward:1,sprint});
+    }
+  };
+  run(4,true);assert.ok(Math.abs(game.stamina-50)<1e-7);assert.equal(game.sprinting,true);
+  run(4,true);assert.equal(game.stamina,0);assert.equal(game.sprintExhausted,true);assert.equal(game.sprinting,false);
+  assert.equal(drainEvents(game).filter(e=>e.type==='exhausted').length,1);
+  run(3,true);assert.ok(Math.abs(game.stamina-30)<1e-7);assert.equal(game.sprinting,false,'holding sprint cannot restart it');
+  run(.1,false);run(.1,true);assert.equal(game.sprinting,true);assert.equal(game.sprintExhausted,false);
+  const before=game.stamina;
+  run(1,false);assert.ok(Math.abs(game.stamina-(before+10))<1e-7);
+  run(7,false);assert.equal(game.stamina,100);
+});
+
+test('standing and crouching refill a depleted bar in ten seconds without consuming torch recovery',()=>{
+  for(const input of [{},{crouch:true}]){
+    const game=createGame();game.stamina=0;game.sprintExhausted=true;game.battery=50;game.flashlight=false;
+    for(let i=0;i<5;i++)updateGame(game,2,input);
+    assert.ok(Math.abs(game.stamina-100)<1e-7);assert.ok(game.battery>50);
+    updateGame(game,2,input);assert.equal(game.stamina,100);
   }
-  assert.ok(Math.abs(game.player.y-4.7)<1e-8,'six seconds must cover the full 19.8 cells at running speed');
-  game.player.yaw=Math.PI/2;
-  for(let second=0;second<6;second++)updateGame(game,1,{forward:1,sprint:true});
-  assert.ok(Math.abs(game.player.y-24.5)<1e-8,'running must remain equally fast after the former exhaustion point');
-  assert.equal(game.stamina,100);
-  assert.ok(game.battery<100);
-  game.flashlight = false;
-  const battery = game.battery;
-  updateGame(game, 2, {});
-  assert.equal(game.stamina,100);
-  assert.ok(game.battery > battery);
-  assert.ok(game.battery <= 100);
+});
+
+test('exhaustion cannot be bypassed by an early sprint press held through the recovery threshold',()=>{
+  const game=createGame();game.stamina=0;game.sprintExhausted=true;
+  updateGame(game,2,{});assert.ok(Math.abs(game.stamina-20)<1e-8);
+  updateGame(game,1,{forward:1,sprint:true});assert.equal(game.sprinting,false);
+  assert.ok(game.stamina>=25);assert.equal(game.sprintExhausted,true);
+  updateGame(game,1/60,{forward:1});updateGame(game,1/60,{forward:1,sprint:true});
+  assert.equal(game.sprinting,true);assert.equal(game.sprintExhausted,false);
+});
+
+test('blocked sprinting regenerates stamina and zero stamina never grants sprint speed',()=>{
+  const game=createGame();Object.assign(game.player,{x:13.18,y:16.5,yaw:Math.PI});game.stamina=40;
+  const before={...game.player};updateGame(game,1,{forward:1,sprint:true});
+  assert.ok(Math.hypot(game.player.x-before.x,game.player.y-before.y)<1e-8);
+  assert.ok(Math.abs(game.stamina-50)<1e-7);assert.equal(game.sprinting,false);
+  const empty=createGame();empty.stamina=0;const y=empty.player.y;
+  updateGame(empty,1/60,{forward:1,sprint:true});
+  assert.ok(Math.hypot(empty.player.x-WORLD.spawn.x,empty.player.y-y)<=1.85/60+1e-8);
+});
+
+test('stamina is frozen when simulation is inactive and is consistent across update sizes',()=>{
+  for(const phase of ['dead','won']){
+    const game=createGame();game.phase=phase;game.stamina=45;updateGame(game,1,{sprint:true,forward:1});assert.equal(game.stamina,45);
+  }
+  const a=createGame(),b=createGame();updateGame(a,1,{forward:1,sprint:true});
+  for(let i=0;i<60;i++)updateGame(b,1/60,{forward:1,sprint:true});
+  assert.ok(Math.abs(a.stamina-b.stamina)<1e-8);
 });
 
 test('enemy respects the grace period, then navigates corridors without crossing walls', () => {
@@ -161,6 +195,7 @@ test('a hidden crouching player loses pursuit; close contact ends the game', () 
 test('a complete escape is possible with movement controls and an active enemy', () => {
   const game = createGame();
   game.flashlight = false;
+  let recovering=false;
   // This controller follows connected floor cells using the same movement
   // input as the browser. It does not teleport, disable AI, or alter resources.
   for (const id of ['fuse-control', 'fuse-platform', 'fuse-staff', 'generator', 'exit']) {
@@ -171,7 +206,9 @@ test('a complete escape is possible with movement controls and an active enemy',
         assert.equal(game.phase, 'playing', `must survive on the route to ${id}`);
         assert.ok(frames++ < 2000, 'the controller must not become stuck');
         game.player.yaw = Math.atan2(point.y - game.player.y, point.x - game.player.x);
-        updateGame(game, 1 / 60, { forward: 1, sprint: true });
+        if(game.stamina<25||game.sprintExhausted)recovering=true;
+        if(game.stamina>=80)recovering=false;
+        updateGame(game, 1 / 60, { forward: 1, sprint: !recovering });
       }
     }
     game.player.yaw = Math.atan2(object.y - game.player.y, object.x - game.player.x);

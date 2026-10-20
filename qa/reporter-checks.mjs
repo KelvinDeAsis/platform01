@@ -554,4 +554,43 @@ check('wide FOV reveals side props without the old narrow-view culling limit',()
   }finally{WORLD.geometry=priorGeometry;if(priorDocument===undefined)delete globalThis.document;else globalThis.document=priorDocument;}
 });
 
+check('stamina HUD reflects exhaustion and menus freeze the real game resources',()=>{
+  const h=setupControls();
+  vm.runInContext('game.stamina=0;game.sprintExhausted=true;updateHUD()',h.context);
+  assert.equal(h.element('stamina-fill').style.width,'0%');
+  assert.equal(h.element('stamina-value').textContent,'RECOVER');
+  assert.equal(h.element('stamina-meter').dataset.exhausted,'true');
+  h.element('touch-pause').emit('click');h.frame(1000);
+  assert.equal(vm.runInContext('game.stamina',h.context),0);
+  h.element('pause-menu-button').emit('click');h.frame(2000);
+  assert.equal(h.snapshot().screen,'confirm-menu');
+  assert.equal(vm.runInContext('game.stamina',h.context),0);
+});
+
+check('confirmed return to title clears progress and retains saved settings',()=>{
+  const h=setupControls(JSON.stringify({fov:110,sensitivity:1.5,volume:.25,graphics:'low'}));
+  vm.runInContext('game.fuses=2;game.readNotes.add("note-booth");game.stamina=12',h.context);
+  h.element('touch-pause').emit('click');h.element('pause-menu-button').emit('click');h.element('cancel-menu').emit('click');
+  assert.equal(vm.runInContext('game.fuses',h.context),2);
+  h.element('pause-menu-button').emit('click');h.element('confirm-menu-button').emit('click');
+  assert.equal(h.snapshot().screen,'menu');
+  assert.equal(vm.runInContext('game.fuses+game.readNotes.size',h.context),0);
+  assert.equal(vm.runInContext('game.stamina',h.context),100);
+  assert.equal(vm.runInContext('fieldOfView',h.context),110);
+  assert.equal(vm.runInContext('sensitivity',h.context),1.5);
+});
+
+const routeFixture=await readFile(new URL('visual-check.html',import.meta.url),'utf8');
+check('reusable automated player escapes with finite stamina and active creature AI',()=>{
+  const code=routeFixture.split('// AUTOPLAYER_BEGIN')[1].split('// AUTOPLAYER_END')[0];
+  const RoutePlayer=vm.runInNewContext(code+'\nRoutePlayer',{WORLD,findPath,updateGame,interact,drainEvents,Math,Number});
+  const game=createGame();game.flashlight=false;const bot=new RoutePlayer(game);
+  while(bot.result==='RUNNING'){
+    bot.tick();assert.ok(game.stamina>=0&&game.stamina<=100);
+  }
+  assert.equal(bot.result,'PASS');assert.equal(game.phase,'won');assert.equal(game.fuses,3);
+  assert.ok(game.elapsed>20);
+  console.log(`Escape: ${game.elapsed.toFixed(2)} simulated seconds, ${(game.elapsed-20).toFixed(2)} seconds with active AI.`);
+});
+
 console.log(`${checks} independent reporter checks passed. Mock controls/render sampling are not live browser or perceptual acceptance.`);

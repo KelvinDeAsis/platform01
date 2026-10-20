@@ -30,6 +30,7 @@
         this.points = [];
         this.point = 0;
         this.steps = 0;
+        this.recovering = false;
         this.lastProgress = 0;
         this.lastDistance = Infinity;
         this.messages = ['Input F: flashlight switched off before navigation.','Navigation uses relative mouse-look and normal forward/sprint control ticks; AI remains active.'];
@@ -83,10 +84,12 @@
         // camera yaw changes here; position advances exclusively in updateGame.
         const mouseDelta = error/.0026;
         game.player.yaw += mouseDelta*.0026;
-        updateGame(game,dt,{forward:1,sprint:true});
+        if(game.stamina<25||game.sprintExhausted)this.recovering=true;
+        if(game.stamina>=80)this.recovering=false;
+        updateGame(game,dt,{forward:1,sprint:!this.recovering});
         for (const event of drainEvents(game)) if (['dead','chase'].includes(event.type)) this.messages.push(`${event.type}: ${event.text}`);
         if (game.phase === 'dead') this.result = 'FAIL: caught by active creature';
-        if (game.stamina !== 100) this.result = 'FAIL: sprint stamina fell below 100';
+        if (!Number.isFinite(game.stamina)||game.stamina<0||game.stamina>100) this.result = 'FAIL: stamina out of bounds';
       }
     }
     // AUTOPLAYER_END

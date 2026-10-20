@@ -1,6 +1,8 @@
 # Platform 01
 
-Current release audit (2026-10-17): 108 regression tests, 26 reporter checks, 734 native scene frames and 42 navigation checks passed. Suitable for staging; live browser/device and asset permission checks remain open. See [deployment readiness](qa/deployment-readiness.md). Revision-specific counts and descriptions further below are historical.
+Current controls revision (2026-10-21): eight-second sprint stamina, recovery outside sprinting, a confirmed return to the main menu, and independent two-thumb mobile controls. **120 regression tests and 29 independent reporter checks passed.** Hosted/device acceptance is recorded separately.
+
+Previous release audit (2026-10-17): 108 regression tests, 26 reporter checks, 734 native scene frames and 42 navigation checks passed. Suitable for staging; live browser/device and asset permission checks remain open. See [deployment readiness](qa/deployment-readiness.md). Revision-specific counts and descriptions further below are historical.
 
 During curfew in a decaying European city, a maintenance worker enters a station erased from public maps. The entrance seals behind them. Restoring the emergency circuit opens the civil-defence exit, but releases the station’s perimeter containment locks as well. The creature already roams inside; power risks letting it reach the city.
 
@@ -29,19 +31,19 @@ For the editable project, open **Start Game.bat** on Windows, or run `npm start`
 | W A S D | Move |
 | Mouse | Look |
 | E | Collect fuse, read note, activate power, use exit |
-| Shift | Run without a stamina limit; footsteps attract the creature |
+| Shift | Sprint for up to eight seconds; footsteps attract the creature |
 | Hold C | Crouch; move quietly |
 | F | Toggle flashlight; battery recovers while off |
 | Esc | Pause / resume |
 | Arrow keys | Move forward/backward and turn |
 
-If the browser cannot capture the mouse, **drag the view to look**. Touch screens have movement/look pads and interaction buttons. Sensitivity, field of view and volume can be adjusted while paused. Press **Esc → Field of view** to choose 60°–110° (default 85°); the selection saves automatically. Reading a note pauses the game. Switching tabs pauses the game.
+If the browser cannot capture the mouse, **drag the view to look**. On touch screens, use the left joystick to move and swipe the right side to look. RUN toggles sprint while moving; CROUCH toggles crouching. Stopping, crouching, or exhaustion cancels mobile sprint. Stamina refills while not sprinting, taking ten seconds from empty to full. After exhaustion, recover at least 25% and activate sprint again. The pause menu includes MAIN MENU with a confirmation that discards the current run; ending screens return directly. Preferences remain saved. Sensitivity, field of view and volume can be adjusted while paused. Press **Esc → Field of view** to choose 60°–110° (default 85°); the selection saves automatically. Reading a note pauses the game. Switching tabs pauses the game.
 
 ## The station
 
 Fuses are in the **staff room**, **signal control**, and **platform maintenance** areas. Bring all three to the generator in the northeast maintenance room. The north gate opens when emergency power is restored. Station notes explain the route and the creature's behavior.
 
-The game includes a live title-screen backdrop, station corridors, a physical train with windows and doors, a glazed ticket booth, rails, fixed wall signs, solid ticket machines and cabinets, broken and boarded doors, old planks, benches, collectible notes, flashlight lighting, unlimited running, a rechargeable battery, an articulated creature with eight directional views, synthesized station audio, and escape/death endings. The graphics use a software raycaster with a deliberate retro horror appearance. Scenery has matching rendered faces and collision boundaries; low props retain the background above them.
+The game includes a live title-screen backdrop, station corridors, a physical train with windows and doors, a glazed ticket booth, rails, fixed wall signs, solid ticket machines and cabinets, broken and boarded doors, old planks, benches, collectible notes, flashlight lighting, limited sprint stamina, a rechargeable battery, an articulated creature with eight directional views, synthesized station audio, and escape/death endings. The graphics use a software raycaster with a deliberate retro horror appearance. Scenery has matching rendered faces and collision boundaries; low props retain the background above them.
 
 Rendering targets 60 fps during play and automatically lowers internal resolution when frames become expensive. It restores detail gradually when performance allows. Paused scenes redraw only when changed, and hidden tabs stop rendering. Lighting calculations and ray buffers are reused to reduce frame cost. Actual frame rate depends on the device and scene.
 

@@ -62,6 +62,57 @@ body:not([data-screen="playing"]) #player-tips{display:none}
 #chase-overlay{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 35%,#22070488 72%,#650d08df 100%);box-shadow:inset 0 0 8vw #09040388}
 .settings select{max-width:55%;padding:8px;background:#18201b;color:var(--paper);border:1px solid #626c51;font:10px var(--mono);border-radius:0}.settings select option{background:#18201b;color:#d0d4bf}
 
+/* Shared status and menu actions. */
+#stamina-value{font:9px var(--mono);color:#b4c39f}
+.stamina-meter{height:3px}
+.stamina-meter[data-exhausted="true"] span{background:#b67a5c}
+.stamina-meter[data-exhausted="true"]{background:#b67a5c45}
+.pause-menu-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.menu-button{min-height:48px;padding:12px 0;color:#c7c9b4}
+.ending-panel>.menu-button{display:block;margin:0 auto 20px}
+.ending-footer{display:block}
+.confirm-screen{z-index:12}
+.confirm-screen h2{font-size:clamp(32px,6vw,49px)}
+
+/* Two-thumb controls: the right swipe surface sits behind the action buttons. */
+.touch-controls{display:none;position:absolute;inset:0;pointer-events:none;user-select:none;-webkit-user-select:none;touch-action:none}
+.touch-look-area{position:absolute;left:48%;right:0;top:68px;bottom:0;pointer-events:auto;touch-action:none}
+.touch-look-area>span{position:absolute;right:24px;top:35%;color:#c2cbb159;font:8px var(--mono);letter-spacing:.12em;pointer-events:none}
+.touch-pad{left:max(12px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));width:124px;height:124px;pointer-events:auto;z-index:1;background:#10140c59}
+.touch-pad>span:first-child{top:12px;pointer-events:none}
+.touch-pad-center{width:40px;height:40px;background:#c1c8ac21;border-color:#c7d0ae80;pointer-events:none;will-change:transform}
+.touch-actions{right:max(12px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));width:min(228px,calc(100vw - 154px - env(safe-area-inset-left) - env(safe-area-inset-right)));max-width:none;grid-template-columns:repeat(3,minmax(48px,1fr));gap:6px;pointer-events:auto;z-index:2}
+.touch-actions button{min-width:48px;min-height:48px;height:48px;padding:0 5px;user-select:none;-webkit-user-select:none}
+.touch-actions button[aria-pressed="true"]{background:#81704bd9;border-color:#e4d5ab;color:#fff2cb}
+body:not([data-screen="playing"]) .touch-controls{display:none!important}
+@media(pointer:coarse){
+  html,body{height:100%;height:100dvh;overscroll-behavior:none}
+  body[data-screen="playing"] .touch-controls{display:block}
+  .hud-top{top:max(16px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right))}
+  .hud-bottom{bottom:calc(158px + env(safe-area-inset-bottom));left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));gap:14px}
+  .status-block{width:112px;min-width:100px}
+  .objective-block p{font-size:11px;max-width:190px}
+  .interaction-prompt{bottom:calc(221px + env(safe-area-inset-bottom));padding:9px 12px;max-width:90vw;min-width:0}
+  .pointer-fallback{display:none}
+  #player-tips{top:77px;left:max(16px,env(safe-area-inset-left));width:175px;max-width:44vw;padding:8px}
+  #notification{font-size:9px;line-height:1.4}
+  .audio-caption{bottom:calc(270px + env(safe-area-inset-bottom))}
+  .dialog-screen button,.intro-controls button,.menu-footer button{min-height:48px}
+}
+body[data-touch="true"][data-screen="playing"] .touch-controls{display:block}
+body[data-touch="true"] .hud-bottom{bottom:calc(158px + env(safe-area-inset-bottom))}
+body[data-touch="true"] .pointer-fallback{display:none}
+@media(pointer:coarse) and (max-height:500px){
+  .hud-bottom{top:65px;bottom:auto;align-items:flex-start}
+  .hud-label{font-size:7px}
+  .objective-block p{max-width:230px;margin:5px 0}
+  .status-row{margin-bottom:5px}
+  .stamina-label{margin-top:8px}
+  #player-tips{top:133px;max-width:27vw}
+  .interaction-prompt{bottom:130px;max-width:40vw}
+  .audio-caption{bottom:145px;max-width:40vw}
+}
+
 </style>
   </head>
   <body>
@@ -106,20 +157,26 @@ body:not([data-screen="playing"]) #player-tips{display:none}
     <div id="hud" hidden>
       <div class="hud-top"><div class="hud-brand"><span class="brand-symbol" aria-hidden="true"></span><span>PLATFORM 01 <span class="hud-brand-sub">FIELD RECORDING</span></span></div><div class="recording"><span class="record-dot"></span> REC <span id="clock">02:17:00</span></div></div>
       <div id="crosshair" class="crosshair" aria-hidden="true"></div>
-      <div class="hud-bottom"><div class="objective-block"><span class="hud-label">CURRENT OBJECTIVE</span><p id="objective">Find the missing fuses</p><span id="fuse-count" class="fuse-count">FUSES &nbsp; 0 / 3</span></div><div class="status-block"><div class="status-row"><span class="hud-label">FLASHLIGHT</span><span id="battery-value">100%</span></div><div class="meter battery-meter"><span id="battery-fill" style="width:100%"></span></div><div class="status-row stamina-label"><span class="hud-label">STAMINA</span></div><div class="meter stamina-meter"><span id="stamina-fill" style="width:100%"></span></div></div></div>
+      <div class="hud-bottom"><div class="objective-block"><span class="hud-label">CURRENT OBJECTIVE</span><p id="objective">Find the missing fuses</p><span id="fuse-count" class="fuse-count">FUSES &nbsp; 0 / 3</span></div><div class="status-block"><div class="status-row"><span class="hud-label">FLASHLIGHT</span><span id="battery-value">100%</span></div><div class="meter battery-meter"><span id="battery-fill" style="width:100%"></span></div><div class="status-row stamina-label"><span class="hud-label">STAMINA</span><span id="stamina-value">100%</span></div><div id="stamina-meter" class="meter stamina-meter" role="progressbar" aria-label="Stamina" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="stamina-fill" style="width:100%"></span></div></div></div>
       <div id="prompt" class="interaction-prompt" hidden></div>
       <aside id="player-tips" aria-label="Player tips"><span class="hud-label">FIELD TIPS</span><p id="notification" aria-live="polite"></p></aside>
       <p id="fallback" class="pointer-fallback" hidden>Click to look around. Press Esc to pause.</p>
-      <div id="touch-controls" class="touch-controls" aria-label="Touch controls"><div id="touch-move" class="touch-pad" aria-label="Drag to move"><span>MOVE</span><span class="touch-pad-center"></span></div><div id="touch-look" class="touch-pad look-pad" aria-label="Drag to look"><span>LOOK</span><span class="touch-pad-center"></span></div><div class="touch-actions"><button id="touch-interact" aria-label="Interact">E</button><button id="touch-run" aria-label="Run">RUN</button><button id="touch-light" aria-label="Toggle flashlight">LIGHT</button><button id="touch-crouch" aria-label="Toggle crouch" aria-pressed="false">CROUCH</button><button id="touch-pause" aria-label="Pause game">PAUSE</button></div></div>
+      <div id="touch-controls" class="touch-controls" aria-label="Touch controls">
+        <div id="touch-look" class="touch-look-area" aria-label="Swipe to look"><span aria-hidden="true">SWIPE TO LOOK</span></div>
+        <div id="touch-move" class="touch-pad" aria-label="Drag to move"><span>MOVE</span><span id="touch-move-thumb" class="touch-pad-center"></span></div>
+        <div class="touch-actions"><button id="touch-interact" aria-label="Interact">USE</button><button id="touch-run" aria-label="Toggle sprint" aria-pressed="false">RUN</button><button id="touch-light" aria-label="Toggle flashlight">LIGHT</button><button id="touch-crouch" aria-label="Toggle crouch" aria-pressed="false">CROUCH</button><button id="touch-pause" aria-label="Pause game">PAUSE</button></div>
+      </div>
     </div>
 
     <section id="pause" class="dialog-screen" hidden aria-labelledby="pause-title">
-      <div class="dialog-panel pause-panel"><span class="eyebrow">FIELD RECORDING INTERRUPTED</span><h2 id="pause-title">Signal paused<span class="title-period">.</span></h2><p class="dialog-description">Take a breath. The station can wait.</p><button id="resume-button" class="primary-button"><span>RESUME RECORDING</span><span class="button-arrow" aria-hidden="true">↗</span></button><div class="settings"><label for="sensitivity"><span>LOOK SENSITIVITY</span><input id="sensitivity" type="range" min="0.6" max="2" step="0.1" value="1" /></label><label for="fov"><span class="fov-label">FIELD OF VIEW <output id="fov-value" for="fov">85°</output></span><input id="fov" type="range" min="60" max="110" step="1" value="85" aria-label="Field of view" /></label><label for="graphics"><span>GRAPHICS</span><select id="graphics" aria-label="Graphics quality"><option value="auto">AUTOMATIC</option><option value="low">LOW / 30 FPS</option></select></label><label for="volume"><span>SOUND VOLUME</span><input id="volume" type="range" min="0" max="1" step="0.05" value="0.5" /></label></div><p class="pause-controls">WASD move <span>·</span> E interact <span>·</span> F flashlight<br />Shift run <span>·</span> C crouch <span>·</span> Esc resume</p><button id="restart-button" class="text-button restart-button">RESTART FROM THE BEGINNING</button></div>
+      <div class="dialog-panel pause-panel"><span class="eyebrow">FIELD RECORDING INTERRUPTED</span><h2 id="pause-title">Signal paused<span class="title-period">.</span></h2><p class="dialog-description">Take a breath. The station can wait.</p><button id="resume-button" class="primary-button"><span>RESUME RECORDING</span><span class="button-arrow" aria-hidden="true">↗</span></button><div class="settings"><label for="sensitivity"><span>LOOK SENSITIVITY</span><input id="sensitivity" type="range" min="0.6" max="2" step="0.1" value="1" /></label><label for="fov"><span class="fov-label">FIELD OF VIEW <output id="fov-value" for="fov">85°</output></span><input id="fov" type="range" min="60" max="110" step="1" value="85" aria-label="Field of view" /></label><label for="graphics"><span>GRAPHICS</span><select id="graphics" aria-label="Graphics quality"><option value="auto">AUTOMATIC</option><option value="low">LOW / 30 FPS</option></select></label><label for="volume"><span>SOUND VOLUME</span><input id="volume" type="range" min="0" max="1" step="0.05" value="0.5" /></label></div><p class="pause-controls">WASD move <span>·</span> E interact <span>·</span> F flashlight<br />Shift run <span>·</span> C crouch <span>·</span> Esc resume</p><div class="pause-menu-actions"><button id="restart-button" class="text-button restart-button">RESTART FROM THE BEGINNING</button><button id="pause-menu-button" class="text-button menu-button">MAIN MENU</button></div></div>
     </section>
+
+    <section id="confirm-menu" class="dialog-screen confirm-screen" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirm-menu-title" aria-describedby="confirm-menu-text"><div class="dialog-panel"><span class="eyebrow">LEAVE RECORDING</span><h2 id="confirm-menu-title">Return to main menu?</h2><p id="confirm-menu-text" class="dialog-description">Current progress will be lost.</p><button id="cancel-menu" class="primary-button">CANCEL</button><button id="confirm-menu-button" class="text-button menu-button">RETURN TO MAIN MENU</button></div></section>
 
     <section id="note" class="dialog-screen note-screen" hidden aria-labelledby="note-title"><article class="note-paper"><span class="note-eyebrow">PLATFORM 01 · INTERNAL RECORD</span><h2 id="note-title">Station log</h2><div id="note-body" class="note-body"></div><div class="note-footer"><span>DO NOT REMOVE FROM STATION</span><button id="close-note" class="text-button">CLOSE RECORD <kbd>E</kbd></button></div></article></section>
 
-    <section id="ending" class="dialog-screen ending-screen" hidden aria-labelledby="ending-title"><div class="dialog-panel ending-panel"><span id="ending-eyebrow" class="eyebrow">RECORDING ENDED</span><h2 id="ending-title">Signal restored<span class="title-period">.</span></h2><p id="ending-text" class="ending-description">You made it to the north gate.</p><button id="ending-restart" class="primary-button"><span>RETURN TO THE STATION</span><span class="button-arrow" aria-hidden="true">↗</span></button><span class="ending-footer">PLATFORM 01 / CIVIL TRANSIT</span></div></section>
+    <section id="ending" class="dialog-screen ending-screen" hidden aria-labelledby="ending-title"><div class="dialog-panel ending-panel"><span id="ending-eyebrow" class="eyebrow">RECORDING ENDED</span><h2 id="ending-title">Signal restored<span class="title-period">.</span></h2><p id="ending-text" class="ending-description">You made it to the north gate.</p><button id="ending-restart" class="primary-button"><span>RETURN TO THE STATION</span><span class="button-arrow" aria-hidden="true">↗</span></button><button id="ending-menu-button" class="text-button menu-button">MAIN MENU</button><span class="ending-footer">PLATFORM 01 / CIVIL TRANSIT</span></div></section>
 
     <script type="module">
 const { PITCH_LIMIT, wrapYaw, applyLook, cameraBasis, projectPoint } = (() => {
@@ -968,6 +1025,8 @@ function createGame() {
     flashlight: true,
     battery: 100,
     stamina: 100,
+    sprintExhausted: false,
+    _sprintHeld: false,
     threat: 0,
     chaseIntensity: 0,
     elapsed: 0,
@@ -1012,9 +1071,15 @@ function movePlayer(game, dt, input) {
   const divisor = Math.max(1, magnitude);
   game.moving = magnitude > 0.02;
   game.crouching = Boolean(input.crouch);
-  game.stamina = 100;
-  game.sprinting = Boolean(input.sprint) && !game.crouching && game.moving;
-  const speed = game.crouching ? 0.95 : game.sprinting ? 3.3 : 1.85;
+  game.stamina = clamp(finite(game.stamina), 0, 100);
+  if(game.stamina===0)game.sprintExhausted=true;
+  const sprintRequested = Boolean(input.sprint);
+  const sprintPressed = sprintRequested && !game._sprintHeld;
+  game._sprintHeld = sprintRequested;
+  if (game.sprintExhausted && game.stamina >= 25 && sprintPressed) game.sprintExhausted = false;
+  game.sprinting = sprintRequested && !game.sprintExhausted && game.stamina > 0 && !game.crouching && game.moving;
+  const sprintTime = game.sprinting ? Math.min(dt, game.stamina / 12.5) : 0;
+  const speed = game.crouching ? 0.95 : 1.85 + (3.3 - 1.85) * sprintTime / dt;
   const cosine = Math.cos(player.yaw);
   const sine = Math.sin(player.yaw);
   const dx = (cosine * forward - sine * strafe) / divisor * speed * dt;
@@ -1024,6 +1089,15 @@ function movePlayer(game, dt, input) {
   moveBody(player, dx, dy, PLAYER_RADIUS,game.elapsed>=GRACE_SECONDS?game.enemy:null,PHYSICS.radius);
   const travelledX=player.x-oldX,travelledY=player.y-oldY,travelled=Math.hypot(travelledX,travelledY);
   game.moving = travelled > 0.00001;
+  if (game.sprinting && game.moving) {
+    game.stamina = Math.max(0, game.stamina - 12.5 * sprintTime);
+    if (game.stamina < 1e-8) {
+      game.stamina = 0;
+      game.sprintExhausted = true;
+      game.events.push({type:'exhausted',text:'Recover stamina'});
+    }
+  } else game.stamina = Math.min(100, game.stamina + 10 * dt);
+  game.sprinting = game.sprinting && game.moving && !game.sprintExhausted;
   const motion=game.locomotion;
   motion.speed=travelled/dt;motion.distance+=travelled;
   motion.phase=(motion.phase+travelled*Math.PI*2/1.55)%(Math.PI*2);
@@ -3280,6 +3354,7 @@ const renderer = new StationRenderer(canvas);
 const audio = new HorrorAudio();
 const keys = new Set();
 const coarse = matchMedia('(pointer: coarse)').matches;
+let touchMode = coarse;
 let game = createGame();
 let screen = 'menu';
 let muted = false;
@@ -3378,28 +3453,33 @@ function showScreen(value) {
   document.body.dataset.screen = value;
   $('menu').hidden = value !== 'menu';
   $('intro').hidden = value !== 'intro';
-  $('hud').hidden = !['playing','pause','note','ending'].includes(value);
+  $('hud').hidden = !['playing','pause','confirm-menu','note','ending'].includes(value);
   $('pause').hidden = value !== 'pause';
   $('note').hidden = value !== 'note';
   $('ending').hidden = value !== 'ending';
+  $('confirm-menu').hidden = value !== 'confirm-menu';
   $('crosshair').hidden = value !== 'playing';
   $('prompt').hidden = true;
+  clearControls();
+  audio.setPaused(['pause','confirm-menu','note'].includes(value));
+  if(value!=='playing'&&value!=='intro'){$('audio-caption').textContent='';captionUntil=0;audio.silenceSpeech?.();}
+}
+function clearControls() {
   keys.clear(); touchMove = {forward:0,strafe:0}; touchSprint = false; touchCrouch = false;
   endMouseDrag();pointerAttempt=false;
   for(const reset of resetTouchPads)reset();
   $('touch-crouch').setAttribute('aria-pressed','false');
-  audio.setPaused(value === 'pause' || value === 'note');
-  if(value!=='playing'&&value!=='intro'){$('audio-caption').textContent='';captionUntil=0;audio.silenceSpeech?.();}
+  $('touch-run').setAttribute('aria-pressed','false');
 }
 function pointerFallback() {
-  if (screen !== 'playing' || coarse) return;
+  if (screen !== 'playing' || touchMode) return;
   $('fallback').textContent = 'Drag to look · Arrow keys turn · Esc pauses';
   $('fallback').hidden = false;
   fallbackUntil = performance.now() + 8500;
 }
 function captureMouse() {
   if(screen!=='playing'||game.phase!=='playing'||document.pointerLockElement===canvas||pointerAttempt)return;
-  if (coarse || !canvas.requestPointerLock) {pointerFallback();return;}
+  if (touchMode || !canvas.requestPointerLock) {pointerFallback();return;}
   pointerAttempt = true;
   try {
     const result = canvas.requestPointerLock();
@@ -3466,6 +3546,30 @@ function pause() {
   if (screen !== 'playing') return;
   showScreen('pause'); releaseMouse(); $('resume-button').focus();
 }
+function requestMainMenu() {
+  if(screen!=='pause')return;
+  showScreen('confirm-menu');
+  $('cancel-menu').focus();
+}
+function cancelMainMenu() {
+  if(screen!=='confirm-menu')return;
+  showScreen('pause');
+  $('pause-menu-button').focus();
+}
+function returnToMainMenu() {
+  if(!['confirm-menu','ending'].includes(screen))return;
+  endingAt=0;noticeUntil=0;fallbackUntil=0;captionUntil=0;
+  game=createGame();
+  introElapsed=0;introShot=-1;introPaused=false;
+  audio.resetStory?.();audio.silenceSpeech?.();
+  showScreen('menu');releaseMouse();
+  renderer.setFov(fieldOfView);
+  $('fallback').hidden=true;
+  $('notification').textContent='';
+  $('chase-overlay').style.opacity='0';canvas.style.transform='none';
+  previousTime=performance.now();
+  $('start-button').focus();
+}
 function resume() {
   if (screen !== 'pause' && screen !== 'note') return;
   audio.silenceSpeech?.();
@@ -3473,7 +3577,7 @@ function resume() {
   previousTime = performance.now();
 }
 function toggleLight() {
-  if (screen !== 'playing') return;
+  if (screen !== 'playing'||game.phase!=='playing') return;
   if (!game.flashlight && game.battery < 2) {notify('Battery recovering. Keep the torch off.',3);return;}
   game.flashlight = !game.flashlight; audio.play('light'); updateHUD();
 }
@@ -3497,10 +3601,11 @@ function handleEvents() {
   for (const event of drainEvents(game)) {
     if (event.type === 'note') {audio.play('note');openNote(event);}
     else if (event.type === 'dead' || event.type === 'death') {
-      audio.play('death'); endingAt = performance.now() + 1050; releaseMouse(); keys.clear();
+      audio.play('death'); endingAt = performance.now() + 1050; clearControls(); releaseMouse();
     } else if (event.type === 'won') {audio.play('won');finish();}
     else if (event.type === 'ambience') {audio.play('whisper');}
     else if (event.type === 'danger') {audio.play('whisper');notify('Break line of sight. Switch off the torch, crouch and stay quiet.',8);}
+    else if (event.type === 'exhausted') {resetTouchSprint();notify('Recover stamina',2.5);}
     else {audio.play(event.type);if(event.text)notify(event.text,event.type==='power'?8:4.5);}
   }
 }
@@ -3513,6 +3618,9 @@ function updateHUD() {
   $('battery-value').textContent = `${Math.ceil(game.battery)}%${game.flashlight ? '' : ' · OFF'}`;
   $('battery-fill').style.width = `${game.battery}%`;
   $('stamina-fill').style.width = `${game.stamina}%`;
+  $('stamina-meter').setAttribute('aria-valuenow',String(Math.round(game.stamina)));
+  $('stamina-meter').dataset.exhausted=String(game.sprintExhausted);
+  $('stamina-value').textContent=game.sprintExhausted&&game.stamina<25?'RECOVER':`${Math.ceil(game.stamina)}%`;
   $('battery-fill').style.backgroundColor = game.battery < 20 ? '#b67555' : '';
   const seconds = 2*3600 + 17*60 + Math.floor(game.elapsed);
   $('clock').textContent = [Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60].map(n=>n.toString().padStart(2,'0')).join(':');
@@ -3530,6 +3638,10 @@ $('intro-pause').addEventListener('click',()=>setIntroPaused(!introPaused));
 $('resume-button').addEventListener('click',resume);
 $('restart-button').addEventListener('click',startGame);
 $('ending-restart').addEventListener('click',startGame);
+$('pause-menu-button').addEventListener('click',requestMainMenu);
+$('cancel-menu').addEventListener('click',cancelMainMenu);
+$('confirm-menu-button').addEventListener('click',returnToMainMenu);
+$('ending-menu-button').addEventListener('click',returnToMainMenu);
 $('close-note').addEventListener('click',resume);
 $('mute-button').addEventListener('click',()=>{muted=!muted;audio.setMuted(muted);refreshMute();saveSettings();});
 $('fullscreen-button').addEventListener('click',async()=>{
@@ -3551,6 +3663,14 @@ $('graphics').addEventListener('change',e=>{
 
 window.addEventListener('keydown',e=>{
   const code = e.code;
+  if(screen==='confirm-menu'){
+    if(code==='Escape'&&!e.repeat){e.preventDefault();cancelMainMenu();}
+    else if(code==='Tab'){
+      e.preventDefault();
+      (document.activeElement===$('cancel-menu')?$('confirm-menu-button'):$('cancel-menu')).focus();
+    }
+    return;
+  }
   if(screen==='intro'){
     if(!e.repeat&&code==='Escape')setIntroPaused(!introPaused);
     else if(!e.repeat&&code==='Enter'&&e.target?.tagName!=='BUTTON')beginGameplay();
@@ -3559,7 +3679,8 @@ window.addEventListener('keydown',e=>{
   }
   if (code === 'Escape') {
     if(e.repeat){e.preventDefault();return;}
-    if(screen==='playing')pause(); else if(screen==='pause'||screen==='note')resume();
+    if(screen==='confirm-menu')cancelMainMenu();
+    else if(screen==='playing')pause(); else if(screen==='pause'||screen==='note')resume();
     e.preventDefault();return;
   }
   if (screen==='note' && (code==='KeyE'||code==='Enter') && !e.repeat) {e.preventDefault();resume();return;}
@@ -3619,6 +3740,7 @@ document.addEventListener('mousemove',e=>{
 },{passive:true});
 canvas.addEventListener('pointerdown',e=>{
   if(screen!=='playing'||game.phase!=='playing'||e.pointerType==='touch'||(e.button!==undefined&&e.button!==0))return;
+  if(!coarse){touchMode=false;document.body.dataset.touch='false';}
   if(Number.isFinite(e.clientX)&&Number.isFinite(e.clientY)){mouseClientX=e.clientX;mouseClientY=e.clientY;}
   if(document.pointerLockElement===canvas)return;
   e.preventDefault();dragging=true;dragPointerId=e.pointerId;lastMouse={x:e.clientX,y:e.clientY};
@@ -3629,39 +3751,65 @@ const finishMouseDrag=e=>{if(dragPointerId==null||e.pointerId===undefined||e.poi
 window.addEventListener('pointerup',finishMouseDrag);
 canvas.addEventListener('pointercancel',finishMouseDrag);
 canvas.addEventListener('lostpointercapture',finishMouseDrag);
-window.addEventListener('resize',()=>{refreshMouseDeltaLimit();renderer.resize();renderDirty=true;});
+window.addEventListener('resize',()=>{clearControls();refreshMouseDeltaLimit();renderer.resize();renderDirty=true;});
+window.addEventListener('orientationchange',clearControls);
+window.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch'){touchMode=true;document.body.dataset.touch='true';}
+},{passive:true});
 
 function touchPad(id,isLook) {
-  const pad=$(id);let active=null,origin={x:0,y:0},last={x:0,y:0};
+  const pad=$(id);let active=null,origin={x:0,y:0},last={x:0,y:0},radius=44;
+  const moveTo=(x,y)=>{
+    const dx=x-origin.x,dy=y-origin.y,distance=Math.hypot(dx,dy);
+    const extent=Math.min(1,distance/radius);
+    const amount=Math.max(0,(extent-.12)/.88);
+    touchMove={forward:distance?-dy/distance*amount:0,strafe:distance?dx/distance*amount:0};
+    $('touch-move-thumb').style.transform=`translate(${distance?dx/distance*extent*radius:0}px,${distance?dy/distance*extent*radius:0}px)`;
+    if(amount===0)resetTouchSprint();
+  };
   pad.addEventListener('pointerdown',e=>{
-    if(screen!=='playing'||active!==null)return;
-    e.preventDefault();active=e.pointerId;pad.setPointerCapture(active);origin=last={x:e.clientX,y:e.clientY};
+    if(screen!=='playing'||game.phase!=='playing'||active!==null||!Number.isFinite(e.clientX)||!Number.isFinite(e.clientY))return;
+    e.preventDefault();active=e.pointerId;last={x:e.clientX,y:e.clientY};
+    if(!isLook){
+      const rect=pad.getBoundingClientRect();
+      origin={x:rect.left+rect.width/2,y:rect.top+rect.height/2};
+      radius=Math.max(1,Math.min(rect.width,rect.height)/2-20);
+      moveTo(e.clientX,e.clientY);
+    }
+    try{pad.setPointerCapture(active);}catch{end();}
   });
   pad.addEventListener('pointermove',e=>{
-    if(active!==e.pointerId||screen!=='playing')return;e.preventDefault();
+    if(active!==e.pointerId||screen!=='playing'||game.phase!=='playing'||!Number.isFinite(e.clientX)||!Number.isFinite(e.clientY))return;e.preventDefault();
     if(isLook){mouseLook((e.clientX-last.x)*1.8,(e.clientY-last.y)*1.8);last={x:e.clientX,y:e.clientY};}
-    else {touchMove={forward:Math.max(-1,Math.min(1,(origin.y-e.clientY)/35)),strafe:Math.max(-1,Math.min(1,(e.clientX-origin.x)/35))};}
+    else moveTo(e.clientX,e.clientY);
   });
-  const end=()=>{active=null;if(!isLook)touchMove={forward:0,strafe:0};};
+  const end=()=>{
+    const previous=active;active=null;
+    if(!isLook){touchMove={forward:0,strafe:0};$('touch-move-thumb').style.transform='translate(0px,0px)';resetTouchSprint();}
+    if(previous!==null)try{pad.releasePointerCapture?.(previous);}catch{}
+  };
   resetTouchPads.add(end);
-  for(const event of ['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(event,e=>{if(active===e.pointerId)end();});
+  for(const event of ['pointerup','pointercancel','lostpointercapture']){
+    const stop=e=>{if(active!==null&&active===e.pointerId)end();};
+    pad.addEventListener(event,stop);
+    if(event!=='lostpointercapture')window.addEventListener(event,stop);
+  }
 }
 touchPad('touch-move',false);touchPad('touch-look',true);
-$('touch-interact').addEventListener('click',()=>{if(screen==='playing'){interact(game);handleEvents();updateHUD();}});
+$('touch-interact').addEventListener('click',()=>{if(screen==='playing'&&game.phase==='playing'){interact(game);handleEvents();updateHUD();}});
 $('touch-light').addEventListener('click',toggleLight);
 $('touch-pause').addEventListener('click',pause);
-$('touch-crouch').addEventListener('click',()=>{if(screen==='playing'){touchCrouch=!touchCrouch;$('touch-crouch').setAttribute('aria-pressed',String(touchCrouch));}});
-let sprintPointer=null;
-const resetTouchSprint=()=>{sprintPointer=null;touchSprint=false;};
+$('touch-crouch').addEventListener('click',()=>{if(screen==='playing'&&game.phase==='playing'){touchCrouch=!touchCrouch;if(touchCrouch)resetTouchSprint();$('touch-crouch').setAttribute('aria-pressed',String(touchCrouch));}});
+function resetTouchSprint(){touchSprint=false;$('touch-run').setAttribute('aria-pressed','false');}
 resetTouchPads.add(resetTouchSprint);
-$('touch-run').addEventListener('pointerdown',e=>{
-  if(screen!=='playing'||game.phase!=='playing'||sprintPointer!==null)return;
-  e.preventDefault();sprintPointer=e.pointerId;touchSprint=true;
-  $('touch-run').setPointerCapture(e.pointerId);
+$('touch-run').addEventListener('click',()=>{
+  if(screen!=='playing'||game.phase!=='playing')return;
+  if(touchSprint){resetTouchSprint();return;}
+  if(touchCrouch||Math.hypot(touchMove.forward,touchMove.strafe)===0)return;
+  if(game.sprintExhausted&&game.stamina<25){notify('Recover stamina',2.5);return;}
+  touchSprint=true;$('touch-run').setAttribute('aria-pressed','true');
 });
-for(const event of ['pointerup','pointercancel','lostpointercapture'])$('touch-run').addEventListener(event,e=>{
-  if(e.pointerId===sprintPointer)resetTouchSprint();
-});
+$('touch-controls').addEventListener('pointercancel',resetTouchSprint);
 
 function frame(now) {
   const frameInterval=Math.max(0,now-previousTime),dt=Math.min(.1,frameInterval/1000);previousTime=now;
@@ -3677,8 +3825,9 @@ function frame(now) {
       crouch:keys.has('KeyC')||touchCrouch,
     });
     handleEvents();
+    if(touchSprint&&(!game.moving||game.crouching||game.sprintExhausted))resetTouchSprint();
   }
-  if(endingAt&&now>=endingAt){endingAt=0;finish();}
+  if(endingAt&&now>=endingAt&&screen==='playing'){endingAt=0;finish();}
   if(screen==='playing'&&(!noticeUntil||now>=noticeUntil))updatePlayerTip();
   if(fallbackUntil&&now>fallbackUntil){$('fallback').hidden=true;fallbackUntil=0;}
   if(captionUntil&&now>captionUntil){$('audio-caption').textContent='';captionUntil=0;}
