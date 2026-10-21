@@ -95,6 +95,9 @@ check('LRT-005 pause and note freeze the actual gameplay renderer clock', () => 
 check('actual pointer lock and drag input keep full turns continuous and pitch bounded',()=>{
   const h=setupControls(),canvas=h.element('scene');
   h.document.pointerLockElement=canvas;h.document.emit('pointerlockchange');
+  const initial=h.snapshot().yaw;
+  h.document.emit('mousemove',{movementX:500,movementY:500,clientX:100000,clientY:-100000,timeStamp:0});
+  assert.equal(h.snapshot().yaw,initial,'capture establishes a new relative-input baseline');
   for(const sign of [-1,1]){
     const before=h.snapshot().yaw;
     for(let n=0;n<72;n++)h.document.emit('mousemove',{movementX:sign*Math.PI/(36*.0026),movementY:0,clientX:100000,clientY:-100000});
@@ -109,6 +112,17 @@ check('actual pointer lock and drag input keep full turns continuous and pitch b
   canvas.emit('pointerdown',{pointerType:'mouse',clientX:70,clientY:100});
   h.document.emit('mousemove',{buttons:1,clientX:80,clientY:100});
   assert.ok(Math.abs(Math.atan2(Math.sin(h.snapshot().yaw-before),Math.cos(h.snapshot().yaw-before))-.026)<1e-9);
+});
+
+check('locked input rejects frozen-coordinate spikes while retaining a timed fast turn',()=>{
+  const h=setupControls(),canvas=h.element('scene');
+  h.document.pointerLockElement=canvas;h.document.emit('pointerlockchange');
+  const packet=(movementX,movementY,timeStamp)=>h.document.emit('mousemove',{clientX:640,clientY:360,movementX,movementY,timeStamp});
+  packet(0,0,0);packet(4,0,1);const before=h.snapshot();
+  packet(500,-500,1.5);assert.deepEqual(h.snapshot(),before);
+  packet(800,0,17.5);
+  assert.ok(Math.abs(Math.atan2(Math.sin(h.snapshot().yaw-before.yaw),Math.cos(h.snapshot().yaw-before.yaw))-2.08)<1e-9);
+  packet(4,0,18);assert.equal(h.snapshot().pitch,before.pitch);
 });
 
 check('FOV control updates the paused view and restores its saved value',()=>{

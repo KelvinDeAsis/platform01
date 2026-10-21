@@ -21,6 +21,7 @@ let dragging = false;
 let lastMouse = null;
 let dragPointerId = null;
 let mouseClientX=null,mouseClientY=null;
+let lockedMouseTime=null;
 let mouseDeltaLimit=4096;
 refreshMouseDeltaLimit();
 const resetTouchPads = new Set();
@@ -123,6 +124,7 @@ function showScreen(value) {
 function clearControls() {
   keys.clear(); touchMove = {forward:0,strafe:0}; touchSprint = false; touchCrouch = false;
   endMouseDrag();pointerAttempt=false;
+  lockedMouseTime=null;mouseClientX=null;mouseClientY=null;
   for(const reset of resetTouchPads)reset();
   $('touch-crouch').setAttribute('aria-pressed','false');
   $('touch-run').setAttribute('aria-pressed','false');
@@ -350,7 +352,7 @@ window.addEventListener('keyup',e=>keys.delete(e.code));
 window.addEventListener('blur',()=>{audio.silenceSpeech?.();if(screen==='playing')pause();else if(screen==='intro')setIntroPaused(true);});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){audio.silenceSpeech?.();if(screen==='playing')pause();else if(screen==='intro')setIntroPaused(true);}previousTime=performance.now();});
 document.addEventListener('pointerlockchange',()=>{
-  endMouseDrag();
+  endMouseDrag();lockedMouseTime=null;
   if(document.pointerLockElement===canvas){
     pointerAttempt=false;
     // Acquisition can finish after Escape, blur, or opening a note. Keep that
@@ -365,11 +367,8 @@ function look(dx,dy) {
   if(screen!=='playing'||game.phase!=='playing')return;
   applyLook(game.player,dx,dy,sensitivity);
 }
-function mouseLook(dx,dy){
-  // Keep fast, coalesced mouse packets intact, including the first locked
-  // packet. Only reject non-finite values or jumps beyond two full viewports;
-  // a fixed small cutoff also discards legitimate sweeps during a slow frame.
-  if(!Number.isFinite(dx)||!Number.isFinite(dy)||Math.max(Math.abs(dx),Math.abs(dy))>mouseDeltaLimit)return;
+function mouseLook(dx,dy,limit=mouseDeltaLimit){
+  if(!Number.isFinite(dx)||!Number.isFinite(dy)||Math.max(Math.abs(dx),Math.abs(dy))>limit)return;
   look(dx,dy);
 }
 function refreshMouseDeltaLimit(){
@@ -386,7 +385,16 @@ document.addEventListener('mousemove',e=>{
     Math.max(Math.abs(e.clientX-mouseClientX),Math.abs(e.clientY-mouseClientY))>1;
   if(hasPosition){mouseClientX=e.clientX;mouseClientY=e.clientY;}
   if(screen!=='playing'||game.phase!=='playing')return;
-  if(document.pointerLockElement===canvas){if(!warped)mouseLook(e.movementX,e.movementY);}
+  if(document.pointerLockElement===canvas){
+    const now=Number.isFinite(e.timeStamp)?e.timeStamp:performance.now();
+    const elapsed=lockedMouseTime===null?null:now-lockedMouseTime;
+    lockedMouseTime=now;
+    // Rebase capture/clock transitions before accepting relative movement.
+    if(warped||elapsed===null||elapsed<0)return;
+    // shortcut: a generous timed envelope rejects isolated cursor spikes;
+    // recalibrate against hardware traces if extreme-DPI flicks exceed it.
+    mouseLook(e.movementX,e.movementY,Math.min(mouseDeltaLimit,128+48*Math.min(elapsed,50)));
+  }
   else if(dragging){
     if(e.buttons===0){endMouseDrag();return;}
     if(lastMouse)mouseLook(e.clientX-lastMouse.x,e.clientY-lastMouse.y);

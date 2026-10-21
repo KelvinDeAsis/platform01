@@ -18,7 +18,7 @@ class Element{
 }
 function controls({lock=true,coarse=false}={}){
  const elements=new Map(),element=id=>{if(!elements.has(id))elements.set(id,new Element());return elements.get(id);};
- const window=new Element(),document=new Element(),canvas=element('scene');let clock=0,frame,requests=0,releases=0,renders=0;
+ const window=new Element(),document=new Element(),canvas=element('scene');let clock=0,mouseTime=0,frame,requests=0,releases=0,renders=0;
  canvas.clientWidth=1280;canvas.clientHeight=720;
  document.body={dataset:{}};document.getElementById=id=>ids.has(id)?element(id):null;
  document.querySelector=()=>element('brand');document.documentElement=new Element();
@@ -31,8 +31,8 @@ function controls({lock=true,coarse=false}={}){
  vm.createContext(context);vm.runInContext(source+'\nglobalThis.state=()=>({screen,yaw:game.player.yaw,pitch:game.player.pitch,touchSprint,touchMove:{...touchMove},touchCrouch,stamina:game.stamina,elapsed:game.elapsed,x:game.player.x,y:game.player.y,phase:game.phase,fuses:game.fuses,battery:game.battery,endingAt});',context);
  element('start-button').emit('click');
  element('intro-skip').emit('click');
- return {element,document,window,canvas,run:code=>vm.runInContext(code,context),get renders(){return renders;},state:()=>context.state(),lock(){document.pointerLockElement=canvas;document.emit('pointerlockchange');},
-  move(dx,dy=0){document.emit('mousemove',{movementX:dx,movementY:dy});},frame(t){clock=t;frame(t);},get requests(){return requests;},get releases(){return releases;}};
+ return {element,document,window,canvas,run:code=>vm.runInContext(code,context),get renders(){return renders;},state:()=>context.state(),lock(baseline=true){document.pointerLockElement=canvas;document.emit('pointerlockchange');if(baseline)document.emit('mousemove',{movementX:0,movementY:0,timeStamp:mouseTime});},
+  move(dx,dy=0,timeStamp=mouseTime+1){mouseTime=timeStamp;document.emit('mousemove',{movementX:dx,movementY:dy,timeStamp});},frame(t){clock=t;frame(t);},get requests(){return requests;},get releases(){return releases;}};
 }
 const angleDelta=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 
@@ -44,14 +44,47 @@ test('pointer-lock acquisition and later extreme coordinate discontinuities cann
  h.move(-12,4);assert.ok(Math.abs(angleDelta(h.state().yaw,before.yaw)+.0312)<1e-12);
 });
 
-test('fast initial locked packets and coalesced 600 pixel drags preserve their full movement',()=>{
- const h=controls();h.canvas.clientWidth=1920;h.canvas.clientHeight=1080;h.lock();
- const start=h.state().yaw;h.move(800,0);
- assert.ok(Math.abs(angleDelta(h.state().yaw,start)-2.08)<1e-12,'a fast first packet is valid on a wide viewport');
+test('capture rebases once, then preserves timed coalesced sweeps and 600 pixel drags',()=>{
+ const h=controls();h.canvas.clientWidth=1920;h.canvas.clientHeight=1080;h.lock(false);
+ const start=h.state().yaw;h.move(800,0,1);assert.equal(h.state().yaw,start,'the acquisition packet only establishes a baseline');
+ h.move(800,0,17);
+ assert.ok(Math.abs(angleDelta(h.state().yaw,start)-2.08)<1e-12,'a fast sweep accumulated over 16 ms remains valid');
  h.document.pointerLockElement=null;h.document.emit('pointerlockchange');h.element('resume-button').emit('click');
  h.canvas.emit('pointerdown',{pointerType:'mouse',button:0,pointerId:5,clientX:100,clientY:100});
  const before=h.state().yaw;h.document.emit('mousemove',{buttons:1,clientX:700,clientY:100});
  assert.ok(Math.abs(angleDelta(h.state().yaw,before)-1.56)<1e-12,'a coalesced sweep must not be dropped');
+});
+
+test('frozen-coordinate sub-millisecond spikes cannot turn or move the player',()=>{
+ for(const sensitivity of [.6,1,2])for(const sign of [-1,1]){
+  const h=controls();h.lock();const slider=h.element('sensitivity');slider.value=String(sensitivity);slider.emit('input',{target:slider});
+  const packet=(dx,dy,timeStamp)=>h.document.emit('mousemove',{clientX:640,clientY:360,movementX:dx,movementY:dy,timeStamp});
+  packet(sign*4,0,1);const before=h.state();
+  packet(sign*500,-sign*500,1.5);assert.deepEqual(h.state(),before,'cursor warps can retain fixed client coordinates');
+  packet(sign*4,0,2);
+  assert.ok(Math.abs(angleDelta(h.state().yaw,before.yaw)-sign*.0104*sensitivity)<1e-12,'the next normal packet responds immediately');
+  assert.equal(h.state().pitch,before.pitch);assert.equal(h.state().x,before.x);assert.equal(h.state().y,before.y);
+ }
+});
+
+test('capture, pause and resize discard stale first packets without freezing later movement',()=>{
+ const h=controls();h.lock(false);const start=h.state();
+ h.move(500,-500);assert.deepEqual(h.state(),start);
+ h.move(10,0);assert.ok(Math.abs(angleDelta(h.state().yaw,start.yaw)-.026)<1e-12);
+ for(const reset of [()=>{h.window.emit('blur');h.element('resume-button').emit('click');h.lock(false);},()=>h.window.emit('resize')]){
+  reset();const before=h.state();h.move(-500,500);assert.deepEqual(h.state(),before);
+  h.move(-10,0);assert.ok(Math.abs(angleDelta(h.state().yaw,before.yaw)+.026)<1e-12);
+ }
+});
+
+test('duplicate timestamps reject spikes, backwards clocks rebase, and untimed input recovers',()=>{
+ const h=controls();h.lock();h.move(10,0,10);const before=h.state();
+ h.move(500,500,10);assert.deepEqual(h.state(),before);
+ h.move(500,500,5);assert.deepEqual(h.state(),before);
+ h.move(10,0,6);assert.ok(Math.abs(angleDelta(h.state().yaw,before.yaw)-.026)<1e-12);
+ h.window.emit('resize');const reset=h.state();h.move(500,0,1000);assert.deepEqual(h.state(),reset);
+ h.document.emit('mousemove',{movementX:500,movementY:0});assert.deepEqual(h.state(),reset);
+ h.document.emit('mousemove',{movementX:10,movementY:0});assert.ok(Math.abs(angleDelta(h.state().yaw,reset.yaw)-.026)<1e-12);
 });
 
 test('ordinary mouse turns remain continuous in both directions and reach both pitch limits',()=>{
@@ -168,8 +201,8 @@ test('125–2000 Hz mouse input preserves turn distance at 30, 60 and 144 FPS',(
   const start=h.state().yaw;let nextFrame=1000/fps;
   for(let packet=1;packet<=hz*2;packet++){
    // Same physical motion over two seconds, independently of polling rate.
-   h.move(3600/hz,packet<=hz?120/hz:-120/hz);
    const time=packet*1000/hz;
+   h.move(3600/hz,packet<=hz?120/hz:-120/hz,time);
    if(time>=nextFrame){h.frame(time);nextFrame+=1000/fps;}
   }
   assert.ok(Math.abs(angleDelta(h.state().yaw,start)-angleDelta(7200*.0026*sensitivity,0))<1e-9,`${hz} Hz / ${fps} FPS / ${sensitivity}`);
@@ -202,9 +235,9 @@ test('coalesced locked packets and 2000 Hz drag input do not lose displacement',
 test('locked cursor recentering rebases without a camera flick and preserves physical motion',()=>{
  const h=controls();
  h.document.emit('mousemove',{clientX:100,clientY:100});h.lock();const start=h.state();
- h.document.emit('mousemove',{clientX:640,clientY:360,movementX:540,movementY:260});
+ h.document.emit('mousemove',{clientX:640,clientY:360,movementX:540,movementY:260,timeStamp:1});
  assert.deepEqual(h.state(),start);
- h.document.emit('mousemove',{clientX:640,clientY:360,movementX:800,movementY:0});
+ h.document.emit('mousemove',{clientX:640,clientY:360,movementX:800,movementY:0,timeStamp:17});
  assert.ok(Math.abs(angleDelta(h.state().yaw,start.yaw)-2.08)<1e-12);
  h.canvas.emit('pointerdown',{pointerType:'mouse',button:0,pointerId:9,clientX:640,clientY:360});
  assert.equal(h.canvas.captures.length,0,'locked clicks must not engage drag capture');
