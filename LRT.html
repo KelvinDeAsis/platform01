@@ -1619,7 +1619,11 @@ function surfaceTexture(type, face, label='') {
       ctx.strokeStyle='#9a8967';ctx.lineWidth=2;for(let y=20;y<256;y+=27){ctx.beginPath();ctx.moveTo(0,y);ctx.bezierCurveTo(70,y-6,130,y+6,w,y);ctx.stroke();}
       ctx.fillStyle='#3f3b2b';ctx.fillRect(0,245,w,11);
     }
-    if(material==='upholstery'){ctx.strokeRect(14,15,w-28,226);ctx.fillStyle='#827c57';ctx.fillRect(33,121,48,7);ctx.fillRect(51,128,16,4);}
+    if(material==='upholstery'){
+      ctx.strokeRect(14,15,w-28,226);ctx.fillStyle='#8a8667';
+      for(let x=24;x<w-20;x+=12){ctx.fillRect(x,22,5,1);ctx.fillRect(x,234,5,1);}
+      ctx.fillStyle='#282f25';ctx.fillRect(33,121,48,5);ctx.fillStyle='#8f8461';ctx.fillRect(37,125,35,3);
+    }
     if(material==='drawers'&&face==='front')for(let y=13;y<240;y+=58){ctx.strokeRect(13,y,w-26,52);ctx.fillStyle='#bbc0ab';ctx.fillRect(w*.35,y+18,w*.30,5);ctx.fillStyle='#cabd94';ctx.fillRect(24,y+34,35,10);}
     if(material==='fridge'&&face==='front'){
       ctx.strokeRect(12,12,w-24,71);ctx.strokeRect(12,88,w-24,154);ctx.fillStyle='#384b3e';ctx.fillRect(209,100,11,72);ctx.fillRect(209,27,11,34);
@@ -1630,9 +1634,14 @@ function surfaceTexture(type, face, label='') {
       ctx.fillStyle='#304235';ctx.fillRect(24,214,62,3);ctx.fillStyle='#777755';ctx.fillRect(223,231,5,5);
       ctx.strokeStyle='#56604c';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(68,38);ctx.lineTo(92,84);ctx.lineTo(74,101);ctx.stroke();
     }
-    if(material==='controls'){
-      ctx.fillStyle='#172b24';ctx.fillRect(17,18,109,76);ctx.strokeStyle='#8f9475';ctx.lineWidth=2;ctx.strokeRect(17,18,109,76);
-      ctx.fillStyle='#657457';ctx.fillRect(27,62,45,3);ctx.fillRect(74,35,3,31);
+    if(material==='controls'&&(face==='front'||face==='top')){
+      ctx.fillStyle='#192b24';ctx.fillRect(14,14,w-28,88);
+      for(const x of [69,183]){
+        ctx.fillStyle='#b6b398';ctx.fillRect(x-40,24,80,63);ctx.strokeStyle='#293a30';ctx.lineWidth=2;
+        ctx.beginPath();ctx.arc(x,76,32,Math.PI,TAU);ctx.stroke();
+        for(let i=0;i<7;i++){const a=Math.PI+i*Math.PI/6;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*27,76+Math.sin(a)*27);ctx.lineTo(x+Math.cos(a)*32,76+Math.sin(a)*32);ctx.stroke();}
+        ctx.strokeStyle='#783e2c';ctx.beginPath();ctx.moveTo(x,76);ctx.lineTo(x-19,52);ctx.stroke();
+      }
       for(let y=122;y<229;y+=28)for(let x=22;x<237;x+=33){ctx.fillStyle=(x+y)%4?'#a8aa8d':'#7d6240';ctx.fillRect(x,y,12,10);ctx.fillStyle='#23352a';ctx.fillRect(x+3,y+2,6,4);}
     }
     if(material==='records'){
@@ -1823,8 +1832,14 @@ function surfaceTexture(type, face, label='') {
       ctx.fillStyle=type==='vice'?'#61786a':'#3f594a';ctx.fillRect(0,0,w,256);ctx.fillStyle='#9ba993';ctx.fillRect(9,0,16,256);ctx.fillStyle='#1b3426';ctx.fillRect(w-20,0,14,256);
       if(type==='vice'){ctx.strokeStyle='#253d2d';ctx.lineWidth=3;for(let y=12;y<256;y+=24){ctx.beginPath();ctx.moveTo(30,y);ctx.lineTo(w-30,y);ctx.stroke();}}
     }else if(type==='worktop'||type==='countertop'){
-      ctx.fillStyle='#9b8156';ctx.fillRect(0,0,w,256);ctx.fillStyle='#52432e';ctx.fillRect(0,216,w,40);
-      ctx.strokeStyle='#c0a67c';ctx.lineWidth=3;for(let y=19;y<224;y+=57){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y+3);ctx.stroke();}
+      ctx.fillStyle=type==='worktop'?'#897152':'#777e6a';ctx.fillRect(0,0,w,256);
+      if(face==='top'){
+        ctx.strokeStyle=type==='worktop'?'#62513c':'#666e5d';ctx.lineWidth=1;
+        for(let y=18;y<256;y+=31){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y+2);ctx.stroke();}
+        ctx.strokeStyle='#3e433433';ctx.lineWidth=4;ctx.beginPath();ctx.arc(w*.72,83,24,.3,5.5);ctx.stroke();
+        ctx.strokeStyle='#c1ad832e';ctx.lineWidth=2;
+        for(let i=0;i<24;i++){const x=hash(i,42)*w,y=hash(i,43)*256;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+12+hash(i,44)*28,y-4);ctx.stroke();}
+      }else{ctx.fillStyle='#b1a080';ctx.fillRect(0,0,w,12);ctx.fillStyle='#443f30';ctx.fillRect(0,223,w,33);}
     }else if(type.startsWith('fuse-slot')){
       ctx.fillStyle='#293e30';ctx.fillRect(0,0,w,256);ctx.strokeStyle='#b7b59a';ctx.lineWidth=9;ctx.strokeRect(7,7,w-14,242);
       ctx.fillStyle='#13281c';ctx.fillRect(46,27,w-92,202);
@@ -1906,6 +1921,15 @@ function surfaceTexture(type, face, label='') {
       ctx.fillStyle='#253b30';ctx.fillRect(0,0,w,256);
     }
   }
+  // Bake edge wear into existing opaque materials; never add a render pass.
+  if(['locker-body','locker-door','door-metal','bench-seat','bench-slat','metal-frame','kiosk','generator','interior-painted','interior-enamel','interior-drawers','interior-rack'].includes(type)){
+    const h=c.height;
+    ctx.fillStyle='#15251c26';ctx.fillRect(0,h*.88,w,h*.12);
+    for(let i=0;i<42;i++){
+      const x=i%2?hash(i,61)*w:(i%4? w-7:2),y=i%2?(i%3?h-6:3):hash(i,62)*h;
+      ctx.fillStyle=i%3?'#a5a28a66':'#77533870';ctx.fillRect(x,y,2+hash(i,63)*9,1+hash(i,64)*3);
+    }
+  }
   // Scratches and corrosion are generated once at construction, not per ray.
   if(!type.startsWith('corpse-')){ctx.globalAlpha=.18;for(let i=0;i<180;i++){const x=hash(i,2)*w,y=hash(i,7)*c.height;ctx.fillStyle=i%3?'#1f342a':'#b0a57c';ctx.fillRect(x,y,1+hash(i,9)*8,1+hash(i,11)*4);}ctx.globalAlpha=1;}
   return {data:ctx.getImageData(0,0,w,c.height).data,width:w,height:c.height};
@@ -1916,7 +1940,9 @@ function signSprite(title, detail,ratio=3.69,entrance=false) {
   if(entrance){
     // Small aged enamel door labels, distinct from the station's large green
     // direction boards. No heavy frame or decorative second line.
-    ctx.fillStyle='#a4a58e';ctx.fillRect(0,0,w,160);
+    ctx.fillStyle='#c1bba2';ctx.fillRect(0,0,w,160);
+    ctx.fillStyle='#374b40';ctx.fillRect(0,0,8,160);
+    ctx.fillStyle='#777863';ctx.fillRect(8,155,w-8,5);
     ctx.fillStyle='#424b3c';for(const x of [12,w-12])ctx.fillRect(x,76,4,5);
     ctx.fillStyle='#26372e';ctx.textAlign='center';
     ctx.font=`bold ${Math.min(detail?53:62,Math.floor((w-50)/(title.length*.62)))}px monospace`;
@@ -1924,7 +1950,8 @@ function signSprite(title, detail,ratio=3.69,entrance=false) {
     if(detail){ctx.fillStyle='#454e3e';ctx.font=`${Math.min(25,Math.floor((w-50)/(detail.length*.62)))}px monospace`;ctx.fillText(detail,w/2,127);}
     return c;
   }
-  ctx.fillStyle='#263f37';ctx.fillRect(0,0,w,160);ctx.strokeStyle='#9ba68b';ctx.lineWidth=4;ctx.strokeRect(4,4,w-8,152);
+  ctx.fillStyle='#283e35';ctx.fillRect(0,0,w,160);ctx.strokeStyle='#8b927a';ctx.lineWidth=2;ctx.strokeRect(4,4,w-8,152);
+  ctx.fillStyle='#b19b63';ctx.fillRect(14,13,w-28,3);ctx.fillStyle='#8b927a';ctx.fillRect(22,92,w-44,1);
   const arrow=title.includes('↑'),text=title.replace('↑','').trim();
   ctx.fillStyle='#e0dfbe';ctx.textAlign='center';ctx.font=`bold ${Math.min(54,Math.floor((w-(arrow?125:35))/(text.length*.62)))}px monospace`;ctx.fillText(text,arrow?w*.43:w/2,73);
   if(arrow){ctx.strokeStyle='#e0dfbe';ctx.lineWidth=6;const x=w*.9;ctx.beginPath();ctx.moveTo(x,85);ctx.lineTo(x,30);ctx.moveTo(x-17,48);ctx.lineTo(x,30);ctx.lineTo(x+17,48);ctx.stroke();}
@@ -1936,22 +1963,24 @@ function wallTexture(style) {
   const pixels = ctx.createImageData(128, 128);
   for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++) {
     const i = (y * 128 + x) * 4;
-    const grit = (hash(x, y) - .5) * 20;
-    let col = y < 62 ? [152, 156, 142] : [57, 81, 76];
-    if (style === 1) col = y < 62 ? [129, 134, 128] : [62, 70, 65];
-    if (style === 2) col = [84, 91, 89];
+    const grit = (hash(x, y) - .5) * 11;
+    const tx=x%32,ty=y%16,tile=(hash(Math.floor(x/32),Math.floor(y/16))-.5)*12;
+    let col = y < 62 ? [163, 160, 140] : [63, 82, 71];
+    if (style === 1) col = y < 62 ? [147, 146, 130] : [66, 75, 64];
+    if (style === 2) col = [94, 99, 88];
     let shade = 1;
-    if (style < 2 && (x % 32 === 0 || y % 16 === 0)) shade = .52;
-    if (style === 2 && (x % 32 < 2 || y % 64 < 2)) shade = .48;
-    if (y >= 60 && y <= 64) col = [163, 144, 93];
-    if (y > 116) col = [37, 43, 39];
-    if(style===4){col=[43,49,43];shade=(y%32<2||x%64<2)?.55:1;}
-    const damp = Math.max(0, Math.sin(x * .07 + 1.4) * Math.sin(y * .04) - .28) * 55;
-    for (let j = 0; j < 3; j++) pixels.data[i + j] = clamp(col[j] * shade + grit - damp, 0, 255);
+    if (style < 2) shade=tx===0||ty===0?.68:tx===1||ty===1?1.07:tx===31||ty===15?.89:1;
+    if (style === 2) shade=x%32<1||y%64<1?.72:1;
+    if (y >= 60 && y <= 64) {col=[153, 132, 83];shade=y===64?.7:1;}
+    if (y > 116) {col=[43, 48, 40];shade=y===117?1.3:1;}
+    if(style===4){col=[48,53,46];shade=(y%32<2||x%64<2)?.68:1;}
+    const damp = Math.max(0, Math.sin(x * .07 + 1.4) * Math.sin(y * .04) - .28) * 38;
+    const runoff=Math.max(0,hash(Math.floor(x/3),19)-.68)*Math.max(0,y-72)*1.2;
+    for (let j = 0; j < 3; j++) pixels.data[i + j] = clamp(col[j] * shade + tile + grit - damp - runoff, 0, 255);
     pixels.data[i + 3] = 255;
   }
   ctx.putImageData(pixels, 0, 0);
-  ctx.strokeStyle = '#343b34'; ctx.lineWidth = 1;
+  ctx.strokeStyle = '#4f574377'; ctx.lineWidth = .65;
   ctx.beginPath(); ctx.moveTo(87, 0); ctx.lineTo(81, 23); ctx.lineTo(90, 33); ctx.lineTo(85, 49); ctx.stroke();
   if (style === 1 || style === 2) {
     ctx.strokeStyle='#323d32';ctx.beginPath();ctx.moveTo(22,64);ctx.lineTo(38,81);ctx.lineTo(31,106);ctx.lineTo(49,123);ctx.stroke();
@@ -2746,9 +2775,16 @@ class StationRenderer {
           }
           const shade=emissive?.8:clamp((ambient*contact+(flashlight?this.wallBeam[index]*cast/(1+d*d*.043):0))/(1+d*.082+d*d*.004),.025,1.22)*shadeFactor;
           const target=index*4,inverse=1-alpha;
-          data[target]=data[target]*inverse+(surface.data[ti]*shade+3)*alpha;
-          data[target+1]=data[target+1]*inverse+(surface.data[ti+1]*shade+5)*alpha;
-          data[target+2]=data[target+2]*inverse+(surface.data[ti+2]*shade+4)*alpha;
+          // Opaque station surfaces do not need destination reads or blending.
+          if(alpha===1){
+            data[target]=surface.data[ti]*shade+3;
+            data[target+1]=surface.data[ti+1]*shade+5;
+            data[target+2]=surface.data[ti+2]*shade+4;
+          }else{
+            data[target]=data[target]*inverse+(surface.data[ti]*shade+3)*alpha;
+            data[target+1]=data[target+1]*inverse+(surface.data[ti+1]*shade+5)*alpha;
+            data[target+2]=data[target+2]*inverse+(surface.data[ti+2]*shade+4)*alpha;
+          }
           if(opacity>=1&&surface.data[ti+3]>0)depth[index]=d;
         }
       }

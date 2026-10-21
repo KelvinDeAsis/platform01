@@ -1,0 +1,8 @@
+Arrival	high	640 × 400	24.10	24.80
+Waiting room	high	640 × 400	33.20	36.00
+Workbench	high	640 × 400	40.50	38.60
+Close creature	high	640 × 400	35.10	35.20
+Arrival	low	384 × 240	10.30	9.90
+Waiting room	low	384 × 240	13.90	13.50
+Workbench	low	384 × 240	16.70	15.90
+Close creature	low	384 × 240	13.80	13.40

@@ -1,0 +1,192 @@
+{
+  "scope": "Native Canvas CPU render time, including cached real creature and hand; not browser FPS or mobile hardware.",
+  "initializationMs": {
+    "before": 601.28,
+    "after": 653.14
+  },
+  "cache": {
+    "wallBytes": 327680,
+    "surfaceBytes": 138550912,
+    "surfaces": 391
+  },
+  "onlyOpaqueWriteOptimization": true,
+  "pixelIdenticalRasterChecks": 16,
+  "rows": [
+    {
+      "mode": "high",
+      "scene": "arrival",
+      "resolution": [
+        640,
+        400
+      ],
+      "beforeMs": 21.556,
+      "afterMs": 20.838,
+      "samples": 48
+    },
+    {
+      "mode": "high",
+      "scene": "booth",
+      "resolution": [
+        640,
+        400
+      ],
+      "beforeMs": 20.191,
+      "afterMs": 21.398,
+      "samples": 48
+    },
+    {
+      "mode": "high",
+      "scene": "waiting",
+      "resolution": [
+        640,
+        400
+      ],
+      "beforeMs": 32.397,
+      "afterMs": 33.512,
+      "samples": 48
+    },
+    {
+      "mode": "high",
+      "scene": "workbench",
+      "resolution": [
+        640,
+        400
+      ],
+      "beforeMs": 35.439,
+      "afterMs": 35.859,
+      "samples": 48
+    },
+    {
+      "mode": "high",
+      "scene": "service-wall",
+      "resolution": [
+        640,
+        400
+      ],
+      "beforeMs": 46.319,
+      "afterMs": 45.62,
+      "samples": 48
+    },
+    {
+      "mode": "high",
+      "scene": "lockers",
+      "resolution": [
+        640,
+        400
+      ],
+      "beforeMs": 18.042,
+      "afterMs": 17.748,
+      "samples": 48
+    },
+    {
+      "mode": "high",
+      "scene": "creature",
+      "resolution": [
+        640,
+        400
+      ],
+      "beforeMs": 35.473,
+      "afterMs": 34.513,
+      "samples": 48
+    },
+    {
+      "mode": "high",
+      "scene": "tunnel",
+      "resolution": [
+        640,
+        400
+      ],
+      "beforeMs": 19.301,
+      "afterMs": 17.923,
+      "samples": 48
+    },
+    {
+      "mode": "low",
+      "scene": "arrival",
+      "resolution": [
+        384,
+        240
+      ],
+      "beforeMs": 7.413,
+      "afterMs": 6.914,
+      "samples": 48
+    },
+    {
+      "mode": "low",
+      "scene": "booth",
+      "resolution": [
+        384,
+        240
+      ],
+      "beforeMs": 7.717,
+      "afterMs": 8.658,
+      "samples": 48
+    },
+    {
+      "mode": "low",
+      "scene": "waiting",
+      "resolution": [
+        384,
+        240
+      ],
+      "beforeMs": 10.322,
+      "afterMs": 10.2,
+      "samples": 48
+    },
+    {
+      "mode": "low",
+      "scene": "workbench",
+      "resolution": [
+        384,
+        240
+      ],
+      "beforeMs": 12.089,
+      "afterMs": 11.892,
+      "samples": 48
+    },
+    {
+      "mode": "low",
+      "scene": "service-wall",
+      "resolution": [
+        384,
+        240
+      ],
+      "beforeMs": 15.559,
+      "afterMs": 14.714,
+      "samples": 48
+    },
+    {
+      "mode": "low",
+      "scene": "lockers",
+      "resolution": [
+        384,
+        240
+      ],
+      "beforeMs": 5.925,
+      "afterMs": 6.624,
+      "samples": 48
+    },
+    {
+      "mode": "low",
+      "scene": "creature",
+      "resolution": [
+        384,
+        240
+      ],
+      "beforeMs": 10.324,
+      "afterMs": 10.076,
+      "samples": 48
+    },
+    {
+      "mode": "low",
+      "scene": "tunnel",
+      "resolution": [
+        384,
+        240
+      ],
+      "beforeMs": 6.813,
+      "afterMs": 6.591,
+      "samples": 48
+    }
+  ]
+}
