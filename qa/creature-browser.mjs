@@ -7,9 +7,9 @@ const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chr
 const context=await browser.newContext({viewport:{width:1100,height:700}}),page=await context.newPage();
 const errors=[],failed=[],requests=[];
 page.on('pageerror',e=>errors.push(e.message));page.on('requestfailed',r=>failed.push(r.url()));page.on('request',r=>requests.push(r.url()));
-// QA-only instrumentation; the delivered game has no debug globals.
+// QA-only instrumentation: creature checks model a returning player; intro gating is covered separately.
 const source=readFileSync('LRT.html','utf8');
-const instrumented=source.replace('renderer.onAssetReady=()=>','window.__creatureQA={renderer,get game(){return game},get screen(){return screen},freeze(){screen="audit";renderDirty=false;}};renderer.onAssetReady=()=>');
+const instrumented=source.replace('renderer.onAssetReady=()=>','introCompleted=true;window.__creatureQA={renderer,get game(){return game},get screen(){return screen},freeze(){screen="audit";renderDirty=false;}};renderer.onAssetReady=()=>');
 await page.route('**/LRT.html',route=>route.fulfill({status:200,contentType:'text/html',body:instrumented}));
 await page.goto('http://127.0.0.1:4189/LRT.html');
 await page.waitForFunction(()=>window.__creatureQA?.renderer.creatureLoaded);

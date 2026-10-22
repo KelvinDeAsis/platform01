@@ -7,7 +7,8 @@ import {createGame,updateGame,interact,getTarget,drainEvents} from '../simulatio
 import {applyLook} from '../camera.js';
 import {HorrorAudio} from '../audio.js';
 
-function fixture({fov=85,reducedMotion=false}={}){
+function fixture({fov=85,reducedMotion=false,storage=new Map(),storageDenied=false,completed=true}={}){
+ if(completed&&!storageDenied)storage.set('lrt-intro-completed','true');
  class Element{
   constructor(){this.listeners={};this.style={};this.dataset={};this.value='.5';this.classList={add(){},remove(){}};}
   addEventListener(type,callback){(this.listeners[type]??=[]).push(callback);}
@@ -17,7 +18,7 @@ function fixture({fov=85,reducedMotion=false}={}){
  const elements=new Map(),el=id=>{if(!elements.has(id))elements.set(id,new Element());return elements.get(id);};
  const document=new Element(),window=new Element();document.body={dataset:{}};document.getElementById=el;document.querySelector=()=>el('brand');document.exitPointerLock=()=>{};
  let clock=0,raf,locks=0;const renders=[];el('scene').requestPointerLock=()=>{locks++;};
- const context={WORLD,createGame,updateGame,interact,getTarget,drainEvents,applyLook,document,window,matchMedia:query=>({matches:query.includes('reduced-motion')&&reducedMotion}),performance:{now:()=>clock},localStorage:{getItem:()=>JSON.stringify({fov})},requestAnimationFrame:fn=>raf=fn,console,
+ const context={WORLD,createGame,updateGame,interact,getTarget,drainEvents,applyLook,document,window,matchMedia:query=>({matches:query.includes('reduced-motion')&&reducedMotion}),performance:{now:()=>clock},localStorage:{getItem:key=>{if(storageDenied)throw Error('denied');return key==='lrt-settings'?JSON.stringify({fov}):storage.get(key);},setItem:(key,value)=>{if(storageDenied)throw Error('denied');storage.set(key,value);}},requestAnimationFrame:fn=>raf=fn,console,
   StationRenderer:class{setFov(value){this.fov=value;}loadCreature(){}render(game,time,options){renders.push({player:{...game.player},time,fov:this.fov,options});}trackFrameTime(){}},
   HorrorAudio:class{setVolume(){}setMuted(){}setPaused(){}start(){}update(){}play(){}},
  };
@@ -52,12 +53,12 @@ test('Play enters a skippable cutscene with frozen simulation and no pointer loc
  h.frame(100);assert.equal(h.snapshot().x,before.x,'held movement input must be cleared on skip');
 });
 
-test('intro pause, tab hiding, automatic completion and replay preserve the game start',()=>{
+test('intro pause, tab hiding, page advancement and replay preserve the game start',()=>{
  const h=fixture();h.el('start-button').emit('click');h.frame(100);h.el('intro-pause').emit('click');const at=h.snapshot().introElapsed;h.frame(1000);assert.equal(h.snapshot().introElapsed,at);
  h.el('intro-pause').emit('click');h.frame(100);assert.ok(h.snapshot().introElapsed>at);
  h.document.hidden=true;h.document.emit('visibilitychange');h.frame(5000);assert.equal(h.snapshot().introPaused,true);
  h.document.hidden=false;h.document.emit('visibilitychange');h.el('intro-pause').emit('click');
- for(let i=0;i<410;i++)h.frame(100);
+ for(let page=0;page<5;page++){for(let i=0;i<81;i++)h.frame(100);h.el('intro-next').emit('click');}
  assert.equal(h.snapshot().screen,'playing');assert.ok(h.snapshot().elapsed<2,'AI grace time begins after the film');
  h.el('restart-button').emit('click');assert.equal(h.snapshot().screen,'intro');assert.equal(h.snapshot().introElapsed,0);assert.equal(h.snapshot().battery,100);
 });
@@ -67,11 +68,12 @@ test('all five lore chapters render their scene and restore the saved gameplay F
   const h=fixture({fov});h.el('start-button').emit('click');
   const chapters=[];
   for(let shot=0;shot<5;shot++){
-   for(let i=0;i<(shot===0?10:80);i++)h.frame(100);
+   h.frame(100);
    const render=h.renders.at(-1),camera=h.cameras()[shot];
    assert.equal(render.player.x,camera.x);assert.equal(render.player.y,camera.y);
    assert.equal(render.fov,70);assert.equal(render.options.menu,true);assert.equal(render.time,0);
    assert.equal(h.snapshot().elapsed,0);chapters.push(h.el('intro-text').textContent);
+   for(let i=0;i<81;i++)h.frame(100);h.el('intro-next').emit('click');
   }
   assert.match(chapters[0],/maintenance worker/);assert.match(chapters[0],/public map/);
   assert.match(chapters[1],/evacuation/);assert.match(chapters[2],/murdered/);
@@ -129,4 +131,30 @@ test('the story records are accessible and N8 retains a silent readable transcri
 test('all voice synthesis and playback hooks are absent from active audio and UI',()=>{
  const source=readFileSync(new URL('../audio.js',import.meta.url),'utf8')+readFileSync(new URL('../main.js',import.meta.url),'utf8');
  assert.doesNotMatch(source,/speechSynthesis|SpeechSynthesisUtterance|playSupervisorTape|audio\.announce/);
+});
+
+function completeIntro(h){
+ for(let page=0;page<5;page++){
+  for(let i=0;i<81;i++)h.frame(100);
+  h.el('intro-next').emit('click');
+ }
+}
+test('first intro requires every page and eight seconds per page; completion persists',()=>{
+ const storage=new Map(),h=fixture({completed:false,storage});
+ h.el('start-button').emit('click');
+ assert.equal(h.el('intro-skip').hidden,true);assert.equal(h.el('intro-skip').disabled,true);
+ h.el('intro-skip').emit('click');h.window.emit('keydown',{code:'Enter'});h.el('intro-next').emit('click');
+ assert.equal(h.snapshot().screen,'intro');assert.equal(h.el('intro-counter').textContent,'01 / 05');
+ assert.equal(storage.has('lrt-intro-completed'),false);
+ const interrupted=fixture({completed:false,storage});interrupted.el('start-button').emit('click');assert.equal(interrupted.el('intro-skip').hidden,true);
+ for(let i=0;i<100;i++)h.frame(100);
+ assert.equal(h.snapshot().introElapsed,8);assert.equal(h.el('intro-counter').textContent,'01 / 05');
+ h.el('intro-pause').emit('click');h.el('intro-next').emit('click');assert.equal(h.el('intro-counter').textContent,'01 / 05');h.el('intro-pause').emit('click');
+ completeIntro(h);assert.equal(h.snapshot().screen,'playing');assert.equal(h.snapshot().elapsed,0);assert.equal(storage.get('lrt-intro-completed'),'true');
+ const reload=fixture({completed:false,storage});reload.el('start-button').emit('click');assert.equal(reload.el('intro-skip').hidden,false);reload.window.emit('keydown',{code:'Enter'});assert.equal(reload.snapshot().screen,'playing');
+});
+test('storage denial retains completion for retries in the current session',()=>{
+ const h=fixture({completed:false,storageDenied:true});h.el('start-button').emit('click');completeIntro(h);
+ assert.equal(h.snapshot().screen,'playing');h.el('restart-button').emit('click');assert.equal(h.el('intro-skip').hidden,false);
+ h.el('intro-skip').emit('click');assert.equal(h.snapshot().screen,'playing');
 });

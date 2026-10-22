@@ -25,7 +25,7 @@ function controls({lock=true,coarse=false}={}){
  document.exitPointerLock=()=>{releases++;document.pointerLockElement=null;};
  if(lock)canvas.requestPointerLock=()=>{requests++;return undefined;};
  const context={WORLD,createGame,updateGame,interact,getTarget,drainEvents,applyLook,document,window,
-  matchMedia:()=>({matches:coarse}),localStorage:{getItem:()=>null,setItem(){}},performance:{now:()=>clock},requestAnimationFrame:fn=>frame=fn,
+  matchMedia:()=>({matches:coarse}),localStorage:{getItem:key=>key==='lrt-intro-completed'?'true':null,setItem(){}},performance:{now:()=>clock},requestAnimationFrame:fn=>frame=fn,
   StationRenderer:class{setFov(){}resize(){}render(){renders++;}trackFrameTime(){}loadCreature(){return Promise.resolve(true);}},
   HorrorAudio:class{setVolume(){}setMuted(){}setPaused(){}start(){}play(){}update(){}},console};
  vm.createContext(context);vm.runInContext(source+'\nglobalThis.state=()=>({screen,yaw:game.player.yaw,pitch:game.player.pitch,touchSprint,touchMove:{...touchMove},touchCrouch,stamina:game.stamina,elapsed:game.elapsed,x:game.player.x,y:game.player.y,phase:game.phase,fuses:game.fuses,battery:game.battery,endingAt});',context);

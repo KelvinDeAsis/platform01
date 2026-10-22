@@ -141,15 +141,15 @@ function enemyGoal(game, dt) {
     : game.crouching ? 2.15 : 4.8;
   const facingPlayer=distance<.001?1:((player.x-enemy.x)*Math.cos(enemy.yaw)+(player.y-enemy.y)*Math.sin(enemy.yaw))/distance;
   const seesPlayer = lineOfSight && distance < detectionRange && (distance<1.65||facingPlayer>Math.cos(Math.PI*70/180));
-  const hearingRange = game.noise >= 0.8 ? 9 : game.noise >= 0.2 ? 3.8 : 0.8;
+  const hearingRange = game.noise >= 0.8 ? 11.25 : game.noise >= 0.2 ? 4.75 : 1;
   const hearsPlayer = game.noise > 0 && distance < hearingRange;
   enemy.noiseCooldown=Math.max(0,enemy.noiseCooldown-dt);
 
   if (seesPlayer) {
-    enemy.alert = clamp(enemy.alert + dt * (game.flashlight ? 1.25 : 0.9), 0, 1);
+    enemy.alert = clamp(enemy.alert + dt * 1.25 * (game.flashlight ? 1.25 : 0.9), 0, 1);
     enemy.lastKnown = { x: player.x, y: player.y };
     enemy.lastSeen = { ...enemy.lastKnown };
-    enemy.searchTimer = 2.7;
+    enemy.searchTimer = 4;
     enemy.investigateTarget=null;enemy.investigationTimer=0;
     enemy.state = distance < 5 || enemy.alert > 0.65 ? 'chase' : 'stalk';
   } else if (enemy.lastSeen && enemy.searchTimer>0) {
@@ -167,7 +167,7 @@ function enemyGoal(game, dt) {
   } else if (hearsPlayer&&enemy.noiseCooldown===0) {
     enemy.state='investigate';
     enemy.investigateTarget=approximateSoundGoal(enemy,player);
-    enemy.investigationTimer=1.8;enemy.noiseCooldown=6;enemy.alert=.2;
+    enemy.investigationTimer=2.5;enemy.noiseCooldown=6;enemy.alert=.2;
     enemy.path=[];enemy.pathTimer=0;
   } else {
     enemy.alert = 0;enemy.state='patrol';enemy.lastKnown=null;enemy.lastSeen=null;enemy.searchTimer=0;
@@ -215,11 +215,11 @@ function moveEnemy(game, dt) {
     const last=enemy.path.at(-1);
     if(last&&distanceTo(last,goal)>.0001&&bodyClearPath(last,goal,radius))enemy.path.push({...goal});
     if(enemy.path.length>1&&bodyClearPath(enemy,enemy.path[1],radius))enemy.path.shift();
-    enemy.pathTimer=.55;
+    enemy.pathTimer=enemy.state==='patrol'?.55:.3;
   }
   while(enemy.path.length&&distanceTo(enemy,enemy.path[0])<(enemy.path.length===1?.015:.06))enemy.path.shift();
   const next=enemy.path[0],remaining=next?distanceTo(enemy,next):0;
-  const speed=(enemy.state==='chase'?2.35:enemy.state==='stalk'?1.04:enemy.state==='search'?1.05:.73)+game.fuses*.075;
+  const speed=((enemy.state==='chase'?2.35:enemy.state==='stalk'?1.04:enemy.state==='search'?1.05:.73)+game.fuses*.075)*1.25;
   // Turn before accelerating out of corners. The old velocity-first update
   // let the creature travel sideways while its torso caught up with its path.
   let alignment=1;

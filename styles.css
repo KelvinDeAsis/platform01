@@ -104,3 +104,5 @@ body[data-touch="true"] .pointer-fallback{display:none}
   .interaction-prompt{bottom:130px;max-width:40vw}
   .audio-caption{bottom:145px;max-width:40vw}
 }
+
+.intro-controls{flex-wrap:wrap}.intro-controls button:disabled{opacity:.45;cursor:default}

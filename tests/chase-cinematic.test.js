@@ -23,3 +23,19 @@ test('attendant has relaxed hands and no projecting pointing finger',()=>{
  assert.ok(!WORLD.meshes.some(m=>m.id==='body-pointing-finger'));
  const hand=WORLD.meshes.find(m=>m.id==='body-hand-1');assert.ok(hand);assert.ok(hand.faces.flat().every(p=>p.z<1&&p.x<9.5));
 });
+
+test('fully powered pursuit reaches the increased speed while staying below sprint speed',()=>{
+ const g=createGame();g.elapsed=30;g.fuses=3;
+ Object.assign(g.player,{x:14.5,y:24.5});Object.assign(g.enemy,{x:14.5,y:18.5,yaw:Math.PI/2,alert:1});
+ for(let i=0;i<78;i++)updateGame(g,1/60,{});
+ const speed=Math.hypot(g.enemy.vx,g.enemy.vy);
+ assert.ok(speed>3.2&&speed<3.3);assert.equal(g.enemy.searchTimer,4);
+ assert.ok(g.enemy.pathTimer<=.3);
+});
+test('walking beyond the old hearing range starts a bounded, approximate investigation through walls',()=>{
+ const g=createGame();g.elapsed=30;g.flashlight=false;
+ Object.assign(g.player,{x:15,y:14.5,yaw:Math.PI/2});Object.assign(g.enemy,{x:10.5,y:14.5,yaw:Math.PI});
+ updateGame(g,1/60,{forward:1});
+ assert.equal(g.enemy.state,'investigate');assert.equal(g.enemy.investigationTimer,2.5);
+ assert.equal(g.enemy.lastSeen,null);assert.notDeepEqual(g.enemy.investigateTarget,{x:g.player.x,y:g.player.y});
+});

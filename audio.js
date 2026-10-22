@@ -259,7 +259,7 @@ export class HorrorAudio {
     if(!this.sampleBuffers.jumpscare)return false;
     const ctx=this.context,source=ctx.createBufferSource(),gain=ctx.createGain();
     source.buffer=this.sampleBuffers.jumpscare;source.loop=false;
-    gain.gain.value=.65;source.connect(gain).connect(this.effects);
+    gain.gain.value=.52;source.connect(gain).connect(this.effects);
     this._trackVoice(source,[source,gain]);source.start();return true;
   }
 
@@ -415,9 +415,9 @@ export class HorrorAudio {
         this._deathPlayed=true;this._silenceCreature();
         if(this._playJumpscare())break;
         // Retain a procedural catch sound if sample decoding is unavailable.
-        this._noise({ duration: 1.75, gain: 0.24, frequency: 1100, q: 0.7, attack: 0.016 });
-        this._tone({ frequency: 155, endFrequency: 28, duration: 2.25, gain: 0.24, wave: 'triangle', attack: 0.025 });
-        this._tone({ frequency: 227, endFrequency: 68, duration: 1.5, gain: 0.05, wave: 'sawtooth', attack: 0.035 });
+        this._noise({ duration: 1.75, gain: 0.192, frequency: 1100, q: 0.7, attack: 0.016 });
+        this._tone({ frequency: 155, endFrequency: 28, duration: 2.25, gain: 0.192, wave: 'triangle', attack: 0.025 });
+        this._tone({ frequency: 227, endFrequency: 68, duration: 1.5, gain: 0.04, wave: 'sawtooth', attack: 0.035 });
         break;
       case 'won':
         for (const [index, frequency] of [146.83, 220, 293.66].entries()) {

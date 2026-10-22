@@ -1,6 +1,6 @@
 # Platform 01: rendered lore opening
 
-The Play button starts five eight-second scenes rendered from the game's world. The generated opening photograph is no longer referenced or embedded in the standalone game.
+The Play button starts five scenes rendered from the game's world. Each requires at least eight seconds before Next becomes available; pages remain visible until the player advances. The generated opening photograph is no longer referenced or embedded in the standalone game.
 
 1. Curfew / maintenance order: establishes the player's role and the station erased from public maps.
 2. Evacuation train: establishes the failed departure and abandoned luggage.
@@ -8,7 +8,7 @@ The Play button starts five eight-second scenes rendered from the game's world. 
 4. Emergency circuit: identifies the three fuse locations and north civil-defence exit.
 5. Containment: establishes the danger of opening the exit and containment locks together.
 
-English captions, station ambience and static carry the story. No voiceover is used. Pause, skip, inactive-tab pause and restart remain available. Player movement, enemy AI, detection, battery and simulation time stay frozen until gameplay begins.
+English captions, station ambience and static carry the story. No voiceover is used. Pause, inactive-tab pause and restart remain available. Skip unlocks only after all five pages are completed once and persists locally, with an in-session fallback if storage is unavailable. Player movement, enemy AI, detection, battery and simulation time stay frozen until gameplay begins.
 
 Cinematic framing uses 70-degree FOV and a small eased pan without camera translation. Reduced-motion mode removes the pan. Gameplay restores the saved FOV. The opening uses the existing 15 FPS menu render budget and no bitmap scene backgrounds.
 

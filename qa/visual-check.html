@@ -84,8 +84,8 @@
         // camera yaw changes here; position advances exclusively in updateGame.
         const mouseDelta = error/.0026;
         game.player.yaw += mouseDelta*.0026;
-        if(game.stamina<25||game.sprintExhausted)this.recovering=true;
-        if(game.stamina>=80)this.recovering=false;
+        if(game.stamina<15||game.sprintExhausted)this.recovering=true;
+        if(game.stamina>=100)this.recovering=false;
         updateGame(game,dt,{forward:1,sprint:!this.recovering});
         for (const event of drainEvents(game)) if (['dead','chase'].includes(event.type)) this.messages.push(`${event.type}: ${event.text}`);
         if (game.phase === 'dead') this.result = 'FAIL: caught by active creature';

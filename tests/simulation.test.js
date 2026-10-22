@@ -206,8 +206,8 @@ test('a complete escape is possible with movement controls and an active enemy',
         assert.equal(game.phase, 'playing', `must survive on the route to ${id}`);
         assert.ok(frames++ < 2000, 'the controller must not become stuck');
         game.player.yaw = Math.atan2(point.y - game.player.y, point.x - game.player.x);
-        if(game.stamina<25||game.sprintExhausted)recovering=true;
-        if(game.stamina>=80)recovering=false;
+        if(game.stamina<15||game.sprintExhausted)recovering=true;
+        if(game.stamina>=100)recovering=false;
         updateGame(game, 1 / 60, { forward: 1, sprint: !recovering });
       }
     }
@@ -395,7 +395,7 @@ test('sound investigation has a fixed duration and does not continuously track a
   Object.assign(game.player,{x:14.5,y:14.5,yaw:0});Object.assign(game.enemy,{x:10.5,y:14.5});
   updateGame(game,1/60,{strafe:1,sprint:true});
   const target={...game.enemy.investigateTarget};
-  for(let tick=0;tick<100;tick++){
+  for(let tick=0;tick<140;tick++){
     updateGame(game,1/60,{strafe:Math.floor(tick/12)%2?1:-1,sprint:true});
     assert.equal(game.enemy.state,'investigate');assert.deepEqual(game.enemy.investigateTarget,target);
     assert.equal(game.enemy.lastKnown,null);

@@ -111,3 +111,12 @@ test('catch plays the supplied jumpscare once and restart stops old sounds',()=>
  a.play('death');samples=a.context.nodes.filter(n=>n.buffer===a.sampleBuffers.jumpscare);assert.equal(samples.length,2);
  a.dispose();assert.equal(a._voices.size,0);assert.equal(a.context.state,'closed');assert.ok(samples.every(n=>n.stopped));
 });
+
+test('jumpscare sample and procedural fallback are reduced by twenty percent',()=>{
+ const {a}=fixture();a.play('death');
+ const source=a.context.nodes.find(n=>n.buffer===a.sampleBuffers.jumpscare);
+ assert.equal(source.connections[0].gain.value,.52);
+ a.resetStory();a.sampleBuffers.jumpscare=null;
+ const gains=[];a._tone=a._noise=options=>gains.push(options.gain);
+ a.play('death');assert.deepEqual(gains,[.192,.192,.04]);a.dispose();
+});

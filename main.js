@@ -34,6 +34,8 @@ let renderDirty = true;
 let introElapsed = 0;
 let introShot = -1;
 let introPaused = false;
+let introCompleted = false;
+try { introCompleted = localStorage.getItem('lrt-intro-completed') === 'true'; } catch {}
 let captionUntil = 0;
 const introGame = createGame();
 const INTRO_SHOTS = [
@@ -152,18 +154,21 @@ function startGame() {
   endingAt = 0; noticeUntil = 0; hudTime = 0;
   $('notification').textContent = '';
   audio.resetStory?.();
-  introElapsed=0;introShot=-1;introPaused=false;
+  introElapsed=0;introShot=0;introPaused=false;
   showScreen('intro');releaseMouse();
   renderer.setFov(70);
   $('intro-pause').textContent='PAUSE';
   $('intro-pause').setAttribute('aria-pressed','false');
+  $('intro-skip').hidden=!introCompleted;
+  $('intro-skip').disabled=!introCompleted;
   updateIntro(0);
   audio.start();
   previousTime=performance.now();
-  $('intro-skip').focus();
+  (introCompleted?$('intro-skip'):$('intro-pause')).focus();
 }
 function beginGameplay() {
-  if(screen!=='intro')return;
+  if(screen!=='intro'||!introCompleted)return;
+  audio.setPaused(false);
   audio.silenceSpeech?.();
   $('audio-caption').textContent='';captionUntil=0;
   showScreen('playing');
@@ -182,23 +187,38 @@ function setIntroPaused(value){
 }
 function updateIntro(dt){
   if(introPaused)return;
-  introElapsed+=dt;
-  let start=0,index=0;
-  while(index<INTRO_SHOTS.length&&introElapsed>=start+INTRO_SHOTS[index].duration){start+=INTRO_SHOTS[index].duration;index++;}
-  if(index===INTRO_SHOTS.length){beginGameplay();return;}
-  const shot=INTRO_SHOTS[index],progress=(introElapsed-start)/shot.duration;
-  if(index!==introShot){
-    introShot=index;$('intro-tag').textContent=shot.tag;$('intro-title').textContent=shot.title;$('intro-text').textContent=shot.text;
-    $('intro-counter').textContent=`${String(index+1).padStart(2,'0')} / ${String(INTRO_SHOTS.length).padStart(2,'0')}`;
+  const start=INTRO_SHOTS.slice(0,introShot).reduce((sum,shot)=>sum+shot.duration,0);
+  const shot=INTRO_SHOTS[introShot];
+  introElapsed=Math.min(start+shot.duration,introElapsed+dt);
+  const progress=(introElapsed-start)/shot.duration;
+  if($('intro-title').textContent!==shot.title){
+    $('intro-tag').textContent=shot.tag;$('intro-title').textContent=shot.title;$('intro-text').textContent=shot.text;
+    $('intro-counter').textContent=`${String(introShot+1).padStart(2,'0')} / ${String(INTRO_SHOTS.length).padStart(2,'0')}`;
     if(shot.radio)audio.playBoothRadio?.();
   }
+  $('intro-next').disabled=progress<1;
+  $('intro-next').textContent=progress<1?`NEXT (${Math.ceil(shot.duration*(1-progress))}s)`:introShot===INTRO_SHOTS.length-1?'ENTER STATION':'NEXT';
   // The preview framing is rendered by the game itself. A small eased pan
   // stays at the verified camera position and stops when the film is paused.
   const pan=reducedMotion?0:(progress*progress*(3-2*progress)-.5)*.035;
   introGame.player={...shot.camera,yaw:shot.camera.yaw+pan};
   introGame.elapsed=0;
-  $('intro-fade').style.opacity=String(Math.max(0,1-progress*shot.duration/.65,1-(1-progress)*shot.duration/.55));
+  $('intro-fade').style.opacity=String(Math.max(0,1-progress*shot.duration/.65));
   $('intro-progress').style.width=`${introElapsed/INTRO_DURATION*100}%`;
+}
+function nextIntroPage(){
+  if(screen!=='intro'||introPaused)return;
+  const end=INTRO_SHOTS.slice(0,introShot+1).reduce((sum,shot)=>sum+shot.duration,0);
+  if(introElapsed<end)return;
+  if(introShot===INTRO_SHOTS.length-1){
+    introCompleted=true;
+    try {localStorage.setItem('lrt-intro-completed','true');} catch {}
+    beginGameplay();
+  }else{
+    introShot++;
+    updateIntro(0);
+    renderDirty=true;
+  }
 }
 function pause() {
   if (screen !== 'playing') return;
@@ -218,7 +238,7 @@ function returnToMainMenu() {
   if(!['confirm-menu','ending'].includes(screen))return;
   endingAt=0;noticeUntil=0;fallbackUntil=0;captionUntil=0;
   game=createGame();
-  introElapsed=0;introShot=-1;introPaused=false;
+  introElapsed=0;introShot=0;introPaused=false;
   audio.resetStory?.();audio.silenceSpeech?.();
   showScreen('menu');releaseMouse();
   renderer.setFov(fieldOfView);
@@ -292,6 +312,7 @@ function updateHUD() {
 
 $('start-button').addEventListener('click',startGame);
 $('intro-skip').addEventListener('click',beginGameplay);
+$('intro-next').addEventListener('click',nextIntroPage);
 $('intro-pause').addEventListener('click',()=>setIntroPaused(!introPaused));
 $('resume-button').addEventListener('click',resume);
 $('restart-button').addEventListener('click',startGame);

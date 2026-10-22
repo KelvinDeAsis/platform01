@@ -49,7 +49,7 @@ function setupControls(savedSettings=null) {
   const storage={value:savedSettings};
   const context = {
     WORLD, createGame, updateGame, interact, getTarget, drainEvents, applyLook, document, window,
-    matchMedia: () => ({ matches: false }), localStorage: { getItem: () => storage.value, setItem(key,value) {storage.value=value;} },
+    matchMedia: () => ({ matches: false }), localStorage: { getItem: key => key==='lrt-intro-completed'?'true':storage.value, setItem(key,value) {storage.value=value;} },
     performance: { now: () => clock }, requestAnimationFrame: callback => { animationFrame = callback; },
     StationRenderer: class {
       setGraphics(value){this.graphics=value;this.targetFPS=value==='low'?30:60;}

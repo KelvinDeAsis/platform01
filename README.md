@@ -6,7 +6,7 @@ Previous release audit (2026-10-17): 108 regression tests, 26 reporter checks, 7
 
 During curfew in a decaying European city, a maintenance worker enters a station erased from public maps. The entrance seals behind them. Restoring the emergency circuit opens the civil-defence exit, but releases the station’s perimeter containment locks as well. The creature already roams inside; power risks letting it reach the city.
 
-Play begins with a 40-second, five-shot in-engine introduction: curfew work order, stranded evacuation train, murdered attendant, emergency generator and sealed entrance. Pause or skip with the on-screen controls; Escape pauses/resumes. Gameplay time, creature detection, movement and battery use begin after it ends. The sealed booth has a bloodied attendant slumped beside a readable notice identifying all three fuse locations and the northeast generator room.
+Play begins with a five-page in-engine introduction, with an eight-second minimum per page (40 seconds total): curfew work order, stranded evacuation train, murdered attendant, emergency generator and sealed entrance. Use Next when finished reading each page; the final button enters the station. Pause remains available, and Escape pauses/resumes. Skipping (button or Enter) unlocks only after completing all five pages once. Completion persists in this browser; when storage is unavailable it lasts for the current session. Gameplay time, creature detection, movement and battery use begin after it ends. The sealed booth has a bloodied attendant slumped beside a readable notice identifying all three fuse locations and the northeast generator room.
 
 Ambience includes transformer hum, ventilation, rain, water drips and radio static. There are no voiceovers. The supervisor recorder retains its written transcript; the creature uses embedded breathing and jumpscare recordings with spatial footsteps.
 
@@ -16,7 +16,7 @@ All thirteen station areas have room-specific furniture, equipment, signage and 
 
 The creature retains its hunched posture, longer legs, twelve viewing angles, sixteen walk poses, eight breathing poses and cornering slowdown. Earlier evidence is in the [creature revision report](qa/creature-polish.md).
 
-A first-person survival horror game in a sealed European underground station. Find three fuses, restore emergency power, and escape through the north civil-defence exit. The creature patrols, sees light, and investigates noise. Break line of sight: it searches its last sighting for 2.7 seconds, then forgets you and returns to patrol. Hidden footsteps trigger a brief investigation of an approximate sound location; they cannot sustain pursuit or reveal your exact position.
+A first-person survival horror game in a sealed European underground station. Find three fuses, restore emergency power, and escape through the north civil-defence exit. The creature patrols, sees light, and investigates noise. Break line of sight: it searches its last sighting for 4 seconds, then forgets you and returns to patrol. Hidden footsteps trigger a brief investigation of an approximate sound location; they cannot sustain pursuit or reveal your exact position.
 
 ## Play
 
