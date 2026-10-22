@@ -1,0 +1,17 @@
+{
+  "floatingJoystick": true,
+  "multitouch": true,
+  "thirdFingerActions": true,
+  "cancelStopsMovement": true,
+  "transientResources": true,
+  "contextualInteract": true,
+  "fullscreenFailureContinues": true,
+  "realBrowserFullscreen": true,
+  "viewports": [
+    "390x780",
+    "844x390",
+    "667x320",
+    "320x568"
+  ],
+  "pageErrors": []
+}

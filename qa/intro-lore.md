@@ -1,6 +1,6 @@
 # Platform 01: rendered lore opening
 
-The Play button starts five scenes rendered from the game's world. Each requires at least eight seconds before Next becomes available; pages remain visible until the player advances. The generated opening photograph is no longer referenced or embedded in the standalone game.
+The Play button starts five scenes rendered from the game's world. Each requires at least five seconds before Next becomes available; pages remain visible until the player advances. The generated opening photograph is no longer referenced or embedded in the standalone game.
 
 1. Curfew / maintenance order: establishes the player's role and the station erased from public maps.
 2. Evacuation train: establishes the failed departure and abandoned luggage.

@@ -58,7 +58,7 @@ test('intro pause, tab hiding, page advancement and replay preserve the game sta
  h.el('intro-pause').emit('click');h.frame(100);assert.ok(h.snapshot().introElapsed>at);
  h.document.hidden=true;h.document.emit('visibilitychange');h.frame(5000);assert.equal(h.snapshot().introPaused,true);
  h.document.hidden=false;h.document.emit('visibilitychange');h.el('intro-pause').emit('click');
- for(let page=0;page<5;page++){for(let i=0;i<81;i++)h.frame(100);h.el('intro-next').emit('click');}
+ for(let page=0;page<5;page++){for(let i=0;i<51;i++)h.frame(100);h.el('intro-next').emit('click');}
  assert.equal(h.snapshot().screen,'playing');assert.ok(h.snapshot().elapsed<2,'AI grace time begins after the film');
  h.el('restart-button').emit('click');assert.equal(h.snapshot().screen,'intro');assert.equal(h.snapshot().introElapsed,0);assert.equal(h.snapshot().battery,100);
 });
@@ -73,7 +73,7 @@ test('all five lore chapters render their scene and restore the saved gameplay F
    assert.equal(render.player.x,camera.x);assert.equal(render.player.y,camera.y);
    assert.equal(render.fov,70);assert.equal(render.options.menu,true);assert.equal(render.time,0);
    assert.equal(h.snapshot().elapsed,0);chapters.push(h.el('intro-text').textContent);
-   for(let i=0;i<81;i++)h.frame(100);h.el('intro-next').emit('click');
+   for(let i=0;i<51;i++)h.frame(100);h.el('intro-next').emit('click');
   }
   assert.match(chapters[0],/maintenance worker/);assert.match(chapters[0],/public map/);
   assert.match(chapters[1],/evacuation/);assert.match(chapters[2],/murdered/);
@@ -135,11 +135,11 @@ test('all voice synthesis and playback hooks are absent from active audio and UI
 
 function completeIntro(h){
  for(let page=0;page<5;page++){
-  for(let i=0;i<81;i++)h.frame(100);
+  for(let i=0;i<51;i++)h.frame(100);
   h.el('intro-next').emit('click');
  }
 }
-test('first intro requires every page and eight seconds per page; completion persists',()=>{
+test('first intro requires every page and five seconds per page; completion persists',()=>{
  const storage=new Map(),h=fixture({completed:false,storage});
  h.el('start-button').emit('click');
  assert.equal(h.el('intro-skip').hidden,true);assert.equal(h.el('intro-skip').disabled,true);
@@ -148,7 +148,7 @@ test('first intro requires every page and eight seconds per page; completion per
  assert.equal(storage.has('lrt-intro-completed'),false);
  const interrupted=fixture({completed:false,storage});interrupted.el('start-button').emit('click');assert.equal(interrupted.el('intro-skip').hidden,true);
  for(let i=0;i<100;i++)h.frame(100);
- assert.equal(h.snapshot().introElapsed,8);assert.equal(h.el('intro-counter').textContent,'01 / 05');
+ assert.equal(h.snapshot().introElapsed,5);assert.equal(h.el('intro-counter').textContent,'01 / 05');
  h.el('intro-pause').emit('click');h.el('intro-next').emit('click');assert.equal(h.el('intro-counter').textContent,'01 / 05');h.el('intro-pause').emit('click');
  completeIntro(h);assert.equal(h.snapshot().screen,'playing');assert.equal(h.snapshot().elapsed,0);assert.equal(storage.get('lrt-intro-completed'),'true');
  const reload=fixture({completed:false,storage});reload.el('start-button').emit('click');assert.equal(reload.el('intro-skip').hidden,false);reload.window.emit('keydown',{code:'Enter'});assert.equal(reload.snapshot().screen,'playing');

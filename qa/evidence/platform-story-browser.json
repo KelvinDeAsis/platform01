@@ -4,7 +4,7 @@
   "simulationFrozenInIntro": true,
   "pauseResume": true,
   "fiveManualPages": true,
-  "minimumFortySeconds": true,
+  "minimumTwentyFiveSeconds": true,
   "retrySkip": true,
   "reloadSkip": true,
   "mobileNoOverflow": true,

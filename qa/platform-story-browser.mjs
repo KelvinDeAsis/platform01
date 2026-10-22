@@ -37,6 +37,6 @@ try{
  await page.locator('#intro-skip').click();assert.equal(await page.evaluate(()=>__storyQA.screen),'playing');
  const cold=await context.newPage();await context.setOffline(true);cold.on('pageerror',e=>errors.push(e.message));await cold.setContent(html,{waitUntil:'load'});await cold.locator('#start-button').click();assert.equal(await cold.locator('#intro').isVisible(),true);assert.equal(await cold.locator('#intro-skip').isVisible(),false);
  assert.deepEqual(errors,[]);
- const report={title:true,firstRunSkipBlocked:true,simulationFrozenInIntro:true,pauseResume:true,fiveManualPages:true,minimumFortySeconds:true,retrySkip:true,reloadSkip:true,mobileNoOverflow:true,coldOfflineStart:true,pageErrors:errors};
+ const report={title:true,firstRunSkipBlocked:true,simulationFrozenInIntro:true,pauseResume:true,fiveManualPages:true,minimumTwentyFiveSeconds:true,retrySkip:true,reloadSkip:true,mobileNoOverflow:true,coldOfflineStart:true,pageErrors:errors};
  writeFileSync('qa/evidence/platform-story-browser.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
 }finally{await browser.close();}

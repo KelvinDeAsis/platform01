@@ -24,7 +24,7 @@ function controls({lock=true,coarse=false}={}){
  document.querySelector=()=>element('brand');document.documentElement=new Element();
  document.exitPointerLock=()=>{releases++;document.pointerLockElement=null;};
  if(lock)canvas.requestPointerLock=()=>{requests++;return undefined;};
- const context={WORLD,createGame,updateGame,interact,getTarget,drainEvents,applyLook,document,window,
+ const context={WORLD,createGame,updateGame,interact,getTarget,drainEvents,applyLook,document,window,setTimeout,
   matchMedia:()=>({matches:coarse}),localStorage:{getItem:key=>key==='lrt-intro-completed'?'true':null,setItem(){}},performance:{now:()=>clock},requestAnimationFrame:fn=>frame=fn,
   StationRenderer:class{setFov(){}resize(){}render(){renders++;}trackFrameTime(){}loadCreature(){return Promise.resolve(true);}},
   HorrorAudio:class{setVolume(){}setMuted(){}setPaused(){}start(){}play(){}update(){}},console};
@@ -145,17 +145,30 @@ test('arrow turning and finite sensitivity survive pause and 360 degree crossing
  h.element('resume-button').emit('click');h.frame(5050);assert.equal(h.state().yaw,paused,'pause clears the held arrow');
 });
 
-test('mobile sprint toggles while moving and clears on stop, crouch, exhaustion, pause, or cancellation',()=>{
- const h=controls({coarse:true}),pad=h.element('touch-move'),button=h.element('touch-run');
- const move=()=>{pad.emit('pointerdown',{pointerId:7,clientX:64,clientY:64});pad.emit('pointermove',{pointerId:7,clientX:64,clientY:0});};
- button.emit('click');assert.equal(h.state().touchSprint,false,'cannot arm while stopped');
- move();button.emit('click');assert.equal(h.state().touchSprint,true);assert.equal(button.attributes['aria-pressed'],'true');
- button.emit('click');assert.equal(h.state().touchSprint,false);
- button.emit('click');h.element('touch-crouch').emit('click');assert.equal(h.state().touchSprint,false);
- h.element('touch-crouch').emit('click');button.emit('click');pad.emit('pointerup',{pointerId:7});assert.equal(h.state().touchSprint,false);
- move();button.emit('click');h.run('game.stamina=.01');h.frame(100);assert.equal(h.state().touchSprint,false);
- h.window.emit('blur');assert.equal(h.state().touchSprint,false);button.emit('click');assert.equal(h.state().touchSprint,false);
- h.element('resume-button').emit('click');move();button.emit('click');h.element('touch-controls').emit('pointercancel');assert.equal(h.state().touchSprint,false);
+test('floating joystick sprint threshold and cancellation preserve safe movement',()=>{
+ const h=controls({coarse:true}),pad=h.element('touch-move');
+ const drag=y=>pad.emit('pointermove',{pointerId:7,clientX:100,clientY:y});
+ const move=()=>{pad.emit('pointerdown',{pointerId:7,clientX:100,clientY:200});drag(150);};
+ move();assert.equal(h.state().touchSprint,true);assert.equal(pad.dataset.active,'true');
+ drag(165);assert.equal(h.state().touchSprint,false);
+ drag(160);assert.equal(h.state().touchSprint,true);
+ h.element('touch-crouch').emit('click');drag(150);assert.equal(h.state().touchSprint,false);
+ h.element('touch-crouch').emit('click');drag(150);assert.equal(h.state().touchSprint,true);
+ pad.emit('pointerup',{pointerId:7});assert.equal(h.state().touchSprint,false);assert.equal(pad.dataset.active,'false');
+ move();h.run('game.stamina=.01');h.frame(100);assert.equal(h.state().touchSprint,false);
+ h.window.emit('blur');assert.equal(h.state().touchSprint,false);
+ h.element('resume-button').emit('click');move();h.document.emit('fullscreenchange');
+ assert.equal(h.state().touchSprint,false);assert.equal(Math.hypot(h.state().touchMove.forward,h.state().touchMove.strafe),0);
+});
+
+test('mobile resources hide after settling and stay visible when low; objectives follow progress',()=>{
+ const h=controls({coarse:true});h.run('game.flashlight=false;game.battery=50;updateHUD();game.battery=100;game.stamina=100;updateHUD()');
+ assert.equal(h.document.body.dataset.batteryVisible,'true');
+ h.frame(4000);assert.equal(h.document.body.dataset.batteryVisible,'false');
+ h.frame(6000);assert.equal(h.document.body.dataset.objectiveVisible,'false');
+ h.run('game.battery=10;game.stamina=10;game.fuses=1;updateHUD()');
+ assert.equal(h.document.body.dataset.batteryVisible,'true');assert.equal(h.document.body.dataset.staminaVisible,'true');assert.equal(h.document.body.dataset.objectiveVisible,'true');
+ h.run('game.flashlight=true;updateHUD()');assert.equal(h.element('touch-interact').hidden,true);
 });
 
 test('two touch pointers move and look independently with a radial dead zone and clamped diagonals',()=>{
@@ -285,4 +298,31 @@ test('menu, intro, pause, notes, confirmation and endings never regenerate or dr
  h.run('game.phase="won";finish()');h.frame(400);assert.equal(h.state().stamina,37);
  h.element('ending-menu-button').emit('click');h.run('game.stamina=37');h.frame(500);assert.equal(h.state().stamina,37);
  h.element('start-button').emit('click');h.run('game.stamina=37');h.frame(600);assert.equal(h.state().stamina,37);
+});
+
+test('fullscreen handles entry, orientation failure, external exit and unavailable APIs',async()=>{
+ const h=controls({coarse:true});let locked=0;
+ h.window.screen={orientation:{lock:async()=>{locked++;throw Error('unsupported orientation');}}};
+ h.document.documentElement.requestFullscreen=async()=>{h.document.fullscreenElement=h.document.documentElement;h.document.emit('fullscreenchange');};
+ await h.run('toggleFullscreen()');assert.equal(locked,1);assert.equal(h.element('pause-fullscreen').textContent,'EXIT FULLSCREEN');
+ h.document.exitFullscreen=async()=>{h.document.fullscreenElement=null;h.document.emit('fullscreenchange');};
+ await h.run('toggleFullscreen()');assert.equal(h.element('pause-fullscreen').textContent,'ENTER FULLSCREEN');
+ h.document.documentElement.requestFullscreen=async()=>{throw Error('denied');};
+ await h.run('toggleFullscreen()');assert.match(h.element('display-status').textContent,/unavailable/);assert.equal(h.state().screen,'playing');
+ delete h.document.documentElement.requestFullscreen;await h.run('toggleFullscreen()');assert.match(h.element('display-status').textContent,/unavailable/);
+});
+
+test('non-primary fingers activate run and actions while movement and look remain held',()=>{
+ const h=controls({coarse:true}),move=h.element('touch-move'),look=h.element('touch-look');
+ move.emit('pointerdown',{pointerId:1,clientX:100,clientY:200});move.emit('pointermove',{pointerId:1,clientX:100,clientY:175});
+ look.emit('pointerdown',{pointerId:2,clientX:250,clientY:200});
+ const finger={pointerId:3,pointerType:'touch',isPrimary:false};
+ h.element('touch-run').emit('pointerdown',finger);assert.equal(h.state().touchSprint,true);
+ move.emit('pointermove',{pointerId:1,clientX:100,clientY:170});assert.equal(h.state().touchSprint,true);
+ const light=h.run('game.flashlight');h.element('touch-light').emit('pointerdown',finger);assert.equal(h.run('game.flashlight'),!light);
+ h.element('touch-light').emit('click',{detail:1});assert.equal(h.run('game.flashlight'),!light,'compatibility click must not toggle twice');
+ const yaw=h.state().yaw;look.emit('pointermove',{pointerId:2,clientX:270,clientY:200});assert.notEqual(h.state().yaw,yaw);
+ assert.ok(h.state().touchMove.forward>0);
+ h.element('touch-crouch').emit('pointerdown',finger);assert.equal(h.state().touchCrouch,true);assert.equal(h.state().touchSprint,false);
+ h.element('touch-pause').emit('pointerdown',finger);assert.equal(h.state().screen,'pause');assert.equal(h.state().touchMove.forward,0);
 });
