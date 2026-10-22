@@ -3,6 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="theme-color" content="#11120f" />
     <meta name="description" content="During curfew in a decaying city, a maintenance worker enters Platform 01. Restore power, unlock the civil-defence exit, and survive." />
     <title>Platform 01 - Horror</title>
@@ -148,9 +151,15 @@ body[data-touch="true"] #touch-run{grid-column:1;grid-row:1}
 
 .creator-credit{margin:18px 0;color:#aeb79d;font:11px/1.5 var(--mono);letter-spacing:.08em}.creator-credit strong{color:#e6e3d9;font-weight:normal}
 
+html,body,button,a,input,select,.menu-screen,.dialog-screen,.intro-screen{touch-action:manipulation}
+#scene,.touch-controls,.touch-pad,.touch-look-area,.touch-actions button,#touch-pause{touch-action:none}
+body[data-touch="true"] #touch-run[aria-pressed="true"]{background:#81704be8;border:2px solid #fff0b3;color:#fff7dc;box-shadow:0 0 14px #d8bd7755}
+#fullscreen-help{z-index:25}#fullscreen-help p{font:13px/1.8 var(--mono);color:#c5cdb6}#fullscreen-help .primary-button{margin-top:24px}
+
 </style>
   </head>
   <body>
+    <section id="fullscreen-help" class="dialog-screen" hidden role="dialog" aria-modal="true" aria-labelledby="fullscreen-help-title"><div class="dialog-panel"><h2 id="fullscreen-help-title">Play fullscreen</h2><p>This browser does not support fullscreen for this game.</p><p>On iPhone: Share → Add to Home Screen → Open as Web App → Add. Then launch the game from its Home Screen icon.</p><button id="fullscreen-help-close" class="primary-button">CONTINUE</button></div></section>
     <p id="display-status" role="status"></p>
     <canvas id="scene" aria-label="First-person view of Platform 01, a sealed underground station"></canvas>
     <div id="chase-overlay" aria-hidden="true"></div>
@@ -206,7 +215,7 @@ body[data-touch="true"] #touch-run{grid-column:1;grid-row:1}
     </div>
 
     <section id="pause" class="dialog-screen" hidden aria-labelledby="pause-title">
-      <div class="dialog-panel pause-panel"><span class="eyebrow">FIELD RECORDING INTERRUPTED</span><h2 id="pause-title">Signal paused<span class="title-period">.</span></h2><p class="dialog-description">Take a breath. The station can wait.</p><button id="resume-button" class="primary-button"><span>RESUME RECORDING</span><span class="button-arrow" aria-hidden="true">↗</span></button><div class="settings"><label for="sensitivity"><span>LOOK SENSITIVITY</span><input id="sensitivity" type="range" min="0.6" max="2" step="0.1" value="1" /></label><label for="fov"><span class="fov-label">FIELD OF VIEW <output id="fov-value" for="fov">85°</output></span><input id="fov" type="range" min="60" max="110" step="1" value="85" aria-label="Field of view" /></label><label for="graphics"><span>GRAPHICS</span><select id="graphics" aria-label="Graphics quality"><option value="auto">AUTOMATIC</option><option value="low">LOW / 30 FPS</option></select></label><label for="volume"><span>SOUND VOLUME</span><input id="volume" type="range" min="0" max="1" step="0.05" value="0.5" /></label></div><p class="pause-controls">WASD move <span>·</span> E interact <span>·</span> F flashlight<br />Shift run <span>·</span> C crouch <span>·</span> Esc resume</p><button id="pause-fullscreen" class="text-button">ENTER FULLSCREEN</button><div class="pause-menu-actions"><button id="restart-button" class="text-button restart-button">RESTART FROM THE BEGINNING</button><button id="pause-menu-button" class="text-button menu-button">MAIN MENU</button></div></div>
+      <div class="dialog-panel pause-panel"><span class="eyebrow">FIELD RECORDING INTERRUPTED</span><h2 id="pause-title">Signal paused<span class="title-period">.</span></h2><p class="dialog-description">Take a breath. The station can wait.</p><button id="resume-button" class="primary-button"><span>RESUME RECORDING</span><span class="button-arrow" aria-hidden="true">↗</span></button><div class="settings"><label for="sensitivity"><span>LOOK SENSITIVITY</span><input id="sensitivity" type="range" min="0.6" max="2" step="0.1" value="1" /></label><label for="fov"><span class="fov-label">FIELD OF VIEW <output id="fov-value" for="fov">100°</output></span><input id="fov" type="range" min="60" max="110" step="1" value="100" aria-label="Field of view" /></label><label for="graphics"><span>GRAPHICS</span><select id="graphics" aria-label="Graphics quality"><option value="auto">AUTOMATIC</option><option value="low">LOW / 30 FPS</option></select></label><label for="volume"><span>SOUND VOLUME</span><input id="volume" type="range" min="0" max="1" step="0.05" value="0.5" /></label></div><p class="pause-controls">WASD move <span>·</span> E interact <span>·</span> F flashlight<br />Shift run <span>·</span> C crouch <span>·</span> Esc resume</p><button id="pause-fullscreen" class="text-button">ENTER FULLSCREEN</button><div class="pause-menu-actions"><button id="restart-button" class="text-button restart-button">RESTART FROM THE BEGINNING</button><button id="pause-menu-button" class="text-button menu-button">MAIN MENU</button></div></div>
     </section>
 
     <section id="confirm-menu" class="dialog-screen confirm-screen" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirm-menu-title" aria-describedby="confirm-menu-text"><div class="dialog-panel"><span class="eyebrow">LEAVE RECORDING</span><h2 id="confirm-menu-title">Return to main menu?</h2><p id="confirm-menu-text" class="dialog-description">Current progress will be lost.</p><button id="cancel-menu" class="primary-button">CANCEL</button><button id="confirm-menu-button" class="text-button menu-button">RETURN TO MAIN MENU</button></div></section>
@@ -3432,7 +3441,7 @@ let game = createGame();
 let screen = 'menu';
 let muted = false;
 let sensitivity = 1;
-let fieldOfView = 85;
+let fieldOfView = 100;
 let graphics = 'auto';
 let dragging = false;
 let lastMouse = null;
@@ -3485,7 +3494,7 @@ try {
   const saved = JSON.parse(localStorage.getItem('lrt-settings') || '{}');
   sensitivity = Number.isFinite(saved.sensitivity) ? Math.max(.6,Math.min(2,saved.sensitivity)) : 1;
   muted = saved.muted === true;
-  fieldOfView=Number.isFinite(saved.fov)?Math.max(60,Math.min(110,Math.round(saved.fov))):85;
+  fieldOfView=Number.isFinite(saved.fov)?Math.max(60,Math.min(110,Math.round(saved.fov))):100;
   graphics=saved.graphics==='low'?'low':'auto';
   $('sensitivity').value = sensitivity;
   $('volume').value = Number.isFinite(saved.volume) ? Math.max(0,Math.min(1,saved.volume)) : .5;
@@ -3731,6 +3740,7 @@ function updateHUD() {
   document.body.dataset.batteryVisible=String(now<batteryUntil||game.battery<20);
   document.body.dataset.staminaVisible=String(now<staminaUntil||game.stamina<25||game.sprintExhausted);
   document.body.dataset.objectiveVisible=String(now<objectiveUntil);
+  refreshRunIndicator();
   $('touch-light').setAttribute('aria-pressed',String(game.flashlight));
   const target = screen === 'playing' ? getTarget(game) : null;
   $('touch-interact').hidden=!target;
@@ -3754,38 +3764,49 @@ $('confirm-menu-button').addEventListener('click',returnToMainMenu);
 $('ending-menu-button').addEventListener('click',returnToMainMenu);
 $('close-note').addEventListener('click',resume);
 $('mute-button').addEventListener('click',()=>{muted=!muted;audio.setMuted(muted);refreshMute();saveSettings();});
+function standaloneDisplay(){return window.navigator?.standalone===true||window.matchMedia?.('(display-mode: standalone)').matches===true;}
+function fullscreenElement(){return document.fullscreenElement||document.webkitFullscreenElement;}
+function fullscreenRequest(){return document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;}
 function syncFullscreen(){
-  const active=Boolean(document.fullscreenElement);
-  $('fullscreen-button').textContent=active?'EXIT FULLSCREEN':'FULLSCREEN';
-  $('pause-fullscreen').textContent=active?'EXIT FULLSCREEN':'ENTER FULLSCREEN';
-  $('pause-fullscreen').setAttribute('aria-pressed',String(active));
+  const active=Boolean(fullscreenElement()),app=standaloneDisplay(),supported=Boolean(fullscreenRequest());
+  for(const id of ['fullscreen-button','pause-fullscreen','mobile-fullscreen-play']){
+    const button=$(id);
+    button.textContent=app?'APP MODE':active?'EXIT FULLSCREEN':!supported?'HOW TO PLAY FULLSCREEN':id==='mobile-fullscreen-play'?'PLAY FULLSCREEN':'ENTER FULLSCREEN';
+    button.setAttribute('aria-pressed',String(active||app));
+    button.disabled=app;
+  }
 }
 async function toggleFullscreen(){
   clearControls();
+  if(standaloneDisplay()){syncFullscreen();return;}
+  const request=fullscreenRequest();
+  if(!fullscreenElement()&&!request){$('fullscreen-help').hidden=false;syncFullscreen();return;}
   try{
-    if(document.fullscreenElement){await document.exitFullscreen();}
-    else{
-      if(!document.documentElement.requestFullscreen)throw Error('unavailable');
-      await document.documentElement.requestFullscreen();
+    if(fullscreenElement()){
+      const exit=document.exitFullscreen||document.webkitExitFullscreen;
+      await exit.call(document);
+    }else{
+      await request.call(document.documentElement);
       if(touchMode)try{await window.screen?.orientation?.lock?.('landscape');}catch{}
     }
     $('display-status').textContent='';
   }catch{
-    const message='Fullscreen unavailable. Continue in browser view.';
-    $('display-status').textContent=message;
+    $('display-status').textContent='Fullscreen request denied. Try again from this browser tab.';
     setTimeout(()=>{$('display-status').textContent='';},5000);
   }
   syncFullscreen();
 }
+$('fullscreen-help-close').addEventListener('click',()=>{$('fullscreen-help').hidden=true;});
 $('fullscreen-button').addEventListener('click',toggleFullscreen);
 $('pause-fullscreen').addEventListener('click',toggleFullscreen);
 $('mobile-fullscreen-play').addEventListener('click',()=>{toggleFullscreen();startGame();});
-document.addEventListener('fullscreenchange',()=>{clearControls();syncFullscreen();renderer.resize();renderDirty=true;});
+for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,()=>{clearControls();syncFullscreen();renderer.resize();renderDirty=true;});
+syncFullscreen();
 $('sensitivity').addEventListener('input',e=>{
   const value=Number(e.target.value);sensitivity=Number.isFinite(value)?Math.max(.6,Math.min(2,value)):1;
   e.target.value=sensitivity;saveSettings();
 });
-$('fov').addEventListener('input',e=>{const value=Number(e.target.value);fieldOfView=Number.isFinite(value)?Math.max(60,Math.min(110,Math.round(value))):85;refreshFov();saveSettings();});
+$('fov').addEventListener('input',e=>{const value=Number(e.target.value);fieldOfView=Number.isFinite(value)?Math.max(60,Math.min(110,Math.round(value))):100;refreshFov();saveSettings();});
 $('volume').addEventListener('input',e=>{audio.setVolume(Number(e.target.value));saveSettings();});
 $('graphics').addEventListener('change',e=>{
   graphics=e.target.value==='low'?'low':'auto';e.target.value=graphics;
@@ -3957,7 +3978,13 @@ touchAction('touch-run',()=>{
   touchRun=!touchRun;touchSprint=touchRun;
   $('touch-run').setAttribute('aria-pressed',String(touchRun));
 });
-function resetTouchSprint(){touchRun=false;touchSprint=false;$('touch-run').setAttribute('aria-pressed','false');}
+function refreshRunIndicator(){
+  const running=screen==='playing'&&touchSprint&&game.sprinting&&!game.crouching&&!game.sprintExhausted;
+  const button=$('touch-run');
+  button.textContent=game.sprintExhausted?'RECOVER':running?'RUNNING':'RUN';
+  button.setAttribute('aria-pressed',String(running));
+}
+function resetTouchSprint(){touchRun=false;touchSprint=false;refreshRunIndicator();}
 resetTouchPads.add(resetTouchSprint);
 $('touch-controls').addEventListener('pointercancel',resetTouchSprint);
 

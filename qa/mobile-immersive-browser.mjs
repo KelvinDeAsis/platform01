@@ -12,13 +12,15 @@ try{
  await page.goto('http://127.0.0.1:4178/LRT.html');
  await page.evaluate(()=>{document.documentElement.requestFullscreen=async()=>{throw Error('denied');};});
  await page.locator('#mobile-fullscreen-play').tap();
- assert.equal(await page.evaluate(()=>__mobileQA.screen),'intro');assert.match(await page.locator('#display-status').textContent(),/unavailable/);assert.ok(await page.locator('#display-status').isVisible());
+ assert.equal(await page.evaluate(()=>__mobileQA.screen),'intro');assert.match(await page.locator('#display-status').textContent(),/denied/);assert.ok(await page.locator('#display-status').isVisible());
  await page.locator('#intro-skip').tap();
  const cdp=await context.newCDPSession(page);
  const touch=(type,touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints});
  const left={x:100,y:500,id:1},moving={x:100,y:450,id:1},right={x:250,y:400,id:2};
  await touch('touchStart',[left]);await touch('touchMove',[moving]);
  assert.equal(await page.evaluate(()=>__mobileQA.sprint),true);
+ await page.waitForFunction(()=>document.getElementById('touch-run').textContent==='RUNNING');
+ assert.equal(await page.locator('#touch-run').getAttribute('aria-pressed'),'true');
  const yaw=await page.evaluate(()=>__mobileQA.game.player.yaw);
  await touch('touchStart',[moving,right]);await touch('touchMove',[moving,{...right,x:270}]);await page.waitForTimeout(150);
  assert.notEqual(await page.evaluate(()=>__mobileQA.game.player.yaw),yaw);assert.equal(await page.evaluate(()=>__mobileQA.sprint),true);
@@ -60,6 +62,13 @@ try{
  await page.locator('#pause-fullscreen').tap();
  const actualFullscreen=await page.evaluate(()=>Boolean(document.fullscreenElement));
  if(actualFullscreen){assert.equal(await page.locator('#pause-fullscreen').textContent(),'EXIT FULLSCREEN');await page.locator('#pause-fullscreen').tap();assert.equal(await page.evaluate(()=>Boolean(document.fullscreenElement)),false);}
+ await page.evaluate(()=>{Object.defineProperty(document.documentElement,'requestFullscreen',{value:undefined,configurable:true});Object.defineProperty(document.documentElement,'webkitRequestFullscreen',{value:undefined,configurable:true});});
+ await page.locator('#pause-fullscreen').tap();assert.ok(await page.locator('#fullscreen-help').isVisible());
+ assert.match(await page.locator('#fullscreen-help').textContent(),/Add to Home Screen/);
+ await page.locator('#fullscreen-help-close').tap();assert.equal(await page.locator('#fullscreen-help').isVisible(),false);
+ assert.equal(await page.locator('#pause').evaluate(el=>getComputedStyle(el).touchAction),'manipulation');
+ assert.equal(await page.locator('#touch-move').evaluate(el=>getComputedStyle(el).touchAction),'none');
+ const scale=await page.evaluate(()=>visualViewport.scale);await page.locator('#pause-fullscreen').tap();await page.locator('#fullscreen-help-close').tap();await page.locator('#pause-fullscreen').tap();await page.locator('#fullscreen-help-close').tap();assert.equal(await page.evaluate(()=>visualViewport.scale),scale);
  assert.deepEqual(errors,[]);
  const report={floatingJoystick:true,multitouch:true,thirdFingerActions:true,cancelStopsMovement:true,transientResources:true,contextualInteract:true,fullscreenFailureContinues:true,realBrowserFullscreen:actualFullscreen,viewports:['390x780','844x390','667x320','320x568'],pageErrors:errors};
  writeFileSync('qa/evidence/mobile-immersive-browser.json',JSON.stringify(report,null,2));console.log(report);

@@ -127,7 +127,7 @@ check('locked input rejects frozen-coordinate spikes while retaining a timed fas
 
 check('FOV control updates the paused view and restores its saved value',()=>{
   const h=setupControls();h.frame(100);
-  assert.equal(h.renders.at(-1).fov,85);
+  assert.equal(h.renders.at(-1).fov,100);
   h.window.emit('keydown',{code:'Escape',repeat:false});
   const elapsed=h.snapshot().elapsed,slider=h.element('fov');slider.value='110';slider.emit('input',{target:slider});h.frame(1000);
   assert.equal(h.renders.at(-1).fov,110);
@@ -139,7 +139,7 @@ check('FOV control updates the paused view and restores its saved value',()=>{
   const excessive=setupControls(JSON.stringify({fov:999}));excessive.frame(100);
   assert.equal(excessive.renders.at(-1).fov,110);
   const invalid=setupControls(JSON.stringify({fov:'wide'}));invalid.frame(100);
-  assert.equal(invalid.renders.at(-1).fov,85);
+  assert.equal(invalid.renders.at(-1).fov,100);
 });
 
 check('paused and hidden scenes stop rendering but FOV changes redraw once',()=>{

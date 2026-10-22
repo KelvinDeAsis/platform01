@@ -16,7 +16,7 @@ function fixture({fov=85,reducedMotion=false,storage=new Map(),storageDenied=fal
   setAttribute(){}focus(){}setPointerCapture(){}
  }
  const elements=new Map(),el=id=>{if(!elements.has(id))elements.set(id,new Element());return elements.get(id);};
- const document=new Element(),window=new Element();document.body={dataset:{}};document.getElementById=el;document.querySelector=()=>el('brand');document.exitPointerLock=()=>{};
+ const document=new Element(),window=new Element();document.documentElement=new Element();document.body={dataset:{}};document.getElementById=el;document.querySelector=()=>el('brand');document.exitPointerLock=()=>{};
  let clock=0,raf,locks=0;const renders=[];el('scene').requestPointerLock=()=>{locks++;};
  const context={WORLD,createGame,updateGame,interact,getTarget,drainEvents,applyLook,document,window,matchMedia:query=>({matches:query.includes('reduced-motion')&&reducedMotion}),performance:{now:()=>clock},localStorage:{getItem:key=>{if(storageDenied)throw Error('denied');return key==='lrt-settings'?JSON.stringify({fov}):storage.get(key);},setItem:(key,value)=>{if(storageDenied)throw Error('denied');storage.set(key,value);}},requestAnimationFrame:fn=>raf=fn,console,
   StationRenderer:class{setFov(value){this.fov=value;}loadCreature(){}render(game,time,options){renders.push({player:{...game.player},time,fov:this.fov,options});}trackFrameTime(){}},

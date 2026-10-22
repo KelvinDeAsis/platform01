@@ -1,6 +1,6 @@
 # Platform 01
 
-Current mobile revision (2026-10-23): floating left-thumb joystick with outer-ring sprint and a Run toggle usable while moving, independent right-thumb look, contextual 56-pixel action buttons, and transient resource/objective displays. Play Fullscreen is available on the mobile title screen, with a fullscreen toggle in Pause and a browser-view fallback. **133 regression tests and 30 independent reporter checks passed.** Mobile browser emulation covers portrait, landscape, short screens, multi-touch, and fullscreen; physical-device comfort and platform-specific fullscreen still require device testing.
+Current mobile revision (2026-10-23): floating left-thumb joystick with outer-ring sprint and a Run toggle usable while moving, independent right-thumb look, contextual 56-pixel action buttons, and transient resource/objective displays. Play Fullscreen is available on the mobile title screen, with a fullscreen toggle in Pause and a browser-view fallback. **135 regression tests and 30 independent reporter checks passed.** Mobile browser emulation covers portrait, landscape, short screens, multi-touch, and fullscreen; physical-device comfort and platform-specific fullscreen still require device testing.
 
 Previous release audit (2026-10-17): 108 regression tests, 26 reporter checks, 734 native scene frames and 42 navigation checks passed. Suitable for staging; live browser/device and asset permission checks remain open. See [deployment readiness](qa/deployment-readiness.md). Revision-specific counts and descriptions further below are historical.
 
@@ -94,3 +94,5 @@ The same page has isolated train, booth, machine, locker, workbench, power-contr
 `npm run qa` checks module syntax, regression tests, independent reporter checks, and the standalone build. Results are saved in `qa/checks.json` and `qa/checks.log`.
 
 The requested player → reporter → coder → reporter loop and its evidence are recorded in `qa/WORKFLOW.md`, `qa/BUG_REPORT.md`, and the round playtest reports. The final report states which issues passed and the limits of verification. The helpers reached the usage limit during the latest round; the main agent completed the saved edits and verified the final result. The automated player and checks remain reusable local tools.
+
+Default gameplay FOV is 100 degrees; saved preferences are retained. Mobile RUNNING feedback indicates actual sprint, and RECOVER indicates exhaustion. Double-tap zoom is suppressed while menus remain scrollable. On iPhone browsers without fullscreen support, use Share → Add to Home Screen → Open as Web App → Add, then launch the Home Screen icon for app mode.

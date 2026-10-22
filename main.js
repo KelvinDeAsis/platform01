@@ -15,7 +15,7 @@ let game = createGame();
 let screen = 'menu';
 let muted = false;
 let sensitivity = 1;
-let fieldOfView = 85;
+let fieldOfView = 100;
 let graphics = 'auto';
 let dragging = false;
 let lastMouse = null;
@@ -68,7 +68,7 @@ try {
   const saved = JSON.parse(localStorage.getItem('lrt-settings') || '{}');
   sensitivity = Number.isFinite(saved.sensitivity) ? Math.max(.6,Math.min(2,saved.sensitivity)) : 1;
   muted = saved.muted === true;
-  fieldOfView=Number.isFinite(saved.fov)?Math.max(60,Math.min(110,Math.round(saved.fov))):85;
+  fieldOfView=Number.isFinite(saved.fov)?Math.max(60,Math.min(110,Math.round(saved.fov))):100;
   graphics=saved.graphics==='low'?'low':'auto';
   $('sensitivity').value = sensitivity;
   $('volume').value = Number.isFinite(saved.volume) ? Math.max(0,Math.min(1,saved.volume)) : .5;
@@ -314,6 +314,7 @@ function updateHUD() {
   document.body.dataset.batteryVisible=String(now<batteryUntil||game.battery<20);
   document.body.dataset.staminaVisible=String(now<staminaUntil||game.stamina<25||game.sprintExhausted);
   document.body.dataset.objectiveVisible=String(now<objectiveUntil);
+  refreshRunIndicator();
   $('touch-light').setAttribute('aria-pressed',String(game.flashlight));
   const target = screen === 'playing' ? getTarget(game) : null;
   $('touch-interact').hidden=!target;
@@ -337,38 +338,49 @@ $('confirm-menu-button').addEventListener('click',returnToMainMenu);
 $('ending-menu-button').addEventListener('click',returnToMainMenu);
 $('close-note').addEventListener('click',resume);
 $('mute-button').addEventListener('click',()=>{muted=!muted;audio.setMuted(muted);refreshMute();saveSettings();});
+function standaloneDisplay(){return window.navigator?.standalone===true||window.matchMedia?.('(display-mode: standalone)').matches===true;}
+function fullscreenElement(){return document.fullscreenElement||document.webkitFullscreenElement;}
+function fullscreenRequest(){return document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;}
 function syncFullscreen(){
-  const active=Boolean(document.fullscreenElement);
-  $('fullscreen-button').textContent=active?'EXIT FULLSCREEN':'FULLSCREEN';
-  $('pause-fullscreen').textContent=active?'EXIT FULLSCREEN':'ENTER FULLSCREEN';
-  $('pause-fullscreen').setAttribute('aria-pressed',String(active));
+  const active=Boolean(fullscreenElement()),app=standaloneDisplay(),supported=Boolean(fullscreenRequest());
+  for(const id of ['fullscreen-button','pause-fullscreen','mobile-fullscreen-play']){
+    const button=$(id);
+    button.textContent=app?'APP MODE':active?'EXIT FULLSCREEN':!supported?'HOW TO PLAY FULLSCREEN':id==='mobile-fullscreen-play'?'PLAY FULLSCREEN':'ENTER FULLSCREEN';
+    button.setAttribute('aria-pressed',String(active||app));
+    button.disabled=app;
+  }
 }
 async function toggleFullscreen(){
   clearControls();
+  if(standaloneDisplay()){syncFullscreen();return;}
+  const request=fullscreenRequest();
+  if(!fullscreenElement()&&!request){$('fullscreen-help').hidden=false;syncFullscreen();return;}
   try{
-    if(document.fullscreenElement){await document.exitFullscreen();}
-    else{
-      if(!document.documentElement.requestFullscreen)throw Error('unavailable');
-      await document.documentElement.requestFullscreen();
+    if(fullscreenElement()){
+      const exit=document.exitFullscreen||document.webkitExitFullscreen;
+      await exit.call(document);
+    }else{
+      await request.call(document.documentElement);
       if(touchMode)try{await window.screen?.orientation?.lock?.('landscape');}catch{}
     }
     $('display-status').textContent='';
   }catch{
-    const message='Fullscreen unavailable. Continue in browser view.';
-    $('display-status').textContent=message;
+    $('display-status').textContent='Fullscreen request denied. Try again from this browser tab.';
     setTimeout(()=>{$('display-status').textContent='';},5000);
   }
   syncFullscreen();
 }
+$('fullscreen-help-close').addEventListener('click',()=>{$('fullscreen-help').hidden=true;});
 $('fullscreen-button').addEventListener('click',toggleFullscreen);
 $('pause-fullscreen').addEventListener('click',toggleFullscreen);
 $('mobile-fullscreen-play').addEventListener('click',()=>{toggleFullscreen();startGame();});
-document.addEventListener('fullscreenchange',()=>{clearControls();syncFullscreen();renderer.resize();renderDirty=true;});
+for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,()=>{clearControls();syncFullscreen();renderer.resize();renderDirty=true;});
+syncFullscreen();
 $('sensitivity').addEventListener('input',e=>{
   const value=Number(e.target.value);sensitivity=Number.isFinite(value)?Math.max(.6,Math.min(2,value)):1;
   e.target.value=sensitivity;saveSettings();
 });
-$('fov').addEventListener('input',e=>{const value=Number(e.target.value);fieldOfView=Number.isFinite(value)?Math.max(60,Math.min(110,Math.round(value))):85;refreshFov();saveSettings();});
+$('fov').addEventListener('input',e=>{const value=Number(e.target.value);fieldOfView=Number.isFinite(value)?Math.max(60,Math.min(110,Math.round(value))):100;refreshFov();saveSettings();});
 $('volume').addEventListener('input',e=>{audio.setVolume(Number(e.target.value));saveSettings();});
 $('graphics').addEventListener('change',e=>{
   graphics=e.target.value==='low'?'low':'auto';e.target.value=graphics;
@@ -540,7 +552,13 @@ touchAction('touch-run',()=>{
   touchRun=!touchRun;touchSprint=touchRun;
   $('touch-run').setAttribute('aria-pressed',String(touchRun));
 });
-function resetTouchSprint(){touchRun=false;touchSprint=false;$('touch-run').setAttribute('aria-pressed','false');}
+function refreshRunIndicator(){
+  const running=screen==='playing'&&touchSprint&&game.sprinting&&!game.crouching&&!game.sprintExhausted;
+  const button=$('touch-run');
+  button.textContent=game.sprintExhausted?'RECOVER':running?'RUNNING':'RUN';
+  button.setAttribute('aria-pressed',String(running));
+}
+function resetTouchSprint(){touchRun=false;touchSprint=false;refreshRunIndicator();}
 resetTouchPads.add(resetTouchSprint);
 $('touch-controls').addEventListener('pointercancel',resetTouchSprint);
 

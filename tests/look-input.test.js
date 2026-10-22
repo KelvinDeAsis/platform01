@@ -308,8 +308,8 @@ test('fullscreen handles entry, orientation failure, external exit and unavailab
  h.document.exitFullscreen=async()=>{h.document.fullscreenElement=null;h.document.emit('fullscreenchange');};
  await h.run('toggleFullscreen()');assert.equal(h.element('pause-fullscreen').textContent,'ENTER FULLSCREEN');
  h.document.documentElement.requestFullscreen=async()=>{throw Error('denied');};
- await h.run('toggleFullscreen()');assert.match(h.element('display-status').textContent,/unavailable/);assert.equal(h.state().screen,'playing');
- delete h.document.documentElement.requestFullscreen;await h.run('toggleFullscreen()');assert.match(h.element('display-status').textContent,/unavailable/);
+ await h.run('toggleFullscreen()');assert.match(h.element('display-status').textContent,/denied/);assert.equal(h.state().screen,'playing');
+ delete h.document.documentElement.requestFullscreen;await h.run('toggleFullscreen()');assert.equal(h.element('fullscreen-help').hidden,false);
 });
 
 test('non-primary fingers activate run and actions while movement and look remain held',()=>{
@@ -325,4 +325,18 @@ test('non-primary fingers activate run and actions while movement and look remai
  assert.ok(h.state().touchMove.forward>0);
  h.element('touch-crouch').emit('pointerdown',finger);assert.equal(h.state().touchCrouch,true);assert.equal(h.state().touchSprint,false);
  h.element('touch-pause').emit('pointerdown',finger);assert.equal(h.state().screen,'pause');assert.equal(h.state().touchMove.forward,0);
+});
+
+test('default FOV is 100 and run feedback follows actual sprint and exhaustion',()=>{
+ const h=controls({coarse:true});assert.equal(h.run('fieldOfView'),100);
+ h.run('touchSprint=true;game.sprinting=true;updateHUD()');assert.equal(h.element('touch-run').textContent,'RUNNING');assert.equal(h.element('touch-run').attributes['aria-pressed'],'true');
+ h.run('game.sprintExhausted=true;updateHUD()');assert.equal(h.element('touch-run').textContent,'RECOVER');
+ h.run('game.sprintExhausted=false;resetTouchSprint()');assert.equal(h.element('touch-run').textContent,'RUN');
+});
+test('WebKit fullscreen and standalone app mode synchronize controls',async()=>{
+ const h=controls();h.document.documentElement.webkitRequestFullscreen=async()=>{h.document.webkitFullscreenElement=h.document.documentElement;};
+ h.document.webkitExitFullscreen=async()=>{h.document.webkitFullscreenElement=null;};
+ await h.run('toggleFullscreen()');assert.equal(h.element('pause-fullscreen').textContent,'EXIT FULLSCREEN');
+ await h.run('toggleFullscreen()');assert.equal(h.element('pause-fullscreen').textContent,'ENTER FULLSCREEN');
+ h.window.navigator={standalone:true};h.run('syncFullscreen()');assert.equal(h.element('fullscreen-button').textContent,'APP MODE');assert.equal(h.element('fullscreen-button').disabled,true);
 });
