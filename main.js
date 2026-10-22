@@ -376,6 +376,24 @@ $('pause-fullscreen').addEventListener('click',toggleFullscreen);
 $('mobile-fullscreen-play').addEventListener('click',()=>{toggleFullscreen();startGame();});
 for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,()=>{clearControls();syncFullscreen();renderer.resize();renderDirty=true;});
 syncFullscreen();
+let resettingScreen=false;
+async function resetMobileScreen(){
+  if(resettingScreen||screen!=='pause')return;
+  resettingScreen=true;clearControls();
+  const viewport=$('game-viewport'),original=viewport.content;
+  $('reset-screen').disabled=true;
+  // Briefly clamp browser zoom, then restore the normal viewport policy.
+  viewport.content='width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover';
+  await new Promise(resolve=>setTimeout(resolve,300));
+  viewport.content=original;
+  window.scrollTo?.(0,0);
+  refreshMouseDeltaLimit();renderer.resize();renderDirty=true;
+  $('reset-screen').disabled=false;resettingScreen=false;
+  const stillZoomed=(window.visualViewport?.scale||1)>1.05;
+  $('display-status').textContent=stillZoomed?'This browser kept its zoom. Pinch inward with two fingers to zoom out.':'Screen reset.';
+  setTimeout(()=>{$('display-status').textContent='';},5000);
+}
+$('reset-screen').addEventListener('click',resetMobileScreen);
 $('sensitivity').addEventListener('input',e=>{
   const value=Number(e.target.value);sensitivity=Number.isFinite(value)?Math.max(.6,Math.min(2,value)):1;
   e.target.value=sensitivity;saveSettings();

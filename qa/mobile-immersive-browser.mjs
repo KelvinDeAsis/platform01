@@ -57,6 +57,15 @@ try{
   await touch('touchCancel',[]);
  }
  await page.locator('#touch-pause').tap();assert.equal(await page.evaluate(()=>__mobileQA.screen),'pause');assert.ok(await page.locator('#pause-fullscreen').isVisible());
+ const progress=await page.evaluate(()=>({fuses:__mobileQA.game.fuses,battery:__mobileQA.game.battery,elapsed:__mobileQA.game.elapsed}));
+ const viewportBefore=await page.locator('#game-viewport').getAttribute('content');
+ await cdp.send('Emulation.setPageScaleFactor',{pageScaleFactor:2});
+ assert.ok(await page.evaluate(()=>visualViewport.scale>1.5));
+ await page.evaluate(()=>document.getElementById('reset-screen').click());
+ await page.waitForFunction(()=>!document.getElementById('reset-screen').disabled);
+ assert.equal(await page.evaluate(()=>visualViewport.scale),1);
+ assert.equal(await page.locator('#game-viewport').getAttribute('content'),viewportBefore);
+ assert.deepEqual(await page.evaluate(()=>({fuses:__mobileQA.game.fuses,battery:__mobileQA.game.battery,elapsed:__mobileQA.game.elapsed})),progress);
  // Restore native API and exercise real browser fullscreen via a user gesture.
  await page.evaluate(()=>delete document.documentElement.requestFullscreen);
  await page.locator('#pause-fullscreen').tap();
@@ -70,6 +79,6 @@ try{
  assert.equal(await page.locator('#touch-move').evaluate(el=>getComputedStyle(el).touchAction),'none');
  const scale=await page.evaluate(()=>visualViewport.scale);await page.locator('#pause-fullscreen').tap();await page.locator('#fullscreen-help-close').tap();await page.locator('#pause-fullscreen').tap();await page.locator('#fullscreen-help-close').tap();assert.equal(await page.evaluate(()=>visualViewport.scale),scale);
  assert.deepEqual(errors,[]);
- const report={floatingJoystick:true,multitouch:true,thirdFingerActions:true,cancelStopsMovement:true,transientResources:true,contextualInteract:true,fullscreenFailureContinues:true,realBrowserFullscreen:actualFullscreen,viewports:['390x780','844x390','667x320','320x568'],pageErrors:errors};
+ const report={floatingJoystick:true,multitouch:true,thirdFingerActions:true,resetZoomWithoutLosingProgress:true,cancelStopsMovement:true,transientResources:true,contextualInteract:true,fullscreenFailureContinues:true,realBrowserFullscreen:actualFullscreen,viewports:['390x780','844x390','667x320','320x568'],pageErrors:errors};
  writeFileSync('qa/evidence/mobile-immersive-browser.json',JSON.stringify(report,null,2));console.log(report);
 }finally{await browser.close();}

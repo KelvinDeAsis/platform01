@@ -340,3 +340,12 @@ test('WebKit fullscreen and standalone app mode synchronize controls',async()=>{
  await h.run('toggleFullscreen()');assert.equal(h.element('pause-fullscreen').textContent,'ENTER FULLSCREEN');
  h.window.navigator={standalone:true};h.run('syncFullscreen()');assert.equal(h.element('fullscreen-button').textContent,'APP MODE');assert.equal(h.element('fullscreen-button').disabled,true);
 });
+
+test('reset screen restores viewport and preserves paused game progress and FOV',async()=>{
+ const h=controls({coarse:true});h.element('touch-pause').emit('click');h.run('game.fuses=2;game.battery=42;fieldOfView=110');
+ const viewport=h.element('game-viewport');viewport.content='width=device-width, initial-scale=1.0, viewport-fit=cover';
+ const before=h.state(),original=viewport.content;const reset=h.run('resetMobileScreen()');
+ assert.match(viewport.content,/maximum-scale=1/);assert.equal(h.element('reset-screen').disabled,true);
+ await reset;assert.equal(viewport.content,original);assert.equal(h.element('reset-screen').disabled,false);
+ assert.deepEqual(h.state(),before);assert.equal(h.run('fieldOfView'),110);
+});

@@ -2,6 +2,7 @@
   "floatingJoystick": true,
   "multitouch": true,
   "thirdFingerActions": true,
+  "resetZoomWithoutLosingProgress": true,
   "cancelStopsMovement": true,
   "transientResources": true,
   "contextualInteract": true,

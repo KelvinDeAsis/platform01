@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta id="game-viewport" name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -215,7 +215,7 @@ body[data-touch="true"] #touch-run[aria-pressed="true"]{background:#81704be8;bor
     </div>
 
     <section id="pause" class="dialog-screen" hidden aria-labelledby="pause-title">
-      <div class="dialog-panel pause-panel"><span class="eyebrow">FIELD RECORDING INTERRUPTED</span><h2 id="pause-title">Signal paused<span class="title-period">.</span></h2><p class="dialog-description">Take a breath. The station can wait.</p><button id="resume-button" class="primary-button"><span>RESUME RECORDING</span><span class="button-arrow" aria-hidden="true">↗</span></button><div class="settings"><label for="sensitivity"><span>LOOK SENSITIVITY</span><input id="sensitivity" type="range" min="0.6" max="2" step="0.1" value="1" /></label><label for="fov"><span class="fov-label">FIELD OF VIEW <output id="fov-value" for="fov">100°</output></span><input id="fov" type="range" min="60" max="110" step="1" value="100" aria-label="Field of view" /></label><label for="graphics"><span>GRAPHICS</span><select id="graphics" aria-label="Graphics quality"><option value="auto">AUTOMATIC</option><option value="low">LOW / 30 FPS</option></select></label><label for="volume"><span>SOUND VOLUME</span><input id="volume" type="range" min="0" max="1" step="0.05" value="0.5" /></label></div><p class="pause-controls">WASD move <span>·</span> E interact <span>·</span> F flashlight<br />Shift run <span>·</span> C crouch <span>·</span> Esc resume</p><button id="pause-fullscreen" class="text-button">ENTER FULLSCREEN</button><div class="pause-menu-actions"><button id="restart-button" class="text-button restart-button">RESTART FROM THE BEGINNING</button><button id="pause-menu-button" class="text-button menu-button">MAIN MENU</button></div></div>
+      <div class="dialog-panel pause-panel"><span class="eyebrow">FIELD RECORDING INTERRUPTED</span><h2 id="pause-title">Signal paused<span class="title-period">.</span></h2><p class="dialog-description">Take a breath. The station can wait.</p><button id="resume-button" class="primary-button"><span>RESUME RECORDING</span><span class="button-arrow" aria-hidden="true">↗</span></button><div class="settings"><button id="reset-screen" class="text-button mobile-only">RESET SCREEN</button><label for="sensitivity"><span>LOOK SENSITIVITY</span><input id="sensitivity" type="range" min="0.6" max="2" step="0.1" value="1" /></label><label for="fov"><span class="fov-label">FIELD OF VIEW <output id="fov-value" for="fov">100°</output></span><input id="fov" type="range" min="60" max="110" step="1" value="100" aria-label="Field of view" /></label><label for="graphics"><span>GRAPHICS</span><select id="graphics" aria-label="Graphics quality"><option value="auto">AUTOMATIC</option><option value="low">LOW / 30 FPS</option></select></label><label for="volume"><span>SOUND VOLUME</span><input id="volume" type="range" min="0" max="1" step="0.05" value="0.5" /></label></div><p class="pause-controls">WASD move <span>·</span> E interact <span>·</span> F flashlight<br />Shift run <span>·</span> C crouch <span>·</span> Esc resume</p><button id="pause-fullscreen" class="text-button">ENTER FULLSCREEN</button><div class="pause-menu-actions"><button id="restart-button" class="text-button restart-button">RESTART FROM THE BEGINNING</button><button id="pause-menu-button" class="text-button menu-button">MAIN MENU</button></div></div>
     </section>
 
     <section id="confirm-menu" class="dialog-screen confirm-screen" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirm-menu-title" aria-describedby="confirm-menu-text"><div class="dialog-panel"><span class="eyebrow">LEAVE RECORDING</span><h2 id="confirm-menu-title">Return to main menu?</h2><p id="confirm-menu-text" class="dialog-description">Current progress will be lost.</p><button id="cancel-menu" class="primary-button">CANCEL</button><button id="confirm-menu-button" class="text-button menu-button">RETURN TO MAIN MENU</button></div></section>
@@ -3802,6 +3802,24 @@ $('pause-fullscreen').addEventListener('click',toggleFullscreen);
 $('mobile-fullscreen-play').addEventListener('click',()=>{toggleFullscreen();startGame();});
 for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,()=>{clearControls();syncFullscreen();renderer.resize();renderDirty=true;});
 syncFullscreen();
+let resettingScreen=false;
+async function resetMobileScreen(){
+  if(resettingScreen||screen!=='pause')return;
+  resettingScreen=true;clearControls();
+  const viewport=$('game-viewport'),original=viewport.content;
+  $('reset-screen').disabled=true;
+  // Briefly clamp browser zoom, then restore the normal viewport policy.
+  viewport.content='width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover';
+  await new Promise(resolve=>setTimeout(resolve,300));
+  viewport.content=original;
+  window.scrollTo?.(0,0);
+  refreshMouseDeltaLimit();renderer.resize();renderDirty=true;
+  $('reset-screen').disabled=false;resettingScreen=false;
+  const stillZoomed=(window.visualViewport?.scale||1)>1.05;
+  $('display-status').textContent=stillZoomed?'This browser kept its zoom. Pinch inward with two fingers to zoom out.':'Screen reset.';
+  setTimeout(()=>{$('display-status').textContent='';},5000);
+}
+$('reset-screen').addEventListener('click',resetMobileScreen);
 $('sensitivity').addEventListener('input',e=>{
   const value=Number(e.target.value);sensitivity=Number.isFinite(value)?Math.max(.6,Math.min(2,value)):1;
   e.target.value=sensitivity;saveSettings();
