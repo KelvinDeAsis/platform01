@@ -662,7 +662,7 @@ export class StationRenderer {
     }
     this.width = 640; this.height = 400;
     this.renderScale=1;
-    this.graphics='auto';this.maxRenderScale=1;this.targetFPS=60;
+    this.graphics='auto';this.maxRenderScale=1.15;this.targetFPS=60;
     this.frameCost=0;this.costSamples=0;this.qualityChangedAt=0;
     this.setFov(85);
     this.textures = [0, 1, 2, 3, 4].map(wallTexture);
@@ -802,7 +802,7 @@ export class StationRenderer {
   }
   setGraphics(value){
     this.graphics=value==='low'?'low':'auto';
-    this.maxRenderScale=this.graphics==='low'?.6:1;
+    this.maxRenderScale=this.graphics==='low'?.6:1.15;
     this.renderScale=Math.min(this.renderScale,this.maxRenderScale);
     this.targetFPS=this.graphics==='low'?30:60;
     this.frameCost=0;this.costSamples=0;this.qualityChangedAt=0;
@@ -866,11 +866,7 @@ export class StationRenderer {
     const age=game.powerAt===null?99:game.elapsed-game.powerAt;
     const section=.8+Math.floor(Math.max(0,y)/8)*.45;
     const startup=clamp((age-section)/.65,0,1);
-    const normal=game.reducedFlicker?1:1-.16*Math.max(0,Math.sin(game.elapsed*1.8+x*.25)-.86)/.14;
-    const tapeAge=game.tapeAt===null?99:game.elapsed-game.tapeAt;
-    const tapeDip=tapeAge<1.6?1-(game.reducedFlicker?.06:.55)*Math.sin(Math.PI*tapeAge/1.6):1;
-    const local=game.finalHunt&&!game.reducedFlicker?1-.42*Math.max(0,Math.sin(game.elapsed*.57+Math.floor(x/4)+Math.floor(y/5))-.8)/.2:1;
-    return (light*.38+.025+(light*1.5+.1-light*.38-.025)*startup)*normal*tapeDip*local;
+    return light*.38+.025+(light*1.5+.1-light*.38-.025)*startup;
   }
   brightness(x, y, distance, sx, sy, flashlight, time, power) {
     const light = this.lightmap[Math.floor(y)]?.[Math.floor(x)] || .16;
@@ -1175,7 +1171,6 @@ export class StationRenderer {
     if(box.render===false)return false;
     const open=game.power&&(game.powerAt===null||game.elapsed-game.powerAt>=3.5);
     if(box.closedCompartment&&open||box.requiresPower&&!open||box.installedOnly&&!game.installed)return false;
-    if(box.shadowFrame!==undefined&&(game.shadowAt===null||!game.power||box.shadowFrame!==Math.floor((game.elapsed-game.shadowAt)/.18)))return false;
     if(box.candidateIndex!==undefined&&game.objects?.find(o=>o.id===box.pickupId)?.candidateIndex!==box.candidateIndex)return false;
     if(box.pickupId&&(game.collected?.has(box.pickupId)||(game.readNotes?.has(box.pickupId)&&(!box.persistAfterRead||box.glowFor))))return false;
     if(box.glowFor){const obj=game.objects?.find(o=>o.id===box.glowFor)||this.pickups?.get(box.glowFor)||WORLD.objects.find(o=>o.id===box.glowFor);if(!obj||Math.hypot(obj.x-game.player.x,obj.y-game.player.y)>1.8)return false;}

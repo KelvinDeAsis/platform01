@@ -143,7 +143,7 @@ body[data-touch="true"] #touch-crouch{grid-column:2;grid-row:2}
 #touch-pause{position:absolute;z-index:3;pointer-events:auto;top:calc(12px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));width:56px;height:56px;border:1px solid #d0d4ba40;border-radius:50%;background:#10140c70;color:#c5cdb6;font:8px var(--mono);touch-action:none}
 body[data-touch="true"] .interaction-prompt{top:55%;bottom:auto;max-width:65vw;transform:translateX(-50%);font-size:10px;pointer-events:none}
 body[data-touch="true"] .pause-controls{font-size:0}
-body[data-touch="true"] .pause-controls:after{content:'Left thumb: move / push outward to sprint. Right thumb: look.';font:10px/1.8 var(--mono)}
+body[data-touch="true"] .pause-controls:after{content:'Left thumb: move / push outward to sprint. Right thumb: look. Reload: use a spare battery.';font:10px/1.8 var(--mono)}
 body[data-touch="true"] .audio-caption{bottom:calc(165px + env(safe-area-inset-bottom))}
 @media(max-height:420px){body[data-touch="true"] .objective-block p{font-size:10px}body[data-touch="true"] .touch-actions{bottom:calc(12px + env(safe-area-inset-bottom))}}
 
@@ -173,6 +173,8 @@ body[data-screen="playing"][data-touch="true"][data-notice-visible="true"] #play
 body[data-touch="true"] #player-tips .hud-label{display:none}
 body[data-touch="true"] #notification{margin:0;font-size:10px}
 
+.settings-tabs{display:flex;gap:8px;margin-bottom:12px}.settings-tabs button{flex:1;padding:12px 8px;background:transparent;border:1px solid var(--line);color:#9aa28d;font:10px var(--mono)}.settings-tabs button[aria-selected="true"]{background:#cabd9415;border-color:#cabd94;color:var(--paper)}.settings[role="tabpanel"]{min-height:160px}.settings-tabs button:focus-visible{outline:2px solid #e4d2a5;outline-offset:2px}#spare-batteries{display:block;margin-bottom:8px}body[data-touch="true"] .touch-actions{flex-wrap:wrap;max-width:210px}
+
 </style>
   </head>
   <body>
@@ -198,7 +200,7 @@ body[data-touch="true"] #notification{margin:0;font-size:10px}
         <button id="start-button" class="primary-button"><span>ENTER THE STATION</span><span class="button-arrow" aria-hidden="true">↗</span></button>
         <button id="mobile-fullscreen-play" class="text-button mobile-only">PLAY FULLSCREEN</button><div class="menu-controls" aria-label="Game controls">
           <span><kbd>W A S D</kbd> Move</span><span><kbd>MOUSE</kbd> Look</span><span><kbd>E</kbd> Interact</span>
-          <span><kbd>SHIFT</kbd> Run</span><span><kbd>C</kbd> Crouch</span><span><kbd>F</kbd> Flashlight</span><span><kbd>ESC</kbd> Pause</span>
+          <span><kbd>SHIFT</kbd> Run</span><span><kbd>C</kbd> Crouch</span><span><kbd>F</kbd> Flashlight</span><span><kbd>R</kbd> Reload</span><span><kbd>ESC</kbd> Pause</span>
         </div>
         <p class="audio-notice"><span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Headphones recommended. Contains sudden sounds and flashing lights.</p>
         <p class="creator-credit">Created by <strong>Vinny</strong></p>
@@ -220,7 +222,7 @@ body[data-touch="true"] #notification{margin:0;font-size:10px}
     <div id="hud" hidden>
       <div class="hud-top"><div class="hud-brand"><span class="brand-symbol" aria-hidden="true"></span><span>PLATFORM 01 <span class="hud-brand-sub">FIELD RECORDING</span></span></div><div class="recording"><span class="record-dot"></span> REC <span id="clock">02:17:00</span></div></div>
       <div id="crosshair" class="crosshair" aria-hidden="true"></div>
-      <div class="hud-bottom"><div class="objective-block"><span class="hud-label">CURRENT OBJECTIVE</span><p id="objective">Find the missing fuses</p><span id="fuse-count" class="fuse-count">FUSES &nbsp; 0 / 3</span></div><div class="status-block"><div id="mobile-battery"><div class="status-row"><span class="hud-label">FLASHLIGHT</span><span id="battery-value">100%</span></div><div class="meter battery-meter"><span id="battery-fill" style="width:100%"></span></div></div><div id="mobile-stamina"><div class="status-row stamina-label"><span class="hud-label">STAMINA</span><span id="stamina-value">100%</span></div><div id="stamina-meter" class="meter stamina-meter" role="progressbar" aria-label="Stamina" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="stamina-fill" style="width:100%"></span></div></div></div></div>
+      <div class="hud-bottom"><div class="objective-block"><span class="hud-label">CURRENT OBJECTIVE</span><p id="objective">Find the missing fuses</p><span id="fuse-count" class="fuse-count">FUSES &nbsp; 0 / 3</span></div><div class="status-block"><span id="spare-batteries" class="hud-label">SPARES 0</span><div id="mobile-battery"><div class="status-row"><span class="hud-label">FLASHLIGHT</span><span id="battery-value">100%</span></div><div class="meter battery-meter"><span id="battery-fill" style="width:100%"></span></div></div><div id="mobile-stamina"><div class="status-row stamina-label"><span class="hud-label">STAMINA</span><span id="stamina-value">100%</span></div><div id="stamina-meter" class="meter stamina-meter" role="progressbar" aria-label="Stamina" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="stamina-fill" style="width:100%"></span></div></div></div></div>
       <p id="control-hints" class="control-hints" hidden aria-live="polite"></p>
       <div id="prompt" class="interaction-prompt" hidden></div>
       <aside id="player-tips" aria-label="Player tips"><span class="hud-label">FIELD TIPS</span><p id="notification" aria-live="polite"></p></aside>
@@ -228,12 +230,12 @@ body[data-touch="true"] #notification{margin:0;font-size:10px}
       <div id="touch-controls" class="touch-controls" aria-label="Touch controls">
         <div id="touch-look" class="touch-look-area" aria-label="Swipe to look"></div>
         <div id="touch-move" class="touch-pad" aria-label="Drag to move"><div id="touch-stick"><span id="touch-move-thumb" class="touch-pad-center"></span></div></div>
-        <div class="touch-actions"><button id="touch-interact" aria-label="Interact">USE</button><button id="touch-light" aria-label="Toggle flashlight">LIGHT</button><button id="touch-crouch" aria-label="Toggle crouch" aria-pressed="false">CROUCH</button></div><button id="touch-pause" aria-label="Pause game">PAUSE</button>
+        <div class="touch-actions"><button id="touch-interact" aria-label="Interact">USE</button><button id="touch-reload" aria-label="Reload flashlight battery">RELOAD</button><button id="touch-light" aria-label="Toggle flashlight">LIGHT</button><button id="touch-crouch" aria-label="Toggle crouch" aria-pressed="false">CROUCH</button></div><button id="touch-pause" aria-label="Pause game">PAUSE</button>
       </div>
     </div>
 
     <section id="pause" class="dialog-screen" hidden aria-labelledby="pause-title">
-      <div class="dialog-panel pause-panel"><span class="eyebrow">FIELD RECORDING INTERRUPTED</span><h2 id="pause-title">Signal paused<span class="title-period">.</span></h2><p id="pause-objective" class="dialog-description"></p><p id="pause-progress"></p><button id="resume-button" class="primary-button"><span>RESUME RECORDING</span><span class="button-arrow" aria-hidden="true">↗</span></button><div class="settings"><button id="reset-screen" class="text-button mobile-only">RESET SCREEN</button><label for="sensitivity"><span>LOOK SENSITIVITY</span><input id="sensitivity" type="range" min="0.6" max="2" step="0.1" value="1" /></label><label for="fov"><span class="fov-label">FIELD OF VIEW <output id="fov-value" for="fov">100°</output></span><input id="fov" type="range" min="60" max="110" step="1" value="100" aria-label="Field of view" /></label><label for="graphics"><span>GRAPHICS</span><select id="graphics" aria-label="Graphics quality"><option value="auto">AUTOMATIC</option><option value="low">LOW / 30 FPS</option></select></label><label for="volume"><span>SOUND VOLUME</span><input id="volume" type="range" min="0" max="1" step="0.05" value="0.5" /></label><label for="ambience-volume"><span>AMBIENCE VOLUME</span><input id="ambience-volume" type="range" min="0" max="1" step="0.05" value="1" /></label><label for="effects-volume"><span>EFFECTS VOLUME</span><input id="effects-volume" type="range" min="0" max="1" step="0.05" value="1" /></label><label for="reduced-flicker"><span>REDUCED FLICKER</span><input id="reduced-flicker" type="checkbox" /></label></div><p class="pause-controls">WASD move <span>·</span> E interact <span>·</span> F flashlight<br />Shift run <span>·</span> C crouch <span>·</span> Esc resume</p><button id="pause-fullscreen" class="text-button">ENTER FULLSCREEN</button><div class="pause-menu-actions"><button id="restart-button" class="text-button restart-button">RESTART FROM THE BEGINNING</button><button id="pause-menu-button" class="text-button menu-button">MAIN MENU</button></div></div>
+      <div class="dialog-panel pause-panel"><span class="eyebrow">FIELD RECORDING INTERRUPTED</span><h2 id="pause-title">Signal paused<span class="title-period">.</span></h2><p id="pause-objective" class="dialog-description"></p><p id="pause-progress"></p><button id="resume-button" class="primary-button"><span>RESUME RECORDING</span><span class="button-arrow" aria-hidden="true">↗</span></button><div class="settings-tabs" role="tablist" aria-label="Settings categories"><button id="tab-graphics" role="tab" aria-controls="panel-graphics" aria-selected="true" tabindex="0">Graphics</button><button id="tab-sounds" role="tab" aria-controls="panel-sounds" aria-selected="false" tabindex="-1">Sounds</button><button id="tab-controls" role="tab" aria-controls="panel-controls" aria-selected="false" tabindex="-1">Controls</button></div><div class="settings" id="panel-graphics" role="tabpanel" aria-labelledby="tab-graphics" ><label for="graphics"><span>GRAPHICS</span><select id="graphics" aria-label="Graphics quality"><option value="auto">AUTOMATIC</option><option value="low">LOW / 30 FPS</option></select></label><label for="fov"><span class="fov-label">FIELD OF VIEW <output id="fov-value" for="fov">100°</output></span><input id="fov" type="range" min="60" max="110" step="1" value="100" aria-label="Field of view" /></label><button id="pause-fullscreen" class="text-button">ENTER FULLSCREEN</button><button id="reset-screen" class="text-button mobile-only">RESET SCREEN</button></div><div class="settings" id="panel-sounds" role="tabpanel" aria-labelledby="tab-sounds" hidden><label for="volume"><span>SOUND VOLUME</span><input id="volume" type="range" min="0" max="1" step="0.05" value="0.5" /></label><label for="ambience-volume"><span>AMBIENCE VOLUME</span><input id="ambience-volume" type="range" min="0" max="1" step="0.05" value="1" /></label><label for="effects-volume"><span>EFFECTS VOLUME</span><input id="effects-volume" type="range" min="0" max="1" step="0.05" value="1" /></label></div><div class="settings" id="panel-controls" role="tabpanel" aria-labelledby="tab-controls" hidden><label for="sensitivity"><span>LOOK SENSITIVITY</span><input id="sensitivity" type="range" min="0.6" max="2" step="0.1" value="1" /></label><p class="pause-controls">WASD move · E interact · F flashlight<br />R reload · Shift run · C crouch · Esc resume</p></div><div class="pause-menu-actions"><button id="restart-button" class="text-button restart-button">RESTART FROM THE BEGINNING</button><button id="pause-menu-button" class="text-button menu-button">MAIN MENU</button></div></div>
     </section>
 
     <section id="confirm-menu" class="dialog-screen confirm-screen" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirm-menu-title" aria-describedby="confirm-menu-text"><div class="dialog-panel"><span class="eyebrow">LEAVE RECORDING</span><h2 id="confirm-menu-title">Return to main menu?</h2><p id="confirm-menu-text" class="dialog-description">Current progress will be lost.</p><button id="cancel-menu" class="primary-button">CANCEL</button><button id="confirm-menu-button" class="text-button menu-button">RETURN TO MAIN MENU</button></div></section>
@@ -644,7 +646,7 @@ const exitParts=[
 const powerDetails = [
   ...[2.00,2.34,2.68].map((y,index)=>propPart(`power-fuse-slot-${index}`,'fuse-slot',27.525,y,27.55,y+.22,.40,.22,{face:'west',frontAxis:'x',solid:false})),
   propPart('power-status','power-status',27.52,2.03,27.55,2.20,.74,.06,{face:'west',frontAxis:'x',solid:false}),
-  propPart('power-lever','lever',27.48,2.97,27.57,3.075,.15,.22,{face:'west',frontAxis:'x'}),
+  propPart('power-lever','lever',27.48,2.97,27.57,3.075,.60,.22,{face:'west',frontAxis:'x'}),
 ];
 
 const railParts = [
@@ -749,8 +751,8 @@ const WORLD = {
     { id: 'fuse-control', type: 'fuse', x: 26.5, y: 10.5, name: 'Signal control fuse', color: '#e9bd57', candidates:[{x:26.5,y:10.5,clue:'Spare fuse by the signal desk.'},{x:24.5,y:11.5,clue:'Spare fuse below the signal diagram.'},{x:19.5,y:10.5,clue:'Spare fuse beside the relay rack.'}] },
     { id: 'fuse-platform', type: 'fuse', x: 25.5, y: 24.5, name: 'Platform fuse', color: '#e9bd57', candidates:[{x:25.5,y:24.5,clue:'Spare fuse by the service storage.'},{x:24.5,y:19.5,clue:'Spare fuse beside the platform bench.'},{x:26.5,y:22.5,clue:'Spare fuse near the boarded service door.'}] },
     { id: 'generator', type: 'generator', x: 27.25, y: 2.5, name: 'Emergency generator', color: '#578276' },
-    { id:'generator-lever',type:'lever',x:27.25,y:3.12,height:.55,name:'Generator lever' },
-    { id:'booth-battery',type:'battery',x:10.78,y:19.96,height:1.23,mounted:true,name:'Flashlight battery pack' },
+    { id:'generator-lever',type:'lever',x:27.25,y:3.12,height:1.42,name:'Generator lever' },
+    { id:'booth-battery',type:'battery',x:10.78,y:19.96,height:1.20,mounted:true,name:'Flashlight battery pack' },
     { id:'evidence-tape',type:'tape',x:10.01,y:19.96,height:1.24,mounted:true,name:'Red evidence pouch / cassette 017' },
     { id: 'exit', type: 'exit', x: 14.5, y: 1.4, name: 'Civil-defence exit', color: '#58baa2' },
     {
@@ -853,18 +855,7 @@ for(const [i,y] of [2,2.34,2.68].entries()){
 WORLD.geometry.push(propPart('evidence-cassette','tool-handle',9.91,19.28,10.13,19.48,1.217,.028,{solid:false,pickupId:'evidence-tape',requiresPower:true}));
 for(const [i,x] of [14.15,14.25,14.34].entries())WORLD.geometry.push(propPart(`drag-mark-${i}`,'drag-mark',x,17.7+i*.08,x+.024,20.3-i*.09,.004,.002,{metres:true,solid:false}));
 for(const [i,y] of [17.8,18.1,18.4].entries())WORLD.geometry.push(propPart(`containment-scratch-${i}`,'drag-mark',13.006,y,13.012,y+.22,1.05+i*.11,.015,{metres:true,solid:false}));
-WORLD.geometry.push(propPart('damaged-containment-label','containment-label',13.006,18.7,13.019,19.4,1.30,.31,{metres:true,solid:false,frontAxis:'x',face:'east'}));
-WORLD.objects.push({id:'note-damage',type:'note',x:13.25,y:19.05,height:1.4,mounted:true,name:'Damaged containment label and drag marks',text:'CONTAINMENT 017 — DO NOT RELEASE\n\nDeep parallel scratches cut through the label. Drag marks run south toward the booth. The metal has been torn from the inside.',persistAfterRead:true,repeatable:true});
 for(const box of WORLD.geometry)if(['exit-sign','sign-north'].includes(box.id))box.emissive=true;
-for(let i=0;i<16;i++){
-  const x=11.35+i*.13,extra={solid:false,shadowFrame:i,opacity:.55};
-  WORLD.geometry.push(
-    propPart(`distant-shadow-${i}`,'distant-shadow',x,20,x+.25,20.12,.77,.65,extra),
-    propPart(`distant-shadow-head-${i}`,'distant-shadow',x+.05,20.01,x+.20,20.11,1.44,.22,extra),
-    ...[0,1].map(j=>propPart(`distant-shadow-leg-${i}-${j}`,'distant-shadow',x+.02+j*.14,20+Math.sin(i*.8+j*Math.PI)*.12,x+.09+j*.14,20.12+Math.sin(i*.8+j*Math.PI)*.12,.06,.72,extra)),
-    ...[-.07,.27].map((offset,j)=>propPart(`distant-shadow-arm-${i}-${j}`,'distant-shadow',x+offset,20.02,x+offset+.05,20.10,.82,.50,extra)),
-  );
-}
 WORLD.interiorGroups=interiors.groups;
 for(const box of WORLD.geometry)if(box.id.startsWith('corpse-')&&!box.id.startsWith('corpse-chair'))box.render=false;
 const meshes=[];
@@ -907,8 +898,8 @@ for(let i=0;i<n;i++)pool.push([{x:cx,y:cy,z:.014,u:.5,v:.5},poolPoint(i),poolPoi
 meshes.push({id:'guard-blood-pool',type:'guard-blood',faces:pool});
 // Both hands rest loosely below the shoulders.
 WORLD.meshes=[...meshes,...interiors.meshes];
-limb('interior-battery-cylinder','battery-pack',[10.78,19.53,1.116],[10.78,19.53,1.38],.075);
-ellipsoid('interior-battery-cap','fuse-metal',[10.78,19.53,1.38],[.077,.077,.012]);
+limb('interior-battery-cylinder','battery-pack',[10.78,19.53,1.116],[10.78,19.53,1.2744],.045);
+ellipsoid('interior-battery-cap','fuse-metal',[10.78,19.53,1.2744],[.0462,.0462,.0072]);
 WORLD.meshes.push(...meshes.slice(-2).map(mesh=>({...mesh,pickupId:'booth-battery'})));
 
 // Collectibles are low physical volumes, not camera-facing images. Their
@@ -919,14 +910,11 @@ for(const template of WORLD.objects.filter(o=>['fuse','note'].includes(o.type)&&
   const add=(suffix,material,x1,y1,x2,y2,base,height,extra={})=>WORLD.geometry.push(
     propPart(`${id}-${candidateIndex}-${suffix}`,material,x1,y1,x2,y2,base,height,{solid:false,pickupId:id,pickupType:type,candidateIndex:template.candidates?candidateIndex:undefined,persistAfterRead:object.persistAfterRead===true,...extra}));
   if(type==='fuse'){
-    WORLD.geometry.push(propPart(`${id}-clue-${candidateIndex}`,'fuse-clue',x-.23,y+.13,x+.23,y+.31,.004,.002,{solid:false,label:'SPARE FUSE'}));
     add('body','fuse-body',x-.12,y-.055,x+.12,y+.055,.018,.09);
     add('ridge','fuse-body',x-.12,y-.035,x+.12,y+.035,.108,.015);
     for(const [a,b,n] of [[-.18,-.12,0],[.12,.18,1]])add(`cap-${n}`,'fuse-metal',x+a,y-.06,x+b,y+.06,.012,.11);
     add('shadow','pickup-shadow',x-.20,y-.08,x+.20,y+.08,.003,.003,{opacity:.32});
   }else add('sheet',object.paperType||'note-paper',x-w,y-h,x+w,y+h,.006,.007,{label:object.label||''});
-  for(const [a,b,c,d,n] of [[-w-.03,-h-.03,w+.03,-h-.018,0],[-w-.03,h+.018,w+.03,h+.03,1],[-w-.03,-h-.018,-w-.018,h+.018,2],[w+.018,-h-.018,w+.03,h+.018,3]])
-    add(`indicator-${n}`,'pickup-indicator',x+a,y+b,x+c,y+d,.008,.003,{glowFor:id,emissive:true,opacity:.65});
 }
 
 function isWall(x, y) {
@@ -1096,7 +1084,7 @@ function findPath(start, end, radius=.18) {
 return { WORLD, isWall, isSolid, canOccupy, bodyClearPath, raycastGeometry, clearSight, findPath };
 })();
 
-const { createGame, updateGame, interact, getTarget, drainEvents } = (() => {
+const { createGame, updateGame, interact, reloadBattery, getTarget, drainEvents } = (() => {
 
 const PLAYER_RADIUS = 0.18;
 const PHYSICS = WORLD.enemyPhysics;
@@ -1132,7 +1120,7 @@ function createGame() {
   });
   return {
     objects, layout, installed:false, tape:false, finalHunt:false,
-    powerAt:null, tapeAt:null, shadowAt:null, reducedFlicker:false, mobile:false,
+    powerAt:null, tapeAt:null, mobile:false,
     player: { ...WORLD.spawn, pitch: 0 },
     phase: 'playing',
     fuses: 0,
@@ -1141,6 +1129,7 @@ function createGame() {
     power: false,
     flashlight: true,
     battery: 100,
+    spareBatteries: 0,
     stamina: 100,
     sprintExhausted: false,
     _sprintHeld: false,
@@ -1375,10 +1364,7 @@ function updateGame(game, dt, input = {}) {
     remaining -= step;
     game.elapsed += step;
     movePlayer(game, step, input);
-    if(game.power&&game.elapsed-game.powerAt>=4&&game.shadowAt===null){
-      const dx=12-game.player.x,dy=20-game.player.y,distance=Math.hypot(dx,dy);
-      if(distance>2.5&&distance<12&&(dx*Math.cos(game.player.yaw)+dy*Math.sin(game.player.yaw))/distance>.5&&clearSight(game.player.x,game.player.y,12,20))game.shadowAt=game.elapsed;
-    }
+
     if (game.flashlight) {
       game.battery = Math.max(0, game.battery - 0.28 * step);
       if (game.battery === 0) {
@@ -1437,11 +1423,8 @@ function interact(game) {
     game.fuses++;
     event = { type: 'pickup', id: target.id, text: `Fuse recovered — ${game.fuses} / 3.` };
   } else if(target.type==='battery'){
-    if(game.battery>=100)event={type:'info',text:'Battery full.'};
-    else{
-      const restored=Math.min(50,100-game.battery);game.battery+=restored;game.collected.add(target.id);
-      event={type:'pickup',id:target.id,restored,text:`Battery restored +${Number(restored.toFixed(3))}%`};
-    }
+    game.spareBatteries++;game.collected.add(target.id);
+    event={type:'pickup',id:target.id,text:'Spare battery stored. Reload when needed.'};
   } else if(target.type==='tape'){
     game.collected.add(target.id);game.tape=true;game.finalHunt=true;game.tapeAt=game.elapsed;
     event={type:'hunt',text:'Evidence secured. Reach the north exit.'};
@@ -1485,7 +1468,20 @@ function drainEvents(game) {
   return game.events.splice(0);
 }
 
-return { createGame, updateGame, interact, getTarget, drainEvents };
+function reloadBattery(game) {
+  if(game.phase!=='playing')return null;
+  let event;
+  if(game.battery>=100)event={type:'info',text:'Battery full.'};
+  else if(!game.spareBatteries)event={type:'info',text:'No spare batteries.'};
+  else {
+    const restored=Math.min(50,100-game.battery);
+    game.battery+=restored;game.spareBatteries--;
+    event={type:'info',restored,text:'Battery reloaded +'+Number(restored.toFixed(3))+'%.'};
+  }
+  game.events.push(event);return event;
+}
+
+return { createGame, updateGame, interact, reloadBattery, getTarget, drainEvents };
 })();
 
 const { TORCH_ASSET } = (() => {
@@ -2165,7 +2161,7 @@ class StationRenderer {
     }
     this.width = 640; this.height = 400;
     this.renderScale=1;
-    this.graphics='auto';this.maxRenderScale=1;this.targetFPS=60;
+    this.graphics='auto';this.maxRenderScale=1.15;this.targetFPS=60;
     this.frameCost=0;this.costSamples=0;this.qualityChangedAt=0;
     this.setFov(85);
     this.textures = [0, 1, 2, 3, 4].map(wallTexture);
@@ -2305,7 +2301,7 @@ class StationRenderer {
   }
   setGraphics(value){
     this.graphics=value==='low'?'low':'auto';
-    this.maxRenderScale=this.graphics==='low'?.6:1;
+    this.maxRenderScale=this.graphics==='low'?.6:1.15;
     this.renderScale=Math.min(this.renderScale,this.maxRenderScale);
     this.targetFPS=this.graphics==='low'?30:60;
     this.frameCost=0;this.costSamples=0;this.qualityChangedAt=0;
@@ -2369,11 +2365,7 @@ class StationRenderer {
     const age=game.powerAt===null?99:game.elapsed-game.powerAt;
     const section=.8+Math.floor(Math.max(0,y)/8)*.45;
     const startup=clamp((age-section)/.65,0,1);
-    const normal=game.reducedFlicker?1:1-.16*Math.max(0,Math.sin(game.elapsed*1.8+x*.25)-.86)/.14;
-    const tapeAge=game.tapeAt===null?99:game.elapsed-game.tapeAt;
-    const tapeDip=tapeAge<1.6?1-(game.reducedFlicker?.06:.55)*Math.sin(Math.PI*tapeAge/1.6):1;
-    const local=game.finalHunt&&!game.reducedFlicker?1-.42*Math.max(0,Math.sin(game.elapsed*.57+Math.floor(x/4)+Math.floor(y/5))-.8)/.2:1;
-    return (light*.38+.025+(light*1.5+.1-light*.38-.025)*startup)*normal*tapeDip*local;
+    return light*.38+.025+(light*1.5+.1-light*.38-.025)*startup;
   }
   brightness(x, y, distance, sx, sy, flashlight, time, power) {
     const light = this.lightmap[Math.floor(y)]?.[Math.floor(x)] || .16;
@@ -2678,7 +2670,6 @@ class StationRenderer {
     if(box.render===false)return false;
     const open=game.power&&(game.powerAt===null||game.elapsed-game.powerAt>=3.5);
     if(box.closedCompartment&&open||box.requiresPower&&!open||box.installedOnly&&!game.installed)return false;
-    if(box.shadowFrame!==undefined&&(game.shadowAt===null||!game.power||box.shadowFrame!==Math.floor((game.elapsed-game.shadowAt)/.18)))return false;
     if(box.candidateIndex!==undefined&&game.objects?.find(o=>o.id===box.pickupId)?.candidateIndex!==box.candidateIndex)return false;
     if(box.pickupId&&(game.collected?.has(box.pickupId)||(game.readNotes?.has(box.pickupId)&&(!box.persistAfterRead||box.glowFor))))return false;
     if(box.glowFor){const obj=game.objects?.find(o=>o.id===box.glowFor)||this.pickups?.get(box.glowFor)||WORLD.objects.find(o=>o.id===box.glowFor);if(!obj||Math.hypot(obj.x-game.player.x,obj.y-game.player.y)>1.8)return false;}
@@ -3590,7 +3581,6 @@ let muted = false;
 let sensitivity = 1;
 let fieldOfView = 100;
 let graphics = 'auto';
-let reducedFlicker=false;
 let dragging = false;
 let lastMouse = null;
 let dragPointerId = null;
@@ -3650,19 +3640,17 @@ try {
   $('sensitivity').value = sensitivity;
   $('volume').value = Number.isFinite(saved.volume) ? Math.max(0,Math.min(1,saved.volume)) : .5;
   for(const id of ['ambience-volume','effects-volume'])$(id).value=Number.isFinite(saved[id])?Math.max(0,Math.min(1,saved[id])):1;
-  reducedFlicker=saved.reducedFlicker===true;
 } catch { /* Private browsing may deny persistent storage. */ }
 refreshFov();
 $('graphics').value=graphics;
 renderer.setGraphics?.(graphics);
 audio.setVolume(Number($('volume').value));
 audio.setMix(Number($('ambience-volume').value),Number($('effects-volume').value));
-$('reduced-flicker').checked=reducedFlicker;
 audio.setMuted(muted);
 refreshMute();
 
 function saveSettings() {
-  try {localStorage.setItem('lrt-settings',JSON.stringify({sensitivity,muted,fov:fieldOfView,graphics,reducedFlicker,volume:Number($('volume').value),'ambience-volume':Number($('ambience-volume').value),'effects-volume':Number($('effects-volume').value)}));} catch {}
+  try {localStorage.setItem('lrt-settings',JSON.stringify({sensitivity,muted,fov:fieldOfView,graphics,volume:Number($('volume').value),'ambience-volume':Number($('ambience-volume').value),'effects-volume':Number($('effects-volume').value)}));} catch {}
 }
 function refreshFov() {
   renderer.setFov(fieldOfView);
@@ -3741,7 +3729,7 @@ function releaseMouse() {
 function startGame() {
   do{game=createGame();}while(game.layout===lastAttemptLayout);lastAttemptLayout=game.layout;
   try{localStorage.setItem('lrt-last-layout',String(game.layout));}catch{}
-  game.reducedFlicker=reducedFlicker;game.mobile=touchMode;
+  game.mobile=touchMode;
   endingAt = 0; noticeUntil = 0; hudTime = 0;hintUntil=0;document.body.dataset.noticeVisible='false';
   $('notification').textContent = '';
   audio.resetStory?.();
@@ -3770,7 +3758,7 @@ function beginGameplay() {
   updateHUD();
   updatePlayerTip();
   if(!controlsSeen){
-    $('control-hints').textContent=touchMode?'Left thumb moves; outer edge sprints. Right thumb looks. Light, Crouch and Use work while moving. Pause shows your objective.':'WASD move · Mouse look · Shift sprint · C crouch · F light · E use · Esc pause';
+    $('control-hints').textContent=touchMode?'Left thumb moves; outer edge sprints. Right thumb looks. Light, Reload, Crouch and Use work while moving. Pause shows your objective.':'WASD move · Mouse look · Shift sprint · C crouch · F light · R reload · E use · Esc pause';
     $('control-hints').hidden=false;hintUntil=game.elapsed+9;
   }
 }
@@ -3850,6 +3838,10 @@ function resume() {
   showScreen('playing'); audio.start(); captureMouse();
   previousTime = performance.now();
 }
+function reload(){
+  if(screen!=='playing'||game.phase!=='playing')return;
+  reloadBattery(game);handleEvents();updateHUD();
+}
 function toggleLight() {
   if (screen !== 'playing'||game.phase!=='playing') return;
   if (!game.flashlight && game.battery < 2) {notify('Battery recovering. Keep the torch off.',3);return;}
@@ -3898,6 +3890,7 @@ function updateHUD() {
   document.querySelector('.hud-brand-sub').textContent = room;
   $('fuse-count').textContent = `FUSES   ${game.fuses} / 3`;
   $('battery-value').textContent = `${Math.ceil(game.battery)}%${game.flashlight ? '' : ' · OFF'}`;
+  $('spare-batteries').textContent = `SPARES ${game.spareBatteries}`;
   $('battery-fill').style.width = `${game.battery}%`;
   $('stamina-fill').style.width = `${game.stamina}%`;
   $('stamina-meter').setAttribute('aria-valuenow',String(Math.round(game.stamina)));
@@ -3918,7 +3911,7 @@ function updateHUD() {
   const target = screen === 'playing' ? getTarget(game) : null;
   $('touch-interact').hidden=!target;
   if (target) {
-    const action = {fuse:'Recover',battery:game.battery>=100?'Battery full':'Collect',tape:'Secure evidence',note:target.audioText?'Listen':'Read',generator:game.installed?'Inspect':'Install fuses',lever:game.power?'Inspect':'Pull lever',exit:game.tape?'Escape':'Inspect'}[target.type];
+    const action = {fuse:'Recover',battery:'Collect',tape:'Secure evidence',note:target.audioText?'Listen':'Read',generator:game.installed?'Inspect':'Install fuses',lever:game.power?'Inspect':'Pull lever',exit:game.tape?'Escape':'Inspect'}[target.type];
     $('prompt').textContent = `${touchMode?'':'[ E ]  '}${action} · ${target.name}`; $('prompt').hidden = false;
     $('crosshair').classList.add('active');
   } else {$('prompt').hidden = true;$('crosshair').classList.remove('active');}
@@ -4000,7 +3993,6 @@ $('sensitivity').addEventListener('input',e=>{
 $('fov').addEventListener('input',e=>{const value=Number(e.target.value);fieldOfView=Number.isFinite(value)?Math.max(60,Math.min(110,Math.round(value))):100;refreshFov();saveSettings();});
 $('volume').addEventListener('input',e=>{audio.setVolume(Number(e.target.value));saveSettings();});
 for(const id of ['ambience-volume','effects-volume'])$(id).addEventListener('input',()=>{audio.setMix(Number($('ambience-volume').value),Number($('effects-volume').value));saveSettings();});
-$('reduced-flicker').addEventListener('change',e=>{reducedFlicker=e.target.checked;game.reducedFlicker=reducedFlicker;saveSettings();renderDirty=true;});
 $('graphics').addEventListener('change',e=>{
   graphics=e.target.value==='low'?'low':'auto';e.target.value=graphics;
   renderer.setGraphics?.(graphics);renderDirty=true;saveSettings();
@@ -4034,6 +4026,7 @@ window.addEventListener('keydown',e=>{
   keys.add(code);
   if (!e.repeat && code==='KeyE') {interact(game);handleEvents();updateHUD();}
   if (!e.repeat && code==='KeyF') toggleLight();
+  if (!e.repeat && code==='KeyR') reload();
 });
 window.addEventListener('keyup',e=>keys.delete(e.code));
 window.addEventListener('blur',()=>{audio.silenceSpeech?.();if(screen==='playing')pause();else if(screen==='intro')setIntroPaused(true);});
@@ -4170,6 +4163,7 @@ function touchAction(id,action){
 touchAction('touch-interact',()=>{if(screen==='playing'&&game.phase==='playing'){interact(game);handleEvents();updateHUD();}});
 touchAction('touch-light',toggleLight);
 touchAction('touch-pause',pause);
+touchAction('touch-reload',reload);
 touchAction('touch-crouch',()=>{if(screen==='playing'&&game.phase==='playing'){touchCrouch=!touchCrouch;if(touchCrouch)resetTouchSprint();$('touch-crouch').setAttribute('aria-pressed',String(touchCrouch));}});
 function refreshRunIndicator(){
   $('touch-stick').dataset.sprinting=String(screen==='playing'&&game.sprinting&&!game.crouching&&!game.sprintExhausted);
@@ -4193,7 +4187,7 @@ function frame(now) {
       sprint:keys.has('ShiftLeft')||keys.has('ShiftRight')||touchSprint,
       crouch:keys.has('KeyC')||touchCrouch,
     });
-    game.mobile=touchMode;game.reducedFlicker=reducedFlicker;
+    game.mobile=touchMode;
     if(hintUntil&&game.elapsed>=hintUntil){controlsSeen=true;hintUntil=0;$('control-hints').hidden=true;try{localStorage.setItem('lrt-controls-completed','true');}catch{}}
     handleEvents();
     if(touchSprint&&(!game.moving||game.crouching||game.sprintExhausted))resetTouchSprint();
@@ -4232,6 +4226,23 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+const settingsCategories=['graphics','sounds','controls'];
+function selectSettingsTab(category,focus=false){
+  for(const name of settingsCategories){
+    const active=name===category,tab=$('tab-'+name);
+    tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;
+    $('panel-'+name).hidden=!active;
+    if(active&&focus)tab.focus();
+  }
+}
+for(const [index,name] of settingsCategories.entries()){
+  $('tab-'+name).addEventListener('click',()=>selectSettingsTab(name));
+  $('tab-'+name).addEventListener('keydown',e=>{
+    const next=e.key==='ArrowRight'?(index+1)%3:e.key==='ArrowLeft'?(index+2)%3:e.key==='Home'?0:e.key==='End'?2:null;
+    if(next!==null){e.preventDefault();selectSettingsTab(settingsCategories[next],true);}
+  });
+}
 
 </script>
   </body>

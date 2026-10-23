@@ -1,0 +1,88 @@
+{
+  "syntheticBrowserTiming": true,
+  "deviceFPS": false,
+  "timings": [
+    {
+      "name": "before",
+      "scenes": [
+        {
+          "name": "booth",
+          "scale": 1,
+          "width": 711,
+          "height": 400,
+          "medianMs": 54,
+          "p95Ms": 67.40000000037253
+        },
+        {
+          "name": "generator",
+          "scale": 1,
+          "width": 711,
+          "height": 400,
+          "medianMs": 55.299999999813735,
+          "p95Ms": 60.69999999925494
+        },
+        {
+          "name": "concourse",
+          "scale": 1,
+          "width": 711,
+          "height": 400,
+          "medianMs": 18.100000000558794,
+          "p95Ms": 22
+        }
+      ]
+    },
+    {
+      "name": "after",
+      "scenes": [
+        {
+          "name": "booth",
+          "scale": 1,
+          "width": 711,
+          "height": 400,
+          "medianMs": 40.89999999944121,
+          "p95Ms": 57.90000000037253
+        },
+        {
+          "name": "generator",
+          "scale": 1,
+          "width": 711,
+          "height": 400,
+          "medianMs": 58.69999999925494,
+          "p95Ms": 66.79999999981374
+        },
+        {
+          "name": "concourse",
+          "scale": 1,
+          "width": 711,
+          "height": 400,
+          "medianMs": 19,
+          "p95Ms": 22
+        },
+        {
+          "name": "booth",
+          "scale": 1.15,
+          "width": 818,
+          "height": 460,
+          "medianMs": 72,
+          "p95Ms": 85.09999999962747
+        },
+        {
+          "name": "generator",
+          "scale": 1.15,
+          "width": 818,
+          "height": 460,
+          "medianMs": 77.5,
+          "p95Ms": 87.09999999962747
+        },
+        {
+          "name": "concourse",
+          "scale": 1.15,
+          "width": 818,
+          "height": 460,
+          "medianMs": 26.90000000037253,
+          "p95Ms": 29.5
+        }
+      ]
+    }
+  ]
+}

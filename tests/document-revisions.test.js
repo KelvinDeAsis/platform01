@@ -27,7 +27,7 @@ test('removed N5 and N6 leave no interactable, paper, glow, or collision',()=>{
   assert.ok(!WORLD.objects.some(o=>o.id===id));
   assert.ok(!WORLD.geometry.some(b=>b.pickupId===id||b.glowFor===id||b.id.startsWith(id)));
  }
- assert.equal(WORLD.objects.filter(o=>o.type==='note').length,7);
+ assert.equal(WORLD.objects.filter(o=>o.type==='note').length,6);
  assert.equal(WORLD.objects.filter(o=>o.type==='fuse').length,3);
 });
 test('N8 can be reread on later visits and retains its recorder without a written static cue',()=>{

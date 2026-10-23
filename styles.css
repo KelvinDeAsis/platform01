@@ -131,7 +131,7 @@ body[data-touch="true"] #touch-crouch{grid-column:2;grid-row:2}
 #touch-pause{position:absolute;z-index:3;pointer-events:auto;top:calc(12px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));width:56px;height:56px;border:1px solid #d0d4ba40;border-radius:50%;background:#10140c70;color:#c5cdb6;font:8px var(--mono);touch-action:none}
 body[data-touch="true"] .interaction-prompt{top:55%;bottom:auto;max-width:65vw;transform:translateX(-50%);font-size:10px;pointer-events:none}
 body[data-touch="true"] .pause-controls{font-size:0}
-body[data-touch="true"] .pause-controls:after{content:'Left thumb: move / push outward to sprint. Right thumb: look.';font:10px/1.8 var(--mono)}
+body[data-touch="true"] .pause-controls:after{content:'Left thumb: move / push outward to sprint. Right thumb: look. Reload: use a spare battery.';font:10px/1.8 var(--mono)}
 body[data-touch="true"] .audio-caption{bottom:calc(165px + env(safe-area-inset-bottom))}
 @media(max-height:420px){body[data-touch="true"] .objective-block p{font-size:10px}body[data-touch="true"] .touch-actions{bottom:calc(12px + env(safe-area-inset-bottom))}}
 
@@ -160,3 +160,5 @@ html,body,button,a,input,select,.menu-screen,.dialog-screen,.intro-screen{touch-
 body[data-screen="playing"][data-touch="true"][data-notice-visible="true"] #player-tips{display:block;top:calc(82px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:70vw;text-align:center;background:#101810e8;border:1px solid #a2926566;padding:8px 12px}
 body[data-touch="true"] #player-tips .hud-label{display:none}
 body[data-touch="true"] #notification{margin:0;font-size:10px}
+
+.settings-tabs{display:flex;gap:8px;margin-bottom:12px}.settings-tabs button{flex:1;padding:12px 8px;background:transparent;border:1px solid var(--line);color:#9aa28d;font:10px var(--mono)}.settings-tabs button[aria-selected="true"]{background:#cabd9415;border-color:#cabd94;color:var(--paper)}.settings[role="tabpanel"]{min-height:160px}.settings-tabs button:focus-visible{outline:2px solid #e4d2a5;outline-offset:2px}#spare-batteries{display:block;margin-bottom:8px}body[data-touch="true"] .touch-actions{flex-wrap:wrap;max-width:210px}

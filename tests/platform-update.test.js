@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {WORLD,canOccupy,findPath,bodyClearPath,clearSight} from '../world.js';
-import {createGame,interact,getTarget,updateGame,drainEvents} from '../simulation.js';
+import {createGame,reloadBattery,interact,getTarget,updateGame,drainEvents} from '../simulation.js';
 import {StationRenderer} from '../renderer.js';
 import {HorrorAudio} from '../audio.js';
 
@@ -54,13 +54,16 @@ test('power, evidence and exit gates are ordered and effects are one-time',()=>{
   face(game,'exit');assert.equal(interact(game).type,'won');assert.equal(interact(game),null);
   const reset=createGame();assert.equal(reset.installed||reset.power||reset.tape||reset.finalHunt,false);assert.equal(reset.collected.size,0);assert.equal(reset.powerAt,null);assert.equal(reset.tapeAt,null);
 });
-test('counter battery is reusable at full charge and restores exactly the capped amount once',()=>{
-  for(const [initial,expected] of [[100,0],[70,30],[10,50],[99.99,.01]]){
-    const game=createGame();face(game,'booth-battery');game.battery=initial;
-    const e=interact(game);assert.equal(game.battery,Math.min(100,initial+50));
-    if(initial===100){assert.equal(e.text,'Battery full.');assert.equal(game.collected.has('booth-battery'),false);}
-    else{assert.ok(Math.abs(e.restored-expected)<1e-8);assert.ok(game.collected.has('booth-battery'));assert.notEqual(interact(game)?.id,'booth-battery');}
-  }
+test('battery pickup stores a spare; reload caps charge and rejects full or empty inventory',()=>{
+ for(const initial of [100,70,10,99.99]){
+  const game=createGame();face(game,'booth-battery');game.battery=initial;
+  interact(game);assert.equal(game.battery,initial);assert.equal(game.spareBatteries,1);
+  assert.ok(game.collected.has('booth-battery'));assert.notEqual(interact(game)?.id,'booth-battery');
+  reloadBattery(game);assert.equal(game.battery,Math.min(100,initial+50));assert.equal(game.spareBatteries,initial===100?1:0);
+  const charge=game.battery;reloadBattery(game);assert.equal(game.battery,charge);
+ }
+ const game=createGame();game.battery=10;game.spareBatteries=1;game.phase='dead';assert.equal(reloadBattery(game),null);assert.equal(game.spareBatteries,1);
+ assert.equal(createGame().spareBatteries,0);
 });
 test('mobile widens only pickup aiming, retaining range and wall blocking',()=>{
   const game=createGame(),fuse=game.objects.find(o=>o.id==='fuse-staff');
@@ -106,14 +109,14 @@ test('booth and exit pursuit routes make progress without teleporting or penetra
     assert.ok(traveled>5);assert.equal(game.phase,'dead','visible player near an objective must remain reachable');
   }
 });
-test('lighting startup advances north to south, reduced flicker removes modulation and exit signs stay emissive',()=>{
+test('lighting startup advances north to south, then remains steady and exit signs stay emissive',()=>{
   const renderer=Object.create(StationRenderer.prototype),game=createGame();renderer.lightGame=game;
   const dark=renderer.stationAmbient(.5,14,20);power(game);game.elapsed=2;
   assert.ok(renderer.stationAmbient(.5,14,2)>renderer.stationAmbient(.5,14,24));
   game.elapsed=10;assert.ok(renderer.stationAmbient(.5,14,20)>dark*2);
-  game.reducedFlicker=true;const samples=[];for(let t=10;t<30;t+=.1){game.elapsed=t;samples.push(renderer.stationAmbient(.5,14,20));}
+  const samples=[];for(let t=10;t<30;t+=.1){game.elapsed=t;samples.push(renderer.stationAmbient(.5,14,20));}
   assert.ok(Math.max(...samples)-Math.min(...samples)<1e-8);
-  game.tapeAt=game.elapsed;game.finalHunt=true;game.elapsed+=.8;const dip=renderer.stationAmbient(.5,14,20);assert.ok(dip>.79);
+  game.tapeAt=game.elapsed;game.finalHunt=true;game.elapsed+=.8;const dip=renderer.stationAmbient(.5,14,20);assert.equal(dip,samples[0]);
   assert.ok(WORLD.geometry.filter(b=>['exit-sign','sign-north'].includes(b.id)).every(b=>b.emissive));
 });
 test('independent audio buses preserve master volume, mute and ordered generator startup',()=>{
@@ -126,9 +129,19 @@ test('independent audio buses preserve master volume, mute and ordered generator
 });
 
 
-test('the distant shadow waits until the returning player can see the booth and crosses only once',()=>{
- const game=createGame();power(game);game.elapsed=10;Object.assign(game.player,{x:26.5,y:2.5,yaw:0});updateGame(game,.01);assert.equal(game.shadowAt,null);
- Object.assign(game.player,{x:14.5,y:17.5,yaw:2.35});updateGame(game,.01);assert.notEqual(game.shadowAt,null);const at=game.shadowAt;
- const parts=WORLD.geometry.filter(b=>b.shadowFrame!==undefined);assert.ok(parts.some(b=>StationRenderer.prototype.boxVisible(b,game)));
- game.elapsed+=4;assert.ok(parts.every(b=>!StationRenderer.prototype.boxVisible(b,game)));updateGame(game,.01);assert.equal(game.shadowAt,at);
+test('removed props and markers leave no geometry or interactions',()=>{
+ assert.ok(!WORLD.objects.some(o=>o.id==='note-damage'));
+ assert.ok(!WORLD.geometry.some(b=>b.shadowFrame!==undefined||b.type==='pickup-indicator'||b.type==='fuse-clue'||b.id==='damaged-containment-label'));
+ const lever=WORLD.geometry.find(b=>b.id==='power-lever'),target=WORLD.objects.find(o=>o.id==='generator-lever');
+ assert.ok(target.height>=lever.base&&target.height<=lever.base+lever.height);
+ const vertices=WORLD.meshes.find(m=>m.id==='interior-battery-cylinder').faces.flat();
+ assert.ok(Math.abs(Math.max(...vertices.map(v=>v.z))-1.2744)<1e-6);
+});
+test('automatic quality increases only with headroom and backs down under load',()=>{
+ const r=Object.create(StationRenderer.prototype);r.renderScale=1;r.setGraphics('auto');
+ assert.equal(r.renderScale,1);assert.equal(r.maxRenderScale,1.15);
+ for(let i=0;i<100;i++)r.trackFrameTime(3,7000+i*7000);
+ assert.equal(r.renderScale,1.15);
+ for(let i=0;i<100;i++)r.trackFrameTime(30,800000+i*2000);
+ assert.ok(r.renderScale<1);r.setGraphics('low');assert.equal(r.maxRenderScale,.6);assert.equal(r.targetFPS,30);
 });

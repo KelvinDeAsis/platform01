@@ -16,7 +16,7 @@ const script = [
   wrap('PITCH_LIMIT, wrapYaw, applyLook, cameraBasis, projectPoint',camera),
   wrap('createInteriors',interiors),
   wrap('WORLD, isWall, isSolid, canOccupy, bodyClearPath, raycastGeometry, clearSight, findPath',world),
-  wrap('createGame, updateGame, interact, getTarget, drainEvents',simulation),
+  wrap('createGame, updateGame, interact, reloadBattery, getTarget, drainEvents',simulation),
   wrap('TORCH_ASSET',torch),
   wrap('CREATURE_META, CREATURE_ATLAS, CREATURE_FACE',creature),
   wrap('StationRenderer, getEnemyFrame, getEnemyView, traceGeometryRay, projectGeometrySpan, geometryMaterialFace, orientTextureU',renderer),

@@ -8,7 +8,7 @@ const {chromium}=require('C:/Users/KELVIN/.cache/codex-runtimes/codex-primary-ru
 const output='qa/evidence/platform-update';mkdirSync(output,{recursive:true});
 const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
 const reports=[];
-const hook=`window.__updateQA={get game(){return game},get screen(){return screen},get audio(){return audio},get renderer(){return renderer},WORLD,createGame,interact,drainEvents,updateHUD,currentObjective,
+const hook=`window.__updateQA={get game(){return game},get screen(){return screen},get audio(){return audio},get renderer(){return renderer},WORLD,createGame,interact,reloadBattery,drainEvents,updateHUD,currentObjective,
  face(id){const o=game.objects.find(o=>o.id===id);Object.assign(game.player,{x:o.x,y:o.y,yaw:0,pitch:0});updateHUD();},
  use(){const e=interact(game);handleEvents();updateHUD();return e;},
  capture({power=false,flashlight=true,elapsed=10,reducedFlicker=true,installed=power,finalHunt=false,shadowAt=null,player={x:10.2,y:20.8,yaw:-Math.PI/2,pitch:-.2}}={}){showScreen('review');game=createGame();Object.assign(game,{power,installed,finalHunt,shadowAt,powerAt:power?0:null,flashlight,elapsed,reducedFlicker});Object.assign(game.player,player);renderer.render(game,elapsed);renderDirty=false;return [...renderer.frame.data].filter((v,i)=>i%4!==3).reduce((a,b)=>a+b,0)/(renderer.width*renderer.height*3);},
@@ -17,7 +17,7 @@ try{
  for(const [file,mobile] of [['LRT.html',false],['github-public/index.html',false],['LRT.html',true],['github-public/index.html',true]]){
   const name=`${file.startsWith('github')?'published':'standalone'}-${mobile?'mobile':'desktop'}`;
   const context=await browser.newContext({viewport:mobile?{width:390,height:780}:{width:1280,height:720},isMobile:mobile,hasTouch:mobile});
-  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const page=await context.newPage(),errors=[];page.on('pageerror',e=>{errors.push(e.message);console.log('PAGE ERROR',e.message);});
   const html=readFileSync(file,'utf8').replace('renderer.onAssetReady=()=>',hook+'renderer.onAssetReady=()=>');
   // Fulfil the standalone bytes locally: no preview server or external asset downloads.
   await page.route('**/*',route=>route.fulfill({status:200,contentType:'text/html',body:html}));
@@ -26,27 +26,27 @@ try{
   assert.equal(await page.locator('#touch-run').count(),0);assert.ok(await page.locator('#control-hints').isVisible());
   await page.evaluate(()=>__updateQA.pause());
   assert.match(await page.locator('#pause-progress').textContent(),/Collect three fuses/);
-  assert.equal(await page.locator('#fov').inputValue(),'93');assert.equal(await page.locator('#reduced-flicker').isChecked(),true);
+  assert.equal(await page.locator('#fov').inputValue(),'93');assert.equal(await page.locator('#reduced-flicker').count(),0);
   for(const [id,value] of [['ambience-volume','.25'],['effects-volume','.55']])await page.locator('#'+id).evaluate((e,value)=>{e.value=value;e.dispatchEvent(new Event('input'));},value);
-  await page.locator('#reduced-flicker').uncheck();
-  let saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('lrt-settings')));assert.equal(saved['ambience-volume'],.25);assert.equal(saved['effects-volume'],.55);assert.equal(saved.fov,93);assert.equal(saved.volume,.35);assert.equal(saved.reducedFlicker,false);
+
+  let saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('lrt-settings')));assert.equal(saved['ambience-volume'],.25);assert.equal(saved['effects-volume'],.55);assert.equal(saved.fov,93);assert.equal(saved.volume,.35);assert.equal(saved.reducedFlicker,undefined);
   await page.reload();await page.locator('#start-button').click();await page.locator('#intro-skip').click();await page.evaluate(()=>__updateQA.pause());
-  assert.equal(await page.locator('#ambience-volume').inputValue(),'0.25');assert.equal(await page.locator('#effects-volume').inputValue(),'0.55');assert.equal(await page.locator('#reduced-flicker').isChecked(),false);
+  assert.equal(await page.locator('#ambience-volume').inputValue(),'0.25');assert.equal(await page.locator('#effects-volume').inputValue(),'0.55');
   await page.locator('#resume-button').click();
   await page.evaluate(()=>{__updateQA.face('booth-battery');__updateQA.game.battery=75;__updateQA.use();});
-  assert.equal(await page.locator('#notification').isVisible(),true);assert.match(await page.locator('#notification').textContent(),/restored \+25%/);
+  assert.equal(await page.locator('#notification').isVisible(),true);assert.match(await page.locator('#notification').textContent(),/Spare battery stored/);
   await page.evaluate(()=>__updateQA.reset());
   const progression=await page.evaluate(()=>{
    const q=__updateQA,g=q.game;const result={};q.face('exit');result.earlyExit=q.use();
    q.face('evidence-tape');result.closedTape=q.currentObjective();
-   q.face('booth-battery');g.battery=100;result.full=q.use();g.battery=70;result.battery=q.use();
+   q.face('booth-battery');g.battery=100;result.full=q.use();g.battery=70;result.battery=q.reloadBattery(g);
    for(const fuse of g.objects.filter(o=>o.type==='fuse')){q.face(fuse.id);if(q.use()?.type!=='pickup')throw Error('fuse pickup failed');}
    q.face('generator');result.install=q.use();result.beforeLever=g.power;q.face('generator-lever');result.power=q.use();
    result.afterPowerHunt=g.finalHunt;result.powerAt=g.powerAt;q.use();result.repeatedPowerAt=g.powerAt;
    q.face('exit');result.noEvidence=q.use();g.elapsed=g.powerAt+4;q.face('evidence-tape');result.tape=q.use();result.screenAfterTape=q.screen;
    result.objective=q.currentObjective();result.hunt=g.finalHunt;q.face('exit');result.win=q.use();return result;
   });
-  assert.equal(progression.earlyExit.type,'locked');assert.equal(progression.full.text,'Battery full.');assert.equal(progression.battery.restored,30);
+  assert.equal(progression.earlyExit.type,'locked');assert.equal(progression.full.type,'pickup');assert.equal(progression.battery.restored,30);
   assert.equal(progression.install.type,'install');assert.equal(progression.beforeLever,false);assert.equal(progression.power.type,'power');assert.equal(progression.afterPowerHunt,false);
   assert.equal(progression.repeatedPowerAt,progression.powerAt);assert.match(progression.noEvidence.text,/tape/);assert.equal(progression.tape.type,'hunt');assert.equal(progression.screenAfterTape,'playing');assert.equal(progression.hunt,true);
   assert.equal(progression.objective,'Evidence secured. Reach the north exit.');assert.equal(progression.win.type,'won');assert.match(await page.locator('#ending-text').textContent(),/Evidence secured/);assert.match(await page.locator('#ending').textContent(),/Vinny/);
@@ -67,7 +67,7 @@ try{
   for(const [view,options] of [
    ['generator-ready',{installed:true,player:{x:26.35,y:2.55,yaw:0,pitch:-.15}}],
    ['startup-north',{power:true,elapsed:1.3,player:{x:14.5,y:12.5,yaw:-Math.PI/2,pitch:0}}],
-   ['distant-shadow',{power:true,shadowAt:5,elapsed:6.1,player:{x:11.5,y:23.4,yaw:-1.3,pitch:0}}],
+   ['concourse',{power:true,elapsed:6.1,player:{x:11.5,y:23.4,yaw:-1.3,pitch:0}}],
    ['hunt-exit',{power:true,finalHunt:true,reducedFlicker:false,elapsed:18,player:{x:14.5,y:5.5,yaw:-Math.PI/2,pitch:0}}]
   ]){await page.evaluate(options=>__updateQA.capture(options),options);await page.screenshot({path:`${output}/${name}-${view}.png`});}
   assert.deepEqual(errors,[]);

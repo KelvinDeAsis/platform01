@@ -1,5 +1,5 @@
 import { WORLD } from './world.js';
-import { createGame, updateGame, interact, getTarget, drainEvents } from './simulation.js';
+import { createGame, updateGame, interact, reloadBattery, getTarget, drainEvents } from './simulation.js';
 import { StationRenderer } from './renderer.js';
 import { HorrorAudio } from './audio.js';
 import { applyLook } from './camera.js';
@@ -19,7 +19,6 @@ let muted = false;
 let sensitivity = 1;
 let fieldOfView = 100;
 let graphics = 'auto';
-let reducedFlicker=false;
 let dragging = false;
 let lastMouse = null;
 let dragPointerId = null;
@@ -79,19 +78,17 @@ try {
   $('sensitivity').value = sensitivity;
   $('volume').value = Number.isFinite(saved.volume) ? Math.max(0,Math.min(1,saved.volume)) : .5;
   for(const id of ['ambience-volume','effects-volume'])$(id).value=Number.isFinite(saved[id])?Math.max(0,Math.min(1,saved[id])):1;
-  reducedFlicker=saved.reducedFlicker===true;
 } catch { /* Private browsing may deny persistent storage. */ }
 refreshFov();
 $('graphics').value=graphics;
 renderer.setGraphics?.(graphics);
 audio.setVolume(Number($('volume').value));
 audio.setMix(Number($('ambience-volume').value),Number($('effects-volume').value));
-$('reduced-flicker').checked=reducedFlicker;
 audio.setMuted(muted);
 refreshMute();
 
 function saveSettings() {
-  try {localStorage.setItem('lrt-settings',JSON.stringify({sensitivity,muted,fov:fieldOfView,graphics,reducedFlicker,volume:Number($('volume').value),'ambience-volume':Number($('ambience-volume').value),'effects-volume':Number($('effects-volume').value)}));} catch {}
+  try {localStorage.setItem('lrt-settings',JSON.stringify({sensitivity,muted,fov:fieldOfView,graphics,volume:Number($('volume').value),'ambience-volume':Number($('ambience-volume').value),'effects-volume':Number($('effects-volume').value)}));} catch {}
 }
 function refreshFov() {
   renderer.setFov(fieldOfView);
@@ -170,7 +167,7 @@ function releaseMouse() {
 function startGame() {
   do{game=createGame();}while(game.layout===lastAttemptLayout);lastAttemptLayout=game.layout;
   try{localStorage.setItem('lrt-last-layout',String(game.layout));}catch{}
-  game.reducedFlicker=reducedFlicker;game.mobile=touchMode;
+  game.mobile=touchMode;
   endingAt = 0; noticeUntil = 0; hudTime = 0;hintUntil=0;document.body.dataset.noticeVisible='false';
   $('notification').textContent = '';
   audio.resetStory?.();
@@ -199,7 +196,7 @@ function beginGameplay() {
   updateHUD();
   updatePlayerTip();
   if(!controlsSeen){
-    $('control-hints').textContent=touchMode?'Left thumb moves; outer edge sprints. Right thumb looks. Light, Crouch and Use work while moving. Pause shows your objective.':'WASD move · Mouse look · Shift sprint · C crouch · F light · E use · Esc pause';
+    $('control-hints').textContent=touchMode?'Left thumb moves; outer edge sprints. Right thumb looks. Light, Reload, Crouch and Use work while moving. Pause shows your objective.':'WASD move · Mouse look · Shift sprint · C crouch · F light · R reload · E use · Esc pause';
     $('control-hints').hidden=false;hintUntil=game.elapsed+9;
   }
 }
@@ -279,6 +276,10 @@ function resume() {
   showScreen('playing'); audio.start(); captureMouse();
   previousTime = performance.now();
 }
+function reload(){
+  if(screen!=='playing'||game.phase!=='playing')return;
+  reloadBattery(game);handleEvents();updateHUD();
+}
 function toggleLight() {
   if (screen !== 'playing'||game.phase!=='playing') return;
   if (!game.flashlight && game.battery < 2) {notify('Battery recovering. Keep the torch off.',3);return;}
@@ -327,6 +328,7 @@ function updateHUD() {
   document.querySelector('.hud-brand-sub').textContent = room;
   $('fuse-count').textContent = `FUSES   ${game.fuses} / 3`;
   $('battery-value').textContent = `${Math.ceil(game.battery)}%${game.flashlight ? '' : ' · OFF'}`;
+  $('spare-batteries').textContent = `SPARES ${game.spareBatteries}`;
   $('battery-fill').style.width = `${game.battery}%`;
   $('stamina-fill').style.width = `${game.stamina}%`;
   $('stamina-meter').setAttribute('aria-valuenow',String(Math.round(game.stamina)));
@@ -347,7 +349,7 @@ function updateHUD() {
   const target = screen === 'playing' ? getTarget(game) : null;
   $('touch-interact').hidden=!target;
   if (target) {
-    const action = {fuse:'Recover',battery:game.battery>=100?'Battery full':'Collect',tape:'Secure evidence',note:target.audioText?'Listen':'Read',generator:game.installed?'Inspect':'Install fuses',lever:game.power?'Inspect':'Pull lever',exit:game.tape?'Escape':'Inspect'}[target.type];
+    const action = {fuse:'Recover',battery:'Collect',tape:'Secure evidence',note:target.audioText?'Listen':'Read',generator:game.installed?'Inspect':'Install fuses',lever:game.power?'Inspect':'Pull lever',exit:game.tape?'Escape':'Inspect'}[target.type];
     $('prompt').textContent = `${touchMode?'':'[ E ]  '}${action} · ${target.name}`; $('prompt').hidden = false;
     $('crosshair').classList.add('active');
   } else {$('prompt').hidden = true;$('crosshair').classList.remove('active');}
@@ -429,7 +431,6 @@ $('sensitivity').addEventListener('input',e=>{
 $('fov').addEventListener('input',e=>{const value=Number(e.target.value);fieldOfView=Number.isFinite(value)?Math.max(60,Math.min(110,Math.round(value))):100;refreshFov();saveSettings();});
 $('volume').addEventListener('input',e=>{audio.setVolume(Number(e.target.value));saveSettings();});
 for(const id of ['ambience-volume','effects-volume'])$(id).addEventListener('input',()=>{audio.setMix(Number($('ambience-volume').value),Number($('effects-volume').value));saveSettings();});
-$('reduced-flicker').addEventListener('change',e=>{reducedFlicker=e.target.checked;game.reducedFlicker=reducedFlicker;saveSettings();renderDirty=true;});
 $('graphics').addEventListener('change',e=>{
   graphics=e.target.value==='low'?'low':'auto';e.target.value=graphics;
   renderer.setGraphics?.(graphics);renderDirty=true;saveSettings();
@@ -463,6 +464,7 @@ window.addEventListener('keydown',e=>{
   keys.add(code);
   if (!e.repeat && code==='KeyE') {interact(game);handleEvents();updateHUD();}
   if (!e.repeat && code==='KeyF') toggleLight();
+  if (!e.repeat && code==='KeyR') reload();
 });
 window.addEventListener('keyup',e=>keys.delete(e.code));
 window.addEventListener('blur',()=>{audio.silenceSpeech?.();if(screen==='playing')pause();else if(screen==='intro')setIntroPaused(true);});
@@ -599,6 +601,7 @@ function touchAction(id,action){
 touchAction('touch-interact',()=>{if(screen==='playing'&&game.phase==='playing'){interact(game);handleEvents();updateHUD();}});
 touchAction('touch-light',toggleLight);
 touchAction('touch-pause',pause);
+touchAction('touch-reload',reload);
 touchAction('touch-crouch',()=>{if(screen==='playing'&&game.phase==='playing'){touchCrouch=!touchCrouch;if(touchCrouch)resetTouchSprint();$('touch-crouch').setAttribute('aria-pressed',String(touchCrouch));}});
 function refreshRunIndicator(){
   $('touch-stick').dataset.sprinting=String(screen==='playing'&&game.sprinting&&!game.crouching&&!game.sprintExhausted);
@@ -622,7 +625,7 @@ function frame(now) {
       sprint:keys.has('ShiftLeft')||keys.has('ShiftRight')||touchSprint,
       crouch:keys.has('KeyC')||touchCrouch,
     });
-    game.mobile=touchMode;game.reducedFlicker=reducedFlicker;
+    game.mobile=touchMode;
     if(hintUntil&&game.elapsed>=hintUntil){controlsSeen=true;hintUntil=0;$('control-hints').hidden=true;try{localStorage.setItem('lrt-controls-completed','true');}catch{}}
     handleEvents();
     if(touchSprint&&(!game.moving||game.crouching||game.sprintExhausted))resetTouchSprint();
@@ -661,3 +664,20 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+const settingsCategories=['graphics','sounds','controls'];
+function selectSettingsTab(category,focus=false){
+  for(const name of settingsCategories){
+    const active=name===category,tab=$('tab-'+name);
+    tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;
+    $('panel-'+name).hidden=!active;
+    if(active&&focus)tab.focus();
+  }
+}
+for(const [index,name] of settingsCategories.entries()){
+  $('tab-'+name).addEventListener('click',()=>selectSettingsTab(name));
+  $('tab-'+name).addEventListener('keydown',e=>{
+    const next=e.key==='ArrowRight'?(index+1)%3:e.key==='ArrowLeft'?(index+2)%3:e.key==='Home'?0:e.key==='End'?2:null;
+    if(next!==null){e.preventDefault();selectSettingsTab(settingsCategories[next],true);}
+  });
+}

@@ -11,14 +11,14 @@
         },
         "closedTape": "Recover the station’s three fuses",
         "full": {
-          "type": "info",
-          "text": "Battery full."
-        },
-        "battery": {
           "type": "pickup",
           "id": "booth-battery",
+          "text": "Spare battery stored. Reload when needed."
+        },
+        "battery": {
+          "type": "info",
           "restored": 30,
-          "text": "Battery restored +30%"
+          "text": "Battery reloaded +30%."
         },
         "install": {
           "type": "install",
@@ -30,8 +30,8 @@
           "text": "Generator starting. Containment locks released. Recover the tape at the ticket booth."
         },
         "afterPowerHunt": false,
-        "powerAt": 0.02919999999999982,
-        "repeatedPowerAt": 0.02919999999999982,
+        "powerAt": 0.016600000000000364,
+        "repeatedPowerAt": 0.016600000000000364,
         "noEvidence": {
           "type": "locked",
           "text": "Evidence required. Recover the tape at the ticket booth."
@@ -49,10 +49,10 @@
         }
       },
       "lighting": {
-        "false/false": 15.61999111999112,
-        "false/true": 25.3781413031413,
-        "true/false": 51.64657564657565,
-        "true/true": 62.191089466089466
+        "false/false": 15.609448884448884,
+        "false/true": 25.348987123987126,
+        "true/false": 51.60279442779443,
+        "true/true": 62.12879065379065
       },
       "pageErrors": []
     },
@@ -65,14 +65,14 @@
         },
         "closedTape": "Recover the station’s three fuses",
         "full": {
-          "type": "info",
-          "text": "Battery full."
-        },
-        "battery": {
           "type": "pickup",
           "id": "booth-battery",
+          "text": "Spare battery stored. Reload when needed."
+        },
+        "battery": {
+          "type": "info",
           "restored": 30,
-          "text": "Battery restored +30%"
+          "text": "Battery reloaded +30%."
         },
         "install": {
           "type": "install",
@@ -84,8 +84,8 @@
           "text": "Generator starting. Containment locks released. Recover the tape at the ticket booth."
         },
         "afterPowerHunt": false,
-        "powerAt": 0.0015,
-        "repeatedPowerAt": 0.0015,
+        "powerAt": 0.031400000000186085,
+        "repeatedPowerAt": 0.031400000000186085,
         "noEvidence": {
           "type": "locked",
           "text": "Evidence required. Recover the tape at the ticket booth."
@@ -103,10 +103,10 @@
         }
       },
       "lighting": {
-        "false/false": 15.61999111999112,
-        "false/true": 25.3781413031413,
-        "true/false": 51.64657564657565,
-        "true/true": 62.191089466089466
+        "false/false": 15.609448884448884,
+        "false/true": 25.348987123987126,
+        "true/false": 51.60279442779443,
+        "true/true": 62.12879065379065
       },
       "pageErrors": []
     },
@@ -119,14 +119,14 @@
         },
         "closedTape": "Recover the station’s three fuses",
         "full": {
-          "type": "info",
-          "text": "Battery full."
-        },
-        "battery": {
           "type": "pickup",
           "id": "booth-battery",
+          "text": "Spare battery stored. Reload when needed."
+        },
+        "battery": {
+          "type": "info",
           "restored": 30,
-          "text": "Battery restored +30%"
+          "text": "Battery reloaded +30%."
         },
         "install": {
           "type": "install",
@@ -157,10 +157,10 @@
         }
       },
       "lighting": {
-        "false/false": 18.208616536458333,
-        "false/true": 29.051857096354166,
-        "true/false": 60.65323404947917,
-        "true/true": 71.410234375
+        "false/false": 18.204465606508876,
+        "false/true": 29.04499506903353,
+        "true/false": 60.67722586908284,
+        "true/true": 71.4592463325937
       },
       "pageErrors": []
     },
@@ -173,14 +173,14 @@
         },
         "closedTape": "Recover the station’s three fuses",
         "full": {
-          "type": "info",
-          "text": "Battery full."
-        },
-        "battery": {
           "type": "pickup",
           "id": "booth-battery",
+          "text": "Spare battery stored. Reload when needed."
+        },
+        "battery": {
+          "type": "info",
           "restored": 30,
-          "text": "Battery restored +30%"
+          "text": "Battery reloaded +30%."
         },
         "install": {
           "type": "install",
@@ -211,10 +211,10 @@
         }
       },
       "lighting": {
-        "false/false": 18.208616536458333,
-        "false/true": 29.051857096354166,
-        "true/false": 60.65323404947917,
-        "true/true": 71.410234375
+        "false/false": 18.204465606508876,
+        "false/true": 29.04499506903353,
+        "true/false": 60.67722586908284,
+        "true/true": 71.4592463325937
       },
       "pageErrors": []
     }

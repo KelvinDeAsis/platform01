@@ -51,12 +51,12 @@ test('the same pitched basis projects a ground target onto the optical axis',()=
  assert.equal(getTarget(game),null,'looking at the ceiling cannot target the power panel');
  game.player.pitch=Math.atan2(.95-WORLD.eyeHeight,.65);assert.equal(getTarget(game)?.id,'generator');
 });
-test('notes and their indicators disappear together and reading is one-time',()=>{
+test('notes disappear without floor indicators and reading is one-time',()=>{
  const game=createGame(),note=WORLD.objects.find(o=>o.id==='note-maintenance');
  Object.assign(game.player,{x:note.x,y:note.y+.7,yaw:-Math.PI/2,pitch:-1.1});
  const parts=WORLD.geometry.filter(b=>b.pickupId===note.id);
  assert.ok(parts.some(b=>b.type==='note-paper'&&b.height<.01));
- assert.ok(parts.some(b=>b.glowFor===note.id));
+ assert.ok(parts.every(b=>!b.glowFor));
  assert.ok(parts.every(b=>StationRenderer.prototype.boxVisible(b,game)));
  game.player.y=note.y+3;
  assert.ok(parts.filter(b=>b.glowFor).every(b=>!StationRenderer.prototype.boxVisible(b,game)));

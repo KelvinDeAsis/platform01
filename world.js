@@ -137,7 +137,7 @@ const exitParts=[
 const powerDetails = [
   ...[2.00,2.34,2.68].map((y,index)=>propPart(`power-fuse-slot-${index}`,'fuse-slot',27.525,y,27.55,y+.22,.40,.22,{face:'west',frontAxis:'x',solid:false})),
   propPart('power-status','power-status',27.52,2.03,27.55,2.20,.74,.06,{face:'west',frontAxis:'x',solid:false}),
-  propPart('power-lever','lever',27.48,2.97,27.57,3.075,.15,.22,{face:'west',frontAxis:'x'}),
+  propPart('power-lever','lever',27.48,2.97,27.57,3.075,.60,.22,{face:'west',frontAxis:'x'}),
 ];
 
 const railParts = [
@@ -242,8 +242,8 @@ export const WORLD = {
     { id: 'fuse-control', type: 'fuse', x: 26.5, y: 10.5, name: 'Signal control fuse', color: '#e9bd57', candidates:[{x:26.5,y:10.5,clue:'Spare fuse by the signal desk.'},{x:24.5,y:11.5,clue:'Spare fuse below the signal diagram.'},{x:19.5,y:10.5,clue:'Spare fuse beside the relay rack.'}] },
     { id: 'fuse-platform', type: 'fuse', x: 25.5, y: 24.5, name: 'Platform fuse', color: '#e9bd57', candidates:[{x:25.5,y:24.5,clue:'Spare fuse by the service storage.'},{x:24.5,y:19.5,clue:'Spare fuse beside the platform bench.'},{x:26.5,y:22.5,clue:'Spare fuse near the boarded service door.'}] },
     { id: 'generator', type: 'generator', x: 27.25, y: 2.5, name: 'Emergency generator', color: '#578276' },
-    { id:'generator-lever',type:'lever',x:27.25,y:3.12,height:.55,name:'Generator lever' },
-    { id:'booth-battery',type:'battery',x:10.78,y:19.96,height:1.23,mounted:true,name:'Flashlight battery pack' },
+    { id:'generator-lever',type:'lever',x:27.25,y:3.12,height:1.42,name:'Generator lever' },
+    { id:'booth-battery',type:'battery',x:10.78,y:19.96,height:1.20,mounted:true,name:'Flashlight battery pack' },
     { id:'evidence-tape',type:'tape',x:10.01,y:19.96,height:1.24,mounted:true,name:'Red evidence pouch / cassette 017' },
     { id: 'exit', type: 'exit', x: 14.5, y: 1.4, name: 'Civil-defence exit', color: '#58baa2' },
     {
@@ -346,18 +346,7 @@ for(const [i,y] of [2,2.34,2.68].entries()){
 WORLD.geometry.push(propPart('evidence-cassette','tool-handle',9.91,19.28,10.13,19.48,1.217,.028,{solid:false,pickupId:'evidence-tape',requiresPower:true}));
 for(const [i,x] of [14.15,14.25,14.34].entries())WORLD.geometry.push(propPart(`drag-mark-${i}`,'drag-mark',x,17.7+i*.08,x+.024,20.3-i*.09,.004,.002,{metres:true,solid:false}));
 for(const [i,y] of [17.8,18.1,18.4].entries())WORLD.geometry.push(propPart(`containment-scratch-${i}`,'drag-mark',13.006,y,13.012,y+.22,1.05+i*.11,.015,{metres:true,solid:false}));
-WORLD.geometry.push(propPart('damaged-containment-label','containment-label',13.006,18.7,13.019,19.4,1.30,.31,{metres:true,solid:false,frontAxis:'x',face:'east'}));
-WORLD.objects.push({id:'note-damage',type:'note',x:13.25,y:19.05,height:1.4,mounted:true,name:'Damaged containment label and drag marks',text:'CONTAINMENT 017 — DO NOT RELEASE\n\nDeep parallel scratches cut through the label. Drag marks run south toward the booth. The metal has been torn from the inside.',persistAfterRead:true,repeatable:true});
 for(const box of WORLD.geometry)if(['exit-sign','sign-north'].includes(box.id))box.emissive=true;
-for(let i=0;i<16;i++){
-  const x=11.35+i*.13,extra={solid:false,shadowFrame:i,opacity:.55};
-  WORLD.geometry.push(
-    propPart(`distant-shadow-${i}`,'distant-shadow',x,20,x+.25,20.12,.77,.65,extra),
-    propPart(`distant-shadow-head-${i}`,'distant-shadow',x+.05,20.01,x+.20,20.11,1.44,.22,extra),
-    ...[0,1].map(j=>propPart(`distant-shadow-leg-${i}-${j}`,'distant-shadow',x+.02+j*.14,20+Math.sin(i*.8+j*Math.PI)*.12,x+.09+j*.14,20.12+Math.sin(i*.8+j*Math.PI)*.12,.06,.72,extra)),
-    ...[-.07,.27].map((offset,j)=>propPart(`distant-shadow-arm-${i}-${j}`,'distant-shadow',x+offset,20.02,x+offset+.05,20.10,.82,.50,extra)),
-  );
-}
 WORLD.interiorGroups=interiors.groups;
 for(const box of WORLD.geometry)if(box.id.startsWith('corpse-')&&!box.id.startsWith('corpse-chair'))box.render=false;
 const meshes=[];
@@ -400,8 +389,8 @@ for(let i=0;i<n;i++)pool.push([{x:cx,y:cy,z:.014,u:.5,v:.5},poolPoint(i),poolPoi
 meshes.push({id:'guard-blood-pool',type:'guard-blood',faces:pool});
 // Both hands rest loosely below the shoulders.
 WORLD.meshes=[...meshes,...interiors.meshes];
-limb('interior-battery-cylinder','battery-pack',[10.78,19.53,1.116],[10.78,19.53,1.38],.075);
-ellipsoid('interior-battery-cap','fuse-metal',[10.78,19.53,1.38],[.077,.077,.012]);
+limb('interior-battery-cylinder','battery-pack',[10.78,19.53,1.116],[10.78,19.53,1.2744],.045);
+ellipsoid('interior-battery-cap','fuse-metal',[10.78,19.53,1.2744],[.0462,.0462,.0072]);
 WORLD.meshes.push(...meshes.slice(-2).map(mesh=>({...mesh,pickupId:'booth-battery'})));
 
 // Collectibles are low physical volumes, not camera-facing images. Their
@@ -412,14 +401,11 @@ for(const template of WORLD.objects.filter(o=>['fuse','note'].includes(o.type)&&
   const add=(suffix,material,x1,y1,x2,y2,base,height,extra={})=>WORLD.geometry.push(
     propPart(`${id}-${candidateIndex}-${suffix}`,material,x1,y1,x2,y2,base,height,{solid:false,pickupId:id,pickupType:type,candidateIndex:template.candidates?candidateIndex:undefined,persistAfterRead:object.persistAfterRead===true,...extra}));
   if(type==='fuse'){
-    WORLD.geometry.push(propPart(`${id}-clue-${candidateIndex}`,'fuse-clue',x-.23,y+.13,x+.23,y+.31,.004,.002,{solid:false,label:'SPARE FUSE'}));
     add('body','fuse-body',x-.12,y-.055,x+.12,y+.055,.018,.09);
     add('ridge','fuse-body',x-.12,y-.035,x+.12,y+.035,.108,.015);
     for(const [a,b,n] of [[-.18,-.12,0],[.12,.18,1]])add(`cap-${n}`,'fuse-metal',x+a,y-.06,x+b,y+.06,.012,.11);
     add('shadow','pickup-shadow',x-.20,y-.08,x+.20,y+.08,.003,.003,{opacity:.32});
   }else add('sheet',object.paperType||'note-paper',x-w,y-h,x+w,y+h,.006,.007,{label:object.label||''});
-  for(const [a,b,c,d,n] of [[-w-.03,-h-.03,w+.03,-h-.018,0],[-w-.03,h+.018,w+.03,h+.03,1],[-w-.03,-h-.018,-w-.018,h+.018,2],[w+.018,-h-.018,w+.03,h+.018,3]])
-    add(`indicator-${n}`,'pickup-indicator',x+a,y+b,x+c,y+d,.008,.003,{glowFor:id,emissive:true,opacity:.65});
 }
 
 export function isWall(x, y) {

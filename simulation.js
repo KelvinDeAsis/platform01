@@ -35,7 +35,7 @@ export function createGame() {
   });
   return {
     objects, layout, installed:false, tape:false, finalHunt:false,
-    powerAt:null, tapeAt:null, shadowAt:null, reducedFlicker:false, mobile:false,
+    powerAt:null, tapeAt:null, mobile:false,
     player: { ...WORLD.spawn, pitch: 0 },
     phase: 'playing',
     fuses: 0,
@@ -44,6 +44,7 @@ export function createGame() {
     power: false,
     flashlight: true,
     battery: 100,
+    spareBatteries: 0,
     stamina: 100,
     sprintExhausted: false,
     _sprintHeld: false,
@@ -278,10 +279,7 @@ export function updateGame(game, dt, input = {}) {
     remaining -= step;
     game.elapsed += step;
     movePlayer(game, step, input);
-    if(game.power&&game.elapsed-game.powerAt>=4&&game.shadowAt===null){
-      const dx=12-game.player.x,dy=20-game.player.y,distance=Math.hypot(dx,dy);
-      if(distance>2.5&&distance<12&&(dx*Math.cos(game.player.yaw)+dy*Math.sin(game.player.yaw))/distance>.5&&clearSight(game.player.x,game.player.y,12,20))game.shadowAt=game.elapsed;
-    }
+
     if (game.flashlight) {
       game.battery = Math.max(0, game.battery - 0.28 * step);
       if (game.battery === 0) {
@@ -340,11 +338,8 @@ export function interact(game) {
     game.fuses++;
     event = { type: 'pickup', id: target.id, text: `Fuse recovered — ${game.fuses} / 3.` };
   } else if(target.type==='battery'){
-    if(game.battery>=100)event={type:'info',text:'Battery full.'};
-    else{
-      const restored=Math.min(50,100-game.battery);game.battery+=restored;game.collected.add(target.id);
-      event={type:'pickup',id:target.id,restored,text:`Battery restored +${Number(restored.toFixed(3))}%`};
-    }
+    game.spareBatteries++;game.collected.add(target.id);
+    event={type:'pickup',id:target.id,text:'Spare battery stored. Reload when needed.'};
   } else if(target.type==='tape'){
     game.collected.add(target.id);game.tape=true;game.finalHunt=true;game.tapeAt=game.elapsed;
     event={type:'hunt',text:'Evidence secured. Reach the north exit.'};
@@ -386,4 +381,17 @@ export function interact(game) {
 
 export function drainEvents(game) {
   return game.events.splice(0);
+}
+
+export function reloadBattery(game) {
+  if(game.phase!=='playing')return null;
+  let event;
+  if(game.battery>=100)event={type:'info',text:'Battery full.'};
+  else if(!game.spareBatteries)event={type:'info',text:'No spare batteries.'};
+  else {
+    const restored=Math.min(50,100-game.battery);
+    game.battery+=restored;game.spareBatteries--;
+    event={type:'info',restored,text:'Battery reloaded +'+Number(restored.toFixed(3))+'%.'};
+  }
+  game.events.push(event);return event;
 }
