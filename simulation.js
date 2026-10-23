@@ -20,8 +20,22 @@ const finite = value => Number.isFinite(value) ? value : 0;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const distanceTo = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
+let previousLayout = -1;
 export function createGame() {
+  const fuses = WORLD.objects.filter(object=>object.type==='fuse');
+  const count = fuses.reduce((total,object)=>total*object.candidates.length,1);
+  let layout = Math.floor(Math.random()*count);
+  if(layout===previousLayout)layout=(layout+1)%count;
+  previousLayout=layout;
+  let choice=layout;
+  const objects=WORLD.objects.map(object=>{
+    if(object.type!=='fuse')return {...object};
+    const candidateIndex=choice%object.candidates.length;choice=Math.floor(choice/object.candidates.length);
+    return {...object,...object.candidates[candidateIndex],candidateIndex};
+  });
   return {
+    objects, layout, installed:false, tape:false, finalHunt:false,
+    powerAt:null, tapeAt:null, shadowAt:null, reducedFlicker:false, mobile:false,
     player: { ...WORLD.spawn, pitch: 0 },
     phase: 'playing',
     fuses: 0,
@@ -141,15 +155,15 @@ function enemyGoal(game, dt) {
     : game.crouching ? 2.15 : 4.8;
   const facingPlayer=distance<.001?1:((player.x-enemy.x)*Math.cos(enemy.yaw)+(player.y-enemy.y)*Math.sin(enemy.yaw))/distance;
   const seesPlayer = lineOfSight && distance < detectionRange && (distance<1.65||facingPlayer>Math.cos(Math.PI*70/180));
-  const hearingRange = game.noise >= 0.8 ? 11.25 : game.noise >= 0.2 ? 4.75 : 1;
+  const hearingRange = (game.noise >= 0.8 ? 11.25 : game.noise >= 0.2 ? 4.75 : 1)*(game.finalHunt?1.2:1);
   const hearsPlayer = game.noise > 0 && distance < hearingRange;
   enemy.noiseCooldown=Math.max(0,enemy.noiseCooldown-dt);
 
   if (seesPlayer) {
-    enemy.alert = clamp(enemy.alert + dt * 1.25 * (game.flashlight ? 1.25 : 0.9), 0, 1);
+    enemy.alert = clamp(enemy.alert + dt * 1.25 * (game.flashlight ? 1.25 : 0.9)*(game.finalHunt?1.25:1), 0, 1);
     enemy.lastKnown = { x: player.x, y: player.y };
     enemy.lastSeen = { ...enemy.lastKnown };
-    enemy.searchTimer = 4;
+    enemy.searchTimer = game.finalHunt?6:4;
     enemy.investigateTarget=null;enemy.investigationTimer=0;
     enemy.state = distance < 5 || enemy.alert > 0.65 ? 'chase' : 'stalk';
   } else if (enemy.lastSeen && enemy.searchTimer>0) {
@@ -167,7 +181,7 @@ function enemyGoal(game, dt) {
   } else if (hearsPlayer&&enemy.noiseCooldown===0) {
     enemy.state='investigate';
     enemy.investigateTarget=approximateSoundGoal(enemy,player);
-    enemy.investigationTimer=2.5;enemy.noiseCooldown=6;enemy.alert=.2;
+    enemy.investigationTimer=game.finalHunt?3.5:2.5;enemy.noiseCooldown=6;enemy.alert=.2;
     enemy.path=[];enemy.pathTimer=0;
   } else {
     enemy.alert = 0;enemy.state='patrol';enemy.lastKnown=null;enemy.lastSeen=null;enemy.searchTimer=0;
@@ -215,7 +229,7 @@ function moveEnemy(game, dt) {
     const last=enemy.path.at(-1);
     if(last&&distanceTo(last,goal)>.0001&&bodyClearPath(last,goal,radius))enemy.path.push({...goal});
     if(enemy.path.length>1&&bodyClearPath(enemy,enemy.path[1],radius))enemy.path.shift();
-    enemy.pathTimer=enemy.state==='patrol'?.55:.3;
+    enemy.pathTimer=enemy.state==='patrol'?.55:game.finalHunt?.2:.3;
   }
   while(enemy.path.length&&distanceTo(enemy,enemy.path[0])<(enemy.path.length===1?.015:.06))enemy.path.shift();
   const next=enemy.path[0],remaining=next?distanceTo(enemy,next):0;
@@ -264,6 +278,10 @@ export function updateGame(game, dt, input = {}) {
     remaining -= step;
     game.elapsed += step;
     movePlayer(game, step, input);
+    if(game.power&&game.elapsed-game.powerAt>=4&&game.shadowAt===null){
+      const dx=12-game.player.x,dy=20-game.player.y,distance=Math.hypot(dx,dy);
+      if(distance>2.5&&distance<12&&(dx*Math.cos(game.player.yaw)+dy*Math.sin(game.player.yaw))/distance>.5&&clearSight(game.player.x,game.player.y,12,20))game.shadowAt=game.elapsed;
+    }
     if (game.flashlight) {
       game.battery = Math.max(0, game.battery - 0.28 * step);
       if (game.battery === 0) {
@@ -286,12 +304,13 @@ export function getTarget(game) {
   const player = game.player;
   let closest = null;
   let closestDistance = Infinity;
-  for (const object of WORLD.objects) {
-    if (!['fuse', 'generator', 'exit', 'note'].includes(object.type)) continue;
+  for (const object of game.objects) {
+    if (!['fuse', 'generator', 'lever', 'exit', 'note', 'battery', 'tape'].includes(object.type)) continue;
+    if(object.type==='tape'&&(!game.power||game.elapsed-game.powerAt<3.5))continue;
     if (game.collected.has(object.id)||(game.readNotes.has(object.id)&&!object.repeatable)) continue;
     const distance = distanceTo(player, object);
-    const range = ['generator', 'exit'].includes(object.type) ? 1.8 : 1.5;
-    if (distance > range || distance >= closestDistance) continue;
+    const range = ['generator', 'lever', 'exit'].includes(object.type) ? 1.8 : 1.5;
+    if (distance > range) continue;
     const floorObject=['fuse','note'].includes(object.type)&&!object.mounted;
     const targetHeight=object.height??(floorObject?.06:object.type==='generator'?.95:1.15);
     const dz=targetHeight-(game.crouching?WORLD.crouchEyeHeight:WORLD.eyeHeight);
@@ -302,9 +321,12 @@ export function getTarget(game) {
     const facing=Math.abs(player.pitch||0)>.1
       ? (horizontal*Math.cos(player.pitch)+dz*Math.sin(player.pitch))/length
       : distance < .25 ? 1 : horizontal/distance;
-    if (facing < 0.68 || !clearSight(player.x, player.y, object.x, object.y)) continue;
+    const pickup=['fuse','battery','tape'].includes(object.type);
+    if (facing < (game.mobile&&pickup?.48:.68) || !clearSight(player.x, player.y, object.x, object.y)) continue;
+    const priorityDistance=distance+(1-facing)*2+(object.type==='note'?.1:0);
+    if(priorityDistance>=closestDistance)continue;
     closest = object;
-    closestDistance = distance;
+    closestDistance = priorityDistance;
   }
   return closest;
 }
@@ -317,24 +339,42 @@ export function interact(game) {
     game.collected.add(target.id);
     game.fuses++;
     event = { type: 'pickup', id: target.id, text: `Fuse recovered — ${game.fuses} / 3.` };
+  } else if(target.type==='battery'){
+    if(game.battery>=100)event={type:'info',text:'Battery full.'};
+    else{
+      const restored=Math.min(50,100-game.battery);game.battery+=restored;game.collected.add(target.id);
+      event={type:'pickup',id:target.id,restored,text:`Battery restored +${Number(restored.toFixed(3))}%`};
+    }
+  } else if(target.type==='tape'){
+    game.collected.add(target.id);game.tape=true;game.finalHunt=true;game.tapeAt=game.elapsed;
+    event={type:'hunt',text:'Evidence secured. Reach the north exit.'};
   } else if (target.type === 'note') {
     game.readNotes.add(target.id);
     event = { type: 'note', id:target.id, title: target.name, text: target.text,
       ...(target.audioText?{audioText:target.audioText,audioSource:target.audioSource}:{} ) };
   } else if (target.type === 'generator') {
     if (game.fuses < 3) event = { type: 'locked', text: `Generator requires 3 fuses. You have ${game.fuses}.` };
-    else if (game.power) event = { type: 'info', text: 'The generator is running. Leave through the north exit.' };
+    else if(game.installed)event={type:'info',text:game.tape?'Evidence secured. Reach the north exit.':game.power?'Recover the tape at the ticket booth.':'Three fuses installed. READY. Pull the separate generator lever.'};
     else {
+      game.installed=true;
+      event={type:'install',text:'Three fuses installed. READY. Pull the generator lever.'};
+    }
+  } else if(target.type==='lever'){
+    if(!game.installed)event={type:'locked',text:'Install all three fuses in the panel first.'};
+    else if(game.power)event={type:'info',text:game.tape?'Evidence secured. Reach the north exit.':'Recover the tape at the ticket booth.'};
+    else{
       game.power = true;
+      game.powerAt=game.elapsed;
       if(!['chase','stalk','search'].includes(game.enemy.state)){
         game.enemy.investigateTarget={x:target.x,y:target.y};
         game.enemy.investigationTimer=2.3;game.enemy.state='investigate';
         game.enemy.pathTimer=0;game.enemy.path=[];
       }
-      event = { type: 'power', text: 'Emergency circuit restored. Civil-defence exit unlocked. Containment locks released. Leave now.' };
+      event = { type: 'power', text: 'Generator starting. Containment locks released. Recover the tape at the ticket booth.' };
     }
   } else if (target.type === 'exit') {
     if (!game.power) event = { type: 'locked', text: 'Security lock has no power. Restore the emergency generator.' };
+    else if(!game.tape)event={type:'locked',text:'Evidence required. Recover the tape at the ticket booth.'};
     else {
       game.phase = 'won';
       event = { type: 'won', text: 'You escaped the station.' };

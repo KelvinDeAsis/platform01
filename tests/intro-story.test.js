@@ -18,9 +18,9 @@ function fixture({fov=85,reducedMotion=false,storage=new Map(),storageDenied=fal
  const elements=new Map(),el=id=>{if(!elements.has(id))elements.set(id,new Element());return elements.get(id);};
  const document=new Element(),window=new Element();document.documentElement=new Element();document.body={dataset:{}};document.getElementById=el;document.querySelector=()=>el('brand');document.exitPointerLock=()=>{};
  let clock=0,raf,locks=0;const renders=[];el('scene').requestPointerLock=()=>{locks++;};
- const context={WORLD,createGame,updateGame,interact,getTarget,drainEvents,applyLook,document,window,matchMedia:query=>({matches:query.includes('reduced-motion')&&reducedMotion}),performance:{now:()=>clock},localStorage:{getItem:key=>{if(storageDenied)throw Error('denied');return key==='lrt-settings'?JSON.stringify({fov}):storage.get(key);},setItem:(key,value)=>{if(storageDenied)throw Error('denied');storage.set(key,value);}},requestAnimationFrame:fn=>raf=fn,console,
+ const context={WORLD,createGame,updateGame,interact,getTarget,drainEvents,applyLook,document,window,innerWidth:1280,innerHeight:720,getComputedStyle:()=>({}),matchMedia:query=>({matches:query.includes('reduced-motion')&&reducedMotion}),performance:{now:()=>clock},localStorage:{getItem:key=>{if(storageDenied)throw Error('denied');return key==='lrt-settings'?JSON.stringify({fov}):storage.get(key);},setItem:(key,value)=>{if(storageDenied)throw Error('denied');storage.set(key,value);}},requestAnimationFrame:fn=>raf=fn,console,
   StationRenderer:class{setFov(value){this.fov=value;}loadCreature(){}render(game,time,options){renders.push({player:{...game.player},time,fov:this.fov,options});}trackFrameTime(){}},
-  HorrorAudio:class{setVolume(){}setMuted(){}setPaused(){}start(){}update(){}play(){}},
+  HorrorAudio:class{setMix(){}setVolume(){}setMuted(){}setPaused(){}start(){}update(){}play(){}},
  };
  vm.createContext(context);
  const source=readFileSync(new URL('../main.js',import.meta.url),'utf8').replace(/^import .*?;\r?\n/gm,'');
@@ -37,7 +37,8 @@ test('left-side player tips follow note and objective progress without ambient p
  h.run("game.events.push({type:'ambience',text:'Random old popup'});handleEvents()");assert.equal(h.el('notification').textContent,tip);
  h.run("game.events.push({type:'danger'});handleEvents()");assert.match(h.el('notification').textContent,/Break line of sight/);
  h.run('game.fuses=3');h.frame(8100);assert.match(h.el('notification').textContent,/GENERATOR ROOM/);
- h.run('game.power=true');h.frame(100);assert.match(h.el('notification').textContent,/NORTH EXIT/);
+ h.run('game.power=true');h.frame(100);assert.match(h.el('notification').textContent,/Recover the tape at the ticket booth/);
+ h.run('game.tape=true');h.frame(100);assert.match(h.el('notification').textContent,/north exit/);
 });
 
 test('every cutscene camera occupies reachable floor outside physical scenery',()=>{
@@ -157,4 +158,16 @@ test('storage denial retains completion for retries in the current session',()=>
  const h=fixture({completed:false,storageDenied:true});h.el('start-button').emit('click');completeIntro(h);
  assert.equal(h.snapshot().screen,'playing');h.el('restart-button').emit('click');assert.equal(h.el('intro-skip').hidden,false);
  h.el('intro-skip').emit('click');assert.equal(h.snapshot().screen,'playing');
+});
+
+
+test('first-attempt control hints persist completion with a session fallback on storage denial',()=>{
+ for(const storageDenied of [false,true]){
+  const storage=new Map(),h=fixture({storage,storageDenied});h.el('start-button').emit('click');
+  if(storageDenied)h.run('introCompleted=true;beginGameplay()');else h.el('intro-skip').emit('click');
+  assert.equal(h.el('control-hints').hidden,false);h.run('game.elapsed=10');h.frame(100);
+  assert.equal(h.el('control-hints').hidden,true);assert.equal(h.run('controlsSeen'),true);
+  if(!storageDenied)assert.equal(storage.get('lrt-controls-completed'),'true');
+  h.run('startGame();beginGameplay()');assert.equal(h.el('control-hints').hidden,true);
+ }
 });

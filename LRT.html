@@ -132,7 +132,7 @@ body[data-touch="true"] .status-block{width:100px;min-width:80px}
 body[data-touch="true"] #mobile-battery,body[data-touch="true"] #mobile-stamina{visibility:hidden;opacity:0;transition:opacity .2s}
 body[data-touch="true"][data-battery-visible="true"] #mobile-battery,body[data-touch="true"][data-stamina-visible="true"] #mobile-stamina{visibility:visible;opacity:1}
 body[data-touch="true"] .touch-pad{position:absolute;left:0;top:0;bottom:0;width:50%;height:auto;border:0;border-radius:0;background:none;display:block;z-index:1}
-#touch-stick{display:none;position:absolute;width:124px;height:124px;transform:translate(-50%,-50%);border:1px solid #d0d4ba50;border-radius:50%;background:#10140c45;align-items:center;justify-content:center;pointer-events:none}
+#touch-stick{display:none;position:absolute;width:148.8px;height:148.8px;transform:translate(-50%,-50%);border:1px solid #d0d4ba50;border-radius:50%;background:#10140c45;align-items:center;justify-content:center;pointer-events:none}
 .touch-pad[data-active="true"] #touch-stick{display:flex}
 body[data-touch="true"] .touch-look-area{left:50%;top:0}
 body[data-touch="true"] .touch-actions{display:grid;grid-template-columns:56px 56px;grid-template-rows:56px 56px;gap:12px;width:124px;right:calc(16px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom))}
@@ -147,14 +147,31 @@ body[data-touch="true"] .pause-controls:after{content:'Left thumb: move / push o
 body[data-touch="true"] .audio-caption{bottom:calc(165px + env(safe-area-inset-bottom))}
 @media(max-height:420px){body[data-touch="true"] .objective-block p{font-size:10px}body[data-touch="true"] .touch-actions{bottom:calc(12px + env(safe-area-inset-bottom))}}
 
-body[data-touch="true"] #touch-run{grid-column:1;grid-row:1}
+
 
 .creator-credit{margin:18px 0;color:#aeb79d;font:11px/1.5 var(--mono);letter-spacing:.08em}.creator-credit strong{color:#e6e3d9;font-weight:normal}
 
 html,body,button,a,input,select,.menu-screen,.dialog-screen,.intro-screen{touch-action:manipulation}
 #scene,.touch-controls,.touch-pad,.touch-look-area,.touch-actions button,#touch-pause{touch-action:none}
-body[data-touch="true"] #touch-run[aria-pressed="true"]{background:#81704be8;border:2px solid #fff0b3;color:#fff7dc;box-shadow:0 0 14px #d8bd7755}
+
 #fullscreen-help{z-index:25}#fullscreen-help p{font:13px/1.8 var(--mono);color:#c5cdb6}#fullscreen-help .primary-button{margin-top:24px}
+
+#touch-controls{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#touch-stick .touch-pad-center{width:48px;height:48px}
+#touch-stick[data-sprinting="true"]{border:3px solid #fff0b3;box-shadow:0 0 14px #d8bd7755}
+#touch-stick[data-exhausted="true"]{border:3px dashed #dc805a;background:#5f241e88}
+.control-hints{position:absolute;top:25%;left:15%;width:70%;padding:12px;background:#101810e8;color:#e5e4c9;font:12px/1.7 var(--mono);text-align:center}
+#pause-progress{font:10px/1.7 var(--mono);color:#bfc8b1;padding-left:20px;margin:10px 0}
+.pause-panel{max-height:calc(100dvh - 24px);overflow-y:auto}
+.settings{gap:12px}
+
+.settings input[type="checkbox"]{width:22px;height:22px}
+
+#pause-progress{white-space:pre-line}
+
+body[data-screen="playing"][data-touch="true"][data-notice-visible="true"] #player-tips{display:block;top:calc(82px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:70vw;text-align:center;background:#101810e8;border:1px solid #a2926566;padding:8px 12px}
+body[data-touch="true"] #player-tips .hud-label{display:none}
+body[data-touch="true"] #notification{margin:0;font-size:10px}
 
 </style>
   </head>
@@ -177,7 +194,7 @@ body[data-touch="true"] #touch-run[aria-pressed="true"]{background:#81704be8;bor
         <h1 id="game-title">Platform 01<span class="title-period">.</span></h1>
         <div class="game-subtitle"><span>THE LAST TRAIN</span><span class="subtitle-rule"></span><span class="file-id">02:17 AM</span></div>
         <p class="story">Erased from the maps. Sealed beneath the city.<br />You were sent to turn the power back on.</p>
-        <div class="mission"><span class="mission-label">YOUR ASSIGNMENT</span><p>Recover three fuses. Restore the emergency circuit.<br />Unlock the civil-defence exit.</p></div>
+        <div class="mission"><span class="mission-label">YOUR ASSIGNMENT</span><p>Recover three fuses. Restore the emergency circuit.<br />Pull the lever. Recover the booth tape. Escape north.</p></div>
         <button id="start-button" class="primary-button"><span>ENTER THE STATION</span><span class="button-arrow" aria-hidden="true">↗</span></button>
         <button id="mobile-fullscreen-play" class="text-button mobile-only">PLAY FULLSCREEN</button><div class="menu-controls" aria-label="Game controls">
           <span><kbd>W A S D</kbd> Move</span><span><kbd>MOUSE</kbd> Look</span><span><kbd>E</kbd> Interact</span>
@@ -204,18 +221,19 @@ body[data-touch="true"] #touch-run[aria-pressed="true"]{background:#81704be8;bor
       <div class="hud-top"><div class="hud-brand"><span class="brand-symbol" aria-hidden="true"></span><span>PLATFORM 01 <span class="hud-brand-sub">FIELD RECORDING</span></span></div><div class="recording"><span class="record-dot"></span> REC <span id="clock">02:17:00</span></div></div>
       <div id="crosshair" class="crosshair" aria-hidden="true"></div>
       <div class="hud-bottom"><div class="objective-block"><span class="hud-label">CURRENT OBJECTIVE</span><p id="objective">Find the missing fuses</p><span id="fuse-count" class="fuse-count">FUSES &nbsp; 0 / 3</span></div><div class="status-block"><div id="mobile-battery"><div class="status-row"><span class="hud-label">FLASHLIGHT</span><span id="battery-value">100%</span></div><div class="meter battery-meter"><span id="battery-fill" style="width:100%"></span></div></div><div id="mobile-stamina"><div class="status-row stamina-label"><span class="hud-label">STAMINA</span><span id="stamina-value">100%</span></div><div id="stamina-meter" class="meter stamina-meter" role="progressbar" aria-label="Stamina" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="stamina-fill" style="width:100%"></span></div></div></div></div>
+      <p id="control-hints" class="control-hints" hidden aria-live="polite"></p>
       <div id="prompt" class="interaction-prompt" hidden></div>
       <aside id="player-tips" aria-label="Player tips"><span class="hud-label">FIELD TIPS</span><p id="notification" aria-live="polite"></p></aside>
       <p id="fallback" class="pointer-fallback" hidden>Click to look around. Press Esc to pause.</p>
       <div id="touch-controls" class="touch-controls" aria-label="Touch controls">
         <div id="touch-look" class="touch-look-area" aria-label="Swipe to look"></div>
         <div id="touch-move" class="touch-pad" aria-label="Drag to move"><div id="touch-stick"><span id="touch-move-thumb" class="touch-pad-center"></span></div></div>
-        <div class="touch-actions"><button id="touch-run" aria-label="Toggle sprint" aria-pressed="false">RUN</button><button id="touch-interact" aria-label="Interact">USE</button><button id="touch-light" aria-label="Toggle flashlight">LIGHT</button><button id="touch-crouch" aria-label="Toggle crouch" aria-pressed="false">CROUCH</button></div><button id="touch-pause" aria-label="Pause game">PAUSE</button>
+        <div class="touch-actions"><button id="touch-interact" aria-label="Interact">USE</button><button id="touch-light" aria-label="Toggle flashlight">LIGHT</button><button id="touch-crouch" aria-label="Toggle crouch" aria-pressed="false">CROUCH</button></div><button id="touch-pause" aria-label="Pause game">PAUSE</button>
       </div>
     </div>
 
     <section id="pause" class="dialog-screen" hidden aria-labelledby="pause-title">
-      <div class="dialog-panel pause-panel"><span class="eyebrow">FIELD RECORDING INTERRUPTED</span><h2 id="pause-title">Signal paused<span class="title-period">.</span></h2><p class="dialog-description">Take a breath. The station can wait.</p><button id="resume-button" class="primary-button"><span>RESUME RECORDING</span><span class="button-arrow" aria-hidden="true">↗</span></button><div class="settings"><button id="reset-screen" class="text-button mobile-only">RESET SCREEN</button><label for="sensitivity"><span>LOOK SENSITIVITY</span><input id="sensitivity" type="range" min="0.6" max="2" step="0.1" value="1" /></label><label for="fov"><span class="fov-label">FIELD OF VIEW <output id="fov-value" for="fov">100°</output></span><input id="fov" type="range" min="60" max="110" step="1" value="100" aria-label="Field of view" /></label><label for="graphics"><span>GRAPHICS</span><select id="graphics" aria-label="Graphics quality"><option value="auto">AUTOMATIC</option><option value="low">LOW / 30 FPS</option></select></label><label for="volume"><span>SOUND VOLUME</span><input id="volume" type="range" min="0" max="1" step="0.05" value="0.5" /></label></div><p class="pause-controls">WASD move <span>·</span> E interact <span>·</span> F flashlight<br />Shift run <span>·</span> C crouch <span>·</span> Esc resume</p><button id="pause-fullscreen" class="text-button">ENTER FULLSCREEN</button><div class="pause-menu-actions"><button id="restart-button" class="text-button restart-button">RESTART FROM THE BEGINNING</button><button id="pause-menu-button" class="text-button menu-button">MAIN MENU</button></div></div>
+      <div class="dialog-panel pause-panel"><span class="eyebrow">FIELD RECORDING INTERRUPTED</span><h2 id="pause-title">Signal paused<span class="title-period">.</span></h2><p id="pause-objective" class="dialog-description"></p><p id="pause-progress"></p><button id="resume-button" class="primary-button"><span>RESUME RECORDING</span><span class="button-arrow" aria-hidden="true">↗</span></button><div class="settings"><button id="reset-screen" class="text-button mobile-only">RESET SCREEN</button><label for="sensitivity"><span>LOOK SENSITIVITY</span><input id="sensitivity" type="range" min="0.6" max="2" step="0.1" value="1" /></label><label for="fov"><span class="fov-label">FIELD OF VIEW <output id="fov-value" for="fov">100°</output></span><input id="fov" type="range" min="60" max="110" step="1" value="100" aria-label="Field of view" /></label><label for="graphics"><span>GRAPHICS</span><select id="graphics" aria-label="Graphics quality"><option value="auto">AUTOMATIC</option><option value="low">LOW / 30 FPS</option></select></label><label for="volume"><span>SOUND VOLUME</span><input id="volume" type="range" min="0" max="1" step="0.05" value="0.5" /></label><label for="ambience-volume"><span>AMBIENCE VOLUME</span><input id="ambience-volume" type="range" min="0" max="1" step="0.05" value="1" /></label><label for="effects-volume"><span>EFFECTS VOLUME</span><input id="effects-volume" type="range" min="0" max="1" step="0.05" value="1" /></label><label for="reduced-flicker"><span>REDUCED FLICKER</span><input id="reduced-flicker" type="checkbox" /></label></div><p class="pause-controls">WASD move <span>·</span> E interact <span>·</span> F flashlight<br />Shift run <span>·</span> C crouch <span>·</span> Esc resume</p><button id="pause-fullscreen" class="text-button">ENTER FULLSCREEN</button><div class="pause-menu-actions"><button id="restart-button" class="text-button restart-button">RESTART FROM THE BEGINNING</button><button id="pause-menu-button" class="text-button menu-button">MAIN MENU</button></div></div>
     </section>
 
     <section id="confirm-menu" class="dialog-screen confirm-screen" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirm-menu-title" aria-describedby="confirm-menu-text"><div class="dialog-panel"><span class="eyebrow">LEAVE RECORDING</span><h2 id="confirm-menu-title">Return to main menu?</h2><p id="confirm-menu-text" class="dialog-description">Current progress will be lost.</p><button id="cancel-menu" class="primary-button">CANCEL</button><button id="confirm-menu-button" class="text-button menu-button">RETURN TO MAIN MENU</button></div></section>
@@ -558,14 +576,15 @@ const propPart = (id,type,x1,y1,x2,y2,base,height,extra={}) => ({
 });
 const boothParts = [
   propPart('ticket-booth','booth',8.1,19.28,11.1,19.45,0,.43),
-  propPart('booth-counter','countertop',8.08,19.31,11.12,19.50,.43,.055),
+  propPart('booth-counter','countertop',8.08,19.28,11.12,19.65,.43,.055),
   propPart('booth-left','booth-wall',8.1,17.8,8.20,19.45,0,.94),
   propPart('booth-right-front','booth-wall',11.0,18.95,11.1,19.45,0,.94),
   propPart('booth-right-back','booth-wall',11.0,17.8,11.1,18.12,0,.94),
   propPart('booth-entry-header','metal-frame',11.0,18.12,11.1,18.95,.89,.05,{solid:false}),
   propPart('booth-service-door','door-metal',11.0,18.12,11.1,18.95,0,.94),
   propPart('booth-back','booth-interior',8.2,17.8,11.0,17.9,0,.94),
-  propPart('booth-glass','glass',8.20,19.36,11.0,19.41,.52,.34,{opacity:.25,solid:false}),
+  propPart('booth-glass','glass',8.20,19.36,9.68,19.41,.52,.34,{opacity:.25,solid:false}),
+  propPart('booth-glass-right','glass',10.38,19.36,11.0,19.41,.52,.34,{opacity:.25,solid:false}),
   propPart('booth-mullion','metal-frame',9.57,19.34,9.63,19.43,.485,.455),
   propPart('booth-roof','booth-wall',8.08,17.78,11.12,19.47,.94,.035,{solid:false}),
   propPart('booth-title','booth-title',8.95,19.42,10.25,19.44,.82,.115,{face:'south',label:'TICKETS',solid:false}),
@@ -726,18 +745,21 @@ const WORLD = {
 
   ],
   objects: [
-    { id: 'fuse-staff', type: 'fuse', x: 3.5, y: 2.5, name: 'Staff room fuse', color: '#e9bd57' },
-    { id: 'fuse-control', type: 'fuse', x: 26.5, y: 10.5, name: 'Signal control fuse', color: '#e9bd57' },
-    { id: 'fuse-platform', type: 'fuse', x: 25.5, y: 24.5, name: 'Platform fuse', color: '#e9bd57' },
+    { id: 'fuse-staff', type: 'fuse', x: 3.5, y: 2.5, name: 'Staff room fuse', color: '#e9bd57', candidates:[{x:3.5,y:2.5,clue:'Spare fuse beside the staff desk.'},{x:4.5,y:3.5,clue:'Spare fuse by the staff storage.'},{x:3.5,y:4.5,clue:'Spare fuse beside the break-room equipment.'}] },
+    { id: 'fuse-control', type: 'fuse', x: 26.5, y: 10.5, name: 'Signal control fuse', color: '#e9bd57', candidates:[{x:26.5,y:10.5,clue:'Spare fuse by the signal desk.'},{x:24.5,y:11.5,clue:'Spare fuse below the signal diagram.'},{x:19.5,y:10.5,clue:'Spare fuse beside the relay rack.'}] },
+    { id: 'fuse-platform', type: 'fuse', x: 25.5, y: 24.5, name: 'Platform fuse', color: '#e9bd57', candidates:[{x:25.5,y:24.5,clue:'Spare fuse by the service storage.'},{x:24.5,y:19.5,clue:'Spare fuse beside the platform bench.'},{x:26.5,y:22.5,clue:'Spare fuse near the boarded service door.'}] },
     { id: 'generator', type: 'generator', x: 27.25, y: 2.5, name: 'Emergency generator', color: '#578276' },
+    { id:'generator-lever',type:'lever',x:27.25,y:3.12,height:.55,name:'Generator lever' },
+    { id:'booth-battery',type:'battery',x:10.78,y:19.96,height:1.23,mounted:true,name:'Flashlight battery pack' },
+    { id:'evidence-tape',type:'tape',x:10.01,y:19.96,height:1.24,mounted:true,name:'Red evidence pouch / cassette 017' },
     { id: 'exit', type: 'exit', x: 14.5, y: 1.4, name: 'Civil-defence exit', color: '#58baa2' },
     {
-      id:'note-booth',type:'note',x:10.24,y:19.75,height:1.43,mounted:true,name:'Attendant’s maintenance notice',persistAfterRead:true,repeatable:true,
-      text:'PLATFORM 01 — EMERGENCY CIRCUIT\n\nTHREE CERAMIC FUSES MISSING\n1. Staff room — northwest.\n2. Signal control — east wing.\n3. Platform service bay — southeast.\n\nGENERATOR ROOM: NORTH MAINTENANCE, NORTHEAST CORNER.\nFollow the main concourse north, then turn east.\n\nInstall all three fuses and engage the generator. This restores the emergency circuit and unlocks the north civil-defence exit.\n\nWARNING: perimeter containment locks share this circuit. Once powered, they release too. Leave immediately.',color:'#ccbfa5',
+      id:'note-booth',type:'note',x:10.24,y:19.96,height:1.43,mounted:true,name:'Attendant’s maintenance notice',persistAfterRead:true,repeatable:true,
+      text:'PLATFORM 01 — EMERGENCY CIRCUIT\n\nTHREE CERAMIC FUSES MISSING\n1. Staff room — northwest.\n2. Signal control — east wing.\n3. Platform service bay — southeast.\n\nGENERATOR ROOM: NORTH MAINTENANCE, NORTHEAST CORNER.\nFollow the main concourse north, then turn east.\n\nInstall all three fuses in the panel, then pull the separate generator lever. Return here for the red evidence pouch in the powered compartment. Take its cassette to the north civil-defence exit.\n\nWARNING: perimeter containment locks share this circuit. Once powered, they release too. Recover the booth cassette, then leave through the north exit.',color:'#ccbfa5',
     },
     {
       id: 'note-reception', type: 'note', x: 11.6, y: 17.28, name: 'Station closure notice',persistAfterRead:true,repeatable:true,
-      text: 'PLATFORM 01 — EMERGENCY STATION CLOSURE\n\nThe north civil-defence exit runs on the emergency circuit. Find the three ceramic fuses in the staff room, signal control, and platform service bay. Bring them to the generator in north maintenance, in the northeast corner.\n\nThis circuit also releases the station’s perimeter containment locks. Leave immediately after restoring power. Sound carries through the tunnels.',
+      text: 'PLATFORM 01 — EMERGENCY STATION CLOSURE\n\nThe north civil-defence exit runs on the emergency circuit. Find the three ceramic fuses in the staff room, signal control, and platform service bay. Bring them to the generator in north maintenance, in the northeast corner.\n\nThis circuit also releases the station’s perimeter containment locks. After installing the fuses, pull the separate lever. Recover the cassette from the powered booth compartment before reaching the north exit. Sound carries through the tunnels.',
       color: '#ccbfa5',
     },
     {
@@ -747,7 +769,7 @@ const WORLD = {
     },
     {
       id: 'note-maintenance', type: 'note', x: 18.5, y: 1.28, name: 'Maintenance log',
-      text: 'EMERGENCY CIRCUIT — THREE FUSES REQUIRED\n\nThe generator unlocks the north civil-defence exit. Its startup relay is loud. The same circuit opens the perimeter containment locks. Leave immediately once the power is on.\n\nTorch cells recover slowly while switched off. The platform lights will not keep you safe.',
+      text: 'EMERGENCY CIRCUIT — THREE FUSES REQUIRED\n\nInstall the fuses, then pull the separate lever. The generator opens the booth evidence compartment. Recover its cassette before escaping north. Its startup relay is loud. The same circuit opens the perimeter containment locks. Return to the ticket booth for the red evidence pouch once the power is on.\n\nTorch cells recover slowly while switched off. The platform lights will not keep you safe.',
       color: '#ccbfa5',
     },
     {
@@ -813,6 +835,36 @@ for(const box of WORLD.geometry){
 // once as low-poly meshes and render through the same depth buffer as scenery.
 const interiors=createInteriors();
 WORLD.geometry.push(...interiors.geometry);
+WORLD.geometry.push(
+  propPart('radio-support-top','countertop',8.32,18.98,8.84,19.34,1.075,.041,{metres:true}),
+  ...[8.35,8.76].map((x,i)=>propPart(`radio-support-leg-${i}`,'metal-frame',x,19.02,x+.05,19.27,0,1.075,{metres:true})),
+  propPart('evidence-compartment-base','metal-frame',9.70,19.07,10.36,19.61,1.116,.025,{metres:true,solid:false}),
+  propPart('evidence-compartment-back','metal-frame',9.70,19.07,10.36,19.10,1.14,.32,{metres:true,solid:false}),
+  ...[9.70,10.33].map((x,i)=>propPart(`evidence-compartment-side-${i}`,'metal-frame',x,19.10,x+.03,19.61,1.14,.32,{metres:true,solid:false})),
+  propPart('evidence-compartment-roof','countertop',9.70,19.07,10.36,19.61,1.46,.025,{metres:true,solid:false}),
+  propPart('evidence-compartment-door','evidence-door',9.73,19.59,10.33,19.62,1.14,.32,{metres:true,solid:false,closedCompartment:true,face:'south',label:'EVIDENCE 017|POWER RELEASE'}),
+  propPart('evidence-pouch','evidence-pouch',9.83,19.25,10.21,19.53,1.142,.075,{metres:true,solid:false,pickupId:'evidence-tape',requiresPower:true,face:'south',label:'017'}),
+  propPart('generator-ready','interior-notice',27.49,2.24,27.52,2.58,1.34,.15,{metres:true,solid:false,face:'west',frontAxis:'x',name:'READY',detail:'PULL LEVER',installedOnly:true,emissive:true}),
+);
+for(const [i,y] of [2,2.34,2.68].entries()){
+  WORLD.geometry.push(propPart(`installed-fuse-${i}`,'fuse-body',27.48,y+.045,27.53,y+.175,.80,.25,{solid:false,installedOnly:true}));
+  for(const [j,z] of [.755,1.05].entries())WORLD.geometry.push(propPart(`installed-fuse-cap-${i}-${j}`,'fuse-metal',27.475,y+.04,27.535,y+.18,z,.05,{solid:false,installedOnly:true}));
+}
+WORLD.geometry.push(propPart('evidence-cassette','tool-handle',9.91,19.28,10.13,19.48,1.217,.028,{solid:false,pickupId:'evidence-tape',requiresPower:true}));
+for(const [i,x] of [14.15,14.25,14.34].entries())WORLD.geometry.push(propPart(`drag-mark-${i}`,'drag-mark',x,17.7+i*.08,x+.024,20.3-i*.09,.004,.002,{metres:true,solid:false}));
+for(const [i,y] of [17.8,18.1,18.4].entries())WORLD.geometry.push(propPart(`containment-scratch-${i}`,'drag-mark',13.006,y,13.012,y+.22,1.05+i*.11,.015,{metres:true,solid:false}));
+WORLD.geometry.push(propPart('damaged-containment-label','containment-label',13.006,18.7,13.019,19.4,1.30,.31,{metres:true,solid:false,frontAxis:'x',face:'east'}));
+WORLD.objects.push({id:'note-damage',type:'note',x:13.25,y:19.05,height:1.4,mounted:true,name:'Damaged containment label and drag marks',text:'CONTAINMENT 017 — DO NOT RELEASE\n\nDeep parallel scratches cut through the label. Drag marks run south toward the booth. The metal has been torn from the inside.',persistAfterRead:true,repeatable:true});
+for(const box of WORLD.geometry)if(['exit-sign','sign-north'].includes(box.id))box.emissive=true;
+for(let i=0;i<16;i++){
+  const x=11.35+i*.13,extra={solid:false,shadowFrame:i,opacity:.55};
+  WORLD.geometry.push(
+    propPart(`distant-shadow-${i}`,'distant-shadow',x,20,x+.25,20.12,.77,.65,extra),
+    propPart(`distant-shadow-head-${i}`,'distant-shadow',x+.05,20.01,x+.20,20.11,1.44,.22,extra),
+    ...[0,1].map(j=>propPart(`distant-shadow-leg-${i}-${j}`,'distant-shadow',x+.02+j*.14,20+Math.sin(i*.8+j*Math.PI)*.12,x+.09+j*.14,20.12+Math.sin(i*.8+j*Math.PI)*.12,.06,.72,extra)),
+    ...[-.07,.27].map((offset,j)=>propPart(`distant-shadow-arm-${i}-${j}`,'distant-shadow',x+offset,20.02,x+offset+.05,20.10,.82,.50,extra)),
+  );
+}
 WORLD.interiorGroups=interiors.groups;
 for(const box of WORLD.geometry)if(box.id.startsWith('corpse-')&&!box.id.startsWith('corpse-chair'))box.render=false;
 const meshes=[];
@@ -855,14 +907,19 @@ for(let i=0;i<n;i++)pool.push([{x:cx,y:cy,z:.014,u:.5,v:.5},poolPoint(i),poolPoi
 meshes.push({id:'guard-blood-pool',type:'guard-blood',faces:pool});
 // Both hands rest loosely below the shoulders.
 WORLD.meshes=[...meshes,...interiors.meshes];
+limb('interior-battery-cylinder','battery-pack',[10.78,19.53,1.116],[10.78,19.53,1.38],.075);
+ellipsoid('interior-battery-cap','fuse-metal',[10.78,19.53,1.38],[.077,.077,.012]);
+WORLD.meshes.push(...meshes.slice(-2).map(mesh=>({...mesh,pickupId:'booth-battery'})));
 
 // Collectibles are low physical volumes, not camera-facing images. Their
 // renderer visibility follows the same IDs used by interaction and reading.
-for(const object of WORLD.objects.filter(o=>['fuse','note'].includes(o.type)&&!o.mounted)){
+for(const template of WORLD.objects.filter(o=>['fuse','note'].includes(o.type)&&!o.mounted))for(const [candidateIndex,position] of (template.candidates||[template]).entries()){
+  const object={...template,...position};
   const {x,y,id,type}=object,w=type==='fuse'?.18:.16,h=type==='fuse'?.07:.22;
   const add=(suffix,material,x1,y1,x2,y2,base,height,extra={})=>WORLD.geometry.push(
-    propPart(`${id}-${suffix}`,material,x1,y1,x2,y2,base,height,{solid:false,pickupId:id,pickupType:type,persistAfterRead:object.persistAfterRead===true,...extra}));
+    propPart(`${id}-${candidateIndex}-${suffix}`,material,x1,y1,x2,y2,base,height,{solid:false,pickupId:id,pickupType:type,candidateIndex:template.candidates?candidateIndex:undefined,persistAfterRead:object.persistAfterRead===true,...extra}));
   if(type==='fuse'){
+    WORLD.geometry.push(propPart(`${id}-clue-${candidateIndex}`,'fuse-clue',x-.23,y+.13,x+.23,y+.31,.004,.002,{solid:false,label:'SPARE FUSE'}));
     add('body','fuse-body',x-.12,y-.055,x+.12,y+.055,.018,.09);
     add('ridge','fuse-body',x-.12,y-.035,x+.12,y+.035,.108,.015);
     for(const [a,b,n] of [[-.18,-.12,0],[.12,.18,1]])add(`cap-${n}`,'fuse-metal',x+a,y-.06,x+b,y+.06,.012,.11);
@@ -1060,8 +1117,22 @@ const finite = value => Number.isFinite(value) ? value : 0;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const distanceTo = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
+let previousLayout = -1;
 function createGame() {
+  const fuses = WORLD.objects.filter(object=>object.type==='fuse');
+  const count = fuses.reduce((total,object)=>total*object.candidates.length,1);
+  let layout = Math.floor(Math.random()*count);
+  if(layout===previousLayout)layout=(layout+1)%count;
+  previousLayout=layout;
+  let choice=layout;
+  const objects=WORLD.objects.map(object=>{
+    if(object.type!=='fuse')return {...object};
+    const candidateIndex=choice%object.candidates.length;choice=Math.floor(choice/object.candidates.length);
+    return {...object,...object.candidates[candidateIndex],candidateIndex};
+  });
   return {
+    objects, layout, installed:false, tape:false, finalHunt:false,
+    powerAt:null, tapeAt:null, shadowAt:null, reducedFlicker:false, mobile:false,
     player: { ...WORLD.spawn, pitch: 0 },
     phase: 'playing',
     fuses: 0,
@@ -1181,15 +1252,15 @@ function enemyGoal(game, dt) {
     : game.crouching ? 2.15 : 4.8;
   const facingPlayer=distance<.001?1:((player.x-enemy.x)*Math.cos(enemy.yaw)+(player.y-enemy.y)*Math.sin(enemy.yaw))/distance;
   const seesPlayer = lineOfSight && distance < detectionRange && (distance<1.65||facingPlayer>Math.cos(Math.PI*70/180));
-  const hearingRange = game.noise >= 0.8 ? 11.25 : game.noise >= 0.2 ? 4.75 : 1;
+  const hearingRange = (game.noise >= 0.8 ? 11.25 : game.noise >= 0.2 ? 4.75 : 1)*(game.finalHunt?1.2:1);
   const hearsPlayer = game.noise > 0 && distance < hearingRange;
   enemy.noiseCooldown=Math.max(0,enemy.noiseCooldown-dt);
 
   if (seesPlayer) {
-    enemy.alert = clamp(enemy.alert + dt * 1.25 * (game.flashlight ? 1.25 : 0.9), 0, 1);
+    enemy.alert = clamp(enemy.alert + dt * 1.25 * (game.flashlight ? 1.25 : 0.9)*(game.finalHunt?1.25:1), 0, 1);
     enemy.lastKnown = { x: player.x, y: player.y };
     enemy.lastSeen = { ...enemy.lastKnown };
-    enemy.searchTimer = 4;
+    enemy.searchTimer = game.finalHunt?6:4;
     enemy.investigateTarget=null;enemy.investigationTimer=0;
     enemy.state = distance < 5 || enemy.alert > 0.65 ? 'chase' : 'stalk';
   } else if (enemy.lastSeen && enemy.searchTimer>0) {
@@ -1207,7 +1278,7 @@ function enemyGoal(game, dt) {
   } else if (hearsPlayer&&enemy.noiseCooldown===0) {
     enemy.state='investigate';
     enemy.investigateTarget=approximateSoundGoal(enemy,player);
-    enemy.investigationTimer=2.5;enemy.noiseCooldown=6;enemy.alert=.2;
+    enemy.investigationTimer=game.finalHunt?3.5:2.5;enemy.noiseCooldown=6;enemy.alert=.2;
     enemy.path=[];enemy.pathTimer=0;
   } else {
     enemy.alert = 0;enemy.state='patrol';enemy.lastKnown=null;enemy.lastSeen=null;enemy.searchTimer=0;
@@ -1255,7 +1326,7 @@ function moveEnemy(game, dt) {
     const last=enemy.path.at(-1);
     if(last&&distanceTo(last,goal)>.0001&&bodyClearPath(last,goal,radius))enemy.path.push({...goal});
     if(enemy.path.length>1&&bodyClearPath(enemy,enemy.path[1],radius))enemy.path.shift();
-    enemy.pathTimer=enemy.state==='patrol'?.55:.3;
+    enemy.pathTimer=enemy.state==='patrol'?.55:game.finalHunt?.2:.3;
   }
   while(enemy.path.length&&distanceTo(enemy,enemy.path[0])<(enemy.path.length===1?.015:.06))enemy.path.shift();
   const next=enemy.path[0],remaining=next?distanceTo(enemy,next):0;
@@ -1304,6 +1375,10 @@ function updateGame(game, dt, input = {}) {
     remaining -= step;
     game.elapsed += step;
     movePlayer(game, step, input);
+    if(game.power&&game.elapsed-game.powerAt>=4&&game.shadowAt===null){
+      const dx=12-game.player.x,dy=20-game.player.y,distance=Math.hypot(dx,dy);
+      if(distance>2.5&&distance<12&&(dx*Math.cos(game.player.yaw)+dy*Math.sin(game.player.yaw))/distance>.5&&clearSight(game.player.x,game.player.y,12,20))game.shadowAt=game.elapsed;
+    }
     if (game.flashlight) {
       game.battery = Math.max(0, game.battery - 0.28 * step);
       if (game.battery === 0) {
@@ -1326,12 +1401,13 @@ function getTarget(game) {
   const player = game.player;
   let closest = null;
   let closestDistance = Infinity;
-  for (const object of WORLD.objects) {
-    if (!['fuse', 'generator', 'exit', 'note'].includes(object.type)) continue;
+  for (const object of game.objects) {
+    if (!['fuse', 'generator', 'lever', 'exit', 'note', 'battery', 'tape'].includes(object.type)) continue;
+    if(object.type==='tape'&&(!game.power||game.elapsed-game.powerAt<3.5))continue;
     if (game.collected.has(object.id)||(game.readNotes.has(object.id)&&!object.repeatable)) continue;
     const distance = distanceTo(player, object);
-    const range = ['generator', 'exit'].includes(object.type) ? 1.8 : 1.5;
-    if (distance > range || distance >= closestDistance) continue;
+    const range = ['generator', 'lever', 'exit'].includes(object.type) ? 1.8 : 1.5;
+    if (distance > range) continue;
     const floorObject=['fuse','note'].includes(object.type)&&!object.mounted;
     const targetHeight=object.height??(floorObject?.06:object.type==='generator'?.95:1.15);
     const dz=targetHeight-(game.crouching?WORLD.crouchEyeHeight:WORLD.eyeHeight);
@@ -1342,9 +1418,12 @@ function getTarget(game) {
     const facing=Math.abs(player.pitch||0)>.1
       ? (horizontal*Math.cos(player.pitch)+dz*Math.sin(player.pitch))/length
       : distance < .25 ? 1 : horizontal/distance;
-    if (facing < 0.68 || !clearSight(player.x, player.y, object.x, object.y)) continue;
+    const pickup=['fuse','battery','tape'].includes(object.type);
+    if (facing < (game.mobile&&pickup?.48:.68) || !clearSight(player.x, player.y, object.x, object.y)) continue;
+    const priorityDistance=distance+(1-facing)*2+(object.type==='note'?.1:0);
+    if(priorityDistance>=closestDistance)continue;
     closest = object;
-    closestDistance = distance;
+    closestDistance = priorityDistance;
   }
   return closest;
 }
@@ -1357,24 +1436,42 @@ function interact(game) {
     game.collected.add(target.id);
     game.fuses++;
     event = { type: 'pickup', id: target.id, text: `Fuse recovered — ${game.fuses} / 3.` };
+  } else if(target.type==='battery'){
+    if(game.battery>=100)event={type:'info',text:'Battery full.'};
+    else{
+      const restored=Math.min(50,100-game.battery);game.battery+=restored;game.collected.add(target.id);
+      event={type:'pickup',id:target.id,restored,text:`Battery restored +${Number(restored.toFixed(3))}%`};
+    }
+  } else if(target.type==='tape'){
+    game.collected.add(target.id);game.tape=true;game.finalHunt=true;game.tapeAt=game.elapsed;
+    event={type:'hunt',text:'Evidence secured. Reach the north exit.'};
   } else if (target.type === 'note') {
     game.readNotes.add(target.id);
     event = { type: 'note', id:target.id, title: target.name, text: target.text,
       ...(target.audioText?{audioText:target.audioText,audioSource:target.audioSource}:{} ) };
   } else if (target.type === 'generator') {
     if (game.fuses < 3) event = { type: 'locked', text: `Generator requires 3 fuses. You have ${game.fuses}.` };
-    else if (game.power) event = { type: 'info', text: 'The generator is running. Leave through the north exit.' };
+    else if(game.installed)event={type:'info',text:game.tape?'Evidence secured. Reach the north exit.':game.power?'Recover the tape at the ticket booth.':'Three fuses installed. READY. Pull the separate generator lever.'};
     else {
+      game.installed=true;
+      event={type:'install',text:'Three fuses installed. READY. Pull the generator lever.'};
+    }
+  } else if(target.type==='lever'){
+    if(!game.installed)event={type:'locked',text:'Install all three fuses in the panel first.'};
+    else if(game.power)event={type:'info',text:game.tape?'Evidence secured. Reach the north exit.':'Recover the tape at the ticket booth.'};
+    else{
       game.power = true;
+      game.powerAt=game.elapsed;
       if(!['chase','stalk','search'].includes(game.enemy.state)){
         game.enemy.investigateTarget={x:target.x,y:target.y};
         game.enemy.investigationTimer=2.3;game.enemy.state='investigate';
         game.enemy.pathTimer=0;game.enemy.path=[];
       }
-      event = { type: 'power', text: 'Emergency circuit restored. Civil-defence exit unlocked. Containment locks released. Leave now.' };
+      event = { type: 'power', text: 'Generator starting. Containment locks released. Recover the tape at the ticket booth.' };
     }
   } else if (target.type === 'exit') {
     if (!game.power) event = { type: 'locked', text: 'Security lock has no power. Restore the emergency generator.' };
+    else if(!game.tape)event={type:'locked',text:'Evidence required. Recover the tape at the ticket booth.'};
     else {
       game.phase = 'won';
       event = { type: 'won', text: 'You escaped the station.' };
@@ -1722,6 +1819,19 @@ function surfaceTexture(type, face, label='') {
       ctx.fillStyle='#695d43';ctx.font='bold 21px monospace';ctx.fillText('A CITY',25,35);ctx.fillText('CONNECTED',25,61);ctx.fillStyle='#66775e';ctx.beginPath();ctx.moveTo(20,183);ctx.lineTo(128,82);ctx.lineTo(231,183);ctx.closePath();ctx.fill();ctx.fillStyle='#ad875f';ctx.fillRect(29,180,197,15);ctx.fillStyle='#4b5942';ctx.font='bold 22px monospace';ctx.fillText('PLATFORM 01',25,230);
     }
     if(material==='firstaid'&&face==='front'){ctx.strokeRect(8,8,w-16,240);ctx.fillStyle='#48634b';ctx.fillRect(104,41,48,174);ctx.fillRect(41,104,174,48);}
+  }else if(type==='countertop'){
+    ctx.fillStyle=face==='top'?'#87928c':'#485651';ctx.fillRect(0,0,w,256);
+    ctx.fillStyle='#b4bcb4';ctx.fillRect(0,3,w,8);ctx.fillStyle='#303b37';ctx.fillRect(0,241,w,15);
+    ctx.strokeStyle='#c0c7bb66';ctx.lineWidth=1;
+    for(let i=0;i<45;i++){const x=hash(i,77)*w,y=hash(i,78)*256;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+hash(i,79)*35,y-4);ctx.stroke();}
+    ctx.fillStyle='#63534199';for(let i=0;i<15;i++)ctx.fillRect(hash(i,80)*w,hash(i,81)*256,4,3);
+  }else if(['evidence-door','evidence-pouch','battery-pack','drag-mark','containment-label','fuse-clue','distant-shadow'].includes(type)){
+    const colors={'evidence-door':'#38463f','evidence-pouch':'#9b302b','battery-pack':'#8d9d70','drag-mark':'#263029','containment-label':'#b2a278','fuse-clue':'#968c68','distant-shadow':'#111913'};
+    ctx.fillStyle=colors[type];ctx.fillRect(0,0,w,256);
+    if(type==='evidence-pouch'){ctx.fillStyle='#c2ac83';ctx.fillRect(48,45,w-96,140);ctx.fillStyle='#342a25';ctx.font='bold 40px monospace';ctx.fillText('017',65,133);ctx.fillStyle='#242e29';ctx.fillRect(12,14,w-24,10);}
+    if(type==='battery-pack'){ctx.fillStyle='#303a2c';ctx.fillRect(0,0,w,25);ctx.fillRect(0,231,w,25);ctx.fillStyle='#e0d9af';ctx.font='bold 38px monospace';ctx.fillText('+',w/2-14,100);ctx.fillRect(w/2-30,150,60,8);}
+    if(['evidence-door','containment-label','fuse-clue'].includes(type)){ctx.fillStyle='#d4c995';ctx.font='bold 24px monospace';ctx.textAlign='center';for(const [i,line] of (type==='containment-label'?'CONTAINMENT 017|DO NOT RELEASE':label||'SPARE FUSE').split('|').entries())ctx.fillText(line,w/2,85+i*65);}
+    if(type==='containment-label'){ctx.strokeStyle='#28352b';ctx.lineWidth=8;for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(15+i*35,20);ctx.lineTo(64+i*35,240);ctx.stroke();}}
   }else if(['fuse-body','fuse-metal','note-paper','pickup-shadow','pickup-indicator','door-metal','corpse-cloth','corpse-skin','corpse-head','corpse-shoe'].includes(type)){
     const colors={'fuse-body':'#d6c79b','fuse-metal':'#8c9990','note-paper':'#c6b995','pickup-shadow':'#101810','pickup-indicator':'#b5ce8b','door-metal':'#40564c','corpse-cloth':'#3e4d48','corpse-skin':'#8a8977','corpse-head':'#96917e','corpse-shoe':'#171e1a'};
     ctx.fillStyle=colors[type];ctx.fillRect(0,0,w,256);
@@ -1780,7 +1890,7 @@ function surfaceTexture(type, face, label='') {
     ctx.fillStyle='#c5b992';ctx.fillRect(0,0,w,256);ctx.strokeStyle='#645c44';ctx.lineWidth=3;ctx.strokeRect(7,7,w-14,242);
     ctx.fillStyle='#3c4839';ctx.textAlign='center';ctx.font='600 23px "Station Hand", "Segoe Print", cursive';ctx.fillText('Emergency circuit',w/2,34);ctx.font='600 28px "Station Hand", "Segoe Print", cursive';ctx.fillText('3 fuses missing',w/2,65);
     ctx.font='18px "Station Hand", "Segoe Print", cursive';for(const [i,line]of ['Staff / Signal / Platform','Generator: North maintenance','Northeast corner'].entries())ctx.fillText(line,w/2+(i%2)*2,94+i*24);
-    ctx.strokeStyle='#4d5942';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(48,213);ctx.lineTo(48,163);ctx.lineTo(201,163);ctx.moveTo(187,153);ctx.lineTo(201,163);ctx.lineTo(187,173);ctx.stroke();ctx.fillStyle='#753a2d';ctx.fillRect(206,152,24,22);ctx.font='11px monospace';ctx.fillText('N',34,177);ctx.fillText('RESTORE / THEN EXIT NORTH',w/2,240);
+    ctx.strokeStyle='#4d5942';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(48,213);ctx.lineTo(48,163);ctx.lineTo(201,163);ctx.moveTo(187,153);ctx.lineTo(201,163);ctx.lineTo(187,173);ctx.stroke();ctx.fillStyle='#753a2d';ctx.fillRect(206,152,24,22);ctx.font='11px monospace';ctx.fillText('N',34,177);ctx.fillText('INSTALL / LEVER / BOOTH TAPE / EXIT',w/2,240);
   }else if(type==='exit-sign'){
     ctx.fillStyle='#154b37';ctx.fillRect(0,0,w,256);ctx.strokeStyle='#d0d8b6';ctx.lineWidth=8;ctx.strokeRect(8,12,w-16,232);
     if(face==='front'){ctx.textAlign='center';ctx.fillStyle='#e2e7c9';ctx.font='bold 143px monospace';ctx.fillText('EXIT',213,183);ctx.strokeStyle='#e2e7c9';ctx.lineWidth=14;ctx.beginPath();ctx.moveTo(432,195);ctx.lineTo(432,73);ctx.moveTo(395,112);ctx.lineTo(432,73);ctx.lineTo(469,112);ctx.stroke();}
@@ -1836,7 +1946,7 @@ function surfaceTexture(type, face, label='') {
     ctx.fillStyle='#465e51';ctx.fillRect(0,0,w,256);ctx.fillStyle='#223c2f';ctx.fillRect(0,222,w,34);
     ctx.strokeStyle='#71816a';ctx.lineWidth=3;for(let x=0;x<w;x+=64)ctx.strokeRect(x+4,13,56,196);
   } else {
-    const wood=['crate','plank','worktop','countertop'].includes(type);
+    const wood=['crate','plank','worktop'].includes(type);
     ctx.fillStyle=wood?'#736046':'#4f6559';ctx.fillRect(0,0,w,256);
     if(face==='top'||face==='bottom'){
       ctx.fillStyle=wood?'#92764f':type.startsWith('bench')?'#718674':'#65786a';ctx.fillRect(0,0,w,256);
@@ -2250,11 +2360,26 @@ class StationRenderer {
     this.renderScale=scale;this.qualityChangedAt=now;this.costSamples=0;this.frameCost=0;
     this.needsResize=true;
   }
+  materialFaces(box,game){
+    return this.geometryMaterials[(box.type==='fuse-slot'||box.type==='power-status')?Number(game.installed||game.power):Number(game.power)].get(box);
+  }
+  stationAmbient(light,x,y){
+    const game=this.lightGame;
+    if(!game?.power)return light*.38+.025;
+    const age=game.powerAt===null?99:game.elapsed-game.powerAt;
+    const section=.8+Math.floor(Math.max(0,y)/8)*.45;
+    const startup=clamp((age-section)/.65,0,1);
+    const normal=game.reducedFlicker?1:1-.16*Math.max(0,Math.sin(game.elapsed*1.8+x*.25)-.86)/.14;
+    const tapeAge=game.tapeAt===null?99:game.elapsed-game.tapeAt;
+    const tapeDip=tapeAge<1.6?1-(game.reducedFlicker?.06:.55)*Math.sin(Math.PI*tapeAge/1.6):1;
+    const local=game.finalHunt&&!game.reducedFlicker?1-.42*Math.max(0,Math.sin(game.elapsed*.57+Math.floor(x/4)+Math.floor(y/5))-.8)/.2:1;
+    return (light*.38+.025+(light*1.5+.1-light*.38-.025)*startup)*normal*tapeDip*local;
+  }
   brightness(x, y, distance, sx, sy, flashlight, time, power) {
     const light = this.lightmap[Math.floor(y)]?.[Math.floor(x)] || .16;
     const cone = flashlight ? Math.max(0,1-Math.sqrt(sx*sx*1.4+sy*sy*.65)) : 0;
     const beam = cone*cone*1.18/(1+distance*distance*.043);
-    const ambient = (power ? light*1.5+.1 : light)*this.flicker;
+    const ambient = this.stationAmbient(light,x,y);
     return clamp((ambient+beam)/(1+distance*.082+distance*distance*.004),.025,1.22);
   }
   prepareShadowBounds(camera){
@@ -2276,6 +2401,7 @@ class StationRenderer {
     return Math.sin(m.phase*2)*this.height*amplitude*m.amount*(1-side*.55)+Math.sin(time*1.3)*this.height*.00035;
   }
   render(game, time, {menu = false} = {}) {
+    this.lightGame=game;
     const e=game.enemy,p0=game.player;
     this.creatureShadow=null;
     if(e&&!menu&&game.elapsed>15){
@@ -2286,7 +2412,7 @@ class StationRenderer {
     if(this.needsResize){this.resize();this.needsResize=false;}
     if(Math.abs(game.player.pitch||0)>.00001){this.renderPitched(game,time,{menu});return;}
     const ctx = this.ctx, W = this.width, H = this.height, data = this.frame.data;
-    this.flicker=.985+.015*Math.sin(time*1.7);
+    this.flicker=1;
     const p = game.player;
     const yaw = p.yaw + (menu ? Math.sin(time * .11) * .12 : 0);
     const forwardX = Math.cos(yaw), forwardY = Math.sin(yaw);
@@ -2340,7 +2466,7 @@ class StationRenderer {
       const bounds=this.geometryBounds.get(box),dx=bounds.x-p.x,dy=bounds.y-p.y,radius=bounds.radius;
       const depth=dx*forwardX+dy*forwardY,lateral=-dx*forwardY+dy*forwardX;
       if(!(depth+radius>0&&depth-radius<35&&Math.abs(lateral)<=Math.max(0,depth+radius)*this.planeScale+radius))continue;
-      const faces=materials.get(box);
+      const faces=this.geometryMaterials[(box.type==='fuse-slot'||box.type==='power-status')?Number(game.installed||game.power):Number(game.power)].get(box);
       faces.front=this.surfaces.get(faces.keys.front);faces.side=this.surfaces.get(faces.keys.side);
       faces.top=this.surfaces.get(faces.keys.top);faces.bottom=this.surfaces.get(faces.keys.bottom);
       // Each camera ray tests only boxes whose projected footprint crosses
@@ -2369,11 +2495,11 @@ class StationRenderer {
         if(transparent!==(pass===1))continue;
         const {box}=hit,span=projectGeometrySpan(box,hit.distance,horizon,eye,projection,H);
         const materialFace=geometryMaterialFace(box,hit.face);
-        const surface=materials.get(box)[materialFace],opacity=box.opacity??1;
+        const surface=this.materialFaces(box,game)[materialFace],opacity=box.opacity??1;
         const u=orientTextureU(hit.side,rayX,rayY,hit.u);
         const sx=clamp(Math.floor(u*surface.width),0,surface.width-1);
         const light=this.lightmap[Math.floor(hit.hitY-rayY*.01)]?.[Math.floor(hit.hitX-rayX*.01)]||.16;
-        const ambient=(game.power?light*1.5+.1:light)*this.flicker;
+        const ambient=this.stationAmbient(light,hit.hitX,hit.hitY);
         const beamFalloff=flashlight?1/(1+hit.distance*hit.distance*.043):0;
         const fog=1/(1+hit.distance*.082+hit.distance*hit.distance*.004),sideShade=hit.side?.8:1;
         const textureScaleY=surface.height/(span.bottom-span.top);
@@ -2390,7 +2516,7 @@ class StationRenderer {
           const capHeight=capFace==='top'?topHeight:base;
           const nearD=Math.max(.01,hit.entryDistance),nearY=horizon+(eye-capHeight)*projection/nearD;
           const farY=horizon+(eye-capHeight)*projection/hit.exitDistance;
-          const topSurface=materials.get(box)[capFace];
+          const topSurface=this.materialFaces(box,game)[capFace];
           const capScaleX=topSurface.width/(box.x2-box.x1),capScaleY=topSurface.height/(box.y2-box.y1);
           for(let y=Math.max(0,Math.ceil(Math.min(nearY,farY)-.5));y<Math.min(H,Math.ceil(Math.max(nearY,farY)-.5));y++){
             const d=(eye-capHeight)*projection/(y+.5-horizon);
@@ -2399,7 +2525,7 @@ class StationRenderer {
             const sx=clamp(Math.floor((wx-box.x1)*capScaleX),0,topSurface.width-1);
             const sy=clamp(Math.floor((wy-box.y1)*capScaleY),0,topSurface.height-1),ti=(sy*topSurface.width+sx)*4;
             const light=this.lightmap[Math.floor(wy)]?.[Math.floor(wx)]||.16;
-            const ambient=(game.power?light*1.5+.1:light)*this.flicker;
+            const ambient=this.stationAmbient(light,wx,wy);
             const shade=clamp((ambient+(flashlight?this.wallBeam[y*W+x]/(1+d*d*.043)*monsterShadowAt(this.shadowBounds&&x>=this.shadowBounds.left&&x<=this.shadowBounds.right&&y>=this.shadowBounds.top&&y<=this.shadowBounds.bottom?this.creatureShadow:null,wx,wy,capHeight,true):0))/(1+d*.082+d*d*.004),.025,1.22);
             surfacePixel((y*W+x)*4,topSurface.data[ti],topSurface.data[ti+1],topSurface.data[ti+2],box.emissive?.8:shade*(capFace==='bottom'?.65:1),opacity);
             if(opacity>=1)this.depth[y*W+x]=d;
@@ -2442,12 +2568,12 @@ class StationRenderer {
           r = seam ? 34 : 65; g = seam ? 43 : 74; b = seam ? 37 : 62;
           if(wy>=32){r=24;g=30;b=25;}
           if (wy<32 && u > .43 && u < .55 && v > .12 && v < .88 && (Math.floor(wx) + Math.floor(wy)) % 5 === 0 && distance < 17) {
-            const shine = game.power ? .72 : .27 + Math.sin(time * 1.1 + Math.floor(wy)) * .012;
+            const shine = this.stationAmbient(.48,wx,wy);
             pixelColor((y * W + x) * 4, 178, 192, 149, shine); continue;
           }
         }
         const light=this.lightmap[Math.floor(wy)]?.[Math.floor(wx)]||.16;
-        const ambient=(game.power?light*1.5+.1:light)*this.flicker;
+        const ambient=this.stationAmbient(light,wx,wy);
         const shade=distance>25?.025:clamp((ambient*(floor?monsterShadowAt(this.shadowBounds&&x>=this.shadowBounds.left&&x<=this.shadowBounds.right&&y>=this.shadowBounds.top&&y<=this.shadowBounds.bottom?this.creatureShadow:null,wx,wy):1)+this.floorBeam[y*W+x]*beamFalloff*monsterShadowAt(this.shadowBounds&&x>=this.shadowBounds.left&&x<=this.shadowBounds.right&&y>=this.shadowBounds.top&&y<=this.shadowBounds.bottom?this.creatureShadow:null,wx,wy,floor?0:WORLD.ceilingHeight,true))*fog,.025,1.22);
         pixelColor((y * W + x) * 4, r + grit, g + grit, b + grit, shade);
       }
@@ -2462,7 +2588,7 @@ class StationRenderer {
       const texture = this.textures[style];
       const tx = clamp(Math.floor(u * 128),0,127);
       const light=this.lightmap[Math.floor(hitY-rayY*.01)]?.[Math.floor(hitX-rayX*.01)]||.16;
-      const ambient=(game.power?light*1.5+.1:light)*this.flicker;
+      const ambient=this.stationAmbient(light,hitX,hitY);
       const beamFalloff=flashlight?1/(1+distance*distance*.043):0;
       const fog=1/(1+distance*.082+distance*distance*.004),sideShade=side?.8:1;
       const wallTextureScaleY=128/wallH;
@@ -2550,8 +2676,12 @@ class StationRenderer {
   }
   boxVisible(box,game){
     if(box.render===false)return false;
+    const open=game.power&&(game.powerAt===null||game.elapsed-game.powerAt>=3.5);
+    if(box.closedCompartment&&open||box.requiresPower&&!open||box.installedOnly&&!game.installed)return false;
+    if(box.shadowFrame!==undefined&&(game.shadowAt===null||!game.power||box.shadowFrame!==Math.floor((game.elapsed-game.shadowAt)/.18)))return false;
+    if(box.candidateIndex!==undefined&&game.objects?.find(o=>o.id===box.pickupId)?.candidateIndex!==box.candidateIndex)return false;
     if(box.pickupId&&(game.collected?.has(box.pickupId)||(game.readNotes?.has(box.pickupId)&&(!box.persistAfterRead||box.glowFor))))return false;
-    if(box.glowFor){const obj=this.pickups?.get(box.glowFor)||WORLD.objects.find(o=>o.id===box.glowFor);if(!obj||Math.hypot(obj.x-game.player.x,obj.y-game.player.y)>1.8)return false;}
+    if(box.glowFor){const obj=game.objects?.find(o=>o.id===box.glowFor)||this.pickups?.get(box.glowFor)||WORLD.objects.find(o=>o.id===box.glowFor);if(!obj||Math.hypot(obj.x-game.player.x,obj.y-game.player.y)>1.8)return false;}
     return true;
   }
   noteHighlights(game,{yaw,eye,bob=0}){
@@ -2594,6 +2724,7 @@ class StationRenderer {
     if(!this.sceneMeshes.length)return;
     const p=game.player,W=this.width,H=this.height,projection=W/(2*this.planeScale),basis=cameraBasis(yaw,0),triangles=[];
     for(const mesh of this.sceneMeshes){
+      if(mesh.pickupId&&game.collected?.has(mesh.pickupId))continue;
       const bound=this.meshBounds.get(mesh);if(!this.sphereInView(bound.x,bound.y,bound.z,bound.radius,p,eye,basis))continue;
       const surface=this.surfaces.get(`${mesh.type}-front`);if(!surface)continue;
       for(const face of mesh.faces){
@@ -2604,7 +2735,7 @@ class StationRenderer {
         }
         if(clipped.length<3)continue;
         const mid=face[2],light=this.lightmap[Math.floor(mid.y)]?.[Math.floor(mid.x)]||.16;
-        const ambient=(game.power?light*1.5+.1:light)*this.flicker;
+        const ambient=this.stationAmbient(light,mid.x,mid.y);
         const vertices2=clipped.map(v=>({x:W*.5+v.x/v.z*projection,y:H*.5+bob-v.y/v.z*projection,q:1/v.z,u:v.u/v.z,v:v.v/v.z}));
         for(let i=1;i<vertices2.length-1;i++){const a=vertices2[0],b=vertices2[i],c=vertices2[i+1];triangles.push({a,b,c,surface,opacity:mesh.opacity??1,emissive:false,ambient,shadeFactor:this.meshShades.get(face),midDepth:3/(a.q+b.q+c.q)});}
       }
@@ -2649,7 +2780,7 @@ class StationRenderer {
     const moving=game.moving&&!menu,bob=this.walkBob(game,time,menu);
     const centerY=H*.5+bob,flashlight=menu||(game.flashlight&&game.battery>0);
     this.prepareShadowBounds({x:p.x,y:p.y,eye,basis,projection,centerY});
-    this.flicker=.985+.015*Math.sin(time*1.7);
+    this.flicker=1;
     // Floor/ceiling rays share their intersection distance across each row.
     // Positions advance linearly across the row, retaining the cheap plane pass.
     for(let y=0;y<H;y++){
@@ -2676,8 +2807,8 @@ class StationRenderer {
           if(wy<32&&u>.43&&u<.55&&v>.12&&v<.88&&(Math.floor(wx)+Math.floor(wy))%5===0&&t<17){r=178;g=192;b=149;lamp=true;}
         }
         const light=this.lightmap[Math.floor(wy)]?.[Math.floor(wx)]||.16;
-        const ambient=(game.power?light*1.5+.1:light)*this.flicker;
-        const shade=lamp?(game.power?.72:.27+Math.sin(time*1.1+Math.floor(wy))*.012):t>25?.025:clamp((ambient*(floor?monsterShadowAt(this.shadowBounds&&x>=this.shadowBounds.left&&x<=this.shadowBounds.right&&y>=this.shadowBounds.top&&y<=this.shadowBounds.bottom?this.creatureShadow:null,wx,wy):1)+this.floorBeam[index]*beamFalloff*monsterShadowAt(this.shadowBounds&&x>=this.shadowBounds.left&&x<=this.shadowBounds.right&&y>=this.shadowBounds.top&&y<=this.shadowBounds.bottom?this.creatureShadow:null,wx,wy,floor?0:WORLD.ceilingHeight,true))*fog,.025,1.22);
+        const ambient=this.stationAmbient(light,wx,wy);
+        const shade=lamp?(this.stationAmbient(.48,wx,wy)):t>25?.025:clamp((ambient*(floor?monsterShadowAt(this.shadowBounds&&x>=this.shadowBounds.left&&x<=this.shadowBounds.right&&y>=this.shadowBounds.top&&y<=this.shadowBounds.bottom?this.creatureShadow:null,wx,wy):1)+this.floorBeam[index]*beamFalloff*monsterShadowAt(this.shadowBounds&&x>=this.shadowBounds.left&&x<=this.shadowBounds.right&&y>=this.shadowBounds.top&&y<=this.shadowBounds.bottom?this.creatureShadow:null,wx,wy,floor?0:WORLD.ceilingHeight,true))*fog,.025,1.22);
         const noise=lamp?0:grit;
         data[i]=(r+noise)*shade+3;data[i+1]=(g+noise)*shade+5;data[i+2]=(b+noise)*shade+4;data[i+3]=255;depth[index]=t;
       }
@@ -2705,7 +2836,7 @@ class StationRenderer {
       }
       if(clipped.length<3)return;
       const light=this.lightmap[Math.floor(lightSample?.y??my)]?.[Math.floor(lightSample?.x??mx)]||.16;
-      const ambient=(game.power?light*1.5+.1:light)*this.flicker;
+      const ambient=this.stationAmbient(light,mx,my);
       const projected=clipped.map(v=>({x:W*.5+v.x/v.z*projection,y:centerY-v.y/v.z*projection,q:1/v.z,u:v.u/v.z,v:v.v/v.z}));
       for(let i=1;i<projected.length-1;i++){
         const a=projected[0],b=projected[i],c=projected[i+1];
@@ -2744,7 +2875,7 @@ class StationRenderer {
       if(!this.boxVisible(box,game)||Math.hypot((box.x1+box.x2)/2-p.x,(box.y1+box.y2)/2-p.y)>38)continue;
       const bounds=this.geometryBounds.get(box);
       if(!this.sphereInView(bounds.x,bounds.y,(box.base||0)+box.height/2,Math.hypot(bounds.radius,box.height/2),p,eye,basis))continue;
-      const faces=materials.get(box);if(!faces)continue;
+      const faces=this.geometryMaterials[(box.type==='fuse-slot'||box.type==='power-status')?Number(game.installed||game.power):Number(game.power)].get(box);if(!faces)continue;
       const surface=face=>this.surfaces.get(faces.keys[face]);
       const {x1,x2,y1,y2}=box,z1=box.base||0,z2=z1+box.height,opacity=box.opacity??1;
       const inside=p.x>=x1&&p.x<=x2&&p.y>=y1&&p.y<=y2&&eye>=z1&&eye<=z2;
@@ -2760,6 +2891,7 @@ class StationRenderer {
       if(eye<z1||inside)quad([[x1,y1,z1,0,0],[x2,y1,z1,1,0],[x2,y2,z1,1,1],[x1,y2,z1,0,1]],surface('bottom'),opacity,box.emissive,.65);
     }
     for(const mesh of this.sceneMeshes){
+      if(mesh.pickupId&&game.collected?.has(mesh.pickupId))continue;
       const bound=this.meshBounds.get(mesh);if(!this.sphereInView(bound.x,bound.y,bound.z,bound.radius,p,eye,basis))continue;
       for(const face of mesh.faces)emit(face,this.surfaces.get(`${mesh.type}-front`),mesh.opacity??1,false,this.meshShades.get(face));
     }
@@ -2860,7 +2992,7 @@ class StationRenderer {
     const x=game.player.x-.5,y=game.player.y-.5,ix=Math.floor(x),iy=Math.floor(y),fx=fract(x),fy=fract(y);
     const sample=(dx,dy)=>this.lightmap[iy+dy]?.[ix+dx]??.16;
     const light=(sample(0,0)*(1-fx)+sample(1,0)*fx)*(1-fy)+(sample(0,1)*(1-fx)+sample(1,1)*fx)*fy;
-    const ambient=(game.power?light*1.5+.1:light)*(this.flicker??1);
+    const ambient=this.stationAmbient(light,x,y);
     return clamp(.06+ambient*.78+(on?.30:0),.08,1);
   }
   updateTorchMotion(time,moving,sprinting,crouching,player=null,locomotion=null){
@@ -2915,6 +3047,7 @@ class HorrorAudio {
   constructor() {
     this.context = null;
     this.volume = 0.65;
+    this.ambienceVolume=1;this.effectsVolume=1;
     this.muted = false;
     this.paused = false;
     this.ready = false;
@@ -3174,6 +3307,12 @@ class HorrorAudio {
     if(this.volume===0){this.silenceSpeech();this._silenceCreature();}
   }
 
+  setMix(ambience,effects){
+    if(Number.isFinite(ambience))this.ambienceVolume=Math.max(0,Math.min(1,ambience));
+    if(Number.isFinite(effects))this.effectsVolume=Math.max(0,Math.min(1,effects));
+    this._applyMix();
+  }
+
   setMuted(muted) {
     this.muted = Boolean(muted);
     if(this.muted){this.silenceSpeech();this._silenceCreature();}
@@ -3192,8 +3331,8 @@ class HorrorAudio {
     const time = this.context.currentTime;
     const quiet = this.paused || ['pause', 'paused', 'menu'].includes(this._phase);
     this.master.gain.setTargetAtTime(this.muted ? 0 : this.volume * 0.48, time, 0.055);
-    this.ambience.gain.setTargetAtTime(quiet ? 0.12 : 1, time, 0.35);
-    this.effects.gain.setTargetAtTime(quiet ? 0.16 : 0.85, time, 0.07);
+    this.ambience.gain.setTargetAtTime((quiet ? 0.12 : 1)*this.ambienceVolume, time, 0.35);
+    this.effects.gain.setTargetAtTime((quiet ? 0.16 : 0.85)*this.effectsVolume, time, 0.07);
   }
 
   /** dt is elapsed time in seconds. Safe to call before start() or while muted. */
@@ -3305,9 +3444,15 @@ class HorrorAudio {
         this._noise({ duration: 0.12, gain: 0.042, frequency: 1450 });
         this._tone({ frequency: 510, endFrequency: 480, duration: 0.28, gain: 0.026, wave: 'triangle' });
         break;
+      case 'install':
+        this._noise({duration:.16,gain:.06,frequency:780});break;
+      case 'hunt':
+        this._tone({frequency:67,endFrequency:31,duration:2.8,gain:.08,attack:.4});
+        this._noise({duration:2,gain:.04,frequency:340,q:2,attack:.5});break;
       case 'power':
-        this._noise({ duration: 1.8, gain: 0.09, frequency: 250, q: 0.7, attack: 0.16 });
-        this._tone({ frequency: 35, endFrequency: 88, duration: 1.4, gain: 0.105, wave: 'triangle', attack: 0.18 });
+        this._noise({duration:.12,gain:.12,frequency:510,attack:.003});
+        this._noise({ duration: 2.6, gain: 0.09, frequency: 250, q: 0.7, attack: 0.16, delay:.25 });
+        this._tone({ frequency: 35, endFrequency: 88, duration: 2.5, gain: 0.105, wave: 'triangle', attack: 0.18, delay:.25 });
         this._tone({ frequency: 110, endFrequency: 110, duration: 1.6, gain: 0.028, delay: 0.35, attack: 0.25 });
         break;
       case 'locked':
@@ -3439,10 +3584,13 @@ const coarse = matchMedia('(pointer: coarse)').matches;
 let touchMode = coarse;
 let game = createGame();
 let screen = 'menu';
+let lastAttemptLayout=null;
+try{const value=Number(localStorage.getItem('lrt-last-layout'));if(Number.isInteger(value))lastAttemptLayout=value;}catch{}
 let muted = false;
 let sensitivity = 1;
 let fieldOfView = 100;
 let graphics = 'auto';
+let reducedFlicker=false;
 let dragging = false;
 let lastMouse = null;
 let dragPointerId = null;
@@ -3470,8 +3618,8 @@ const INTRO_SHOTS = [
   {duration:5,tag:'CIVIL MAINTENANCE / CURFEW EXEMPTION',title:'02:17. The city is under curfew.',text:'You are a maintenance worker with a night permit and one work order: restore power to Platform 01. The station has been erased from every public map.',camera:{x:14.5,y:24.5,yaw:-Math.PI/2,pitch:.02}},
   {duration:5,tag:'PLATFORM 01 / EVACUATION SERVICE',title:'The last train never left.',text:'This was meant to be an evacuation stop. The carriages are empty. Numbered luggage waits on the platform. Beyond the stranded train, the tunnel disappears into darkness.',camera:{x:7.5,y:26.8,yaw:2.03,pitch:.015}},
   {duration:5,tag:'ATTENDANT BOOTH / DOOR SEALED',title:'Someone tried to warn you.',text:'Behind the locked booth, the attendant lies murdered. His radio gives only static. Beside him, a handwritten notice lists three missing fuses and marks the generator room.',radio:true,camera:{x:9.6,y:21.25,yaw:-Math.PI/2-.04,pitch:-.08}},
-  {duration:5,tag:'EMERGENCY CIRCUIT / NORTH MAINTENANCE',title:'Three fuses. One way out.',text:'Find the fuses in the staff room, signal control and platform service bay. Restore the emergency circuit to unlock the north civil-defence exit.',camera:{x:26.4,y:4.1,yaw:-1.08,pitch:-.07}},
-  {duration:5,tag:'CONTAINMENT CIRCUIT / STATION SEALED',title:'They sealed something down here.',text:'Something still moves in the tunnels. The emergency circuit powers both the exit and the containment locks. Restoring it will open your escape—and release what the authorities sealed underground.',camera:{x:10.8,y:23.4,yaw:-2.55,pitch:0}},
+  {duration:5,tag:'EMERGENCY CIRCUIT / NORTH MAINTENANCE',title:'Three fuses. One way out.',text:'Find the fuses in the staff room, signal control and platform service bay. Install the three fuses, then pull the generator lever. Return to the booth for the red evidence pouch. Take the cassette to the north civil-defence exit.',camera:{x:26.4,y:4.1,yaw:-1.08,pitch:-.07}},
+  {duration:5,tag:'CONTAINMENT CIRCUIT / STATION SEALED',title:'They sealed something down here.',text:'Something still moves in the tunnels. The emergency circuit powers both the exit and the containment locks. Restoring it opens the evidence compartment—and releases what the authorities sealed underground. Recover the booth cassette before escaping north.',camera:{x:10.8,y:23.4,yaw:-2.55,pitch:0}},
 ];
 const INTRO_DURATION=INTRO_SHOTS.reduce((seconds,shot)=>seconds+shot.duration,0);
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3481,7 +3629,10 @@ renderer.loadCreature();
 document.fonts?.load('25px "Station Hand"').then(()=>{renderer.refreshNoteSurfaces?.();renderDirty=true;}).catch(()=>{});
 let touchMove = {forward:0,strafe:0};
 let touchSprint = false;
-let touchRun = false;
+let joystickNeedsRelease=false;
+let controlsSeen=false;
+try{controlsSeen=localStorage.getItem("lrt-controls-completed")==="true";}catch{}
+let hintUntil=0;
 let touchCrouch = false;
 let hudTime = 0;
 let pointerAttempt = false;
@@ -3498,16 +3649,20 @@ try {
   graphics=saved.graphics==='low'?'low':'auto';
   $('sensitivity').value = sensitivity;
   $('volume').value = Number.isFinite(saved.volume) ? Math.max(0,Math.min(1,saved.volume)) : .5;
+  for(const id of ['ambience-volume','effects-volume'])$(id).value=Number.isFinite(saved[id])?Math.max(0,Math.min(1,saved[id])):1;
+  reducedFlicker=saved.reducedFlicker===true;
 } catch { /* Private browsing may deny persistent storage. */ }
 refreshFov();
 $('graphics').value=graphics;
 renderer.setGraphics?.(graphics);
 audio.setVolume(Number($('volume').value));
+audio.setMix(Number($('ambience-volume').value),Number($('effects-volume').value));
+$('reduced-flicker').checked=reducedFlicker;
 audio.setMuted(muted);
 refreshMute();
 
 function saveSettings() {
-  try {localStorage.setItem('lrt-settings',JSON.stringify({sensitivity,muted,fov:fieldOfView,graphics,volume:Number($('volume').value)}));} catch {}
+  try {localStorage.setItem('lrt-settings',JSON.stringify({sensitivity,muted,fov:fieldOfView,graphics,reducedFlicker,volume:Number($('volume').value),'ambience-volume':Number($('ambience-volume').value),'effects-volume':Number($('effects-volume').value)}));} catch {}
 }
 function refreshFov() {
   renderer.setFov(fieldOfView);
@@ -3521,14 +3676,16 @@ function refreshMute() {
   $('mute-button').setAttribute('aria-pressed',String(muted));
 }
 function notify(text,seconds=4) {
-  $('notification').textContent = text;
+  $('notification').textContent = text;document.body.dataset.noticeVisible='true';
   noticeUntil = performance.now() + seconds*1000;
 }
 function updatePlayerTip(){
   if(noticeUntil&&performance.now()<noticeUntil)return;
-  noticeUntil=0;
-  const text=game.power
-    ? 'Follow NORTH EXIT signs to the civil-defence door. Leave now.'
+  noticeUntil=0;document.body.dataset.noticeVisible='false';
+  const text=game.tape
+    ? 'Evidence secured. Reach the north exit.'
+    :game.power?'Recover the tape at the ticket booth.'
+    :game.installed?'Three fuses installed. Pull the generator lever.'
     : game.fuses===3
       ? 'Find GENERATOR ROOM in north maintenance. Install the three fuses.'
       : game.readNotes.has('note-booth')||game.readNotes.has('note-reception')
@@ -3549,8 +3706,10 @@ function showScreen(value) {
   $('confirm-menu').hidden = value !== 'confirm-menu';
   $('crosshair').hidden = value !== 'playing';
   $('prompt').hidden = true;
+  $('control-hints').hidden=value!=='playing'||!hintUntil;
   clearControls();
   audio.setPaused(['pause','confirm-menu','note'].includes(value));
+  if(value==='pause')updateProgress();
   if(value!=='playing'&&value!=='intro'){$('audio-caption').textContent='';captionUntil=0;audio.silenceSpeech?.();}
 }
 function clearControls() {
@@ -3580,8 +3739,10 @@ function releaseMouse() {
   if (document.pointerLockElement) document.exitPointerLock?.();
 }
 function startGame() {
-  game = createGame();
-  endingAt = 0; noticeUntil = 0; hudTime = 0;
+  do{game=createGame();}while(game.layout===lastAttemptLayout);lastAttemptLayout=game.layout;
+  try{localStorage.setItem('lrt-last-layout',String(game.layout));}catch{}
+  game.reducedFlicker=reducedFlicker;game.mobile=touchMode;
+  endingAt = 0; noticeUntil = 0; hudTime = 0;hintUntil=0;document.body.dataset.noticeVisible='false';
   $('notification').textContent = '';
   audio.resetStory?.();
   introElapsed=0;introShot=0;introPaused=false;
@@ -3608,6 +3769,10 @@ function beginGameplay() {
   objectiveKey='';
   updateHUD();
   updatePlayerTip();
+  if(!controlsSeen){
+    $('control-hints').textContent=touchMode?'Left thumb moves; outer edge sprints. Right thumb looks. Light, Crouch and Use work while moving. Pause shows your objective.':'WASD move · Mouse look · Shift sprint · C crouch · F light · E use · Esc pause';
+    $('control-hints').hidden=false;hintUntil=game.elapsed+9;
+  }
 }
 function setIntroPaused(value){
   if(screen!=='intro')return;
@@ -3702,8 +3867,8 @@ function finish() {
   $('ending-title').textContent = won ? 'You made it out.' : 'You were not alone.';
   const mins = Math.floor(game.elapsed / 60), secs = Math.floor(game.elapsed % 60).toString().padStart(2,'0');
   $('ending-text').textContent = won
-    ? `The civil-defence gate opens onto cold rain.\nBehind you, the containment doors begin to open.\n\nThree fuses recovered · Escaped in ${mins}:${secs}`
-    : `It heard you before you heard it.\nBreak line of sight. Switch off the torch. Crouch.\n\nFuses recovered: ${game.fuses} / 3`;
+    ? `The civil-defence gate opens onto cold rain.\nBehind you, the containment doors begin to open.\n\nEvidence secured · Three fuses recovered · Escaped in ${mins}:${secs}`
+    : `It heard you before you heard it.\nBreak line of sight. Switch off the torch. Crouch.\n\nFuses recovered: ${game.fuses} / 3\nTape ${game.tape?'recovered':'not recovered'} · Escape incomplete`;
   showScreen('ending'); releaseMouse(); $('ending-restart').focus();
 }
 function handleEvents() {
@@ -3714,12 +3879,20 @@ function handleEvents() {
     } else if (event.type === 'won') {audio.play('won');finish();}
     else if (event.type === 'ambience') {audio.play('whisper');}
     else if (event.type === 'danger') {audio.play('whisper');notify('Break line of sight. Switch off the torch, crouch and stay quiet.',8);}
-    else if (event.type === 'exhausted') {resetTouchSprint();notify('Recover stamina',2.5);}
+    else if (event.type === 'exhausted') {joystickNeedsRelease=true;resetTouchSprint();notify('Recover stamina',2.5);}
     else {audio.play(event.type);if(event.text)notify(event.text,event.type==='power'?8:4.5);}
   }
 }
+function currentObjective(){
+  return game.tape?'Evidence secured. Reach the north exit.':game.power?'Recover the tape at the ticket booth':game.installed?'Pull the generator lever':game.fuses===3?'Install the three fuses in north maintenance':'Recover the station’s three fuses';
+}
+function updateProgress(){
+  $('pause-objective').textContent=currentObjective();
+  const steps=[[game.fuses===3,`Collect three fuses (${game.fuses}/3)`],[game.installed,'Install fuses'],[game.power,'Pull generator lever'],[game.tape,'Recover booth tape'],[game.phase==='won','Reach north exit']];
+  $('pause-progress').textContent=steps.map(([done,text])=>`${done?'Complete':'Pending'} — ${text}`).join('\n');
+}
 function updateHUD() {
-  $('objective').textContent = game.power ? 'Escape through the civil-defence exit' : game.fuses === 3 ? 'Restore the emergency circuit in north maintenance' : 'Recover the station’s three fuses';
+  $('objective').textContent=currentObjective();
   const room = game.player.x >= 13 && game.player.x <= 16 && game.player.y > 3 ? 'MAIN CONCOURSE'
     : WORLD.rooms.reduce((nearest,current)=>Math.hypot(current.x-game.player.x,current.y-game.player.y)<Math.hypot(nearest.x-game.player.x,nearest.y-game.player.y)?current:nearest).name;
   document.querySelector('.hud-brand-sub').textContent = room;
@@ -3733,19 +3906,19 @@ function updateHUD() {
   $('battery-fill').style.backgroundColor = game.battery < 20 ? '#b67555' : '';
   const seconds = 2*3600 + 17*60 + Math.floor(game.elapsed);
   $('clock').textContent = [Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60].map(n=>n.toString().padStart(2,'0')).join(':');
-  const now=performance.now(),progress=`${game.fuses}/${game.power}`;
+  const now=performance.now(),progress=`${game.fuses}/${game.installed}/${game.power}/${game.tape}`;
   if(progress!==objectiveKey){objectiveKey=progress;objectiveUntil=now+5000;}
   if(game.battery!==resourceBattery){batteryUntil=now+3000;resourceBattery=game.battery;}
   if(game.stamina!==resourceStamina){staminaUntil=now+3000;resourceStamina=game.stamina;}
   document.body.dataset.batteryVisible=String(now<batteryUntil||game.battery<20);
   document.body.dataset.staminaVisible=String(now<staminaUntil||game.stamina<25||game.sprintExhausted);
-  document.body.dataset.objectiveVisible=String(now<objectiveUntil);
+  document.body.dataset.objectiveVisible=String(now<objectiveUntil||game.power&&!game.tape);
   refreshRunIndicator();
   $('touch-light').setAttribute('aria-pressed',String(game.flashlight));
   const target = screen === 'playing' ? getTarget(game) : null;
   $('touch-interact').hidden=!target;
   if (target) {
-    const action = {fuse:'Recover',note:target.audioText?'Listen':'Read',generator:game.power?'Inspect':'Restore power',exit:game.power?'Escape':'Inspect'}[target.type];
+    const action = {fuse:'Recover',battery:game.battery>=100?'Battery full':'Collect',tape:'Secure evidence',note:target.audioText?'Listen':'Read',generator:game.installed?'Inspect':'Install fuses',lever:game.power?'Inspect':'Pull lever',exit:game.tape?'Escape':'Inspect'}[target.type];
     $('prompt').textContent = `${touchMode?'':'[ E ]  '}${action} · ${target.name}`; $('prompt').hidden = false;
     $('crosshair').classList.add('active');
   } else {$('prompt').hidden = true;$('crosshair').classList.remove('active');}
@@ -3826,6 +3999,8 @@ $('sensitivity').addEventListener('input',e=>{
 });
 $('fov').addEventListener('input',e=>{const value=Number(e.target.value);fieldOfView=Number.isFinite(value)?Math.max(60,Math.min(110,Math.round(value))):100;refreshFov();saveSettings();});
 $('volume').addEventListener('input',e=>{audio.setVolume(Number(e.target.value));saveSettings();});
+for(const id of ['ambience-volume','effects-volume'])$(id).addEventListener('input',()=>{audio.setMix(Number($('ambience-volume').value),Number($('effects-volume').value));saveSettings();});
+$('reduced-flicker').addEventListener('change',e=>{reducedFlicker=e.target.checked;game.reducedFlicker=reducedFlicker;saveSettings();renderDirty=true;});
 $('graphics').addEventListener('change',e=>{
   graphics=e.target.value==='low'?'low':'auto';e.target.value=graphics;
   renderer.setGraphics?.(graphics);renderDirty=true;saveSettings();
@@ -3929,28 +4104,34 @@ canvas.addEventListener('pointercancel',finishMouseDrag);
 canvas.addEventListener('lostpointercapture',finishMouseDrag);
 window.addEventListener('resize',()=>{clearControls();refreshMouseDeltaLimit();renderer.resize();renderDirty=true;});
 window.addEventListener('orientationchange',clearControls);
+window.addEventListener('pagehide',clearControls);
 window.addEventListener('pointerdown',e=>{
-  if(e.pointerType==='touch'){touchMode=true;document.body.dataset.touch='true';}
+  if(e.pointerType==='touch'){touchMode=true;game.mobile=true;document.body.dataset.touch='true';}
 },{passive:true});
 
 function touchPad(id,isLook) {
-  const pad=$(id);let active=null,origin={x:0,y:0},last={x:0,y:0},radius=44;
+  const pad=$(id);let active=null,origin={x:0,y:0},last={x:0,y:0},radius=52.8;
   const moveTo=(x,y)=>{
     const dx=x-origin.x,dy=y-origin.y,distance=Math.hypot(dx,dy);
     const extent=Math.min(1,distance/radius);
     const amount=Math.max(0,(extent-.12)/.88);
     touchMove={forward:distance?-dy/distance*amount:0,strafe:distance?dx/distance*amount:0};
     $('touch-move-thumb').style.transform=`translate(${distance?dx/distance*extent*radius:0}px,${distance?dy/distance*extent*radius:0}px)`;
-    touchSprint=(touchRun||extent>=.9)&&!touchCrouch&&(!game.sprintExhausted||game.stamina>=25);
+    if(extent<.9)joystickNeedsRelease=false;
+    touchSprint=!joystickNeedsRelease&&extent>=.9&&!touchCrouch&&(!game.sprintExhausted||game.stamina>=25);
 
   };
   pad.addEventListener('pointerdown',e=>{
     if(screen!=='playing'||game.phase!=='playing'||active!==null||!Number.isFinite(e.clientX)||!Number.isFinite(e.clientY))return;
     e.preventDefault();active=e.pointerId;last={x:e.clientX,y:e.clientY};
     if(!isLook){
-      origin={x:e.clientX,y:e.clientY};radius=44;
-      $('touch-stick').style.left=`clamp(62px, ${e.clientX}px, calc(50vw - 62px))`;
-      $('touch-stick').style.top=`clamp(62px, ${e.clientY}px, calc(100dvh - 62px))`;
+      radius=52.8;
+      const safe=getComputedStyle($('touch-controls'));
+      const left=parseFloat(safe.paddingLeft)||0,right=parseFloat(safe.paddingRight)||0,top=parseFloat(safe.paddingTop)||0,bottom=parseFloat(safe.paddingBottom)||0;
+      origin={x:e.clientX,y:e.clientY};
+      const visual={x:Math.max(76.8+left,Math.min(innerWidth/2-76.8-right,e.clientX)),y:Math.max(76.8+top,Math.min(innerHeight-76.8-bottom,e.clientY))};
+      $('touch-stick').style.left=`${visual.x}px`;
+      $('touch-stick').style.top=`${visual.y}px`;
       pad.dataset.active='true';
       moveTo(e.clientX,e.clientY);
     }
@@ -3963,7 +4144,7 @@ function touchPad(id,isLook) {
   });
   const end=()=>{
     const previous=active;active=null;
-    if(!isLook){pad.dataset.active='false';touchMove={forward:0,strafe:0};$('touch-move-thumb').style.transform='translate(0px,0px)';resetTouchSprint();}
+    if(!isLook){joystickNeedsRelease=false;pad.dataset.active='false';touchMove={forward:0,strafe:0};$('touch-move-thumb').style.transform='translate(0px,0px)';resetTouchSprint();}
     if(previous!==null)try{pad.releasePointerCapture?.(previous);}catch{}
   };
   resetTouchPads.add(end);
@@ -3990,19 +4171,12 @@ touchAction('touch-interact',()=>{if(screen==='playing'&&game.phase==='playing')
 touchAction('touch-light',toggleLight);
 touchAction('touch-pause',pause);
 touchAction('touch-crouch',()=>{if(screen==='playing'&&game.phase==='playing'){touchCrouch=!touchCrouch;if(touchCrouch)resetTouchSprint();$('touch-crouch').setAttribute('aria-pressed',String(touchCrouch));}});
-touchAction('touch-run',()=>{
-  if(screen!=='playing'||game.phase!=='playing'||touchCrouch||Math.hypot(touchMove.forward,touchMove.strafe)===0)return;
-  if(game.sprintExhausted&&game.stamina<25)return;
-  touchRun=!touchRun;touchSprint=touchRun;
-  $('touch-run').setAttribute('aria-pressed',String(touchRun));
-});
 function refreshRunIndicator(){
-  const running=screen==='playing'&&touchSprint&&game.sprinting&&!game.crouching&&!game.sprintExhausted;
-  const button=$('touch-run');
-  button.textContent=game.sprintExhausted?'RECOVER':running?'RUNNING':'RUN';
-  button.setAttribute('aria-pressed',String(running));
+  $('touch-stick').dataset.sprinting=String(screen==='playing'&&game.sprinting&&!game.crouching&&!game.sprintExhausted);
+  $('touch-stick').dataset.exhausted=String(game.sprintExhausted);
+  $('touch-move').setAttribute('aria-label',game.sprintExhausted?'Recover stamina; release sprint edge before restarting':game.sprinting?'Sprinting':'Drag to move; push outer edge to sprint');
 }
-function resetTouchSprint(){touchRun=false;touchSprint=false;refreshRunIndicator();}
+function resetTouchSprint(){touchSprint=false;refreshRunIndicator();}
 resetTouchPads.add(resetTouchSprint);
 $('touch-controls').addEventListener('pointercancel',resetTouchSprint);
 
@@ -4019,6 +4193,8 @@ function frame(now) {
       sprint:keys.has('ShiftLeft')||keys.has('ShiftRight')||touchSprint,
       crouch:keys.has('KeyC')||touchCrouch,
     });
+    game.mobile=touchMode;game.reducedFlicker=reducedFlicker;
+    if(hintUntil&&game.elapsed>=hintUntil){controlsSeen=true;hintUntil=0;$('control-hints').hidden=true;try{localStorage.setItem('lrt-controls-completed','true');}catch{}}
     handleEvents();
     if(touchSprint&&(!game.moving||game.crouching||game.sprintExhausted))resetTouchSprint();
   }

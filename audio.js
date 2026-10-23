@@ -10,6 +10,7 @@ export class HorrorAudio {
   constructor() {
     this.context = null;
     this.volume = 0.65;
+    this.ambienceVolume=1;this.effectsVolume=1;
     this.muted = false;
     this.paused = false;
     this.ready = false;
@@ -269,6 +270,12 @@ export class HorrorAudio {
     if(this.volume===0){this.silenceSpeech();this._silenceCreature();}
   }
 
+  setMix(ambience,effects){
+    if(Number.isFinite(ambience))this.ambienceVolume=Math.max(0,Math.min(1,ambience));
+    if(Number.isFinite(effects))this.effectsVolume=Math.max(0,Math.min(1,effects));
+    this._applyMix();
+  }
+
   setMuted(muted) {
     this.muted = Boolean(muted);
     if(this.muted){this.silenceSpeech();this._silenceCreature();}
@@ -287,8 +294,8 @@ export class HorrorAudio {
     const time = this.context.currentTime;
     const quiet = this.paused || ['pause', 'paused', 'menu'].includes(this._phase);
     this.master.gain.setTargetAtTime(this.muted ? 0 : this.volume * 0.48, time, 0.055);
-    this.ambience.gain.setTargetAtTime(quiet ? 0.12 : 1, time, 0.35);
-    this.effects.gain.setTargetAtTime(quiet ? 0.16 : 0.85, time, 0.07);
+    this.ambience.gain.setTargetAtTime((quiet ? 0.12 : 1)*this.ambienceVolume, time, 0.35);
+    this.effects.gain.setTargetAtTime((quiet ? 0.16 : 0.85)*this.effectsVolume, time, 0.07);
   }
 
   /** dt is elapsed time in seconds. Safe to call before start() or while muted. */
@@ -400,9 +407,15 @@ export class HorrorAudio {
         this._noise({ duration: 0.12, gain: 0.042, frequency: 1450 });
         this._tone({ frequency: 510, endFrequency: 480, duration: 0.28, gain: 0.026, wave: 'triangle' });
         break;
+      case 'install':
+        this._noise({duration:.16,gain:.06,frequency:780});break;
+      case 'hunt':
+        this._tone({frequency:67,endFrequency:31,duration:2.8,gain:.08,attack:.4});
+        this._noise({duration:2,gain:.04,frequency:340,q:2,attack:.5});break;
       case 'power':
-        this._noise({ duration: 1.8, gain: 0.09, frequency: 250, q: 0.7, attack: 0.16 });
-        this._tone({ frequency: 35, endFrequency: 88, duration: 1.4, gain: 0.105, wave: 'triangle', attack: 0.18 });
+        this._noise({duration:.12,gain:.12,frequency:510,attack:.003});
+        this._noise({ duration: 2.6, gain: 0.09, frequency: 250, q: 0.7, attack: 0.16, delay:.25 });
+        this._tone({ frequency: 35, endFrequency: 88, duration: 2.5, gain: 0.105, wave: 'triangle', attack: 0.18, delay:.25 });
         this._tone({ frequency: 110, endFrequency: 110, duration: 1.6, gain: 0.028, delay: 0.35, attack: 0.25 });
         break;
       case 'locked':

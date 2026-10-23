@@ -120,7 +120,7 @@ body[data-touch="true"] .status-block{width:100px;min-width:80px}
 body[data-touch="true"] #mobile-battery,body[data-touch="true"] #mobile-stamina{visibility:hidden;opacity:0;transition:opacity .2s}
 body[data-touch="true"][data-battery-visible="true"] #mobile-battery,body[data-touch="true"][data-stamina-visible="true"] #mobile-stamina{visibility:visible;opacity:1}
 body[data-touch="true"] .touch-pad{position:absolute;left:0;top:0;bottom:0;width:50%;height:auto;border:0;border-radius:0;background:none;display:block;z-index:1}
-#touch-stick{display:none;position:absolute;width:124px;height:124px;transform:translate(-50%,-50%);border:1px solid #d0d4ba50;border-radius:50%;background:#10140c45;align-items:center;justify-content:center;pointer-events:none}
+#touch-stick{display:none;position:absolute;width:148.8px;height:148.8px;transform:translate(-50%,-50%);border:1px solid #d0d4ba50;border-radius:50%;background:#10140c45;align-items:center;justify-content:center;pointer-events:none}
 .touch-pad[data-active="true"] #touch-stick{display:flex}
 body[data-touch="true"] .touch-look-area{left:50%;top:0}
 body[data-touch="true"] .touch-actions{display:grid;grid-template-columns:56px 56px;grid-template-rows:56px 56px;gap:12px;width:124px;right:calc(16px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom))}
@@ -135,11 +135,28 @@ body[data-touch="true"] .pause-controls:after{content:'Left thumb: move / push o
 body[data-touch="true"] .audio-caption{bottom:calc(165px + env(safe-area-inset-bottom))}
 @media(max-height:420px){body[data-touch="true"] .objective-block p{font-size:10px}body[data-touch="true"] .touch-actions{bottom:calc(12px + env(safe-area-inset-bottom))}}
 
-body[data-touch="true"] #touch-run{grid-column:1;grid-row:1}
+
 
 .creator-credit{margin:18px 0;color:#aeb79d;font:11px/1.5 var(--mono);letter-spacing:.08em}.creator-credit strong{color:#e6e3d9;font-weight:normal}
 
 html,body,button,a,input,select,.menu-screen,.dialog-screen,.intro-screen{touch-action:manipulation}
 #scene,.touch-controls,.touch-pad,.touch-look-area,.touch-actions button,#touch-pause{touch-action:none}
-body[data-touch="true"] #touch-run[aria-pressed="true"]{background:#81704be8;border:2px solid #fff0b3;color:#fff7dc;box-shadow:0 0 14px #d8bd7755}
+
 #fullscreen-help{z-index:25}#fullscreen-help p{font:13px/1.8 var(--mono);color:#c5cdb6}#fullscreen-help .primary-button{margin-top:24px}
+
+#touch-controls{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#touch-stick .touch-pad-center{width:48px;height:48px}
+#touch-stick[data-sprinting="true"]{border:3px solid #fff0b3;box-shadow:0 0 14px #d8bd7755}
+#touch-stick[data-exhausted="true"]{border:3px dashed #dc805a;background:#5f241e88}
+.control-hints{position:absolute;top:25%;left:15%;width:70%;padding:12px;background:#101810e8;color:#e5e4c9;font:12px/1.7 var(--mono);text-align:center}
+#pause-progress{font:10px/1.7 var(--mono);color:#bfc8b1;padding-left:20px;margin:10px 0}
+.pause-panel{max-height:calc(100dvh - 24px);overflow-y:auto}
+.settings{gap:12px}
+
+.settings input[type="checkbox"]{width:22px;height:22px}
+
+#pause-progress{white-space:pre-line}
+
+body[data-screen="playing"][data-touch="true"][data-notice-visible="true"] #player-tips{display:block;top:calc(82px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:70vw;text-align:center;background:#101810e8;border:1px solid #a2926566;padding:8px 12px}
+body[data-touch="true"] #player-tips .hud-label{display:none}
+body[data-touch="true"] #notification{margin:0;font-size:10px}

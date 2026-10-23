@@ -5,7 +5,7 @@ import { createGame, updateGame, interact, getTarget, drainEvents } from '../sim
 import { getEnemyFrame, getEnemyView, traceGeometryRay, projectGeometrySpan, geometryMaterialFace, orientTextureU } from '../renderer.js';
 
 function faceObject(game, id) {
-  const object = WORLD.objects.find(item => item.id === id);
+  const object = game.objects.find(item => item.id === id);
   // The same cell is valid for interaction and is reached by navigation tests.
   game.player.x = object.x;
   game.player.y = object.y;
@@ -57,18 +57,22 @@ test('generator, fuse collection, and exit enforce the complete objective sequen
   faceObject(game, 'generator');
   assert.equal(interact(game).type, 'locked');
   assert.equal(game.power, false);
-  for (const fuse of WORLD.objects.filter(item => item.type === 'fuse')) {
+  for (const fuse of game.objects.filter(item => item.type === 'fuse')) {
     faceObject(game, fuse.id);
     assert.equal(interact(game).type, 'pickup');
-    assert.equal(getTarget(game), null);
-    assert.equal(interact(game), null);
+    assert.notEqual(getTarget(game)?.id,fuse.id);
+    assert.notEqual(interact(game)?.type,'pickup');
   }
   assert.equal(game.fuses, 3);
   assert.equal(game.collected.size, 3);
   faceObject(game, 'generator');
+  assert.equal(interact(game).type, 'install');
+  assert.equal(game.power,false);faceObject(game,'generator-lever');
   assert.equal(interact(game).type, 'power');
   assert.equal(game.power, true);
-  faceObject(game, 'exit');
+  faceObject(game, 'exit');assert.equal(interact(game).type,'locked');
+  game.elapsed+=4;faceObject(game,'evidence-tape');assert.equal(interact(game).type,'hunt');
+  faceObject(game,'exit');
   assert.equal(interact(game).type, 'won');
   assert.equal(game.phase, 'won');
   const elapsed = game.elapsed;
@@ -195,11 +199,12 @@ test('a hidden crouching player loses pursuit; close contact ends the game', () 
 test('a complete escape is possible with movement controls and an active enemy', () => {
   const game = createGame();
   game.flashlight = false;
+  for(const fuse of game.objects.filter(o=>o.type==='fuse'))Object.assign(fuse,fuse.candidates[0],{candidateIndex:0});
   let recovering=false;
   // This controller follows connected floor cells using the same movement
   // input as the browser. It does not teleport, disable AI, or alter resources.
-  for (const id of ['fuse-control', 'fuse-platform', 'fuse-staff', 'generator', 'exit']) {
-    const object = WORLD.objects.find(item => item.id === id);
+  for (const id of ['fuse-control', 'fuse-platform', 'fuse-staff', 'generator', 'generator-lever', 'evidence-tape', 'exit']) {
+    const object = game.objects.find(item => item.id === id);
     for (const point of findPath(game.player, object)) {
       let frames = 0;
       while (Math.hypot(point.x - game.player.x, point.y - game.player.y) > 0.07) {
@@ -208,7 +213,7 @@ test('a complete escape is possible with movement controls and an active enemy',
         game.player.yaw = Math.atan2(point.y - game.player.y, point.x - game.player.x);
         if(game.stamina<15||game.sprintExhausted)recovering=true;
         if(game.stamina>=100)recovering=false;
-        updateGame(game, 1 / 60, { forward: 1, sprint: !recovering });
+        updateGame(game, 1 / 60, { forward: 1, sprint:game.tape||game.enemy.state==="chase",crouch:!game.tape&&game.enemy.state!=="chase" });
       }
     }
     game.player.yaw = Math.atan2(object.y - game.player.y, object.x - game.player.x);
@@ -312,7 +317,7 @@ test('the player collides with the train body and ticket counter instead of walk
   const boothGame=createGame();
   Object.assign(boothGame.player,{x:9.5,y:21.5,yaw:-Math.PI/2});
   updateGame(boothGame,2,{forward:1,sprint:true});
-  assert.ok(boothGame.player.y>=19.63&&boothGame.player.y<19.74);
+  assert.ok(boothGame.player.y>=19.83&&boothGame.player.y<19.94);
   for(const game of [trainGame,boothGame])assert.equal(isSolid(game.player.x,game.player.y),false);
 });
 
@@ -357,7 +362,7 @@ test('wall lettering runs left to right from every cardinal approach direction',
 
 test('legal positions in partial train and booth cells remain navigable and cannot trap pursuit', () => {
   for(const [target,enemy] of [
-    [{x:9.5,y:19.8},{x:9.5,y:21.5}],
+    [{x:9.5,y:19.9},{x:9.5,y:21.5}],
     [{x:4.95,y:22.5},{x:6.5,y:22.5}],
   ]){
     assert.equal(isSolid(target.x,target.y),false);

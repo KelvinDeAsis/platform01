@@ -17,23 +17,22 @@ try{
  const cdp=await context.newCDPSession(page);
  const touch=(type,touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints});
  const left={x:100,y:500,id:1},moving={x:100,y:450,id:1},right={x:250,y:400,id:2};
- await touch('touchStart',[left]);await touch('touchMove',[moving]);
+ await touch('touchStart',[left]);await touch('touchMove',[{...left,y:452.49}]);assert.equal(await page.evaluate(()=>__mobileQA.sprint),false);await touch('touchMove',[{...left,y:452.47}]);assert.equal(await page.evaluate(()=>__mobileQA.sprint),true);await touch('touchMove',[moving]);
  assert.equal(await page.evaluate(()=>__mobileQA.sprint),true);
- await page.waitForFunction(()=>document.getElementById('touch-run').textContent==='RUNNING');
- assert.equal(await page.locator('#touch-run').getAttribute('aria-pressed'),'true');
+ await page.waitForFunction(()=>document.getElementById('touch-stick').dataset.sprinting==='true');
+ assert.equal(await page.locator('#touch-run').count(),0);
  const yaw=await page.evaluate(()=>__mobileQA.game.player.yaw);
  await touch('touchStart',[moving,right]);await touch('touchMove',[moving,{...right,x:270}]);await page.waitForTimeout(150);
  assert.notEqual(await page.evaluate(()=>__mobileQA.game.player.yaw),yaw);assert.equal(await page.evaluate(()=>__mobileQA.sprint),true);
  await touch('touchMove',[{x:100,y:475,id:1},{...right,x:270}]);await page.waitForTimeout(100);
  assert.equal(await page.evaluate(()=>__mobileQA.sprint),false);
- for(const id of ['touch-run','touch-light']){
+ for(const id of ['touch-light']){
   await touch('touchCancel',[]);await touch('touchStart',[left,right]);
   await touch('touchMove',[{x:100,y:475,id:1},{...right,x:270}]);await page.waitForTimeout(100);
   const box=await page.locator('#'+id).boundingBox();
   const before=await page.evaluate(()=>__mobileQA.game.flashlight);
   await touch('touchStart',[{x:100,y:475,id:1},{...right,x:270},{x:box.x+28,y:box.y+28,id:3}]);await page.waitForTimeout(100);
-  if(id==='touch-run')assert.equal(await page.evaluate(()=>__mobileQA.sprint),true);
-  else assert.equal(await page.evaluate(()=>__mobileQA.game.flashlight),!before);
+  assert.equal(await page.evaluate(()=>__mobileQA.game.flashlight),!before);
 
  }
  await touch('touchCancel',[]);
@@ -48,14 +47,19 @@ try{
  for(const [width,height] of [[390,780],[844,390],[667,320],[320,568]]){
   await page.setViewportSize({width,height});
   await page.waitForTimeout(150);
-  const boxes=await page.locator('#touch-run,#touch-interact,#touch-light,#touch-crouch,#touch-pause').evaluateAll(buttons=>buttons.map(b=>{const r=b.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height};}));
+  const boxes=await page.locator('#touch-interact,#touch-light,#touch-crouch,#touch-pause').evaluateAll(buttons=>buttons.map(b=>{const r=b.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height};}));
   assert.ok(boxes.every(b=>b.w===56&&b.h===56&&b.x>=0&&b.y>=0&&b.x+b.w<=width&&b.y+b.h<=height));
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   await touch('touchStart',[{x:90,y:height-90,id:3}]);
   await touch('touchMove',[{x:90,y:height-125,id:3}]);await page.waitForTimeout(100);
+  const ring=await page.locator('#touch-stick').boundingBox();assert.ok(Math.abs(ring.width-148.8)<.1&&ring.x>=0&&ring.y>=0&&ring.x+ring.width<=width&&ring.y+ring.height<=height);
   await page.screenshot({path:`qa/evidence/mobile-immersive-${width}x${height}.png`});
   await touch('touchCancel',[]);
  }
+ await page.locator('#touch-controls').evaluate(e=>{e.style.padding='14px 18px 22px 20px';});
+ await touch('touchStart',[{x:1,y:1,id:4}]);await touch('touchMove',[{x:1,y:60,id:4}]);
+ const safeRing=await page.locator('#touch-stick').boundingBox();assert.ok(safeRing.x>=20&&safeRing.y>=14&&safeRing.x+safeRing.width<=302&&safeRing.y+safeRing.height<=546);
+ await touch('touchCancel',[]);
  await page.locator('#touch-pause').tap();assert.equal(await page.evaluate(()=>__mobileQA.screen),'pause');assert.ok(await page.locator('#pause-fullscreen').isVisible());
  const progress=await page.evaluate(()=>({fuses:__mobileQA.game.fuses,battery:__mobileQA.game.battery,elapsed:__mobileQA.game.elapsed}));
  const viewportBefore=await page.locator('#game-viewport').getAttribute('content');

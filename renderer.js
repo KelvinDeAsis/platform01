@@ -316,6 +316,19 @@ function surfaceTexture(type, face, label='') {
       ctx.fillStyle='#695d43';ctx.font='bold 21px monospace';ctx.fillText('A CITY',25,35);ctx.fillText('CONNECTED',25,61);ctx.fillStyle='#66775e';ctx.beginPath();ctx.moveTo(20,183);ctx.lineTo(128,82);ctx.lineTo(231,183);ctx.closePath();ctx.fill();ctx.fillStyle='#ad875f';ctx.fillRect(29,180,197,15);ctx.fillStyle='#4b5942';ctx.font='bold 22px monospace';ctx.fillText('PLATFORM 01',25,230);
     }
     if(material==='firstaid'&&face==='front'){ctx.strokeRect(8,8,w-16,240);ctx.fillStyle='#48634b';ctx.fillRect(104,41,48,174);ctx.fillRect(41,104,174,48);}
+  }else if(type==='countertop'){
+    ctx.fillStyle=face==='top'?'#87928c':'#485651';ctx.fillRect(0,0,w,256);
+    ctx.fillStyle='#b4bcb4';ctx.fillRect(0,3,w,8);ctx.fillStyle='#303b37';ctx.fillRect(0,241,w,15);
+    ctx.strokeStyle='#c0c7bb66';ctx.lineWidth=1;
+    for(let i=0;i<45;i++){const x=hash(i,77)*w,y=hash(i,78)*256;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+hash(i,79)*35,y-4);ctx.stroke();}
+    ctx.fillStyle='#63534199';for(let i=0;i<15;i++)ctx.fillRect(hash(i,80)*w,hash(i,81)*256,4,3);
+  }else if(['evidence-door','evidence-pouch','battery-pack','drag-mark','containment-label','fuse-clue','distant-shadow'].includes(type)){
+    const colors={'evidence-door':'#38463f','evidence-pouch':'#9b302b','battery-pack':'#8d9d70','drag-mark':'#263029','containment-label':'#b2a278','fuse-clue':'#968c68','distant-shadow':'#111913'};
+    ctx.fillStyle=colors[type];ctx.fillRect(0,0,w,256);
+    if(type==='evidence-pouch'){ctx.fillStyle='#c2ac83';ctx.fillRect(48,45,w-96,140);ctx.fillStyle='#342a25';ctx.font='bold 40px monospace';ctx.fillText('017',65,133);ctx.fillStyle='#242e29';ctx.fillRect(12,14,w-24,10);}
+    if(type==='battery-pack'){ctx.fillStyle='#303a2c';ctx.fillRect(0,0,w,25);ctx.fillRect(0,231,w,25);ctx.fillStyle='#e0d9af';ctx.font='bold 38px monospace';ctx.fillText('+',w/2-14,100);ctx.fillRect(w/2-30,150,60,8);}
+    if(['evidence-door','containment-label','fuse-clue'].includes(type)){ctx.fillStyle='#d4c995';ctx.font='bold 24px monospace';ctx.textAlign='center';for(const [i,line] of (type==='containment-label'?'CONTAINMENT 017|DO NOT RELEASE':label||'SPARE FUSE').split('|').entries())ctx.fillText(line,w/2,85+i*65);}
+    if(type==='containment-label'){ctx.strokeStyle='#28352b';ctx.lineWidth=8;for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(15+i*35,20);ctx.lineTo(64+i*35,240);ctx.stroke();}}
   }else if(['fuse-body','fuse-metal','note-paper','pickup-shadow','pickup-indicator','door-metal','corpse-cloth','corpse-skin','corpse-head','corpse-shoe'].includes(type)){
     const colors={'fuse-body':'#d6c79b','fuse-metal':'#8c9990','note-paper':'#c6b995','pickup-shadow':'#101810','pickup-indicator':'#b5ce8b','door-metal':'#40564c','corpse-cloth':'#3e4d48','corpse-skin':'#8a8977','corpse-head':'#96917e','corpse-shoe':'#171e1a'};
     ctx.fillStyle=colors[type];ctx.fillRect(0,0,w,256);
@@ -374,7 +387,7 @@ function surfaceTexture(type, face, label='') {
     ctx.fillStyle='#c5b992';ctx.fillRect(0,0,w,256);ctx.strokeStyle='#645c44';ctx.lineWidth=3;ctx.strokeRect(7,7,w-14,242);
     ctx.fillStyle='#3c4839';ctx.textAlign='center';ctx.font='600 23px "Station Hand", "Segoe Print", cursive';ctx.fillText('Emergency circuit',w/2,34);ctx.font='600 28px "Station Hand", "Segoe Print", cursive';ctx.fillText('3 fuses missing',w/2,65);
     ctx.font='18px "Station Hand", "Segoe Print", cursive';for(const [i,line]of ['Staff / Signal / Platform','Generator: North maintenance','Northeast corner'].entries())ctx.fillText(line,w/2+(i%2)*2,94+i*24);
-    ctx.strokeStyle='#4d5942';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(48,213);ctx.lineTo(48,163);ctx.lineTo(201,163);ctx.moveTo(187,153);ctx.lineTo(201,163);ctx.lineTo(187,173);ctx.stroke();ctx.fillStyle='#753a2d';ctx.fillRect(206,152,24,22);ctx.font='11px monospace';ctx.fillText('N',34,177);ctx.fillText('RESTORE / THEN EXIT NORTH',w/2,240);
+    ctx.strokeStyle='#4d5942';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(48,213);ctx.lineTo(48,163);ctx.lineTo(201,163);ctx.moveTo(187,153);ctx.lineTo(201,163);ctx.lineTo(187,173);ctx.stroke();ctx.fillStyle='#753a2d';ctx.fillRect(206,152,24,22);ctx.font='11px monospace';ctx.fillText('N',34,177);ctx.fillText('INSTALL / LEVER / BOOTH TAPE / EXIT',w/2,240);
   }else if(type==='exit-sign'){
     ctx.fillStyle='#154b37';ctx.fillRect(0,0,w,256);ctx.strokeStyle='#d0d8b6';ctx.lineWidth=8;ctx.strokeRect(8,12,w-16,232);
     if(face==='front'){ctx.textAlign='center';ctx.fillStyle='#e2e7c9';ctx.font='bold 143px monospace';ctx.fillText('EXIT',213,183);ctx.strokeStyle='#e2e7c9';ctx.lineWidth=14;ctx.beginPath();ctx.moveTo(432,195);ctx.lineTo(432,73);ctx.moveTo(395,112);ctx.lineTo(432,73);ctx.lineTo(469,112);ctx.stroke();}
@@ -430,7 +443,7 @@ function surfaceTexture(type, face, label='') {
     ctx.fillStyle='#465e51';ctx.fillRect(0,0,w,256);ctx.fillStyle='#223c2f';ctx.fillRect(0,222,w,34);
     ctx.strokeStyle='#71816a';ctx.lineWidth=3;for(let x=0;x<w;x+=64)ctx.strokeRect(x+4,13,56,196);
   } else {
-    const wood=['crate','plank','worktop','countertop'].includes(type);
+    const wood=['crate','plank','worktop'].includes(type);
     ctx.fillStyle=wood?'#736046':'#4f6559';ctx.fillRect(0,0,w,256);
     if(face==='top'||face==='bottom'){
       ctx.fillStyle=wood?'#92764f':type.startsWith('bench')?'#718674':'#65786a';ctx.fillRect(0,0,w,256);
@@ -844,11 +857,26 @@ export class StationRenderer {
     this.renderScale=scale;this.qualityChangedAt=now;this.costSamples=0;this.frameCost=0;
     this.needsResize=true;
   }
+  materialFaces(box,game){
+    return this.geometryMaterials[(box.type==='fuse-slot'||box.type==='power-status')?Number(game.installed||game.power):Number(game.power)].get(box);
+  }
+  stationAmbient(light,x,y){
+    const game=this.lightGame;
+    if(!game?.power)return light*.38+.025;
+    const age=game.powerAt===null?99:game.elapsed-game.powerAt;
+    const section=.8+Math.floor(Math.max(0,y)/8)*.45;
+    const startup=clamp((age-section)/.65,0,1);
+    const normal=game.reducedFlicker?1:1-.16*Math.max(0,Math.sin(game.elapsed*1.8+x*.25)-.86)/.14;
+    const tapeAge=game.tapeAt===null?99:game.elapsed-game.tapeAt;
+    const tapeDip=tapeAge<1.6?1-(game.reducedFlicker?.06:.55)*Math.sin(Math.PI*tapeAge/1.6):1;
+    const local=game.finalHunt&&!game.reducedFlicker?1-.42*Math.max(0,Math.sin(game.elapsed*.57+Math.floor(x/4)+Math.floor(y/5))-.8)/.2:1;
+    return (light*.38+.025+(light*1.5+.1-light*.38-.025)*startup)*normal*tapeDip*local;
+  }
   brightness(x, y, distance, sx, sy, flashlight, time, power) {
     const light = this.lightmap[Math.floor(y)]?.[Math.floor(x)] || .16;
     const cone = flashlight ? Math.max(0,1-Math.sqrt(sx*sx*1.4+sy*sy*.65)) : 0;
     const beam = cone*cone*1.18/(1+distance*distance*.043);
-    const ambient = (power ? light*1.5+.1 : light)*this.flicker;
+    const ambient = this.stationAmbient(light,x,y);
     return clamp((ambient+beam)/(1+distance*.082+distance*distance*.004),.025,1.22);
   }
   prepareShadowBounds(camera){
@@ -870,6 +898,7 @@ export class StationRenderer {
     return Math.sin(m.phase*2)*this.height*amplitude*m.amount*(1-side*.55)+Math.sin(time*1.3)*this.height*.00035;
   }
   render(game, time, {menu = false} = {}) {
+    this.lightGame=game;
     const e=game.enemy,p0=game.player;
     this.creatureShadow=null;
     if(e&&!menu&&game.elapsed>15){
@@ -880,7 +909,7 @@ export class StationRenderer {
     if(this.needsResize){this.resize();this.needsResize=false;}
     if(Math.abs(game.player.pitch||0)>.00001){this.renderPitched(game,time,{menu});return;}
     const ctx = this.ctx, W = this.width, H = this.height, data = this.frame.data;
-    this.flicker=.985+.015*Math.sin(time*1.7);
+    this.flicker=1;
     const p = game.player;
     const yaw = p.yaw + (menu ? Math.sin(time * .11) * .12 : 0);
     const forwardX = Math.cos(yaw), forwardY = Math.sin(yaw);
@@ -934,7 +963,7 @@ export class StationRenderer {
       const bounds=this.geometryBounds.get(box),dx=bounds.x-p.x,dy=bounds.y-p.y,radius=bounds.radius;
       const depth=dx*forwardX+dy*forwardY,lateral=-dx*forwardY+dy*forwardX;
       if(!(depth+radius>0&&depth-radius<35&&Math.abs(lateral)<=Math.max(0,depth+radius)*this.planeScale+radius))continue;
-      const faces=materials.get(box);
+      const faces=this.geometryMaterials[(box.type==='fuse-slot'||box.type==='power-status')?Number(game.installed||game.power):Number(game.power)].get(box);
       faces.front=this.surfaces.get(faces.keys.front);faces.side=this.surfaces.get(faces.keys.side);
       faces.top=this.surfaces.get(faces.keys.top);faces.bottom=this.surfaces.get(faces.keys.bottom);
       // Each camera ray tests only boxes whose projected footprint crosses
@@ -963,11 +992,11 @@ export class StationRenderer {
         if(transparent!==(pass===1))continue;
         const {box}=hit,span=projectGeometrySpan(box,hit.distance,horizon,eye,projection,H);
         const materialFace=geometryMaterialFace(box,hit.face);
-        const surface=materials.get(box)[materialFace],opacity=box.opacity??1;
+        const surface=this.materialFaces(box,game)[materialFace],opacity=box.opacity??1;
         const u=orientTextureU(hit.side,rayX,rayY,hit.u);
         const sx=clamp(Math.floor(u*surface.width),0,surface.width-1);
         const light=this.lightmap[Math.floor(hit.hitY-rayY*.01)]?.[Math.floor(hit.hitX-rayX*.01)]||.16;
-        const ambient=(game.power?light*1.5+.1:light)*this.flicker;
+        const ambient=this.stationAmbient(light,hit.hitX,hit.hitY);
         const beamFalloff=flashlight?1/(1+hit.distance*hit.distance*.043):0;
         const fog=1/(1+hit.distance*.082+hit.distance*hit.distance*.004),sideShade=hit.side?.8:1;
         const textureScaleY=surface.height/(span.bottom-span.top);
@@ -984,7 +1013,7 @@ export class StationRenderer {
           const capHeight=capFace==='top'?topHeight:base;
           const nearD=Math.max(.01,hit.entryDistance),nearY=horizon+(eye-capHeight)*projection/nearD;
           const farY=horizon+(eye-capHeight)*projection/hit.exitDistance;
-          const topSurface=materials.get(box)[capFace];
+          const topSurface=this.materialFaces(box,game)[capFace];
           const capScaleX=topSurface.width/(box.x2-box.x1),capScaleY=topSurface.height/(box.y2-box.y1);
           for(let y=Math.max(0,Math.ceil(Math.min(nearY,farY)-.5));y<Math.min(H,Math.ceil(Math.max(nearY,farY)-.5));y++){
             const d=(eye-capHeight)*projection/(y+.5-horizon);
@@ -993,7 +1022,7 @@ export class StationRenderer {
             const sx=clamp(Math.floor((wx-box.x1)*capScaleX),0,topSurface.width-1);
             const sy=clamp(Math.floor((wy-box.y1)*capScaleY),0,topSurface.height-1),ti=(sy*topSurface.width+sx)*4;
             const light=this.lightmap[Math.floor(wy)]?.[Math.floor(wx)]||.16;
-            const ambient=(game.power?light*1.5+.1:light)*this.flicker;
+            const ambient=this.stationAmbient(light,wx,wy);
             const shade=clamp((ambient+(flashlight?this.wallBeam[y*W+x]/(1+d*d*.043)*monsterShadowAt(this.shadowBounds&&x>=this.shadowBounds.left&&x<=this.shadowBounds.right&&y>=this.shadowBounds.top&&y<=this.shadowBounds.bottom?this.creatureShadow:null,wx,wy,capHeight,true):0))/(1+d*.082+d*d*.004),.025,1.22);
             surfacePixel((y*W+x)*4,topSurface.data[ti],topSurface.data[ti+1],topSurface.data[ti+2],box.emissive?.8:shade*(capFace==='bottom'?.65:1),opacity);
             if(opacity>=1)this.depth[y*W+x]=d;
@@ -1036,12 +1065,12 @@ export class StationRenderer {
           r = seam ? 34 : 65; g = seam ? 43 : 74; b = seam ? 37 : 62;
           if(wy>=32){r=24;g=30;b=25;}
           if (wy<32 && u > .43 && u < .55 && v > .12 && v < .88 && (Math.floor(wx) + Math.floor(wy)) % 5 === 0 && distance < 17) {
-            const shine = game.power ? .72 : .27 + Math.sin(time * 1.1 + Math.floor(wy)) * .012;
+            const shine = this.stationAmbient(.48,wx,wy);
             pixelColor((y * W + x) * 4, 178, 192, 149, shine); continue;
           }
         }
         const light=this.lightmap[Math.floor(wy)]?.[Math.floor(wx)]||.16;
-        const ambient=(game.power?light*1.5+.1:light)*this.flicker;
+        const ambient=this.stationAmbient(light,wx,wy);
         const shade=distance>25?.025:clamp((ambient*(floor?monsterShadowAt(this.shadowBounds&&x>=this.shadowBounds.left&&x<=this.shadowBounds.right&&y>=this.shadowBounds.top&&y<=this.shadowBounds.bottom?this.creatureShadow:null,wx,wy):1)+this.floorBeam[y*W+x]*beamFalloff*monsterShadowAt(this.shadowBounds&&x>=this.shadowBounds.left&&x<=this.shadowBounds.right&&y>=this.shadowBounds.top&&y<=this.shadowBounds.bottom?this.creatureShadow:null,wx,wy,floor?0:WORLD.ceilingHeight,true))*fog,.025,1.22);
         pixelColor((y * W + x) * 4, r + grit, g + grit, b + grit, shade);
       }
@@ -1056,7 +1085,7 @@ export class StationRenderer {
       const texture = this.textures[style];
       const tx = clamp(Math.floor(u * 128),0,127);
       const light=this.lightmap[Math.floor(hitY-rayY*.01)]?.[Math.floor(hitX-rayX*.01)]||.16;
-      const ambient=(game.power?light*1.5+.1:light)*this.flicker;
+      const ambient=this.stationAmbient(light,hitX,hitY);
       const beamFalloff=flashlight?1/(1+distance*distance*.043):0;
       const fog=1/(1+distance*.082+distance*distance*.004),sideShade=side?.8:1;
       const wallTextureScaleY=128/wallH;
@@ -1144,8 +1173,12 @@ export class StationRenderer {
   }
   boxVisible(box,game){
     if(box.render===false)return false;
+    const open=game.power&&(game.powerAt===null||game.elapsed-game.powerAt>=3.5);
+    if(box.closedCompartment&&open||box.requiresPower&&!open||box.installedOnly&&!game.installed)return false;
+    if(box.shadowFrame!==undefined&&(game.shadowAt===null||!game.power||box.shadowFrame!==Math.floor((game.elapsed-game.shadowAt)/.18)))return false;
+    if(box.candidateIndex!==undefined&&game.objects?.find(o=>o.id===box.pickupId)?.candidateIndex!==box.candidateIndex)return false;
     if(box.pickupId&&(game.collected?.has(box.pickupId)||(game.readNotes?.has(box.pickupId)&&(!box.persistAfterRead||box.glowFor))))return false;
-    if(box.glowFor){const obj=this.pickups?.get(box.glowFor)||WORLD.objects.find(o=>o.id===box.glowFor);if(!obj||Math.hypot(obj.x-game.player.x,obj.y-game.player.y)>1.8)return false;}
+    if(box.glowFor){const obj=game.objects?.find(o=>o.id===box.glowFor)||this.pickups?.get(box.glowFor)||WORLD.objects.find(o=>o.id===box.glowFor);if(!obj||Math.hypot(obj.x-game.player.x,obj.y-game.player.y)>1.8)return false;}
     return true;
   }
   noteHighlights(game,{yaw,eye,bob=0}){
@@ -1188,6 +1221,7 @@ export class StationRenderer {
     if(!this.sceneMeshes.length)return;
     const p=game.player,W=this.width,H=this.height,projection=W/(2*this.planeScale),basis=cameraBasis(yaw,0),triangles=[];
     for(const mesh of this.sceneMeshes){
+      if(mesh.pickupId&&game.collected?.has(mesh.pickupId))continue;
       const bound=this.meshBounds.get(mesh);if(!this.sphereInView(bound.x,bound.y,bound.z,bound.radius,p,eye,basis))continue;
       const surface=this.surfaces.get(`${mesh.type}-front`);if(!surface)continue;
       for(const face of mesh.faces){
@@ -1198,7 +1232,7 @@ export class StationRenderer {
         }
         if(clipped.length<3)continue;
         const mid=face[2],light=this.lightmap[Math.floor(mid.y)]?.[Math.floor(mid.x)]||.16;
-        const ambient=(game.power?light*1.5+.1:light)*this.flicker;
+        const ambient=this.stationAmbient(light,mid.x,mid.y);
         const vertices2=clipped.map(v=>({x:W*.5+v.x/v.z*projection,y:H*.5+bob-v.y/v.z*projection,q:1/v.z,u:v.u/v.z,v:v.v/v.z}));
         for(let i=1;i<vertices2.length-1;i++){const a=vertices2[0],b=vertices2[i],c=vertices2[i+1];triangles.push({a,b,c,surface,opacity:mesh.opacity??1,emissive:false,ambient,shadeFactor:this.meshShades.get(face),midDepth:3/(a.q+b.q+c.q)});}
       }
@@ -1243,7 +1277,7 @@ export class StationRenderer {
     const moving=game.moving&&!menu,bob=this.walkBob(game,time,menu);
     const centerY=H*.5+bob,flashlight=menu||(game.flashlight&&game.battery>0);
     this.prepareShadowBounds({x:p.x,y:p.y,eye,basis,projection,centerY});
-    this.flicker=.985+.015*Math.sin(time*1.7);
+    this.flicker=1;
     // Floor/ceiling rays share their intersection distance across each row.
     // Positions advance linearly across the row, retaining the cheap plane pass.
     for(let y=0;y<H;y++){
@@ -1270,8 +1304,8 @@ export class StationRenderer {
           if(wy<32&&u>.43&&u<.55&&v>.12&&v<.88&&(Math.floor(wx)+Math.floor(wy))%5===0&&t<17){r=178;g=192;b=149;lamp=true;}
         }
         const light=this.lightmap[Math.floor(wy)]?.[Math.floor(wx)]||.16;
-        const ambient=(game.power?light*1.5+.1:light)*this.flicker;
-        const shade=lamp?(game.power?.72:.27+Math.sin(time*1.1+Math.floor(wy))*.012):t>25?.025:clamp((ambient*(floor?monsterShadowAt(this.shadowBounds&&x>=this.shadowBounds.left&&x<=this.shadowBounds.right&&y>=this.shadowBounds.top&&y<=this.shadowBounds.bottom?this.creatureShadow:null,wx,wy):1)+this.floorBeam[index]*beamFalloff*monsterShadowAt(this.shadowBounds&&x>=this.shadowBounds.left&&x<=this.shadowBounds.right&&y>=this.shadowBounds.top&&y<=this.shadowBounds.bottom?this.creatureShadow:null,wx,wy,floor?0:WORLD.ceilingHeight,true))*fog,.025,1.22);
+        const ambient=this.stationAmbient(light,wx,wy);
+        const shade=lamp?(this.stationAmbient(.48,wx,wy)):t>25?.025:clamp((ambient*(floor?monsterShadowAt(this.shadowBounds&&x>=this.shadowBounds.left&&x<=this.shadowBounds.right&&y>=this.shadowBounds.top&&y<=this.shadowBounds.bottom?this.creatureShadow:null,wx,wy):1)+this.floorBeam[index]*beamFalloff*monsterShadowAt(this.shadowBounds&&x>=this.shadowBounds.left&&x<=this.shadowBounds.right&&y>=this.shadowBounds.top&&y<=this.shadowBounds.bottom?this.creatureShadow:null,wx,wy,floor?0:WORLD.ceilingHeight,true))*fog,.025,1.22);
         const noise=lamp?0:grit;
         data[i]=(r+noise)*shade+3;data[i+1]=(g+noise)*shade+5;data[i+2]=(b+noise)*shade+4;data[i+3]=255;depth[index]=t;
       }
@@ -1299,7 +1333,7 @@ export class StationRenderer {
       }
       if(clipped.length<3)return;
       const light=this.lightmap[Math.floor(lightSample?.y??my)]?.[Math.floor(lightSample?.x??mx)]||.16;
-      const ambient=(game.power?light*1.5+.1:light)*this.flicker;
+      const ambient=this.stationAmbient(light,mx,my);
       const projected=clipped.map(v=>({x:W*.5+v.x/v.z*projection,y:centerY-v.y/v.z*projection,q:1/v.z,u:v.u/v.z,v:v.v/v.z}));
       for(let i=1;i<projected.length-1;i++){
         const a=projected[0],b=projected[i],c=projected[i+1];
@@ -1338,7 +1372,7 @@ export class StationRenderer {
       if(!this.boxVisible(box,game)||Math.hypot((box.x1+box.x2)/2-p.x,(box.y1+box.y2)/2-p.y)>38)continue;
       const bounds=this.geometryBounds.get(box);
       if(!this.sphereInView(bounds.x,bounds.y,(box.base||0)+box.height/2,Math.hypot(bounds.radius,box.height/2),p,eye,basis))continue;
-      const faces=materials.get(box);if(!faces)continue;
+      const faces=this.geometryMaterials[(box.type==='fuse-slot'||box.type==='power-status')?Number(game.installed||game.power):Number(game.power)].get(box);if(!faces)continue;
       const surface=face=>this.surfaces.get(faces.keys[face]);
       const {x1,x2,y1,y2}=box,z1=box.base||0,z2=z1+box.height,opacity=box.opacity??1;
       const inside=p.x>=x1&&p.x<=x2&&p.y>=y1&&p.y<=y2&&eye>=z1&&eye<=z2;
@@ -1354,6 +1388,7 @@ export class StationRenderer {
       if(eye<z1||inside)quad([[x1,y1,z1,0,0],[x2,y1,z1,1,0],[x2,y2,z1,1,1],[x1,y2,z1,0,1]],surface('bottom'),opacity,box.emissive,.65);
     }
     for(const mesh of this.sceneMeshes){
+      if(mesh.pickupId&&game.collected?.has(mesh.pickupId))continue;
       const bound=this.meshBounds.get(mesh);if(!this.sphereInView(bound.x,bound.y,bound.z,bound.radius,p,eye,basis))continue;
       for(const face of mesh.faces)emit(face,this.surfaces.get(`${mesh.type}-front`),mesh.opacity??1,false,this.meshShades.get(face));
     }
@@ -1454,7 +1489,7 @@ export class StationRenderer {
     const x=game.player.x-.5,y=game.player.y-.5,ix=Math.floor(x),iy=Math.floor(y),fx=fract(x),fy=fract(y);
     const sample=(dx,dy)=>this.lightmap[iy+dy]?.[ix+dx]??.16;
     const light=(sample(0,0)*(1-fx)+sample(1,0)*fx)*(1-fy)+(sample(0,1)*(1-fx)+sample(1,1)*fx)*fy;
-    const ambient=(game.power?light*1.5+.1:light)*(this.flicker??1);
+    const ambient=this.stationAmbient(light,x,y);
     return clamp(.06+ambient*.78+(on?.30:0),.08,1);
   }
   updateTorchMotion(time,moving,sprinting,crouching,player=null,locomotion=null){

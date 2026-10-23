@@ -69,14 +69,15 @@ const propPart = (id,type,x1,y1,x2,y2,base,height,extra={}) => ({
 });
 const boothParts = [
   propPart('ticket-booth','booth',8.1,19.28,11.1,19.45,0,.43),
-  propPart('booth-counter','countertop',8.08,19.31,11.12,19.50,.43,.055),
+  propPart('booth-counter','countertop',8.08,19.28,11.12,19.65,.43,.055),
   propPart('booth-left','booth-wall',8.1,17.8,8.20,19.45,0,.94),
   propPart('booth-right-front','booth-wall',11.0,18.95,11.1,19.45,0,.94),
   propPart('booth-right-back','booth-wall',11.0,17.8,11.1,18.12,0,.94),
   propPart('booth-entry-header','metal-frame',11.0,18.12,11.1,18.95,.89,.05,{solid:false}),
   propPart('booth-service-door','door-metal',11.0,18.12,11.1,18.95,0,.94),
   propPart('booth-back','booth-interior',8.2,17.8,11.0,17.9,0,.94),
-  propPart('booth-glass','glass',8.20,19.36,11.0,19.41,.52,.34,{opacity:.25,solid:false}),
+  propPart('booth-glass','glass',8.20,19.36,9.68,19.41,.52,.34,{opacity:.25,solid:false}),
+  propPart('booth-glass-right','glass',10.38,19.36,11.0,19.41,.52,.34,{opacity:.25,solid:false}),
   propPart('booth-mullion','metal-frame',9.57,19.34,9.63,19.43,.485,.455),
   propPart('booth-roof','booth-wall',8.08,17.78,11.12,19.47,.94,.035,{solid:false}),
   propPart('booth-title','booth-title',8.95,19.42,10.25,19.44,.82,.115,{face:'south',label:'TICKETS',solid:false}),
@@ -237,18 +238,21 @@ export const WORLD = {
 
   ],
   objects: [
-    { id: 'fuse-staff', type: 'fuse', x: 3.5, y: 2.5, name: 'Staff room fuse', color: '#e9bd57' },
-    { id: 'fuse-control', type: 'fuse', x: 26.5, y: 10.5, name: 'Signal control fuse', color: '#e9bd57' },
-    { id: 'fuse-platform', type: 'fuse', x: 25.5, y: 24.5, name: 'Platform fuse', color: '#e9bd57' },
+    { id: 'fuse-staff', type: 'fuse', x: 3.5, y: 2.5, name: 'Staff room fuse', color: '#e9bd57', candidates:[{x:3.5,y:2.5,clue:'Spare fuse beside the staff desk.'},{x:4.5,y:3.5,clue:'Spare fuse by the staff storage.'},{x:3.5,y:4.5,clue:'Spare fuse beside the break-room equipment.'}] },
+    { id: 'fuse-control', type: 'fuse', x: 26.5, y: 10.5, name: 'Signal control fuse', color: '#e9bd57', candidates:[{x:26.5,y:10.5,clue:'Spare fuse by the signal desk.'},{x:24.5,y:11.5,clue:'Spare fuse below the signal diagram.'},{x:19.5,y:10.5,clue:'Spare fuse beside the relay rack.'}] },
+    { id: 'fuse-platform', type: 'fuse', x: 25.5, y: 24.5, name: 'Platform fuse', color: '#e9bd57', candidates:[{x:25.5,y:24.5,clue:'Spare fuse by the service storage.'},{x:24.5,y:19.5,clue:'Spare fuse beside the platform bench.'},{x:26.5,y:22.5,clue:'Spare fuse near the boarded service door.'}] },
     { id: 'generator', type: 'generator', x: 27.25, y: 2.5, name: 'Emergency generator', color: '#578276' },
+    { id:'generator-lever',type:'lever',x:27.25,y:3.12,height:.55,name:'Generator lever' },
+    { id:'booth-battery',type:'battery',x:10.78,y:19.96,height:1.23,mounted:true,name:'Flashlight battery pack' },
+    { id:'evidence-tape',type:'tape',x:10.01,y:19.96,height:1.24,mounted:true,name:'Red evidence pouch / cassette 017' },
     { id: 'exit', type: 'exit', x: 14.5, y: 1.4, name: 'Civil-defence exit', color: '#58baa2' },
     {
-      id:'note-booth',type:'note',x:10.24,y:19.75,height:1.43,mounted:true,name:'Attendant’s maintenance notice',persistAfterRead:true,repeatable:true,
-      text:'PLATFORM 01 — EMERGENCY CIRCUIT\n\nTHREE CERAMIC FUSES MISSING\n1. Staff room — northwest.\n2. Signal control — east wing.\n3. Platform service bay — southeast.\n\nGENERATOR ROOM: NORTH MAINTENANCE, NORTHEAST CORNER.\nFollow the main concourse north, then turn east.\n\nInstall all three fuses and engage the generator. This restores the emergency circuit and unlocks the north civil-defence exit.\n\nWARNING: perimeter containment locks share this circuit. Once powered, they release too. Leave immediately.',color:'#ccbfa5',
+      id:'note-booth',type:'note',x:10.24,y:19.96,height:1.43,mounted:true,name:'Attendant’s maintenance notice',persistAfterRead:true,repeatable:true,
+      text:'PLATFORM 01 — EMERGENCY CIRCUIT\n\nTHREE CERAMIC FUSES MISSING\n1. Staff room — northwest.\n2. Signal control — east wing.\n3. Platform service bay — southeast.\n\nGENERATOR ROOM: NORTH MAINTENANCE, NORTHEAST CORNER.\nFollow the main concourse north, then turn east.\n\nInstall all three fuses in the panel, then pull the separate generator lever. Return here for the red evidence pouch in the powered compartment. Take its cassette to the north civil-defence exit.\n\nWARNING: perimeter containment locks share this circuit. Once powered, they release too. Recover the booth cassette, then leave through the north exit.',color:'#ccbfa5',
     },
     {
       id: 'note-reception', type: 'note', x: 11.6, y: 17.28, name: 'Station closure notice',persistAfterRead:true,repeatable:true,
-      text: 'PLATFORM 01 — EMERGENCY STATION CLOSURE\n\nThe north civil-defence exit runs on the emergency circuit. Find the three ceramic fuses in the staff room, signal control, and platform service bay. Bring them to the generator in north maintenance, in the northeast corner.\n\nThis circuit also releases the station’s perimeter containment locks. Leave immediately after restoring power. Sound carries through the tunnels.',
+      text: 'PLATFORM 01 — EMERGENCY STATION CLOSURE\n\nThe north civil-defence exit runs on the emergency circuit. Find the three ceramic fuses in the staff room, signal control, and platform service bay. Bring them to the generator in north maintenance, in the northeast corner.\n\nThis circuit also releases the station’s perimeter containment locks. After installing the fuses, pull the separate lever. Recover the cassette from the powered booth compartment before reaching the north exit. Sound carries through the tunnels.',
       color: '#ccbfa5',
     },
     {
@@ -258,7 +262,7 @@ export const WORLD = {
     },
     {
       id: 'note-maintenance', type: 'note', x: 18.5, y: 1.28, name: 'Maintenance log',
-      text: 'EMERGENCY CIRCUIT — THREE FUSES REQUIRED\n\nThe generator unlocks the north civil-defence exit. Its startup relay is loud. The same circuit opens the perimeter containment locks. Leave immediately once the power is on.\n\nTorch cells recover slowly while switched off. The platform lights will not keep you safe.',
+      text: 'EMERGENCY CIRCUIT — THREE FUSES REQUIRED\n\nInstall the fuses, then pull the separate lever. The generator opens the booth evidence compartment. Recover its cassette before escaping north. Its startup relay is loud. The same circuit opens the perimeter containment locks. Return to the ticket booth for the red evidence pouch once the power is on.\n\nTorch cells recover slowly while switched off. The platform lights will not keep you safe.',
       color: '#ccbfa5',
     },
     {
@@ -324,6 +328,36 @@ for(const box of WORLD.geometry){
 // once as low-poly meshes and render through the same depth buffer as scenery.
 const interiors=createInteriors();
 WORLD.geometry.push(...interiors.geometry);
+WORLD.geometry.push(
+  propPart('radio-support-top','countertop',8.32,18.98,8.84,19.34,1.075,.041,{metres:true}),
+  ...[8.35,8.76].map((x,i)=>propPart(`radio-support-leg-${i}`,'metal-frame',x,19.02,x+.05,19.27,0,1.075,{metres:true})),
+  propPart('evidence-compartment-base','metal-frame',9.70,19.07,10.36,19.61,1.116,.025,{metres:true,solid:false}),
+  propPart('evidence-compartment-back','metal-frame',9.70,19.07,10.36,19.10,1.14,.32,{metres:true,solid:false}),
+  ...[9.70,10.33].map((x,i)=>propPart(`evidence-compartment-side-${i}`,'metal-frame',x,19.10,x+.03,19.61,1.14,.32,{metres:true,solid:false})),
+  propPart('evidence-compartment-roof','countertop',9.70,19.07,10.36,19.61,1.46,.025,{metres:true,solid:false}),
+  propPart('evidence-compartment-door','evidence-door',9.73,19.59,10.33,19.62,1.14,.32,{metres:true,solid:false,closedCompartment:true,face:'south',label:'EVIDENCE 017|POWER RELEASE'}),
+  propPart('evidence-pouch','evidence-pouch',9.83,19.25,10.21,19.53,1.142,.075,{metres:true,solid:false,pickupId:'evidence-tape',requiresPower:true,face:'south',label:'017'}),
+  propPart('generator-ready','interior-notice',27.49,2.24,27.52,2.58,1.34,.15,{metres:true,solid:false,face:'west',frontAxis:'x',name:'READY',detail:'PULL LEVER',installedOnly:true,emissive:true}),
+);
+for(const [i,y] of [2,2.34,2.68].entries()){
+  WORLD.geometry.push(propPart(`installed-fuse-${i}`,'fuse-body',27.48,y+.045,27.53,y+.175,.80,.25,{solid:false,installedOnly:true}));
+  for(const [j,z] of [.755,1.05].entries())WORLD.geometry.push(propPart(`installed-fuse-cap-${i}-${j}`,'fuse-metal',27.475,y+.04,27.535,y+.18,z,.05,{solid:false,installedOnly:true}));
+}
+WORLD.geometry.push(propPart('evidence-cassette','tool-handle',9.91,19.28,10.13,19.48,1.217,.028,{solid:false,pickupId:'evidence-tape',requiresPower:true}));
+for(const [i,x] of [14.15,14.25,14.34].entries())WORLD.geometry.push(propPart(`drag-mark-${i}`,'drag-mark',x,17.7+i*.08,x+.024,20.3-i*.09,.004,.002,{metres:true,solid:false}));
+for(const [i,y] of [17.8,18.1,18.4].entries())WORLD.geometry.push(propPart(`containment-scratch-${i}`,'drag-mark',13.006,y,13.012,y+.22,1.05+i*.11,.015,{metres:true,solid:false}));
+WORLD.geometry.push(propPart('damaged-containment-label','containment-label',13.006,18.7,13.019,19.4,1.30,.31,{metres:true,solid:false,frontAxis:'x',face:'east'}));
+WORLD.objects.push({id:'note-damage',type:'note',x:13.25,y:19.05,height:1.4,mounted:true,name:'Damaged containment label and drag marks',text:'CONTAINMENT 017 — DO NOT RELEASE\n\nDeep parallel scratches cut through the label. Drag marks run south toward the booth. The metal has been torn from the inside.',persistAfterRead:true,repeatable:true});
+for(const box of WORLD.geometry)if(['exit-sign','sign-north'].includes(box.id))box.emissive=true;
+for(let i=0;i<16;i++){
+  const x=11.35+i*.13,extra={solid:false,shadowFrame:i,opacity:.55};
+  WORLD.geometry.push(
+    propPart(`distant-shadow-${i}`,'distant-shadow',x,20,x+.25,20.12,.77,.65,extra),
+    propPart(`distant-shadow-head-${i}`,'distant-shadow',x+.05,20.01,x+.20,20.11,1.44,.22,extra),
+    ...[0,1].map(j=>propPart(`distant-shadow-leg-${i}-${j}`,'distant-shadow',x+.02+j*.14,20+Math.sin(i*.8+j*Math.PI)*.12,x+.09+j*.14,20.12+Math.sin(i*.8+j*Math.PI)*.12,.06,.72,extra)),
+    ...[-.07,.27].map((offset,j)=>propPart(`distant-shadow-arm-${i}-${j}`,'distant-shadow',x+offset,20.02,x+offset+.05,20.10,.82,.50,extra)),
+  );
+}
 WORLD.interiorGroups=interiors.groups;
 for(const box of WORLD.geometry)if(box.id.startsWith('corpse-')&&!box.id.startsWith('corpse-chair'))box.render=false;
 const meshes=[];
@@ -366,14 +400,19 @@ for(let i=0;i<n;i++)pool.push([{x:cx,y:cy,z:.014,u:.5,v:.5},poolPoint(i),poolPoi
 meshes.push({id:'guard-blood-pool',type:'guard-blood',faces:pool});
 // Both hands rest loosely below the shoulders.
 WORLD.meshes=[...meshes,...interiors.meshes];
+limb('interior-battery-cylinder','battery-pack',[10.78,19.53,1.116],[10.78,19.53,1.38],.075);
+ellipsoid('interior-battery-cap','fuse-metal',[10.78,19.53,1.38],[.077,.077,.012]);
+WORLD.meshes.push(...meshes.slice(-2).map(mesh=>({...mesh,pickupId:'booth-battery'})));
 
 // Collectibles are low physical volumes, not camera-facing images. Their
 // renderer visibility follows the same IDs used by interaction and reading.
-for(const object of WORLD.objects.filter(o=>['fuse','note'].includes(o.type)&&!o.mounted)){
+for(const template of WORLD.objects.filter(o=>['fuse','note'].includes(o.type)&&!o.mounted))for(const [candidateIndex,position] of (template.candidates||[template]).entries()){
+  const object={...template,...position};
   const {x,y,id,type}=object,w=type==='fuse'?.18:.16,h=type==='fuse'?.07:.22;
   const add=(suffix,material,x1,y1,x2,y2,base,height,extra={})=>WORLD.geometry.push(
-    propPart(`${id}-${suffix}`,material,x1,y1,x2,y2,base,height,{solid:false,pickupId:id,pickupType:type,persistAfterRead:object.persistAfterRead===true,...extra}));
+    propPart(`${id}-${candidateIndex}-${suffix}`,material,x1,y1,x2,y2,base,height,{solid:false,pickupId:id,pickupType:type,candidateIndex:template.candidates?candidateIndex:undefined,persistAfterRead:object.persistAfterRead===true,...extra}));
   if(type==='fuse'){
+    WORLD.geometry.push(propPart(`${id}-clue-${candidateIndex}`,'fuse-clue',x-.23,y+.13,x+.23,y+.31,.004,.002,{solid:false,label:'SPARE FUSE'}));
     add('body','fuse-body',x-.12,y-.055,x+.12,y+.055,.018,.09);
     add('ridge','fuse-body',x-.12,y-.035,x+.12,y+.035,.108,.015);
     for(const [a,b,n] of [[-.18,-.12,0],[.12,.18,1]])add(`cap-${n}`,'fuse-metal',x+a,y-.06,x+b,y+.06,.012,.11);

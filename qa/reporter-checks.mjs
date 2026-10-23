@@ -48,7 +48,7 @@ function setupControls(savedSettings=null) {
   let clock = 0, animationFrame;
   const storage={value:savedSettings};
   const context = {
-    WORLD, createGame, updateGame, interact, getTarget, drainEvents, applyLook, document, window,
+    WORLD, createGame, updateGame, interact, getTarget, drainEvents, applyLook, document, window,innerWidth:1280,innerHeight:720,getComputedStyle:()=>({}),
     matchMedia: () => ({ matches: false }), localStorage: { getItem: key => key==='lrt-intro-completed'?'true':storage.value, setItem(key,value) {storage.value=value;} },
     performance: { now: () => clock }, requestAnimationFrame: callback => { animationFrame = callback; },
     StationRenderer: class {
@@ -60,7 +60,7 @@ function setupControls(savedSettings=null) {
       render(game, time) { renders.push({ time, elapsed: game.elapsed, moving: game.moving, fov:this.fov }); }
     },
     HorrorAudio: class {
-      setVolume() {} setMuted() {} setPaused() {} start() {} play() {}
+      setMix() {} setVolume() {} setMuted() {} setPaused() {} start() {} play() {}
       update(state) { sounds.push({ moving: state.moving, phase: state.phase }); }
     },
     console,
@@ -205,7 +205,7 @@ check('Ending audio receives stopped movement and the terminal game phase', () =
 
 check('LRT-009 booth/train partial cells are navigable and stationary players are caught', () => {
   for (const [label, player, enemy] of [
-    ['booth', { x: 9.5, y: 19.8 }, { x: 9.5, y: 21.5 }],
+    ['booth', { x: 9.5, y: 19.9 }, { x: 9.5, y: 21.5 }],
     ['train', { x: 4.95, y: 22.5 }, { x: 6.5, y: 22.5 }],
   ]) {
     assert.equal(isSolid(player.x, player.y), false, label);
@@ -452,7 +452,7 @@ function bodyClearByGeometry(x, y, radius = 0.18) {
 check('LRT-011/014 retained scenery has physical shells; pickups and objectives remain reachable', () => {
   assert.ok(WORLD.geometry.some(box => box.id === 'platform-intercom' && box.solid));
   assert.ok(WORLD.geometry.some(box => box.id === 'ticket-machine' && box.solid));
-  assert.ok(WORLD.objects.every(object => ['fuse', 'note', 'generator', 'exit'].includes(object.type)), 'bulky decorative cards must leave the billboard object list');
+  assert.ok(WORLD.objects.every(object => ['fuse', 'note', 'generator', 'lever', 'battery', 'tape', 'exit'].includes(object.type)), 'bulky decorative cards must leave the billboard object list');
   for (const box of WORLD.geometry.filter(item => item.solid)) {
     assert.equal(isSolid((box.x1 + box.x2) / 2, (box.y1 + box.y2) / 2), true, box.id);
   }
@@ -598,7 +598,7 @@ const routeFixture=await readFile(new URL('visual-check.html',import.meta.url),'
 check('reusable automated player escapes with finite stamina and active creature AI',()=>{
   const code=routeFixture.split('// AUTOPLAYER_BEGIN')[1].split('// AUTOPLAYER_END')[0];
   const RoutePlayer=vm.runInNewContext(code+'\nRoutePlayer',{WORLD,findPath,updateGame,interact,drainEvents,Math,Number});
-  const game=createGame();game.flashlight=false;const bot=new RoutePlayer(game);
+  const game=createGame();game.flashlight=false;for(const f of game.objects.filter(o=>o.type==='fuse'))Object.assign(f,f.candidates[0],{candidateIndex:0});const bot=new RoutePlayer(game);
   while(bot.result==='RUNNING'){
     bot.tick();assert.ok(game.stamina>=0&&game.stamina<=100);
   }

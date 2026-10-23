@@ -53,9 +53,9 @@ test('actual furnishings retain every objective route and creature patrol connec
  assert.ok(canOccupy(9.5,20.8,.4),'queue rail must retain direct booth approach');
 });
 
-test('three fuse locations, objective positions, map and character mechanics remain unchanged',()=>{
+test('core objective identities, map and character mechanics remain intact',()=>{
  assert.deepEqual(WORLD.map,before.map);
- const physicalObjectives=items=>items.filter(o=>o.type!=='note').map(({name,...o})=>o);
+ const physicalObjectives=items=>items.filter(o=>['fuse','generator','exit'].includes(o.type)).map(({id,type,x,y})=>({id,type,x,y}));
  assert.deepEqual(physicalObjectives(WORLD.objects),physicalObjectives(before.objects));
  assert.deepEqual(WORLD.spawn,before.spawn);assert.deepEqual(WORLD.enemySpawn,before.enemySpawn);assert.deepEqual(WORLD.enemyPhysics,before.enemyPhysics);
  assert.equal(WORLD.eyeHeight,before.eyeHeight);assert.equal(WORLD.crouchEyeHeight,before.crouchEyeHeight);

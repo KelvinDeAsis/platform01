@@ -1,0 +1,34 @@
+# Platform 01 update — 2026-10-23
+
+Implemented the required route: three room fuses → install the fuses → pull the separate generator lever → return to the ticket booth → collect the cassette in the red evidence pouch → north exit. Power alone cannot complete the escape. Tape collection is immediate and keeps gameplay active; it has no transcript, speech, dialog or camera sequence. The existing optional supervisor recorder and lore remain available. Vinny's credit remains in the menu and ending.
+
+## Changes
+
+- Removed the mobile Run button. Ring size is 148.8 px (124 × 1.2), thumb size 48 px (40 × 1.2), and travel radius 52.8 px (44 × 1.2). The outer 10% requests sprint; feedback follows actual sprinting. Exhaustion has a dashed red state and requires leaving the sprint edge before reactivation. Safe-area positioning accounts for both the ring and the fully displaced thumb.
+- Kept independent movement/look pointers and Light, Crouch, contextual Use and Pause. Release, cancellation, capture loss, pause, blur, visibility changes, resize, rotation, fullscreen changes and page interruption clear held inputs. First-attempt hints last nine gameplay seconds; completion persists locally, with an in-memory session fallback.
+- Mobile pickups have a wider aiming cone while retaining the same distance limit and obstruction checks. Nearby targets also account for aim alignment, so the booth notice remains readable beside the battery and evidence compartment. Brief action notifications are visible on mobile.
+- Replaced the counter surface with scratched metal. Added a supported radio shelf, cylindrical exterior battery, red evidence pouch with a cassette, and a compartment door that stays closed until generator startup finishes. Battery pickup adds 50 percentage points, caps at 100%, reports the actual restored amount and stays available at full charge.
+- Each fuse has three equipment-related candidates in its assigned room. Attempt-local objects choose among 27 complete layouts; consecutive gameplay attempts do not repeat the complete layout. Physical bodies, caps and pickup markers select the same candidate. Shared world coordinates are not changed by attempts.
+- Installation displays three physical fuses and READY before the lever can start power. Startup has a lever clunk, delayed rumble and lighting that activates from north to south. Startup and hunt triggers are one-time state transitions.
+- Lowered unpowered ambient illumination. Restored power brightens the station with intermittent modulation. Scratches, drag marks and a damaged containment label provide inspectable environmental detail. A single distant shadow waits for a returning player's clear view near the booth, crosses briefly and never controls the camera.
+- Added persistent reduced flicker, ambience volume and effects volume alongside the existing master volume/mute, sensitivity, graphics and FOV preferences. Reduced flicker removes periodic normal/hunt modulation, uses a smooth startup and reduces the tape dip to 6%. Exit signs remain emissive during fixture dimming.
+- Only tape pickup enables the final hunt: hearing ×1.2, visual buildup ×1.25, pursuit memory 6 seconds, investigation 3.5 seconds, and pursuit route refresh 0.2 seconds. Existing wall occlusion, approximate sound targets, disengagement and movement ceiling remain. Maximum chase speed with all three fuses remains 3.21875, below the player's 3.3 sprint.
+- The booth-tape objective stays visible until collection. Pause lists the current objective and completed/pending progression steps. Success says “Evidence secured”; death reports tape recovery and explicitly says escape is incomplete. Retry resets attempt state.
+
+## Verification
+
+- `npm run qa`: **150 regression tests and 30 independent reporter checks passed**, plus syntax checks and both standalone builds.
+- `node qa/platform-update-browser.mjs`: passed both `LRT.html` and `github-public/index.html` in desktop and mobile Chromium contexts, with zero page errors. Covered the full interaction sequence, early exits, separate installation/lever interaction, repeated activation, full/capped battery pickup, uninterrupted tape collection, success/death text, retry/layout reset, settings reload and mobile pickup notifications.
+- The browser script also boots the unmodified standalone files directly from disk while offline, enters gameplay, checks desktop keyboard movement and opens Pause. The scenario/visual matrix uses an added test accessor to inspect game state; these are browser integration checks, not an unaided human playthrough.
+- `node qa/mobile-immersive-browser.mjs`: passed portrait/landscape/short-screen sizes 390×780, 844×390, 667×320 and 320×568; exact sprint threshold checks around 47.52 px; simultaneous movement/look/third-finger actions; cancellation; contextual Use; resource display; browser zoom reset; native Chromium fullscreen entry/exit and denied/unavailable fullscreen paths. Ring bounds and explicit emulated safe padding were checked.
+- Simulation verified all nine candidates for assigned room, player/monster clearance, connected paths, pickup targeting and visible model/marker synchronization. Layout variation and independent instance coordinates were checked.
+- A deterministic baseline layout completed the entire new route in **176.18 simulated seconds**, including 156.18 seconds with active enemy AI. Its controller crouches quietly before tape collection and sprints in the final hunt. No teleporting, disabled AI or resource replenishment is used by that route controller. Other layout candidates were validated individually; all 27 layouts were not played end to end.
+- Targeted tests verified exact hunt modifiers, approximate sound targets, eventual forgetting of a hidden player, and continuous legal monster movement toward visible players near the booth and exit. No navigation failure requiring a teleport or hidden-player tracking was demonstrated.
+- Visually reviewed booth front/left/right/close views, radio support, the battery cylinder, the open evidence pouch, installed fuses/READY, startup, the distant shadow, exit signage and flashlight-on/off comparisons before/after power. Screenshots and browser results are in `qa/evidence/platform-update/`.
+- `node qa/deployment-check.mjs`: verified matching standalone build bytes, embedded assets and deployment configuration. `git diff --check` passed.
+
+## Limits
+
+Browser coverage uses desktop Chrome and mobile emulation, including explicit safe-padding simulation. No physical phone, native Safari/iOS fullscreen, touch comfort or hardware audio listening test was performed. Audio bus gains and startup scheduling were checked programmatically. Visual and navigation checks cover the recorded scenarios, not every possible camera/input/AI combination.
+
+No dependencies were added. Pre-existing untracked `output/` and `tmp/` directories remain outside the commit.

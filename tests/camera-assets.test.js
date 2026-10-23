@@ -40,7 +40,7 @@ test('the same pitched basis projects a ground target onto the optical axis',()=
  const p={x:3.5,y:3,yaw:-Math.PI/2,pitch:Math.atan2(.06-WORLD.eyeHeight,.5)};
  const point=projectPoint({x:3.5,y:2.5,z:.06},p,WORLD.eyeHeight,cameraBasis(p.yaw,p.pitch));
  assert.ok(Math.abs(point.x)<1e-9&&Math.abs(point.y)<1e-9&&point.z>0);
- const game=createGame();Object.assign(game.player,p);assert.equal(getTarget(game)?.id,'fuse-staff');
+ const game=createGame();Object.assign(game.objects.find(o=>o.id==='fuse-staff'),{x:3.5,y:2.5,candidateIndex:0});Object.assign(game.player,p);assert.equal(getTarget(game)?.id,'fuse-staff');
  game.player.pitch=PITCH_LIMIT;assert.equal(getTarget(game),null);
  Object.assign(game.player,p);
  const wall={id:'interaction-wall-test',type:'crate',solid:true,x1:3.3,x2:3.7,y1:2.7,y2:2.8,base:0,height:2.5};
@@ -67,8 +67,9 @@ test('notes and their indicators disappear together and reading is one-time',()=
  assert.equal(WORLD.geometry.some(b=>['wall-notice','wall-warning','wall-circuit'].includes(b.id)),false);
 });
 test('physical fuses retain top, caps and contact shadow and vanish after pickup',()=>{
- for(const fuse of WORLD.objects.filter(o=>o.type==='fuse')){
-  const parts=WORLD.geometry.filter(b=>b.pickupId===fuse.id),game=createGame();
+ const game=createGame();
+ for(const fuse of game.objects.filter(o=>o.type==='fuse')){
+  const parts=WORLD.geometry.filter(b=>b.pickupId===fuse.id&&b.candidateIndex===fuse.candidateIndex);
   assert.equal(parts.filter(b=>b.type==='fuse-metal').length,2);
   assert.ok(parts.some(b=>b.type==='pickup-shadow'));
   assert.ok(parts.some(b=>b.type==='fuse-body'&&b.height>.05));

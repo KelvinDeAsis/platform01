@@ -8,13 +8,13 @@
 
 **Time:** 02:17, during a citywide curfew.
 
-**Player objective:** recover three electrical fuses, restore the station’s emergency circuit, and unlock the civil-defence exit.
+**Player objective:** recover three electrical fuses, install them, pull the generator lever, return to the booth for the evidence cassette, then reach the north civil-defence exit. Tape collection triggers the final hunt.
 
 **Core threat:** a swollen humanoid created by the station’s failed containment program. It reacts to light, movement, and sound.
 
 **Story premise:** During curfew in a decaying European city, a maintenance worker is sent to restore power to Platform 01, a station erased from public maps. The security entrance seals behind them. Inside, they find a murdered attendant, a stranded evacuation train, and something moving through the tunnels. Restoring power will open the civil-defence exit—but the station’s perimeter containment locks share that circuit. Escaping could release the creature into the city.
 
-**Implemented opening:** After Play, five six-second camera shots establish the curfew dispatch, evacuation train, murdered attendant, emergency generator and sealed entrance. Pause or skip is available. The creature stays unseen; gameplay time, detection, battery drain and movement begin after the cutscene. All player-facing writing, captions and spoken lines are English.
+**Implemented opening:** After Play, five pages with a five-second reading minimum each establish the curfew dispatch, evacuation train, murdered attendant, emergency generator and sealed entrance. Pause is available; skipping unlocks after completing the introduction once. The creature stays unseen; gameplay time, detection, battery drain and movement begin after the cutscene. All player-facing writing, captions and spoken lines are English.
 
 The following scene descriptions are narrative concepts. They are not a claim that scripted escalators, cabinet scares, outdoor shots or later cinematic sequences are implemented. Current delivered scope and evidence: [curfew intro](qa/curfew-intro.md).
 

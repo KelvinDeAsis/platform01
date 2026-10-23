@@ -25,7 +25,7 @@
     class RoutePlayer {
       constructor(game) {
         this.game = game;
-        this.order = ['fuse-control','fuse-platform','fuse-staff','generator','exit'];
+        this.order = ['fuse-control','fuse-platform','fuse-staff','generator','generator-lever','evidence-tape','exit'];
         this.stage = 0;
         this.points = [];
         this.point = 0;
@@ -33,12 +33,12 @@
         this.recovering = false;
         this.lastProgress = 0;
         this.lastDistance = Infinity;
-        this.messages = ['Input F: flashlight switched off before navigation.','Navigation uses relative mouse-look and normal forward/sprint control ticks; AI remains active.'];
+        this.messages = ['Input F: flashlight switched off before navigation.','Navigation uses relative mouse-look, quiet crouching before tape collection and sprinting during the final hunt; AI remains active.'];
         this.result = 'RUNNING';
         this.setRoute();
       }
       setRoute() {
-        this.object = WORLD.objects.find(item => item.id === this.order[this.stage]);
+        this.object = this.game.objects.find(item => item.id === this.order[this.stage]);
         if (!this.object) { this.result = this.game.phase === 'won' ? 'PASS' : 'FAIL: objectives exhausted'; return; }
         const path = findPath(this.game.player, this.object);
         this.points = path;
@@ -68,7 +68,7 @@
           const relativeLook = Math.atan2(Math.sin(face-game.player.yaw),Math.cos(face-game.player.yaw));
           game.player.yaw += (relativeLook/.0026)*.0026;
           const event = interact(game);
-          if (!event || !['pickup','power','won'].includes(event.type)) { this.result = `FAIL: interaction at ${this.object.id}: ${event?.type || 'no target'}`; return; }
+          if (!event || !['pickup','install','power','hunt','won'].includes(event.type)) { this.result = `FAIL: interaction at ${this.object.id}: ${event?.type || 'no target'}`; return; }
           this.messages.push(`Interact: ${event.type} — ${event.text}`);
           drainEvents(game);
           this.stage++;
@@ -86,7 +86,7 @@
         game.player.yaw += mouseDelta*.0026;
         if(game.stamina<15||game.sprintExhausted)this.recovering=true;
         if(game.stamina>=100)this.recovering=false;
-        updateGame(game,dt,{forward:1,sprint:!this.recovering});
+        updateGame(game,dt,{forward:1,sprint:game.tape||game.enemy.state==="chase",crouch:!game.tape&&game.enemy.state!=="chase"});
         for (const event of drainEvents(game)) if (['dead','chase'].includes(event.type)) this.messages.push(`${event.type}: ${event.text}`);
         if (game.phase === 'dead') this.result = 'FAIL: caught by active creature';
         if (!Number.isFinite(game.stamina)||game.stamina<0||game.stamina>100) this.result = 'FAIL: stamina out of bounds';
@@ -150,7 +150,7 @@
       const viewNames=['front','front-right','right','back-right','back','back-left','left','front-left'];
       const visible=clearSight(e.x,e.y,game.player.x,game.player.y);
       const memory=e.lastKnown?`(${e.lastKnown.x.toFixed(2)}, ${e.lastKnown.y.toFixed(2)})`:'empty';
-      const result = bot ? `\nAUTOPLAYER ${bot.result} · stage ${Math.min(bot.stage+1,5)}/5 · ${bot.steps} control ticks · real ${real.toFixed(2)} s` : '';
+      const result = bot ? `\nAUTOPLAYER ${bot.result} · stage ${Math.min(bot.stage+1,7)}/7 · ${bot.steps} control ticks · real ${real.toFixed(2)} s` : '';
       $('status').textContent = `${scenario.toUpperCase()} · simulation ${game.elapsed.toFixed(3)} s · phase ${game.phase} · fuses ${game.fuses}/3 · power ${game.power?'ON':'OFF'} · stamina ${game.stamina.toFixed(1)}\nplayer (${game.player.x.toFixed(3)}, ${game.player.y.toFixed(3)}) · creature (${e.x.toFixed(3)}, ${e.y.toFixed(3)}) · ${e.state} · moving ${e.moving} · walkCycle ${e.walkCycle.toFixed(3)} · frame ${getEnemyFrame(e)} · view ${viewNames[getEnemyView(e,game.player)]} · distance ${distance.toFixed(3)}\nUnobstructed sight ${visible} · alert ${e.alert.toFixed(2)} · last-known ${memory} · search ${(e.searchTimer||0).toFixed(2)} s${result}`;
       $('status').className = `readout ${bot?.result === 'PASS'?'result-pass':bot?.result.startsWith('FAIL')?'result-fail':''}`;
       $('run').textContent = running ? 'Pause animation' : 'Run animation';

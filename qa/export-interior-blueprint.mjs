@@ -16,10 +16,11 @@ for(const old of proposed.routes){
  routes.push({radius:old.radius,target:old.target,reachable:path.length>0,path});
 }
 const game=createGame();game.flashlight=false;const escape=[];
-for(const id of ['fuse-control','fuse-platform','fuse-staff','generator','exit']){
- const target=WORLD.objects.find(o=>o.id===id),path=findPath(game.player,target);
+for(const f of game.objects.filter(o=>o.type==='fuse'))Object.assign(f,f.candidates[0],{candidateIndex:0});
+for(const id of ['fuse-control','fuse-platform','fuse-staff','generator','generator-lever','evidence-tape','exit']){
+ const target=game.objects.find(o=>o.id===id),path=findPath(game.player,target);
  if(!path.length)throw Error(`Missing escape path: ${id}`);
- for(const point of path){let attempts=0;while(Math.hypot(point.x-game.player.x,point.y-game.player.y)>.07){if(game.phase!=='playing'||attempts++>2000)throw Error(`Escape failed at ${id}`);game.player.yaw=Math.atan2(point.y-game.player.y,point.x-game.player.x);updateGame(game,1/60,{forward:1,sprint:true});}}
+ for(const point of path){let attempts=0;while(Math.hypot(point.x-game.player.x,point.y-game.player.y)>.07){if(game.phase!=='playing'||attempts++>2000)throw Error(`Escape failed at ${id}`);game.player.yaw=Math.atan2(point.y-game.player.y,point.x-game.player.x);updateGame(game,1/60,{forward:1,sprint:game.tape||game.enemy.state==="chase",crouch:!game.tape&&game.enemy.state!=="chase"});}}
  game.player.yaw=Math.atan2(target.y-game.player.y,target.x-game.player.x);const event=interact(game);if(!event)throw Error(`Interaction failed: ${id}`);escape.push({id,event:event.type,elapsedSeconds:+game.elapsed.toFixed(2)});
 }
 if(game.phase!=='won')throw Error('Did not escape');
