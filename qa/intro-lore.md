@@ -1,5 +1,7 @@
 # Platform 01: rendered lore opening
 
+> Historical snapshot. Scope reviewed 23 October 2026: descriptions, counts, hashes, and statements labeled “current” or “latest” below apply to the recorded revision only. Use [current implementation](../docs/current-state.md) and [current verification](current-status.md) for today's behavior and evidence. Original results are retained rather than presented as rerun.
+
 The Play button starts five scenes rendered from the game's world. Each requires at least five seconds before Next becomes available; pages remain visible until the player advances. The generated opening photograph is no longer referenced or embedded in the standalone game.
 
 1. Curfew / maintenance order: establishes the player's role and the station erased from public maps.

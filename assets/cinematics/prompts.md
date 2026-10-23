@@ -1,5 +1,7 @@
 # Platform 01 cinematic image set
 
+> Scope reviewed 23 October 2026. These remain concept/provenance records, not shipped cutscene images. The current intro uses renderer camera views; see [current implementation](../../docs/current-state.md). Prompts below are retained as originally used.
+
 Generated with the built-in imagegen tool. Saved as separate concept assets; not wired into gameplay.
 
 ## evacuation-platform.png

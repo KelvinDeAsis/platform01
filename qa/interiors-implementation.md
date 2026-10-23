@@ -1,5 +1,7 @@
 # LRT room interiors — implemented 2026-10-15
 
+> Historical snapshot. Scope reviewed 23 October 2026: descriptions, counts, hashes, and statements labeled “current” or “latest” below apply to the recorded revision only. Use [current implementation](../docs/current-state.md) and [current verification](current-status.md) for today's behavior and evidence. Original results are retained rather than presented as rerun.
+
 Implemented the approved room plan across all thirteen areas, including the longer platform and southern tunnel. The new `interiors.js` module generates static furniture geometry, room equipment, wall displays and infrastructure in metres. `world.js` installs these after legacy prop scaling; `build.mjs` embeds the module into the standalone game.
 
 ## Delivered design

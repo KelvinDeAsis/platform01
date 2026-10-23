@@ -1,5 +1,7 @@
 # Round 11 optimization review — 14 October 2026
 
+> Historical snapshot. Scope reviewed 23 October 2026: descriptions, counts, hashes, and statements labeled “current” or “latest” below apply to the recorded revision only. Use [current implementation](../docs/current-state.md) and [current verification](current-status.md) for today's behavior and evidence. Original results are retained rather than presented as rerun.
+
 The user requested subagents to optimize LRT. Three workers handled renderer optimization, simulation optimization and performance QA. Their edits and benchmark fixtures were saved before the workers hit the account usage limit. The coordinator completed the remaining reporter repair, final benchmark, build and acceptance checks. A completed independent final agent sign-off is not claimed.
 
 ## Changes

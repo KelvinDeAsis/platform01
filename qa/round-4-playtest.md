@@ -1,5 +1,7 @@
 # Round 4 playtest — current user fixes
 
+> Historical snapshot. Scope reviewed 23 October 2026: descriptions, counts, hashes, and statements labeled “current” or “latest” below apply to the recorded revision only. Use [current implementation](../docs/current-state.md) and [current verification](current-status.md) for today's behavior and evidence. Original results are retained rather than presented as rerun.
+
 Date: 13 October 2026, Asia/Manila. Operator and reviewer: root. The helper agents reached the account usage limit before final integration; this round has no completed independent agent sign-off.
 
 Candidate: `Platform01.html`, 111,922 bytes, SHA-256 `d500145b01da7d99694b1c48bf9cbc4de7f74e47341495486e2d460515c374e2`. Ordinary game: `http://127.0.0.1:4178/Platform01.html`. Labelled fixture: `/qa/visual-check.html`.

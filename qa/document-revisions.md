@@ -1,5 +1,7 @@
 # Document and recorder revisions
 
+> Historical snapshot. Scope reviewed 23 October 2026: descriptions, counts, hashes, and statements labeled “current” or “latest” below apply to the recorded revision only. Use [current implementation](../docs/current-state.md) and [current verification](current-status.md) for today's behavior and evidence. Original results are retained rather than presented as rerun.
+
 ## Current follow up
 
 N8 voiceover and its playback code have been removed from the game at the user's

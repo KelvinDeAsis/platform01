@@ -1,5 +1,7 @@
 # Platform 01 deployment readiness
 
+> Historical snapshot. Scope reviewed 23 October 2026: descriptions, counts, hashes, and statements labeled “current” or “latest” below apply to the recorded revision only. Its hashes and staging verdict refer to the October 17 artifacts, not today's build or live host. Use [current implementation](../docs/current-state.md) and [current verification](current-status.md) for today's behavior and evidence. Original results are retained rather than presented as rerun.
+
 Audit date: 2026-10-17 (Asia/Manila).
 
 Latest input/frame-cap revision: 110 regression tests, 26 reporter checks, syntax and standalone checks pass. `Platform01.html` is now 6,337,672 bytes, SHA-256 `ecf358715e82e8f4f847a501f11924bd732ddc75f9cb70daeb6b0358eb8f479c`. Pointer-lock coordinate warps are rebased without camera motion; locked clicks no longer capture a drag. Active rendering is capped at 60 FPS including dirty redraws. Synthetic checks cover 60/120/144/240 Hz displays and preserve 125–2000 Hz input. Real mouse/browser acceptance remains unverified. The extended soak and reproducibility results below apply to the preceding artifact hash; they were not repeated for this targeted input change.

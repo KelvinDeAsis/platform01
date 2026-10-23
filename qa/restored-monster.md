@@ -1,5 +1,7 @@
 # Restored monster, walking, physics, shadows and guard blood
 
+> Historical snapshot. Scope reviewed 23 October 2026: descriptions, counts, hashes, and statements labeled “current” or “latest” below apply to the recorded revision only. Use [current implementation](../docs/current-state.md) and [current verification](current-status.md) for today's behavior and evidence. Original results are retained rather than presented as rerun.
+
 The original bloated monster is restored from the saved procedural source.
 The photograph face is replaced by the original modeled gape, teeth, tongue,
 claws, amber eyes, pale damaged skin and torn black clothes. Previous files

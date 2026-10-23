@@ -1,31 +1,61 @@
-# LRT playtest, report, fix, retest loop
+# Platform 01 verification workflow
 
-This workflow was requested on 13 October 2026. It runs inside the current Codex task; it is not a scheduled background service.
+Reviewed 23 October 2026. Run checks from the repository root. [Current status](current-status.md) records results; [current implementation](../docs/current-state.md) defines expected behavior. Earlier round reports and the issue ledger retain historical observations.
 
-Round 4 exception: the three helper agents stopped at the account usage limit during the latest fixes. The coordinator finished their saved changes, ran the retained reporter checks plus additional regression checks, and performed browser replays. The resulting acceptance is coordinator-verified; a completed independent final agent review is not claimed. Findings and evidence remain in the same report for the next review.
+## Standard checks
 
-## Roles
+```powershell
+npm run qa
+node qa/deployment-check.mjs
+```
 
-- **Player / observer — interface agent:** plans routes and acceptance scenarios, independently inspects screenshots, and writes each playtest report. Browser access is unavailable in its child session, so the main agent executes its real browser input and saves evidence.
-- **Reporter — audio agent:** reproduces and diagnoses failures independently using player evidence, source review, and targeted checks. It maintains `BUG_REPORT.md` and sends open or reopened bugs to the coder.
-- **Coder — simulation agent:** fixes implementation and adds checks for meaningful regressions, then returns the changes and evidence to the reporter.
-- **Coordinator — main agent:** operates the browser, manages the local preview, runs project checks, and repeats the loop when either reviewer reports a reproducible failure.
+`npm run qa` checks syntax, runs Node regression tests and independent reporter assertions, and rebuilds both standalone files. It writes `qa/checks.json` and `qa/checks.log`. “Independent reporter checks” names the retained assertion suite; it does not mean a separate human or agent reviewed the current run.
 
-## Round protocol
+The deployment check verifies matching `Platform01.html` / `github-public/index.html`, bundle integrity, and publishing configuration.
 
-1. Establish the exact build under test. Preserve screenshot and control-input evidence before applying a new build.
-2. Play the affected route and check movement, collision, objectives, creature behavior, pause, notes, endings, and restart where relevant.
-3. Give each reproducible issue an ID, expected behavior, observed behavior, reproduction steps, and evidence. Distinguish browser observations from source-only or simulated results.
-4. The coder fixes the cause and checks side effects, including the escape route and the single-file build.
-5. Rebuild `Platform01.html`; replay the affected scenario. The reporter closes a bug only after reviewing its acceptance evidence.
-6. Reopen failed fixes and return them to the coder. Repeat.
+## Browser checks
 
-## Stopping condition
+The retained browser scripts currently import Playwright from:
 
-Stop only when no reproducible bug remains open in the tested scenarios, the current regression checks pass, and a new-build browser pass produces no additional actionable finding. Record limitations explicitly. A passing round does not prove that every possible browser, device, input sequence, or game state is bug-free.
+`C:/Users/KELVIN/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright`
 
-## Evidence
+They launch Chrome at:
 
-`round-N-playtest.md` contains player observations. `BUG_REPORT.md` tracks failures and retests. `evidence/` holds screenshots. The current source and standalone build are both checked so an old `Platform01.html` cannot conceal a source fix.
+`C:/Program Files/Google/Chrome/Application/chrome.exe`
 
-The in-app browser can throttle animation frames while automated keys are held. Recorded wall-clock key duration must not be reported as an equal amount of simulated gameplay time without checking the game's clock. Long movement, stamina, and enemy checks also use deterministic simulation tests.
+These are machine-specific development paths, not game runtime dependencies. On another workstation, configure the script imports/browser executable for that installation before running them. `npm run qa` alone does not install or run this browser harness.
+
+```powershell
+$env:PLATFORM_QA_OUTPUT = 'qa/evidence/local-browser-review'
+node qa/platform-update-browser.mjs
+Remove-Item Env:PLATFORM_QA_OUTPUT
+node qa/mobile-immersive-browser.mjs
+```
+
+The platform check covers both standalone files, desktop/mobile progression, inventory/reload, retry, settings, and unmodified offline-file startup. Its scenario matrix injects a test accessor; distinguish those integration checks from its unmodified startup checks and from unaided human play.
+
+The mobile check covers 390×780, 844×390, 667×320, and 320×568, joystick thresholds, simultaneous pointers, interruption cleanup, contextual Use, fullscreen paths, and Reset Screen. It overwrites its designated evidence file; archive valuable prior evidence before rerunning.
+
+Complete or deliberately seed intro completion in automated fixtures before asserting gameplay. First-run normal play must traverse all five five-second pages; Skip is only available after completion.
+
+## Visual and performance comparisons
+
+Run `npm start` and open http://127.0.0.1:4178/qa/visual-check.html for isolated asset views and the automated route. Keep ordinary gameplay observations separate from configured test scenes. Browser key-hold wall time can differ from simulated time when frames are throttled.
+
+`qa/cleanup-browser.mjs` tests tabs, repeated reload input, multi-touch reload while moving, paused input, and restart. It also benchmarks `HEAD:Platform01.html` against the local file and writes `qa/evidence/cleanup/`. HEAD is now the updated game: rerunning does **not** reproduce the original pre-cleanup baseline. Preserve the historical output and explicitly select/document the intended baseline before making a new before/after claim.
+
+Compare matching scenes, camera, resolution, warmup, sample size, and runtime. Report render milliseconds separately from measured device FPS; include active resolution and adaptive behavior. Native Canvas and headless timings do not establish physical-device performance.
+
+## Fix and retest loop
+
+1. Record commit/build, viewport, browser, input, expected behavior, actual behavior, and evidence.
+2. Reproduce and isolate the problem. Preserve the failing scenario.
+3. Apply a focused fix, add a regression check when it protects meaningful behavior, and run relevant checks.
+4. Rebuild both standalone copies and replay the scenario against the new build.
+5. Record pass/failure and remaining limits. Reopen failures rather than treating a source edit as proof.
+
+Review roles may be filled by the same operator. Record who actually reviewed each result; do not claim independent review unless it occurred. The multi-agent roles and usage limits in October 13 round reports describe those historical runs, not a mandatory current process.
+
+## Acceptance boundaries
+
+Check mouse and touch, short landscape scrolling, saved settings, pause/notes/restart isolation, and the complete cassette-dependent escape path when relevant. Actual touch comfort, Safari behavior, audio listening, long-session hardware FPS, and thermal performance require physical-device evidence. Use [deployment instructions](../DEPLOY.md) for hosted acceptance; local passing checks do not verify a live deployment.

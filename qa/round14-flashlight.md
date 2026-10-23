@@ -1,5 +1,7 @@
 # Round 14 — Reference hand and flashlight
 
+> Historical snapshot. Scope reviewed 23 October 2026: descriptions, counts, hashes, and statements labeled “current” or “latest” below apply to the recorded revision only. Use [current implementation](../docs/current-state.md) and [current verification](current-status.md) for today's behavior and evidence. Original results are retained rather than presented as rerun.
+
 Date: 2026-10-14 (Asia/Manila). Completed by the main agent.
 
 Replaced the upright procedural torch and drawn fingers with a transparent reference-based hand/flashlight overlay. The right hand grips the black cylindrical barrel from above, its thumb supports the underside, the head points diagonally away to the left, and the forearm leaves the lower-right edge. The PNG was produced by the built-in image generation tool; the saved asset and exact prompt are in `assets/flashlight-hand-prompt.md`.

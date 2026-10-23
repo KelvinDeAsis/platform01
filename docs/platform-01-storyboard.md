@@ -1,5 +1,7 @@
 # Platform 01
 
+> Scope reviewed 23 October 2026. The opening/objective summary below is implemented; subsequent scene treatments are narrative concepts. Use [current implementation](current-state.md) for shipped behavior and [current verification](../qa/current-status.md) for test evidence. Voiceovers, scripted crossing shadows, and flickering lights described in concept scenes are not present in the current game.
+
 ## Storyboard
 
 **Genre:** first-person survival horror
@@ -14,9 +16,9 @@
 
 **Story premise:** During curfew in a decaying European city, a maintenance worker is sent to restore power to Platform 01, a station erased from public maps. The security entrance seals behind them. Inside, they find a murdered attendant, a stranded evacuation train, and something moving through the tunnels. Restoring power will open the civil-defence exit—but the station’s perimeter containment locks share that circuit. Escaping could release the creature into the city.
 
-**Implemented opening:** After Play, five pages with a five-second reading minimum each establish the curfew dispatch, evacuation train, murdered attendant, emergency generator and sealed entrance. Pause is available; skipping unlocks after completing the introduction once. The creature stays unseen; gameplay time, detection, battery drain and movement begin after the cutscene. All player-facing writing, captions and spoken lines are English.
+**Implemented opening:** After Play, five pages with a five-second reading minimum each establish the curfew dispatch, evacuation train, murdered attendant, emergency generator and sealed entrance. Pause is available; skipping unlocks after completing the introduction once. The creature stays unseen; gameplay time, detection, battery drain and movement begin after the introduction. Player-facing writing is English. The booth radio uses static; there are no spoken lines or voiceovers.
 
-The following scene descriptions are narrative concepts. They are not a claim that scripted escalators, cabinet scares, outdoor shots or later cinematic sequences are implemented. Current delivered scope and evidence: [curfew intro](../qa/curfew-intro.md).
+The following scene descriptions are narrative concepts. They are not a claim that scripted escalators, cabinet scares, outdoor shots or later cinematic sequences are implemented. Current delivered scope: [current implementation](current-state.md). The [curfew intro report](../qa/curfew-intro.md) records an earlier revision, including audio later removed.
 
 ### Scene 1 — Curfew
 

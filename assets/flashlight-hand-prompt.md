@@ -1,4 +1,6 @@
-# LRT hand and flashlight reference asset
+# Platform 01 hand and flashlight reference asset
+
+> Provenance reviewed 23 October 2026. The prompt below is preserved verbatim from generation. The source PNG remains embedded through `torch-asset.js`; later cached shading and animation are described in [current implementation](../docs/current-state.md). Older “LRT” wording in the original prompt is historical.
 
 Mode: built-in image_gen image edit, transparent background enabled.
 

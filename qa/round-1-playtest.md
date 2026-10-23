@@ -1,5 +1,7 @@
 # LRT playtest — round 1 baseline
 
+> Historical snapshot. Scope reviewed 23 October 2026: descriptions, counts, hashes, and statements labeled “current” or “latest” below apply to the recorded revision only. Use [current implementation](../docs/current-state.md) and [current verification](current-status.md) for today's behavior and evidence. Original results are retained rather than presented as rerun.
+
 Date: 2026-10-13 (Asia/Manila)
 
 Status: root-operated browser baseline in progress. The PLAYER agent directs normal-play steps and independently inspects screenshots. Direct PLAYER browser control is unavailable.

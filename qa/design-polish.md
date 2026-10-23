@@ -1,5 +1,7 @@
 # Material design pass — 2026-10-22
 
+> Historical snapshot. Scope reviewed 23 October 2026: descriptions, counts, hashes, and statements labeled “current” or “latest” below apply to the recorded revision only. Use [current implementation](../docs/current-state.md) and [current verification](current-status.md) for today's behavior and evidence. Original results are retained rather than presented as rerun.
+
 The station's existing cached textures now have warmer cream/green tiles, softer grout and cracks, tile variation and damp runoff, worn metal edges, stitched upholstery, scratched worktops, separate counter materials, analog gauges and clearer enamel room labels. No generated images or runtime dependencies were added.
 
 Changes are confined to three texture-generation routines and a direct-write path for fully opaque triangle pixels in `renderer.js`. Glass and partial-alpha creature pixels retain blending. `main.js`, `world.js`, `simulation.js`, collision, geometry, pickups, creature behavior, camera input and adaptive resolution are unchanged. Textures retain their original dimensions; there are 391 prop/sign surfaces (138,550,912 bytes) and five wall textures (327,680 bytes), the same as baseline commit `80ed12b`. No additional lights, mesh faces, render passes or per-frame texture generation were introduced.

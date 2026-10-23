@@ -1,5 +1,7 @@
 # Platform 01 — opening story and booth scene
 
+> Historical snapshot. Scope reviewed 23 October 2026: descriptions, counts, hashes, and statements labeled “current” or “latest” below apply to the recorded revision only. Use [current implementation](../docs/current-state.md) and [current verification](current-status.md) for today's behavior and evidence. Original results are retained rather than presented as rerun.
+
 Historical verification of the initial four-shot draft. The current five-shot, English-only implementation and additional environmental records supersede this draft; see [curfew-intro.md](curfew-intro.md). Browser results below apply to that earlier build.
 
 The current canon follows the maintenance worker sent during curfew. The old waking-up opening is removed from the storyboard. The worker is trapped when the entrance seals. The creature already roams the station; the emergency circuit releases the perimeter locks and makes escape into the city possible. This explains the radio’s containment order without implying that restoring power creates the first monster encounter.

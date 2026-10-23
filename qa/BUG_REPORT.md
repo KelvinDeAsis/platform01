@@ -1,5 +1,7 @@
 # LRT QA bug report
 
+> Historical snapshot. Scope reviewed 23 October 2026: descriptions, counts, hashes, and statements labeled “current” or “latest” below apply to the recorded revision only. This is the retained issue/round ledger, not the current release acceptance report. Use [current implementation](../docs/current-state.md) and [current verification](current-status.md) for today's behavior and evidence. Original results are retained rather than presented as rerun.
+
 Curfew story revision (2026-10-15): five-shot 30-second opening, English-only PA/radio/tape dialogue, sealed attendant booth clues, censored maps and additional environmental records. All 84 tests, 24 reporter checks, 42 routes, 312 native rendering checks and the standalone build pass. Current browser playback/audio remains unverified; the previous draft's browser results are historical. Details: [curfew-intro.md](curfew-intro.md).
 
 Furniture revision (2026-10-15): screenshot wall pipes/tray removed; cabinet/shelf openings and working chairs corrected; four furnishing assemblies and further desk/wall detail added. Workshop access corrected by moving the bench back 0.30m and relocating its crate. All 77 tests, 24 reporter checks, 42 route checks and 660 native scene-state checks pass. Seventeen cabinet/shelf fronts are reachable with both body sizes. Evidence, measured costs and verification limits: [furniture-revision.md](furniture-revision.md).

@@ -1,5 +1,7 @@
 # Mouse-look spike fix - 21 October 2026
 
+> Historical snapshot. Scope reviewed 23 October 2026: descriptions, counts, hashes, and statements labeled “current” or “latest” below apply to the recorded revision only. Use [current implementation](../docs/current-state.md) and [current verification](current-status.md) for today's behavior and evidence. Original results are retained rather than presented as rerun.
+
 ## Reproduction and change
 
 A locked mouse event with unchanged client coordinates and a 500-pixel relative

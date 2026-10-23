@@ -1,5 +1,7 @@
 # Round 16 — Look controls and flashlight motion
 
+> Historical snapshot. Scope reviewed 23 October 2026: descriptions, counts, hashes, and statements labeled “current” or “latest” below apply to the recorded revision only. Use [current implementation](../docs/current-state.md) and [current verification](current-status.md) for today's behavior and evidence. Original results are retained rather than presented as rerun.
+
 Date: 2026-10-15 (Asia/Manila).
 
 Two agents investigated independently: `look_controls` handled input reproduction/fixes and reviewed the hand animation; `camera_reporter` reproduced rendering discontinuities, added checks, and rechecked the renderer after fixes. The main agent implemented renderer and hand changes, inspected saved views and ran the final combined checks.

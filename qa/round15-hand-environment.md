@@ -1,5 +1,7 @@
 # Round 15 — Hand and flashlight environment matching
 
+> Historical snapshot. Scope reviewed 23 October 2026: descriptions, counts, hashes, and statements labeled “current” or “latest” below apply to the recorded revision only. Use [current implementation](../docs/current-state.md) and [current verification](current-status.md) for today's behavior and evidence. Original results are retained rather than presented as rerun.
+
 Date: 2026-10-15 (Asia/Manila). Completed by the main agent.
 
 The existing reference hand and flashlight now receive the station's muted olive color treatment, reduced saturation, limited color steps and fine fixed grain. The cached overlay resolution is 192 × 173 with nearest-neighbor drawing, bringing its surface detail closer to the software-rendered scene. The reference pose and shared movement transform remain intact.

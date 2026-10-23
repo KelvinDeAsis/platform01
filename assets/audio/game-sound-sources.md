@@ -1,5 +1,7 @@
 # Shipped sound-effect sources
 
+> Runtime paths reviewed 23 October 2026: both MP3s are in `assets/audio/` and embedded by `build.mjs`. Source and license findings below are the recorded 17 October research, not a fresh legal or remote-byte verification. See [audio inventory](README.md) for shipped versus archived audio and [current verification](../../qa/current-status.md) for testing limits.
+
 Checked 2026-10-17. These are source-page records for the supplied filenames and track IDs, not a byte-for-byte comparison to a new remote download or a retained original download certificate.
 
 | Embedded file | Source and credited creator | Page license |

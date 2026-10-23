@@ -1,32 +1,48 @@
-# LRT creature: design and animation revision
+# Platform 01 creature assets
 
-Current game revision: 2026-10-15. The original bloated screamer remains the base character, with a narrower silhouette, longer legs, hunched shoulders, lowered arms, a tilted head, subdued grey-green skin and a darker mouth cavity. The source GLB and game atlas share the revised rig and materials.
+Documentation reviewed 23 October 2026. Asset design revision: 15 October 2026. The current game uses the hunched, longer-legged revision of the original bloated creature. [Current gameplay behavior](../../docs/current-state.md) is separate from the historical asset validation reports.
 
-## Geometry and rig
+## Runtime atlas
 
-The GLB contains 17,784 triangles, nine mesh parts, seven materials and 23 skin joints. Walk and Idle clips include counter-swing arms, knee flexion, a planted resting stance, breathing, belly movement and head motion. The connected body remains watertight. Normals, tangents, UVs, inverse bind matrices and animation translations agree with the revised proportions. Three embedded 1024-square PNG maps preserve the existing texture detail.
+Verified against [game-sprite-metadata.json](game-sprite-metadata.json):
 
-## Game rendering
+| Property | Current value |
+| --- | --- |
+| Viewing directions | 12 |
+| Poses per direction | 24: 16 walking, 8 idle/breathing |
+| Total tiles | 288 |
+| Tile size | 112 × 160 px |
+| Atlas size | 2688 × 1920 px |
+| Decoded pixel buffers | 20,643,840 bytes (19.69 MiB), excluding canvas overhead |
+| Stride distance | 0.635 world units per cycle |
+| Idle cycle | 3.2 seconds |
 
-The game renders cached, depth-tested directional sprites baked from the skinned GLB. It does not load Three.js or animate a 3D mesh during gameplay.
+The renderer caches depth-tested directional sprites baked from the skinned GLB. It does not load Three.js or animate a GLB at runtime. `creature-asset.js` embeds the atlas, face art, and metadata; `build.mjs` includes them in both standalone files.
 
-- 12 viewing directions, 16 walking poses and 8 breathing poses: 288 tiles.
-- Each tile is 112 x 160; the atlas is 2688 x 1920.
-- Decoded RGBA pose buffers occupy 19.69 MiB, plus canvas storage.
-- Visible creature height ranges from 2.25 to 2.29 metres across sampled poses.
-- Walk cadence advances from actual travel at 0.635 metres per cycle, matching the baked planted-foot travel.
-- The creature slows for sharp turns instead of skating sideways at full speed.
-- Pausing freezes breathing and locomotion. Shadows use the selected pose silhouette.
-- Face art, atlas and metadata are embedded in `creature-asset.js` and bundled into `Platform01.html`.
+Walking follows actual distance travelled. Sharp turns slow the creature; pause freezes locomotion and breathing. Creature/contact shadows remain. The removed scripted walking shadow near the booth was a separate effect.
+
+Metadata `worldHeight: 2.65` is the sprite placement extent, including transparent margins/base adjustment; it is not the same measurement as the roughly 2.3 m visible creature height reported in the asset audit.
+
+## Source model and inspection
+
+The design report records 17,784 triangles, nine mesh parts, seven materials, 23 skin joints, and Walk/Idle clips. Its topology, skinning, UV, and validator evidence is retained in `validation/`. Those model audits were not rerun in this documentation pass.
+
+[inspect.html](inspect.html) and the vendored `viewer/` files are development inspection tools, not game runtime dependencies. The viewer library's own license is retained in `viewer/LICENSE`.
 
 ## Rebuild
 
-`node tools/polish-creature.mjs` deterministically revises the preserved input `artifacts/creature/before-design-polish.glb`. `node tools/bake-game-creature.mjs` rasterizes the current GLB using the offline CPU baker. `node build.mjs` rebuilds the standalone game. No browser or local server is required for this pipeline.
+From the project root:
 
-The original sculpt/rig builders remain historical source tools; rerunning them directly replaces the polished GLB with its original proportions.
+```powershell
+node tools/polish-creature.mjs
+node tools/bake-game-creature.mjs
+npm run build
+```
 
-## Verification
+The polish tool requires the preserved baseline `artifacts/creature/before-design-polish.glb`, which is ignored local data and may not exist in a fresh clone. Establish that baseline before using this regeneration pipeline. The baker uses the current source GLB and offline development dependencies.
 
-See `qa/creature-polish.md` for the current 69-test result, 24 reporter checks, native scene views and matched render timings. The current GLB passes Khronos validation with zero errors/warnings and passes the independent final-byte topology, normals, tangents, UV and skin checks. The validator lists unused historical accessors and missing buffer-target hints; these are not import errors.
+The original sculpt/rig builders remain historical tools; running them replaces the polished model with earlier proportions. A normal game build does not need to regenerate the creature.
 
-Earlier files in `validation/` include browser evidence for older assets. They do not verify this revision. Live browser playtesting was blocked by the inherited browser-security restriction. Current visual evidence uses native Canvas, and timings measure offline CPU rendering rather than browser FPS.
+## Evidence
+
+[Creature polish](../../qa/creature-polish.md) records the 15 October asset revision. Earlier validation files may refer to earlier models; their dates/scope apply. [Current verification](../../qa/current-status.md) covers the game build, including later browser emulation. Native asset timings and browser emulation do not establish physical-device FPS.

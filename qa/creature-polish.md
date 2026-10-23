@@ -1,5 +1,7 @@
 # Creature design and animation revision — 2026-10-15
 
+> Historical snapshot. Scope reviewed 23 October 2026: descriptions, counts, hashes, and statements labeled “current” or “latest” below apply to the recorded revision only. Use [current implementation](../docs/current-state.md) and [current verification](current-status.md) for today's behavior and evidence. Original results are retained rather than presented as rerun.
+
 The request was to play LRT and fix the creature's overall design and animations. Live browser operation was not performed: an earlier browser security restriction blocks game access. No alternate browser, endpoint or automation route was used to bypass it. Current evidence is source inspection, actual simulation tests and offline native Canvas renders.
 
 ## Changes

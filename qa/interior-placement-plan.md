@@ -1,6 +1,8 @@
 # LRT interior placement plan
 
-Approved and implemented on 2026-10-15. Original placement specification is retained below; final adjustments and verification are in [interiors-implementation.md](interiors-implementation.md), and actual footprints appear in the updated root blueprint.
+> Historical snapshot. Scope reviewed 23 October 2026: descriptions, counts, hashes, and statements labeled “current” or “latest” below apply to the recorded revision only. Use [current implementation](../docs/current-state.md) and [current verification](current-status.md) for today's behavior and evidence. Original results are retained rather than presented as rerun.
+
+Approved and implemented on 2026-10-15. Original placement specification is retained below; final adjustments and verification are in [interiors-implementation.md](interiors-implementation.md). The blueprint is now located at [docs/LRT-map-blueprint.png](../docs/LRT-map-blueprint.png); consult `world.js` and `interiors.js` for exact current geometry and objectives.
 
 Source map: 29 x 48m. Existing blueprint: 29 x 27m. This plan includes the extension. Player radius 0.18m; creature radius 0.40m.
 

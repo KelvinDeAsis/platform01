@@ -1,5 +1,7 @@
 # Furniture orientation and additional interiors — 2026-10-15
 
+> Historical snapshot. Scope reviewed 23 October 2026: descriptions, counts, hashes, and statements labeled “current” or “latest” below apply to the recorded revision only. Use [current implementation](../docs/current-state.md) and [current verification](current-status.md) for today's behavior and evidence. Original results are retained rather than presented as rerun.
+
 Removed the two long wall pipes, overhead cable tray and obsolete utility label in the supplied screenshot's service-aisle area. Rebuilt the standalone game and refreshed the as-built blueprint, which now shows arrows for furniture openings.
 
 ## Orientation corrections

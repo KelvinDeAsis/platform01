@@ -1,5 +1,7 @@
 # Platform 01 audit — 16 October 2026
 
+> Historical snapshot. Scope reviewed 23 October 2026: descriptions, counts, hashes, and statements labeled “current” or “latest” below apply to the recorded revision only. Use [current implementation](../docs/current-state.md) and [current verification](current-status.md) for today's behavior and evidence. Original results are retained rather than presented as rerun.
+
 The current build passed the automated and native Canvas checks below. Two input/display defects were reproduced with failing tests and corrected. This is not a claim that every possible device or browser is verified.
 
 ## Corrections

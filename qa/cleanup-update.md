@@ -1,5 +1,7 @@
 # Platform 01 cleanup and controls
 
+> Historical snapshot. Scope reviewed 23 October 2026: descriptions, counts, hashes, and statements labeled “current” or “latest” below apply to the recorded revision only. Later booth/line cleanup and the filename/folder update bring the current regression suite to 152. Use [current implementation](../docs/current-state.md) and [current verification](current-status.md) for today's behavior and evidence. Original results are retained rather than presented as rerun.
+
 Implemented the approved cleanup: containment label and its interaction removed; collectible outlines and spare-fuse floor labels removed; scripted crossing shadow removed. Station safety markings, physical pickups and the pursuing creature remain. Station lighting transitions smoothly at startup and is steady thereafter, including evidence pickup and final hunt. Reduced Flicker is no longer a setting; older saved settings remain readable.
 
 The battery is 60% of its previous dimensions, grounded on the counter. Picking it up stores one spare even at full charge. R or mobile Reload consumes one spare for up to 50 percentage points. Full charge, empty inventory, paused screens and repeated keydown events cannot consume a spare. Passive recovery remains. Inventory resets on restart. The generator lever and interaction height are raised together.

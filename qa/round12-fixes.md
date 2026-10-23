@@ -1,5 +1,7 @@
 # Round 12 — Camera and station asset fixes, 14 October 2026
 
+> Historical snapshot. Scope reviewed 23 October 2026: descriptions, counts, hashes, and statements labeled “current” or “latest” below apply to the recorded revision only. Use [current implementation](../docs/current-state.md) and [current verification](current-status.md) for today's behavior and evidence. Original results are retained rather than presented as rerun.
+
 ## Implementation
 
 1. `camera.js` defines radians, ±80-degree pitch limits, yaw wrapping and the pitched camera basis. Mouse look, keyboard yaw, projection and pitched interaction targeting use these conventions. Level views retain the optimized column renderer. Pitched views project real wall/prop faces with near-plane clipping, perspective-correct textures, row-scanned triangles and depth buffers. Floor/ceiling intersections remain an efficient row pass. Shared triangle edges use one coverage rule so glass does not blend twice.

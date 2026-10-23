@@ -1,5 +1,7 @@
 # Platform 01 update — 2026-10-23
 
+> Historical snapshot. Scope reviewed 23 October 2026: descriptions, counts, hashes, and statements labeled “current” or “latest” below apply to the recorded revision only. Battery collection now stores spares for manual reload; flicker, the scripted shadow, and Reduced Flicker were later removed. Use [current implementation](../docs/current-state.md) and [current verification](current-status.md) for today's behavior and evidence. Original results are retained rather than presented as rerun.
+
 Implemented the required route: three room fuses → install the fuses → pull the separate generator lever → return to the ticket booth → collect the cassette in the red evidence pouch → north exit. Power alone cannot complete the escape. Tape collection is immediate and keeps gameplay active; it has no transcript, speech, dialog or camera sequence. The existing optional supervisor recorder and lore remain available. Vinny's credit remains in the menu and ending.
 
 ## Changes

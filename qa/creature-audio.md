@@ -1,5 +1,7 @@
 # Creature audio — 16 October 2026
 
+> Historical snapshot. Scope reviewed 23 October 2026: descriptions, counts, hashes, and statements labeled “current” or “latest” below apply to the recorded revision only. Use [current implementation](../docs/current-state.md) and [current verification](current-status.md) for today's behavior and evidence. Original results are retained rather than presented as rerun.
+
 Implemented in `audio.js`; `build.mjs` embeds the supplied MP3s into `Platform01.html`. Original files remain unchanged.
 
 - `dragon-studio-beast-growling-463211.mp3`: decoded once, converted to mono for spatial playback, level adjusted with bounded gain, and crossfaded over a 60 ms overlap into a 4.644-second loop. Source stays attached to the creature's chest.
