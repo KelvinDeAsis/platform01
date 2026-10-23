@@ -5,7 +5,7 @@ import {resolve} from 'node:path';
 import assert from 'node:assert/strict';
 const require=createRequire(import.meta.url);
 const {chromium}=require('C:/Users/KELVIN/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
-const output='qa/evidence/platform-update';mkdirSync(output,{recursive:true});
+const output=process.env.PLATFORM_QA_OUTPUT||'qa/evidence/platform-update';mkdirSync(output,{recursive:true});
 const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
 const reports=[];
 const hook=`window.__updateQA={get game(){return game},get screen(){return screen},get audio(){return audio},get renderer(){return renderer},WORLD,createGame,interact,reloadBattery,drainEvents,updateHUD,currentObjective,
@@ -14,7 +14,7 @@ const hook=`window.__updateQA={get game(){return game},get screen(){return scree
  capture({power=false,flashlight=true,elapsed=10,reducedFlicker=true,installed=power,finalHunt=false,shadowAt=null,player={x:10.2,y:20.8,yaw:-Math.PI/2,pitch:-.2}}={}){showScreen('review');game=createGame();Object.assign(game,{power,installed,finalHunt,shadowAt,powerAt:power?0:null,flashlight,elapsed,reducedFlicker});Object.assign(game.player,player);renderer.render(game,elapsed);renderDirty=false;return [...renderer.frame.data].filter((v,i)=>i%4!==3).reduce((a,b)=>a+b,0)/(renderer.width*renderer.height*3);},
  reset(){startGame();beginGameplay();},pause,beginGameplay,finish};`;
 try{
- for(const [file,mobile] of [['LRT.html',false],['github-public/index.html',false],['LRT.html',true],['github-public/index.html',true]]){
+ for(const [file,mobile] of [['Platform01.html',false],['github-public/index.html',false],['Platform01.html',true],['github-public/index.html',true]]){
   const name=`${file.startsWith('github')?'published':'standalone'}-${mobile?'mobile':'desktop'}`;
   const context=await browser.newContext({viewport:mobile?{width:390,height:780}:{width:1280,height:720},isMobile:mobile,hasTouch:mobile});
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>{errors.push(e.message);console.log('PAGE ERROR',e.message);});
@@ -74,7 +74,7 @@ try{
   reports.push({name,progression,lighting,pageErrors:errors});await context.close();
  }
  const offline=[];
- for(const [file,mobile] of [['LRT.html',false],['github-public/index.html',true]]){
+ for(const [file,mobile] of [['Platform01.html',false],['github-public/index.html',true]]){
   const context=await browser.newContext({viewport:mobile?{width:390,height:780}:{width:1280,height:720},isMobile:mobile,hasTouch:mobile,offline:true}),page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(()=>localStorage.setItem('lrt-intro-completed','true'));
   await page.goto(pathToFileURL(resolve(file)).href);await page.locator('#start-button').click();await page.locator('#intro-skip').click();

@@ -7,7 +7,7 @@ The current build passed the automated and native Canvas checks below. Two input
 - **Touch sprint:** a second finger could release another finger's sprint, and lost pointer capture could leave sprint held. Sprint now tracks its owning pointer, ends on capture loss/cancel/release, clears when leaving gameplay, and ignores presses on inactive screens.
 - **Tall displays:** the renderer clamped aspect ratio to 1:2, stretching the image on narrower phone screens. It now preserves the viewport ratio and caps the internal portrait height near 640 pixels (integer rounding can produce 641), retaining the Low mode pixel reduction.
 
-Changed production files: `main.js`, `renderer.js`. Added regressions in `tests/look-input.test.js` and `tests/camera-assets.test.js`. Rebuilt `LRT.html`.
+Changed production files: `main.js`, `renderer.js`. Added regressions in `tests/look-input.test.js` and `tests/camera-assets.test.js`. Rebuilt `Platform01.html`.
 
 ## Verification
 

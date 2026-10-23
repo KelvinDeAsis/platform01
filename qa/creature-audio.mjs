@@ -5,11 +5,11 @@ import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import {HorrorAudio} from '../audio.js';
-const html=readFileSync('LRT.html','utf8');
+const html=readFileSync('Platform01.html','utf8');
 const definition=html.match(/const CREATURE_AUDIO = (\{[\s\S]*?\});/);
 assert.ok(definition,'standalone contains sample definitions');
 const assets=vm.runInNewContext(`(${definition[1]})`),results=[];
-for(const [name,file] of [['breath','dragon-studio-beast-growling-463211.mp3'],['jumpscare','fuzzy-jumpscare-80560.mp3']]){
+for(const [name,file] of [['breath','assets/audio/dragon-studio-beast-growling-463211.mp3'],['jumpscare','assets/audio/fuzzy-jumpscare-80560.mp3']]){
  assert.ok(assets[name].startsWith('data:audio/mpeg;base64,'));
  const bytes=Buffer.from(assets[name].split(',')[1],'base64');assert.deepEqual(bytes,readFileSync(file));
  const decoded=spawnSync('ffmpeg',['-v','error','-i','pipe:0','-ac','1','-ar','48000','-f','f32le','pipe:1'],{input:bytes,maxBuffer:8*1024*1024,windowsHide:true});

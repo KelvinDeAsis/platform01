@@ -16,7 +16,7 @@
 
 **Implemented opening:** After Play, five pages with a five-second reading minimum each establish the curfew dispatch, evacuation train, murdered attendant, emergency generator and sealed entrance. Pause is available; skipping unlocks after completing the introduction once. The creature stays unseen; gameplay time, detection, battery drain and movement begin after the cutscene. All player-facing writing, captions and spoken lines are English.
 
-The following scene descriptions are narrative concepts. They are not a claim that scripted escalators, cabinet scares, outdoor shots or later cinematic sequences are implemented. Current delivered scope and evidence: [curfew intro](qa/curfew-intro.md).
+The following scene descriptions are narrative concepts. They are not a claim that scripted escalators, cabinet scares, outdoor shots or later cinematic sequences are implemented. Current delivered scope and evidence: [curfew intro](../qa/curfew-intro.md).
 
 ### Scene 1 — Curfew
 

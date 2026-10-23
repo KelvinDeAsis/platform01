@@ -30,8 +30,8 @@
           "text": "Generator starting. Containment locks released. Recover the tape at the ticket booth."
         },
         "afterPowerHunt": false,
-        "powerAt": 0.016600000000000364,
-        "repeatedPowerAt": 0.016600000000000364,
+        "powerAt": 0.017499999999813554,
+        "repeatedPowerAt": 0.017499999999813554,
         "noEvidence": {
           "type": "locked",
           "text": "Evidence required. Recover the tape at the ticket booth."
@@ -49,10 +49,10 @@
         }
       },
       "lighting": {
-        "false/false": 15.609448884448884,
-        "false/true": 25.348987123987126,
-        "true/false": 51.60279442779443,
-        "true/true": 62.12879065379065
+        "false/false": 15.847846597846598,
+        "false/true": 25.155744255744256,
+        "true/false": 51.66379453879454,
+        "true/true": 61.018012543012546
       },
       "pageErrors": []
     },
@@ -84,8 +84,8 @@
           "text": "Generator starting. Containment locks released. Recover the tape at the ticket booth."
         },
         "afterPowerHunt": false,
-        "powerAt": 0.031400000000186085,
-        "repeatedPowerAt": 0.031400000000186085,
+        "powerAt": 0.0018000000000001819,
+        "repeatedPowerAt": 0.0018000000000001819,
         "noEvidence": {
           "type": "locked",
           "text": "Evidence required. Recover the tape at the ticket booth."
@@ -103,10 +103,10 @@
         }
       },
       "lighting": {
-        "false/false": 15.609448884448884,
-        "false/true": 25.348987123987126,
-        "true/false": 51.60279442779443,
-        "true/true": 62.12879065379065
+        "false/false": 15.847846597846598,
+        "false/true": 25.155744255744256,
+        "true/false": 51.66379453879454,
+        "true/true": 61.018012543012546
       },
       "pageErrors": []
     },
@@ -157,10 +157,10 @@
         }
       },
       "lighting": {
-        "false/false": 18.204465606508876,
-        "false/true": 29.04499506903353,
-        "true/false": 60.67722586908284,
-        "true/true": 71.4592463325937
+        "false/false": 18.2993017578125,
+        "false/true": 29.402996419270835,
+        "true/false": 60.762900390625,
+        "true/true": 71.58149576822916
       },
       "pageErrors": []
     },
@@ -211,10 +211,10 @@
         }
       },
       "lighting": {
-        "false/false": 18.204465606508876,
-        "false/true": 29.04499506903353,
-        "true/false": 60.67722586908284,
-        "true/true": 71.4592463325937
+        "false/false": 18.312130177514792,
+        "false/true": 29.47066845414201,
+        "true/false": 60.84885817307692,
+        "true/true": 71.73780741494083
       },
       "pageErrors": []
     }

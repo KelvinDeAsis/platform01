@@ -6,7 +6,7 @@ Status: root-operated browser baseline in progress. The PLAYER agent directs nor
 
 ## Browser blocker
 
-- Requested existing tab: `http://127.0.0.1:4178/LRT.html`, browser `iab`.
+- Requested existing tab: `http://127.0.0.1:4178/Platform01.html`, browser `iab`.
 - `cua.getTab` returned `Browser is not available: iab`.
 - `cua.getState` then returned `{ "apps": [], "browsers": [] }`.
 - Root and report agent were notified. Root successfully selected the existing browser tab using its own CUA session. No alternate browser automation or hidden-state mutation was used.

@@ -25,4 +25,4 @@ Final native Canvas render medians in the controlled creature scene were **16.28
 
 The user requested a launch after these edits. The final standalone was rebuilt and launched through Windows in the default browser. Live play, physical mouse input and browser FPS were not inspected in this round; the earlier browser-tool security restriction was not bypassed for verification.
 
-Standalone: `LRT.html`, **3,760,713 bytes**, SHA-256 `8cdc5b27c21bfe0958c7cdf420c60194bc4be9986a20abb84ac42a279f65326a`.
+Standalone: `Platform01.html`, **3,760,713 bytes**, SHA-256 `8cdc5b27c21bfe0958c7cdf420c60194bc4be9986a20abb84ac42a279f65326a`.

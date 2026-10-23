@@ -282,7 +282,7 @@ function reload(){
 }
 function toggleLight() {
   if (screen !== 'playing'||game.phase!=='playing') return;
-  if (!game.flashlight && game.battery < 2) {notify('Battery recovering. Keep the torch off.',3);return;}
+  if (!game.flashlight && game.battery < 2) {notify('Battery recovering. Keep the flashlight off.',3);return;}
   game.flashlight = !game.flashlight; audio.play('light'); updateHUD();
 }
 function openNote(event) {
@@ -298,7 +298,7 @@ function finish() {
   const mins = Math.floor(game.elapsed / 60), secs = Math.floor(game.elapsed % 60).toString().padStart(2,'0');
   $('ending-text').textContent = won
     ? `The civil-defence gate opens onto cold rain.\nBehind you, the containment doors begin to open.\n\nEvidence secured · Three fuses recovered · Escaped in ${mins}:${secs}`
-    : `It heard you before you heard it.\nBreak line of sight. Switch off the torch. Crouch.\n\nFuses recovered: ${game.fuses} / 3\nTape ${game.tape?'recovered':'not recovered'} · Escape incomplete`;
+    : `It heard you before you heard it.\nBreak line of sight. Switch off the flashlight. Crouch.\n\nFuses recovered: ${game.fuses} / 3\nTape ${game.tape?'recovered':'not recovered'} · Escape incomplete`;
   showScreen('ending'); releaseMouse(); $('ending-restart').focus();
 }
 function handleEvents() {
@@ -308,7 +308,7 @@ function handleEvents() {
       audio.play('death'); endingAt = performance.now() + 1050; clearControls(); releaseMouse();
     } else if (event.type === 'won') {audio.play('won');finish();}
     else if (event.type === 'ambience') {audio.play('whisper');}
-    else if (event.type === 'danger') {audio.play('whisper');notify('Break line of sight. Switch off the torch, crouch and stay quiet.',8);}
+    else if (event.type === 'danger') {audio.play('whisper');notify('Break line of sight. Switch off the flashlight, crouch and stay quiet.',8);}
     else if (event.type === 'exhausted') {joystickNeedsRelease=true;resetTouchSprint();notify('Recover stamina',2.5);}
     else {audio.play(event.type);if(event.text)notify(event.text,event.type==='power'?8:4.5);}
   }

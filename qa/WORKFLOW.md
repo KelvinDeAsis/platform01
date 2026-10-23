@@ -17,7 +17,7 @@ Round 4 exception: the three helper agents stopped at the account usage limit du
 2. Play the affected route and check movement, collision, objectives, creature behavior, pause, notes, endings, and restart where relevant.
 3. Give each reproducible issue an ID, expected behavior, observed behavior, reproduction steps, and evidence. Distinguish browser observations from source-only or simulated results.
 4. The coder fixes the cause and checks side effects, including the escape route and the single-file build.
-5. Rebuild `LRT.html`; replay the affected scenario. The reporter closes a bug only after reviewing its acceptance evidence.
+5. Rebuild `Platform01.html`; replay the affected scenario. The reporter closes a bug only after reviewing its acceptance evidence.
 6. Reopen failed fixes and return them to the coder. Repeat.
 
 ## Stopping condition
@@ -26,6 +26,6 @@ Stop only when no reproducible bug remains open in the tested scenarios, the cur
 
 ## Evidence
 
-`round-N-playtest.md` contains player observations. `BUG_REPORT.md` tracks failures and retests. `evidence/` holds screenshots. The current source and standalone build are both checked so an old `LRT.html` cannot conceal a source fix.
+`round-N-playtest.md` contains player observations. `BUG_REPORT.md` tracks failures and retests. `evidence/` holds screenshots. The current source and standalone build are both checked so an old `Platform01.html` cannot conceal a source fix.
 
 The in-app browser can throttle animation frames while automated keys are held. Recorded wall-clock key duration must not be reported as an equal amount of simulated gameplay time without checking the game's clock. Long movement, stamina, and enemy checks also use deterministic simulation tests.

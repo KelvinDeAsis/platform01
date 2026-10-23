@@ -40,7 +40,7 @@ Current live browser playback, responsive DOM appearance and audible voice quali
 
 ## Outputs
 
-- `LRT.html`: **5,377,460 bytes**, SHA-256 `9de1218c5fd657ca4d4eebb98b36f2545405734f9aad59b581674297aa7e5404`. Embedded script parses and no project module imports remain; recorded by `qa/curfew-standalone.mjs`.
+- `Platform01.html`: **5,377,460 bytes**, SHA-256 `9de1218c5fd657ca4d4eebb98b36f2545405734f9aad59b581674297aa7e5404`. Embedded script parses and no project module imports remain; recorded by `qa/curfew-standalone.mjs`.
 - `qa/evidence/curfew/comparison.png`: prior draft/current scene comparisons.
 - `qa/evidence/curfew/story-materials.png`: cached material preview sheet.
 - `qa/evidence/curfew/results.json`: native state checks and measured timings.

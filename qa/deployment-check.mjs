@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const root = new URL('../', import.meta.url);
 const read = path => readFile(new URL(path, root));
 const [standalone, published, configBytes] = await Promise.all([
-  read('LRT.html'), read('github-public/index.html'), read('wrangler.jsonc'),
+  read('Platform01.html'), read('github-public/index.html'), read('wrangler.jsonc'),
 ]);
 assert.deepEqual(published, standalone, 'Published game is stale; run npm run build');
 const config = JSON.parse(configBytes.toString());

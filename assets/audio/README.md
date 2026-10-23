@@ -11,7 +11,7 @@ sound effect is used. The male voice is the `en+m2` formant voice of eSpeak NG
 static are synthesized with NumPy using a fixed random seed.
 
 eSpeak NG is a GPL speech synthesis tool. Only the rendered sound is embedded
-in the game; the synthesizer is a development tool and is not bundled in LRT.html.
+in the game; the synthesizer is a development tool and is not bundled in Platform01.html.
 The GPL output provision applies only when the output itself constitutes a
 covered work; this dialogue and procedural sound are original game content.
 This describes provenance, not a guarantee about copyright laws in every country.

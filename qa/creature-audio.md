@@ -1,6 +1,6 @@
 # Creature audio — 16 October 2026
 
-Implemented in `audio.js`; `build.mjs` embeds the supplied MP3s into `LRT.html`. Original files remain unchanged.
+Implemented in `audio.js`; `build.mjs` embeds the supplied MP3s into `Platform01.html`. Original files remain unchanged.
 
 - `dragon-studio-beast-growling-463211.mp3`: decoded once, converted to mono for spatial playback, level adjusted with bounded gain, and crossfaded over a 60 ms overlap into a 4.644-second loop. Source stays attached to the creature's chest.
 - `fuzzy-jumpscare-80560.mp3`: plays once at capture, replacing the procedural death sound when decoded. Full 7.632-second clip can continue over the ending screen. Restart stops its tail. A procedural fallback remains if decoding fails.

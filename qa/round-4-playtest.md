@@ -2,7 +2,7 @@
 
 Date: 13 October 2026, Asia/Manila. Operator and reviewer: root. The helper agents reached the account usage limit before final integration; this round has no completed independent agent sign-off.
 
-Candidate: `LRT.html`, 111,922 bytes, SHA-256 `d500145b01da7d99694b1c48bf9cbc4de7f74e47341495486e2d460515c374e2`. Ordinary game: `http://127.0.0.1:4178/LRT.html`. Labelled fixture: `/qa/visual-check.html`.
+Candidate: `Platform01.html`, 111,922 bytes, SHA-256 `d500145b01da7d99694b1c48bf9cbc4de7f74e47341495486e2d460515c374e2`. Ordinary game: `http://127.0.0.1:4178/Platform01.html`. Labelled fixture: `/qa/visual-check.html`.
 
 ## Ordinary gameplay
 

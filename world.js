@@ -228,7 +228,7 @@ export const WORLD = {
     ...powerDetails,
     ...exitParts,
     {id:'wall-order',type:'wall-message',name:'ORDER IS SAFETY',label:'ORDER|IS SAFETY',x1:6.008,x2:6.027,y1:10.80,y2:12.70,base:1.16,height:.56,solid:false,face:'east',frontAxis:'x'},
-    {id:'booth-maintenance-notice',type:'booth-notice',name:'Emergency circuit notice',x1:9.93,x2:10.55,y1:19.415,y2:19.425,base:1.22,height:.43,metres:true,solid:false,face:'south',frontAxis:'y',pickupId:'note-booth',persistAfterRead:true},
+    {id:'booth-maintenance-notice',type:'booth-notice',name:'Emergency circuit notice',x1:10.44,x2:10.96,y1:19.415,y2:19.425,base:1.43,height:.43,metres:true,solid:false,face:'south',frontAxis:'y',pickupId:'note-booth',persistAfterRead:true},
     { id: 'sign-platform', type: 'sign', name: 'PLATFORM 01', detail: 'LINE 01 / SERVICE SUSPENDED', x1: 6.0, y1: 17.01, x2: 7.65, y2: 17.035, base: .61, height: .23, solid: false, face: 'south', frontAxis: 'y' },
     { id: 'sign-north', type: 'sign', name: 'NORTH EXIT ↑', detail: 'CIVIL DEFENCE / EMERGENCY EXIT', x1: 13.01, y1: 14.15, x2: 13.035, y2: 15.65, base: .61, height: .23, solid: false, face: 'east', frontAxis: 'x' },
     { id: 'sign-staff', type: 'sign', name: 'STAFF ONLY', detail: 'PLATFORM 01', x1: 7.5, y1: 1.01, x2: 9.15, y2: 1.035, base: .61, height: .23, solid: false, face: 'south', frontAxis: 'y' },
@@ -247,7 +247,7 @@ export const WORLD = {
     { id:'evidence-tape',type:'tape',x:10.01,y:19.96,height:1.24,mounted:true,name:'Red evidence pouch / cassette 017' },
     { id: 'exit', type: 'exit', x: 14.5, y: 1.4, name: 'Civil-defence exit', color: '#58baa2' },
     {
-      id:'note-booth',type:'note',x:10.24,y:19.96,height:1.43,mounted:true,name:'Attendant’s maintenance notice',persistAfterRead:true,repeatable:true,
+      id:'note-booth',type:'note',x:10.70,y:19.96,height:1.645,mounted:true,name:'Attendant’s maintenance notice',persistAfterRead:true,repeatable:true,
       text:'PLATFORM 01 — EMERGENCY CIRCUIT\n\nTHREE CERAMIC FUSES MISSING\n1. Staff room — northwest.\n2. Signal control — east wing.\n3. Platform service bay — southeast.\n\nGENERATOR ROOM: NORTH MAINTENANCE, NORTHEAST CORNER.\nFollow the main concourse north, then turn east.\n\nInstall all three fuses in the panel, then pull the separate generator lever. Return here for the red evidence pouch in the powered compartment. Take its cassette to the north civil-defence exit.\n\nWARNING: perimeter containment locks share this circuit. Once powered, they release too. Recover the booth cassette, then leave through the north exit.',color:'#ccbfa5',
     },
     {
@@ -257,12 +257,12 @@ export const WORLD = {
     },
     {
       id: 'note-ward', type: 'note', x: 1.28, y: 14.45, name: 'A guard\u2019s warning',
-      text: 'It stopped outside the ticket office again.\n\nI switched off the torch, crouched behind the partition, and held still. It passed.\n\nIt follows light. It follows footsteps. Break its line of sight before you hide. A corner is worth more than a locked door.\n\nI can still hear it breathing.',
+      text: 'It stopped outside the ticket office again.\n\nI switched off the flashlight, crouched behind the partition, and held still. It passed.\n\nIt follows light. It follows footsteps. Break its line of sight before you hide. A corner is worth more than a locked door.\n\nI can still hear it breathing.',
       color: '#ccbfa5',
     },
     {
       id: 'note-maintenance', type: 'note', x: 18.5, y: 1.28, name: 'Maintenance log',
-      text: 'EMERGENCY CIRCUIT — THREE FUSES REQUIRED\n\nInstall the fuses, then pull the separate lever. The generator opens the booth evidence compartment. Recover its cassette before escaping north. Its startup relay is loud. The same circuit opens the perimeter containment locks. Return to the ticket booth for the red evidence pouch once the power is on.\n\nTorch cells recover slowly while switched off. The platform lights will not keep you safe.',
+      text: 'EMERGENCY CIRCUIT — THREE FUSES REQUIRED\n\nInstall the fuses, then pull the separate lever. The generator opens the booth evidence compartment. Recover its cassette before escaping north. Its startup relay is loud. The same circuit opens the perimeter containment locks. Return to the ticket booth for the red evidence pouch once the power is on.\n\nFlashlight batteries recover slowly while switched off. The platform lights will not keep you safe.',
       color: '#ccbfa5',
     },
     {
@@ -271,7 +271,7 @@ export const WORLD = {
     },
     {
       id:'note-supervisor',type:'note',x:25.35,y:11.0,height:.12,mounted:true,name:'Supervisor’s reel recorder',repeatable:true,
-      text:'SUPERVISOR RECORDING / TAPE 017\n\n"I don’t know if anyone will find this. I can hear him in the corridor. He keeps stopping outside the door.\n\nThey called him Subject Zero One. He was a detainee. He never volunteered for any of this. I saw what they were doing to him, and I kept signing the reports.\n\nThe train was supposed to take everyone out. Then the order came to hold it. They sealed the station while we were still down here.\n\nHe follows the light now. Footsteps, too. If you hear him, turn your torch off. Get out of sight. Stay still.\n\nListen. The emergency circuit powers the exit, but the containment locks are on it too. When you restore power, those locks will open. Go straight to the north civil-defence exit.\n\nPlease. Don’t wait for someone to tell you it’s safe. Nobody’s coming."',color:'#ccbfa5',
+      text:'SUPERVISOR RECORDING / TAPE 017\n\n"I don’t know if anyone will find this. I can hear him in the corridor. He keeps stopping outside the door.\n\nThey called him Subject Zero One. He was a detainee. He never volunteered for any of this. I saw what they were doing to him, and I kept signing the reports.\n\nThe train was supposed to take everyone out. Then the order came to hold it. They sealed the station while we were still down here.\n\nHe follows the light now. Footsteps, too. If you hear him, turn your flashlight off. Get out of sight. Stay still.\n\nListen. The emergency circuit powers the exit, but the containment locks are on it too. When you restore power, those locks will open. Go straight to the north civil-defence exit.\n\nPlease. Don’t wait for someone to tell you it’s safe. Nobody’s coming."',color:'#ccbfa5',
     },
   ],
   lights: [
@@ -344,9 +344,6 @@ for(const [i,y] of [2,2.34,2.68].entries()){
   for(const [j,z] of [.755,1.05].entries())WORLD.geometry.push(propPart(`installed-fuse-cap-${i}-${j}`,'fuse-metal',27.475,y+.04,27.535,y+.18,z,.05,{solid:false,installedOnly:true}));
 }
 WORLD.geometry.push(propPart('evidence-cassette','tool-handle',9.91,19.28,10.13,19.48,1.217,.028,{solid:false,pickupId:'evidence-tape',requiresPower:true}));
-for(const [i,x] of [14.15,14.25,14.34].entries())WORLD.geometry.push(propPart(`drag-mark-${i}`,'drag-mark',x,17.7+i*.08,x+.024,20.3-i*.09,.004,.002,{metres:true,solid:false}));
-for(const [i,y] of [17.8,18.1,18.4].entries())WORLD.geometry.push(propPart(`containment-scratch-${i}`,'drag-mark',13.006,y,13.012,y+.22,1.05+i*.11,.015,{metres:true,solid:false}));
-for(const box of WORLD.geometry)if(['exit-sign','sign-north'].includes(box.id))box.emissive=true;
 WORLD.interiorGroups=interiors.groups;
 for(const box of WORLD.geometry)if(box.id.startsWith('corpse-')&&!box.id.startsWith('corpse-chair'))box.render=false;
 const meshes=[];

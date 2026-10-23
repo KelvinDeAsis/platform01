@@ -7,7 +7,7 @@ const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chr
 const out='qa/evidence/cleanup';mkdirSync(out,{recursive:true});const timings=[];
 const hook='window.qa={get game(){return game},get renderer(){return renderer},pause,beginGameplay,startGame,updateHUD,showScreen};';
 try{
- for(const [name,source] of [['before',execFileSync('git',['show','HEAD:LRT.html'],{encoding:'utf8',maxBuffer:20e6})],['after',readFileSync('LRT.html','utf8')]]){
+ for(const [name,source] of [['before',execFileSync('git',['show','HEAD:Platform01.html'],{encoding:'utf8',maxBuffer:20e6})],['after',readFileSync('Platform01.html','utf8')]]){
   const page=await browser.newPage({viewport:{width:1280,height:720}});
   await page.route('**/*',r=>r.fulfill({contentType:'text/html',body:source.replace('renderer.onAssetReady=()=>',hook+'renderer.onAssetReady=()=>')}));
   await page.goto('http://cleanup.test');
@@ -25,7 +25,7 @@ try{
   const mobile=viewport.width<1000,context=await browser.newContext({viewport,isMobile:mobile,hasTouch:mobile}),page=await context.newPage(),errors=[];
   page.on('pageerror',e=>{errors.push(e.message);console.log('PAGE ERROR',e.message);});
   await page.addInitScript(()=>localStorage.setItem('lrt-intro-completed','true'));
-  await page.route('**/*',r=>r.fulfill({contentType:'text/html',body:readFileSync('LRT.html','utf8').replace('renderer.onAssetReady=()=>',hook+'renderer.onAssetReady=()=>')}));
+  await page.route('**/*',r=>r.fulfill({contentType:'text/html',body:readFileSync('Platform01.html','utf8').replace('renderer.onAssetReady=()=>',hook+'renderer.onAssetReady=()=>')}));
   await page.goto('http://cleanup.test');await page.evaluate(()=>{qa.startGame();qa.beginGameplay();qa.game.battery=10;qa.game.spareBatteries=2;qa.updateHUD();});
   if(mobile){
    const cdp=await context.newCDPSession(page),box=await page.locator('#touch-reload').boundingBox();

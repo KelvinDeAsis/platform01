@@ -2,7 +2,7 @@
 
 Audit date: 2026-10-17 (Asia/Manila).
 
-Latest input/frame-cap revision: 110 regression tests, 26 reporter checks, syntax and standalone checks pass. `LRT.html` is now 6,337,672 bytes, SHA-256 `ecf358715e82e8f4f847a501f11924bd732ddc75f9cb70daeb6b0358eb8f479c`. Pointer-lock coordinate warps are rebased without camera motion; locked clicks no longer capture a drag. Active rendering is capped at 60 FPS including dirty redraws. Synthetic checks cover 60/120/144/240 Hz displays and preserve 125–2000 Hz input. Real mouse/browser acceptance remains unverified. The extended soak and reproducibility results below apply to the preceding artifact hash; they were not repeated for this targeted input change.
+Latest input/frame-cap revision: 110 regression tests, 26 reporter checks, syntax and standalone checks pass. `Platform01.html` is now 6,337,672 bytes, SHA-256 `ecf358715e82e8f4f847a501f11924bd732ddc75f9cb70daeb6b0358eb8f479c`. Pointer-lock coordinate warps are rebased without camera motion; locked clicks no longer capture a drag. Active rendering is capped at 60 FPS including dirty redraws. Synthetic checks cover 60/120/144/240 Hz displays and preserve 125–2000 Hz input. Real mouse/browser acceptance remains unverified. The extended soak and reproducibility results below apply to the preceding artifact hash; they were not repeated for this targeted input change.
 
 Verdict: suitable for staging; public release is not fully verified. No failures were found by the automated checks below. This is not a claim that every possible bug has been eliminated.
 
@@ -15,7 +15,7 @@ Verdict: suitable for staging; public release is not fully verified. No failures
 - `node qa/creature-audio.mjs`: both supplied MP3s decode through FFmpeg and exactly match their embedded bytes. Breath loop is 4.644 seconds; jumpscare is 7.632 seconds. This does not verify perceived volume or browser playback.
 - Regression coverage includes intro gating, pause/resume, note behavior, collisions, creature perception, graphics settings, and synthetic 125–2000 Hz input at simulated 30/60/144 FPS. Physical 2000 Hz hardware is untested.
 
-Release file: `LRT.html`, 6,336,864 bytes.
+Release file: `Platform01.html`, 6,336,864 bytes.
 SHA-256: `c8fc6ac30eec25bb8a2e8af96f3276691675fdceec24e0cbea56ab674b8cd28a`.
 
 ## Remaining release gates
@@ -26,7 +26,7 @@ SHA-256: `c8fc6ac30eec25bb8a2e8af96f3276691675fdceec24e0cbea56ab674b8cd28a`.
 
 ## Static deployment configuration
 
-Deploy only the generated standalone game as the host's `index.html`, or serve `LRT.html` at an explicit game URL. The source `index.html` imports local modules and is not the standalone bundle. Do not upload the entire workspace: it includes development tools, archived assets and QA evidence.
+Deploy only the generated standalone game as the host's `index.html`, or serve `Platform01.html` at an explicit game URL. The source `index.html` imports local modules and is not the standalone bundle. Do not upload the entire workspace: it includes development tools, archived assets and QA evidence.
 
 Use a static HTTPS host with HTML served as `text/html`. Enable gzip/Brotli compression. An embedded game needs a frame policy that permits scripts and pointer lock. A restrictive CSP must account for the current inline module/styles and embedded data images, audio and font; it has not been validated against a production policy. `server.mjs` is a localhost development server, not a configured production service.
 
@@ -34,7 +34,7 @@ Keep the previous known-good standalone file for rollback. Roll back if cold sta
 
 ## Extended verification — 2026-10-17
 
-- Rebuilding produces byte-identical `LRT.html`; all 55 HTML IDs are unique and every literal main-module element reference resolves. No external HTML resource links remain. Main/audio source contains no speech-synthesis API calls. Evidence: `qa/evidence/release/integrity.json`.
+- Rebuilding produces byte-identical `Platform01.html`; all 55 HTML IDs are unique and every literal main-module element reference resolves. No external HTML resource links remain. Main/audio source contains no speech-synthesis API calls. Evidence: `qa/evidence/release/integrity.json`.
 - The embedded flashlight PNG decodes with Pillow at 1254 x 1254 RGBA and its pixels exactly match the source image. Native Canvas initially misclassified its provenance metadata as SVG; the soak harness strips metadata from its test copy only. The shipped PNG is unchanged. This does not prove browser image decoding.
 - Browser inventory exposed only an empty in-app browser and MCP Apps, with no existing game tab or second browser/device available. The prior localhost security restriction was not bypassed. No staging URL was supplied; hosted headers, CSP, iframe permissions and production startup remain untested.
 - Official Pixabay track pages now confirm both named sound effects carry the Pixabay Content License. See the linked asset record for creators, URLs, terms and matching limits.

@@ -1,8 +1,8 @@
 import { WORLD, clearSight } from './world.js';
 
 const CREATURE_AUDIO = {
-  breath: './dragon-studio-beast-growling-463211.mp3',
-  jumpscare: './fuzzy-jumpscare-80560.mp3',
+  breath: './assets/audio/dragon-studio-beast-growling-463211.mp3',
+  jumpscare: './assets/audio/fuzzy-jumpscare-80560.mp3',
 };
 
 /** Station ambience and positional creature audio; silent before a user gesture. */

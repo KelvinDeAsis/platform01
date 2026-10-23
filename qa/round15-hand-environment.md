@@ -16,4 +16,4 @@ Sixteen exposure variants are prepared once after the embedded image decodes. Ea
 
 The browser tool previously rejected localhost access under its security policy. No retry or alternative browser surface was used. The saved images are initialized offline renders; live browser visual acceptance and FPS were not verified.
 
-Standalone: `LRT.html`, **1,412,428 bytes**, SHA-256 `c74e5e7a54ca5f41d7e9a302b259461928ef7c581e9800e16d2a3b82f96b4a6c`.
+Standalone: `Platform01.html`, **1,412,428 bytes**, SHA-256 `c74e5e7a54ca5f41d7e9a302b259461928ef7c581e9800e16d2a3b82f96b4a6c`.

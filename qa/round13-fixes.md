@@ -41,4 +41,4 @@ Detailed pitched views remain more expensive than level column rendering. The ex
 
 The browser tool's security policy previously rejected localhost access. No retry, workaround or alternative browser surface was used. Live browser screenshots, pointer-lock behavior, console output, movement continuity on a physical mouse and live frame rate could not be verified in this round. Native render images and executable control checks are explicitly separate evidence.
 
-Final standalone: `LRT.html`, **165,724 bytes**, SHA-256 `2ad9634c503a6ef853fe698a1984b12130a971354fdb459367af349c84522b09`.
+Final standalone: `Platform01.html`, **165,724 bytes**, SHA-256 `2ad9634c503a6ef853fe698a1984b12130a971354fdb459367af349c84522b09`.

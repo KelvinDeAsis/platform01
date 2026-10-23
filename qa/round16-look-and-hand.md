@@ -30,4 +30,4 @@ At the existing adaptive floor of 352 × 220 and 0.4-radian pitch, independent n
 
 These are initialized offline measurements, not browser FPS. The browser tool previously rejected localhost access under its security policy; no retry or alternative surface was used. Physical mouse behavior, live browser frame pacing and live visual acceptance remain unverified. The agents found no remaining concrete projection failure in the tested scenarios.
 
-Standalone: `LRT.html`, **1,416,896 bytes**, SHA-256 `7914429957bd41d30b76605b04ab13e07b416d11f9a8660285d8b2fea63baf3b`.
+Standalone: `Platform01.html`, **1,416,896 bytes**, SHA-256 `7914429957bd41d30b76605b04ab13e07b416d11f9a8660285d8b2fea63baf3b`.

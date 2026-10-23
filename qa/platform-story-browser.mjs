@@ -6,9 +6,9 @@ const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chr
 try{
  const context=await browser.newContext({viewport:{width:1200,height:760}}),page=await context.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
- const html=readFileSync('LRT.html','utf8').replace('renderer.onAssetReady=()=>','window.__storyQA={get game(){return game},get screen(){return screen},get elapsed(){return introElapsed}};renderer.onAssetReady=()=>');
- await page.route('**/LRT.html',route=>route.fulfill({status:200,contentType:'text/html',body:html}));
- await page.goto('http://127.0.0.1:4178/LRT.html');assert.equal(await page.title(),'Platform 01 - Horror');
+ const html=readFileSync('Platform01.html','utf8').replace('renderer.onAssetReady=()=>','window.__storyQA={get game(){return game},get screen(){return screen},get elapsed(){return introElapsed}};renderer.onAssetReady=()=>');
+ await page.route('**/Platform01.html',route=>route.fulfill({status:200,contentType:'text/html',body:html}));
+ await page.goto('http://127.0.0.1:4178/Platform01.html');assert.equal(await page.title(),'Platform 01 - Horror');
  await page.locator('#start-button').click();
  assert.equal(await page.locator('#intro-skip').isVisible(),false);
  assert.equal(await page.locator('#intro-next').isDisabled(),true);

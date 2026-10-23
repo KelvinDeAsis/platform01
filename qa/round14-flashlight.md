@@ -4,7 +4,7 @@ Date: 2026-10-14 (Asia/Manila). Completed by the main agent.
 
 Replaced the upright procedural torch and drawn fingers with a transparent reference-based hand/flashlight overlay. The right hand grips the black cylindrical barrel from above, its thumb supports the underside, the head points diagonally away to the left, and the forearm leaves the lower-right edge. The PNG was produced by the built-in image generation tool; the saved asset and exact prompt are in `assets/flashlight-hand-prompt.md`.
 
-The PNG is embedded in `torch-asset.js` and bundled into `LRT.html`. Each renderer decodes it once and caches small lit/unlit versions. Rendering draws one cached image under one shared movement transform, keeping the hand and torch connected through walking, running, crouching and camera pitch changes. Asset readiness requests a redraw, including when the game is paused. The flashlight beam, battery, noise/light detection and gameplay rules retain their existing behavior.
+The PNG is embedded in `torch-asset.js` and bundled into `Platform01.html`. Each renderer decodes it once and caches small lit/unlit versions. Rendering draws one cached image under one shared movement transform, keeping the hand and torch connected through walking, running, crouching and camera pitch changes. Asset readiness requests a redraw, including when the game is paused. The flashlight beam, battery, noise/light detection and gameplay rules retain their existing behavior.
 
 ## Verification
 
@@ -17,4 +17,4 @@ The PNG is embedded in `torch-asset.js` and bundled into `LRT.html`. Each render
 
 Live browser verification remains unavailable because the browser tool previously rejected localhost access under its security policy. No retry or alternative browser surface was used.
 
-Final standalone: `LRT.html`, **1,410,895 bytes**, SHA-256 `a0aa57b0702dd93600565bfab6deed6f69aa81e758f8e65e0b1c21a618d69042`.
+Final standalone: `Platform01.html`, **1,410,895 bytes**, SHA-256 `a0aa57b0702dd93600565bfab6deed6f69aa81e758f8e65e0b1c21a618d69042`.

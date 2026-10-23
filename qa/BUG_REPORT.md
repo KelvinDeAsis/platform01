@@ -233,7 +233,7 @@ The reporter directly opened and viewed the supplied images; root performed brow
 - **LRT-005 passed:** root reports the ordinary pause clock remains 02:17:03. Reporter viewed `round2-pause-a.png` and `round2-pause-b.png` showing the same paused screen; these image files are not byte-identical and are not claimed as a pixel-equality test. Independent actual-main-module mocked pause/note tests verify frozen simulation/render time and stopped audio movement.
 - **Full objective replay:** `round2-autoplayer-pass.png` and `round2-autoplayer-result.txt` show the browser fixture completing three fuses, generator, exit with active AI: **won, 46.233 simulated seconds, 3/3 fuses, power ON, stamina 100, 2,779 control ticks**. The displayed 0.33 real seconds is accelerated fixture time, not a manually completed 46-second browser run. The final creature is searching/moving. Source review confirms position movement uses `updateGame`, aiming uses the normal relative mouse-look relationship, and objectives use `interact`.
 - Root reports no new error/warning logs in ordinary gameplay or fixture. The reporter has no direct browser console access and attributes this observation to root.
-- The reporter independently checked that `LRT.html` contains the exact current bodies of all five game modules and current CSS, avoiding a stale standalone artifact.
+- The reporter independently checked that `Platform01.html` contains the exact current bodies of all five game modules and current CSS, avoiding a stale standalone artifact.
 - No additional reproducible defect was found in these acceptance replays. LRT-001–009 are passed. The concrete LRT-009 regression discovered during the first fix was corrected and independently retested before this closure.
 
 ### Round 4 — Coordinator completion and browser retest
@@ -249,7 +249,7 @@ The three helper agents stopped at the account usage limit. Root retained their 
 - **Full objective replay passed:** `round4-autoplayer-result.txt` / `round4-autoplayer-pass.png` show **won, 46.833 simulated seconds, 3/3 fuses, power ON, stamina 100, 2,815 control ticks**. Creature AI is active and chasing at the finish. The 0.18 real seconds shown is accelerated fixture time, not a manual run duration. The route uses normal movement/sprint and interact rules, with relative camera aiming; position is never teleported by the controller.
 - **Ordinary browser controls passed:** the final standalone accepts a 2.5-second Shift+W hold and reaches Platform 01 at clock 02:17:02; retreat and arrow-turn work, then Escape pauses at 02:17:09. The game remains paused for the user. No warning/error console logs were returned for either tab. One observed ordinary-render sample was 12.7 ms; this is not a long-session performance benchmark.
 - **Checks:** `npm run qa` passes six module syntax checks, **23 regression tests**, **13 reporter checks**, and the single-file build. The wall-U sampling test isolates walls from the new exit surface; added actual-renderer tests cover low-prop depth and eight-view selection.
-- **Final candidate:** `LRT.html`, **111,922 bytes**, SHA-256 `d500145b01da7d99694b1c48bf9cbc4de7f74e47341495486e2d460515c374e2`. Browser replay uses this candidate. No new reproducible defect remained in these tested scenarios.
+- **Final candidate:** `Platform01.html`, **111,922 bytes**, SHA-256 `d500145b01da7d99694b1c48bf9cbc4de7f74e47341495486e2d460515c374e2`. Browser replay uses this candidate. No new reproducible defect remained in these tested scenarios.
 
 ### Round 5 — Bench and plank shape correction
 
@@ -257,7 +257,7 @@ The user supplied two ordinary-game screenshots. The first shows a long dark rec
 
 The bench is now built from a thin seat, separated back slats, two front supports, back posts and a low footrail. The centre underside has open space in the rendered geometry. The plank pile is four thin boards with staggered widths, depths and heights. Each part retains a solid footprint, so movement cannot pass through visible material. Distinct wood and metal textures describe the parts. The fixed wall signs and boarded door remain separate scenery.
 
-`npm run qa` passes six syntax checks, **25 regression tests**, **13 reporter checks**, and the standalone build. New tests assert open bench undersides, multiple slats and supports, thin distinct plank boards, walk blocking, and reachability. The full simulated escape test still passes. Current standalone: `LRT.html`, **114,201 bytes**, SHA-256 `2a264d6824f61f32650638684e8b2aac5ea195b3473e750d21a6f20c2bc55fbb`.
+`npm run qa` passes six syntax checks, **25 regression tests**, **13 reporter checks**, and the standalone build. New tests assert open bench undersides, multiple slats and supports, thin distinct plank boards, walk blocking, and reachability. The full simulated escape test still passes. Current standalone: `Platform01.html`, **114,201 bytes**, SHA-256 `2a264d6824f61f32650638684e8b2aac5ea195b3473e750d21a6f20c2bc55fbb`.
 
 Browser verification was attempted against the current local game but rejected by the browser tool's URL protocol policy, which explicitly prohibited retrying through another browser route. The structural fix and checks are complete; a fresh visual screenshot and playtest are still required before marking LRT-018–019 passed.
 
@@ -275,7 +275,7 @@ The power-state fixture deliberately toggles power to compare materials; it is n
 
 `npm run qa` passes six syntax checks, **27 regression tests**, **15 reporter checks**, and the standalone build. New checks cover ceiling clearance, reachable assembled fixtures, raised undersides, low top-plane depth and actual power-state material selection. No warning/error logs were returned for either successful browser tab. One ordinary scene initially sampled 40.4 ms; after removing per-ray slab arrays, culling geometry outside the view and skipping wall-covered floor work, subsequent ordinary-view samples were **26.2 ms and 23.5 ms**. These are spot measurements, not an exhaustive performance benchmark.
 
-Final standalone: `LRT.html`, **123,541 bytes**, SHA-256 `e3345df8d55c8d834159865c438e596380acb29c01741b5a5a7c7bf632fa2827`. Historical round-4 and round-5 fingerprints remain recorded with their respective evidence. No further reproducible visual issue remained in this inspection scope; other devices, all possible camera/input states and long sessions are not exhaustively verified.
+Final standalone: `Platform01.html`, **123,541 bytes**, SHA-256 `e3345df8d55c8d834159865c438e596380acb29c01741b5a5a7c7bf632fa2827`. Historical round-4 and round-5 fingerprints remain recorded with their respective evidence. No further reproducible visual issue remained in this inspection scope; other devices, all possible camera/input states and long sessions are not exhaustively verified.
 
 ### Round 7 — Adjustable field of view
 
@@ -307,7 +307,7 @@ These short fixed-camera measurements show approximately 46–68% less rendering
 
 The rebuilt ordinary standalone was opened with the user's saved 100° FOV. Start, flashlight/clock updates and pause were observed. Native sprint/turn inputs were issued; this brief check does not establish a full manual route or sustained frame rate. One ordinary-view render sampled 9.5 ms at **472 × 400**, scale 1.00. Root inspected `round8-gameplay.png` from disk. Browser warning/error logs were empty, and the game was left paused. `npm run qa` passes six syntax checks, **27 regression tests**, **20 reporter checks**, and the standalone build.
 
-Final standalone: `LRT.html`, **128,048 bytes**, SHA-256 `5d60f3270e3f4e006df71455b4a7b83a9b49270d2763f47881b9fdfa5c285f13`.
+Final standalone: `Platform01.html`, **128,048 bytes**, SHA-256 `5d60f3270e3f4e006df71455b4a7b83a9b49270d2763f47881b9fdfa5c285f13`.
 
 ### Round 9 — Close objects and creature lag
 
@@ -334,7 +334,7 @@ Root inspected close-booth before/after screenshots and complete creature poses 
 
 `npm run qa` passes six syntax checks, **27 regression tests**, **23 reporter checks** and the standalone build. No warning/error logs were returned for the successful browser fixtures or rebuilt ordinary game. The actual game tab was reloaded, started and left paused with the saved 100° FOV. Verification was performed by root; no independent final agent sign-off is claimed.
 
-Final standalone: `LRT.html`, **130,037 bytes**, SHA-256 `ba632a8c2f1efe83c3d5a819b8d0acf57aeee49975e26a1a261f220b83df3dfd`. Reproduce the close-range comparison at `/qa/performance-close.html`.
+Final standalone: `Platform01.html`, **130,037 bytes**, SHA-256 `ba632a8c2f1efe83c3d5a819b8d0acf57aeee49975e26a1a261f220b83df3dfd`. Reproduce the close-range comparison at `/qa/performance-close.html`.
 
 ## Round 10 — Longer train and tunnel (2026-10-13)
 
@@ -376,7 +376,7 @@ Fixed reversed left/right creature profiles that made lateral travel appear back
 
 ## Repeatable checks and evidence
 
-Historical round 2 standalone: `LRT.html`, 102,425 bytes, SHA-256 `72865478f381dca8201c962b6646d68f5c927e92d7cd23789deea4e9a5e90f1c`.
+Historical round 2 standalone: `Platform01.html`, 102,425 bytes, SHA-256 `72865478f381dca8201c962b6646d68f5c927e92d7cd23789deea4e9a5e90f1c`.
 
 ### Subsequent round — New user findings, baseline isolated before fixes
 

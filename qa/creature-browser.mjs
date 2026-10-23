@@ -8,10 +8,10 @@ const context=await browser.newContext({viewport:{width:1100,height:700}}),page=
 const errors=[],failed=[],requests=[];
 page.on('pageerror',e=>errors.push(e.message));page.on('requestfailed',r=>failed.push(r.url()));page.on('request',r=>requests.push(r.url()));
 // QA-only instrumentation: creature checks model a returning player; intro gating is covered separately.
-const source=readFileSync('LRT.html','utf8');
+const source=readFileSync('Platform01.html','utf8');
 const instrumented=source.replace('renderer.onAssetReady=()=>','introCompleted=true;window.__creatureQA={renderer,get game(){return game},get screen(){return screen},freeze(){screen="audit";renderDirty=false;}};renderer.onAssetReady=()=>');
-await page.route('**/LRT.html',route=>route.fulfill({status:200,contentType:'text/html',body:instrumented}));
-await page.goto('http://127.0.0.1:4189/LRT.html');
+await page.route('**/Platform01.html',route=>route.fulfill({status:200,contentType:'text/html',body:instrumented}));
+await page.goto('http://127.0.0.1:4189/Platform01.html');
 await page.waitForFunction(()=>window.__creatureQA?.renderer.creatureLoaded);
 const ready=await page.evaluate(async()=>({creature:await window.__creatureQA.renderer.creatureReady,torch:await window.__creatureQA.renderer.torchReady}));
 assert.equal(ready.creature,true);assert.equal(ready.torch,true);
@@ -58,5 +58,5 @@ await cold.locator('#start-button').click();await cold.locator('#intro-skip').cl
 await cold.close();await context.setOffline(false);
 assert.equal(errors.length,0);assert.equal(failed.length,0);
 assert.equal(requests.filter(url=>/\.glb(?:\?|$)|three\.module|game-sprite-atlas|face-reference-texture/.test(url)).length,0);
-const report={scope:'Browser gameplay and controlled actual renderer snapshots from bundled LRT.html; test-only state access',ready,startMovementPauseResume:true,pausedGaitFrozen:true,offlineRendering:true,coldOfflineDocumentLoad:true,guardBloodViews:true,groundShadowView:true,mobileViewport:true,noRuntimeGLBOrThreeRequests:true,pageErrors:errors,failedRequests:failed,frames,resourceRequests:requests.filter(u=>!u.startsWith('data:'))};
+const report={scope:'Browser gameplay and controlled actual renderer snapshots from bundled Platform01.html; test-only state access',ready,startMovementPauseResume:true,pausedGaitFrozen:true,offlineRendering:true,coldOfflineDocumentLoad:true,guardBloodViews:true,groundShadowView:true,mobileViewport:true,noRuntimeGLBOrThreeRequests:true,pageErrors:errors,failedRequests:failed,frames,resourceRequests:requests.filter(u=>!u.startsWith('data:'))};
 writeFileSync('qa/evidence/creature-browser-validation.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));await browser.close();

@@ -40,6 +40,6 @@ Exact parity passed for 441 routes, 10,000 collision segments and all 21,600 com
 
 The coordinator ran six module syntax checks, 29 regression tests, 23 reporter checks, standalone build and a separate syntax check of the bundled inline script. All passed. The active-AI escape regression remains passing.
 
-Final `LRT.html`: 137,153 bytes; SHA-256 `a8bd5bdd275bc82c18afff558b0e28bc42db3fee005fb726c9e47d1fffee550e`.
+Final `Platform01.html`: 137,153 bytes; SHA-256 `a8bd5bdd275bc82c18afff558b0e28bc42db3fee005fb726c9e47d1fffee550e`.
 
 The browser tool rejected access to the localhost game under its security policy. No alternate browser surface or workaround was attempted. This round has no live-browser timing, screenshot, console, input or appearance acceptance. `/qa/performance-round11.html` remains available as a reproducible browser benchmark fixture. Renderer bounds/material caches assume the station geometry is static after construction, which matches current gameplay; future movable or added scenery requires cache refresh support.

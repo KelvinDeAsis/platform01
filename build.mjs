@@ -9,8 +9,9 @@ const [html,css,camera,interiors,world,simulation,torch,creature,renderer,audio,
 ].map(read));
 let embeddedAudio=audio;
 for(const name of ['dragon-studio-beast-growling-463211.mp3','fuzzy-jumpscare-80560.mp3']){
-  const data=(await readFile(new URL(name,root))).toString('base64');
-  embeddedAudio=embeddedAudio.replace(`'./${name}'`,`'data:audio/mpeg;base64,${data}'`);
+  const path=`assets/audio/${name}`;
+  const data=(await readFile(new URL(path,root))).toString('base64');
+  embeddedAudio=embeddedAudio.replace(`'./${path}'`,`'data:audio/mpeg;base64,${data}'`);
 }
 const script = [
   wrap('PITCH_LIMIT, wrapYaw, applyLook, cameraBasis, projectPoint',camera),
@@ -30,7 +31,7 @@ const result = html
 const bundle = result+'\n<!-- Bundled Caveat font license:\n'+await read('assets/fonts/OFL.txt')+'\n-->';
 await mkdir(new URL('github-public/',root),{recursive:true});
 await Promise.all([
-  writeFile(new URL('LRT.html',root),bundle,'utf8'),
+  writeFile(new URL('Platform01.html',root),bundle,'utf8'),
   writeFile(new URL('github-public/index.html',root),bundle,'utf8'),
 ]);
-console.log('Created LRT.html and github-public/index.html — complete game, no downloads or server required.');
+console.log('Created Platform01.html and github-public/index.html — complete game, no downloads or server required.');

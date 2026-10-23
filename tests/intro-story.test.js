@@ -98,7 +98,7 @@ test('intro pan stops on pause and reduced motion retains the original shot fram
 
 test('the sealed booth has a notice reachable and readable from the concourse',()=>{
  const notice=WORLD.objects.find(o=>o.id==='note-booth'),g=createGame();
- assert.ok(notice.mounted);assert.ok(findPath(WORLD.spawn,notice).length);Object.assign(g.player,{x:10.24,y:20.8,yaw:-Math.PI/2,pitch:0});
+ assert.ok(notice.mounted);assert.ok(findPath(WORLD.spawn,notice).length);Object.assign(g.player,{x:notice.x,y:20.8,yaw:-Math.PI/2,pitch:Math.atan2(notice.height-WORLD.eyeHeight,20.8-notice.y)});
  assert.equal(getTarget(g)?.id,'note-booth');const event=interact(g);assert.match(event.text,/THREE CERAMIC FUSES/);assert.match(event.text,/NORTHEAST CORNER/);
  assert.equal(bodyClearPath({x:11.7,y:18.5},{x:10.7,y:18.5}),false);assert.equal(findPath(WORLD.spawn,{x:9.8,y:18.5}).length,0);
  assert.ok(WORLD.geometry.some(b=>b.id==='wall-order'&&b.label==='ORDER|IS SAFETY'));assert.ok(!WORLD.geometry.some(b=>b.label?.includes('HEAR YOU')));

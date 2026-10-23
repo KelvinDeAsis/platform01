@@ -51,5 +51,5 @@ for(let i=0;i<1800;i++){
  if((i+1)%300===0){globalThis.gc?.();memory.push({frame:i+1,...process.memoryUsage()});console.log(`Rendered ${i+1}/1800 frames`);}
 }
 const timings=Object.fromEntries(Object.entries(samples).map(([mode,values])=>{values.sort((a,b)=>a-b);return [mode,{frames:values.length,medianMs:values[Math.floor(values.length*.5)],p95Ms:values[Math.floor(values.length*.95)]}];}));
-const result={scope:'Native Node/Canvas synthetic workload; not browser FPS, elapsed real gameplay, GPU memory or audio listening',artifactSha256:createHash('sha256').update(readFileSync('LRT.html')).digest('hex'),simulation:{steps,simulatedSeconds:Math.round(activeSeconds),deathRestarts:deaths},render:{frames:1800,timings,memory},passed:true};
+const result={scope:'Native Node/Canvas synthetic workload; not browser FPS, elapsed real gameplay, GPU memory or audio listening',artifactSha256:createHash('sha256').update(readFileSync('Platform01.html')).digest('hex'),simulation:{steps,simulatedSeconds:Math.round(activeSeconds),deathRestarts:deaths},render:{frames:1800,timings,memory},passed:true};
 mkdirSync('qa/evidence/release',{recursive:true});writeFileSync('qa/evidence/release/soak.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));

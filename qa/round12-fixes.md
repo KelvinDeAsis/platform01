@@ -25,4 +25,4 @@ The final offline native-Canvas timing run used five warm-up and twelve measured
 
 Browser tool security policy previously rejected localhost access. No workaround or alternative browser surface was used. This round therefore does not claim live pointer-lock, mouse-device behavior, browser screenshots, console cleanliness or browser frame-rate acceptance. `qa/visual-check.html` now includes physical-fuse, booth-body, pitch, FOV, read/collect and full-turn controls for browser reproduction. Its accelerated active-AI player remains available.
 
-Final standalone: `LRT.html`, **154,092 bytes**, SHA-256 `258b9df088ad850ca07959769b99cac384154da76e3e5a24c073fac3189aef2c`.
+Final standalone: `Platform01.html`, **154,092 bytes**, SHA-256 `258b9df088ad850ca07959769b99cac384154da76e3e5a24c073fac3189aef2c`.

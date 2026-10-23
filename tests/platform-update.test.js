@@ -109,7 +109,7 @@ test('booth and exit pursuit routes make progress without teleporting or penetra
     assert.ok(traveled>5);assert.equal(game.phase,'dead','visible player near an objective must remain reachable');
   }
 });
-test('lighting startup advances north to south, then remains steady and exit signs stay emissive',()=>{
+test('lighting startup advances north to south, then remains steady and signs use scene lighting',()=>{
   const renderer=Object.create(StationRenderer.prototype),game=createGame();renderer.lightGame=game;
   const dark=renderer.stationAmbient(.5,14,20);power(game);game.elapsed=2;
   assert.ok(renderer.stationAmbient(.5,14,2)>renderer.stationAmbient(.5,14,24));
@@ -117,7 +117,7 @@ test('lighting startup advances north to south, then remains steady and exit sig
   const samples=[];for(let t=10;t<30;t+=.1){game.elapsed=t;samples.push(renderer.stationAmbient(.5,14,20));}
   assert.ok(Math.max(...samples)-Math.min(...samples)<1e-8);
   game.tapeAt=game.elapsed;game.finalHunt=true;game.elapsed+=.8;const dip=renderer.stationAmbient(.5,14,20);assert.equal(dip,samples[0]);
-  assert.ok(WORLD.geometry.filter(b=>['exit-sign','sign-north'].includes(b.id)).every(b=>b.emissive));
+  assert.ok(WORLD.geometry.filter(b=>['exit-sign','sign-north'].includes(b.id)).every(b=>!b.emissive));
 });
 test('independent audio buses preserve master volume, mute and ordered generator startup',()=>{
   const audio=new HorrorAudio(),values={},gain=key=>({gain:{setTargetAtTime(v){values[key]=v;}}});
@@ -136,6 +136,16 @@ test('removed props and markers leave no geometry or interactions',()=>{
  assert.ok(target.height>=lever.base&&target.height<=lever.base+lever.height);
  const vertices=WORLD.meshes.find(m=>m.id==='interior-battery-cylinder').faces.flat();
  assert.ok(Math.abs(Math.max(...vertices.map(v=>v.z))-1.2744)<1e-6);
+});
+test('booth notice clears the compartment and title, and floor drag lines are absent',()=>{
+ const notice=WORLD.geometry.find(b=>b.id==='booth-maintenance-notice');
+ const compartment=WORLD.geometry.filter(b=>b.id.startsWith('evidence-compartment'));
+ assert.ok(compartment.every(b=>b.x2<notice.x1));
+ const title=WORLD.geometry.find(b=>b.id==='booth-title');
+ assert.ok(title.x2<notice.x1);
+ const target=WORLD.objects.find(o=>o.id==='note-booth');
+ assert.ok(target.x>notice.x1&&target.x<notice.x2&&target.height>notice.base&&target.height<notice.base+notice.height);
+ assert.ok(!WORLD.geometry.some(b=>b.id.startsWith('drag-mark-')));
 });
 test('automatic quality increases only with headroom and backs down under load',()=>{
  const r=Object.create(StationRenderer.prototype);r.renderScale=1;r.setGraphics('auto');

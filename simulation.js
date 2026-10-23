@@ -284,7 +284,7 @@ export function updateGame(game, dt, input = {}) {
       game.battery = Math.max(0, game.battery - 0.28 * step);
       if (game.battery === 0) {
         game.flashlight = false;
-        game.events.push({ type: 'light', text: 'Torch depleted. Leave it off to recover charge.' });
+        game.events.push({ type: 'light', text: 'Flashlight depleted. Leave it off to recover charge.' });
       }
     } else game.battery = Math.min(100, game.battery + 0.4 * step);
     moveEnemy(game, step);

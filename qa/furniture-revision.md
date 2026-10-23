@@ -47,7 +47,7 @@ The largest measured increase is 2.862ms in the full-resolution signal scene. Re
 
 ## Files
 
-- Game: `LRT.html`.
+- Game: `Platform01.html`.
 - Updated blueprint: `LRT-map-blueprint.png`, with opening-direction arrows.
 - Native evidence, comparisons and measurements: `qa/evidence/furniture-revision/`.
 - Previous furnished version preserved under `artifacts/interior-orientation-before/`.

@@ -19,7 +19,7 @@ Implemented 15 October 2026.
 - N5 identity wallet and N6 surveillance photographs are removed, including their floor sheets and indicators. Their blueprint IDs are retired rather than reassigned.
 - N8 retains its physical recorder and can be replayed on every visit. The written `[The reel ends in static.]` cue is removed; the original dialogue is preserved.
 - N8 uses a bundled original formant-synthesized male track with tense pacing, pitch variation, tremor, procedural breaths, and tape hiss. No human speaker sample or cloned voice is used. It ends with 2.45 seconds of synthesized static. Generator and provenance are in `assets/audio/README.md`.
-- The 28.118 second source is encoded as a 225740-byte MP3 and embedded in `recorder-asset.js` and `LRT.html`. It requires no network or installed speech voice. It decodes once and creates a fresh source per replay. Closing the transcript, pausing, muting, setting volume to zero, losing focus, or disposing audio cancels playback and pending start requests.
+- The 28.118 second source is encoded as a 225740-byte MP3 and embedded in `recorder-asset.js` and `Platform01.html`. It requires no network or installed speech voice. It decodes once and creates a fresh source per replay. Closing the transcript, pausing, muting, setting volume to zero, losing focus, or disposing audio cancels playback and pending start requests.
 
 ## Verification
 

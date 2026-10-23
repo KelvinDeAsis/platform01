@@ -37,7 +37,7 @@ Browser visual inspection covered the waiting area, signal console, north-exit s
 
 The rebuilt standalone also passed title → Play → intro skip → gameplay → pause in the local browser. Fuses, battery and stamina initialized correctly. No warnings or errors were captured in that smoke test; the updated preview was left paused.
 
-These are rendering-cost measurements, not a promise of 60 FPS on every device. Physical low-spec phones, long thermal runs and sustained full-game FPS are not measured. The existing 60 FPS ceiling and automatic quality scaling remain in place. Release artifacts are rebuilt in both `LRT.html` and `github-public/index.html`; production publication uses the Git-connected `main` branch.
+These are rendering-cost measurements, not a promise of 60 FPS on every device. Physical low-spec phones, long thermal runs and sustained full-game FPS are not measured. The existing 60 FPS ceiling and automatic quality scaling remain in place. Release artifacts are rebuilt in both `Platform01.html` and `github-public/index.html`; production publication uses the Git-connected `main` branch.
 
 ## Appearance
 

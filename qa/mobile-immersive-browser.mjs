@@ -6,10 +6,10 @@ const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chr
 try{
  const context=await browser.newContext({viewport:{width:390,height:780},isMobile:true,hasTouch:true}),page=await context.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
- const html=readFileSync('LRT.html','utf8').replace('renderer.onAssetReady=()=>','window.__mobileQA={get game(){return game},get screen(){return screen},get move(){return touchMove},get sprint(){return touchSprint},updateHUD};renderer.onAssetReady=()=>');
- await page.route('**/LRT.html',route=>route.fulfill({status:200,contentType:'text/html',body:html}));
+ const html=readFileSync('Platform01.html','utf8').replace('renderer.onAssetReady=()=>','window.__mobileQA={get game(){return game},get screen(){return screen},get move(){return touchMove},get sprint(){return touchSprint},updateHUD};renderer.onAssetReady=()=>');
+ await page.route('**/Platform01.html',route=>route.fulfill({status:200,contentType:'text/html',body:html}));
  await page.addInitScript(()=>localStorage.setItem('lrt-intro-completed','true'));
- await page.goto('http://127.0.0.1:4178/LRT.html');
+ await page.goto('http://127.0.0.1:4178/Platform01.html');
  await page.evaluate(()=>{document.documentElement.requestFullscreen=async()=>{throw Error('denied');};});
  await page.locator('#mobile-fullscreen-play').tap();
  assert.equal(await page.evaluate(()=>__mobileQA.screen),'intro');assert.match(await page.locator('#display-status').textContent(),/denied/);assert.ok(await page.locator('#display-status').isVisible());

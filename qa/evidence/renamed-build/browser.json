@@ -1,0 +1,238 @@
+{
+  "browserEmulation": true,
+  "physicalDeviceTesting": false,
+  "reports": [
+    {
+      "name": "standalone-desktop",
+      "progression": {
+        "earlyExit": {
+          "type": "locked",
+          "text": "Security lock has no power. Restore the emergency generator."
+        },
+        "closedTape": "Recover the station’s three fuses",
+        "full": {
+          "type": "pickup",
+          "id": "booth-battery",
+          "text": "Spare battery stored. Reload when needed."
+        },
+        "battery": {
+          "type": "info",
+          "restored": 30,
+          "text": "Battery reloaded +30%."
+        },
+        "install": {
+          "type": "install",
+          "text": "Three fuses installed. READY. Pull the generator lever."
+        },
+        "beforeLever": false,
+        "power": {
+          "type": "power",
+          "text": "Generator starting. Containment locks released. Recover the tape at the ticket booth."
+        },
+        "afterPowerHunt": false,
+        "powerAt": 0.013999999999627562,
+        "repeatedPowerAt": 0.013999999999627562,
+        "noEvidence": {
+          "type": "locked",
+          "text": "Evidence required. Recover the tape at the ticket booth."
+        },
+        "tape": {
+          "type": "hunt",
+          "text": "Evidence secured. Reach the north exit."
+        },
+        "screenAfterTape": "playing",
+        "objective": "Evidence secured. Reach the north exit.",
+        "hunt": true,
+        "win": {
+          "type": "won",
+          "text": "You escaped the station."
+        }
+      },
+      "lighting": {
+        "false/false": 15.589690864690864,
+        "false/true": 24.532345432345434,
+        "true/false": 50.68466533466533,
+        "true/true": 59.66240981240981
+      },
+      "pageErrors": []
+    },
+    {
+      "name": "published-desktop",
+      "progression": {
+        "earlyExit": {
+          "type": "locked",
+          "text": "Security lock has no power. Restore the emergency generator."
+        },
+        "closedTape": "Recover the station’s three fuses",
+        "full": {
+          "type": "pickup",
+          "id": "booth-battery",
+          "text": "Spare battery stored. Reload when needed."
+        },
+        "battery": {
+          "type": "info",
+          "restored": 30,
+          "text": "Battery reloaded +30%."
+        },
+        "install": {
+          "type": "install",
+          "text": "Three fuses installed. READY. Pull the generator lever."
+        },
+        "beforeLever": false,
+        "power": {
+          "type": "power",
+          "text": "Generator starting. Containment locks released. Recover the tape at the ticket booth."
+        },
+        "afterPowerHunt": false,
+        "powerAt": 0.002900000000000091,
+        "repeatedPowerAt": 0.002900000000000091,
+        "noEvidence": {
+          "type": "locked",
+          "text": "Evidence required. Recover the tape at the ticket booth."
+        },
+        "tape": {
+          "type": "hunt",
+          "text": "Evidence secured. Reach the north exit."
+        },
+        "screenAfterTape": "playing",
+        "objective": "Evidence secured. Reach the north exit.",
+        "hunt": true,
+        "win": {
+          "type": "won",
+          "text": "You escaped the station."
+        }
+      },
+      "lighting": {
+        "false/false": 15.589690864690864,
+        "false/true": 24.532345432345434,
+        "true/false": 50.68466533466533,
+        "true/true": 59.66240981240981
+      },
+      "pageErrors": []
+    },
+    {
+      "name": "standalone-mobile",
+      "progression": {
+        "earlyExit": {
+          "type": "locked",
+          "text": "Security lock has no power. Restore the emergency generator."
+        },
+        "closedTape": "Recover the station’s three fuses",
+        "full": {
+          "type": "pickup",
+          "id": "booth-battery",
+          "text": "Spare battery stored. Reload when needed."
+        },
+        "battery": {
+          "type": "info",
+          "restored": 30,
+          "text": "Battery reloaded +30%."
+        },
+        "install": {
+          "type": "install",
+          "text": "Three fuses installed. READY. Pull the generator lever."
+        },
+        "beforeLever": false,
+        "power": {
+          "type": "power",
+          "text": "Generator starting. Containment locks released. Recover the tape at the ticket booth."
+        },
+        "afterPowerHunt": false,
+        "powerAt": 0.008299999999999955,
+        "repeatedPowerAt": 0.008299999999999955,
+        "noEvidence": {
+          "type": "locked",
+          "text": "Evidence required. Recover the tape at the ticket booth."
+        },
+        "tape": {
+          "type": "hunt",
+          "text": "Evidence secured. Reach the north exit."
+        },
+        "screenAfterTape": "playing",
+        "objective": "Evidence secured. Reach the north exit.",
+        "hunt": true,
+        "win": {
+          "type": "won",
+          "text": "You escaped the station."
+        }
+      },
+      "lighting": {
+        "false/false": 18.202292899408285,
+        "false/true": 28.784250955374752,
+        "true/false": 60.426050912228796,
+        "true/true": 70.81389453895464
+      },
+      "pageErrors": []
+    },
+    {
+      "name": "published-mobile",
+      "progression": {
+        "earlyExit": {
+          "type": "locked",
+          "text": "Security lock has no power. Restore the emergency generator."
+        },
+        "closedTape": "Recover the station’s three fuses",
+        "full": {
+          "type": "pickup",
+          "id": "booth-battery",
+          "text": "Spare battery stored. Reload when needed."
+        },
+        "battery": {
+          "type": "info",
+          "restored": 30,
+          "text": "Battery reloaded +30%."
+        },
+        "install": {
+          "type": "install",
+          "text": "Three fuses installed. READY. Pull the generator lever."
+        },
+        "beforeLever": false,
+        "power": {
+          "type": "power",
+          "text": "Generator starting. Containment locks released. Recover the tape at the ticket booth."
+        },
+        "afterPowerHunt": false,
+        "powerAt": 0,
+        "repeatedPowerAt": 0,
+        "noEvidence": {
+          "type": "locked",
+          "text": "Evidence required. Recover the tape at the ticket booth."
+        },
+        "tape": {
+          "type": "hunt",
+          "text": "Evidence secured. Reach the north exit."
+        },
+        "screenAfterTape": "playing",
+        "objective": "Evidence secured. Reach the north exit.",
+        "hunt": true,
+        "win": {
+          "type": "won",
+          "text": "You escaped the station."
+        }
+      },
+      "lighting": {
+        "false/false": 18.202292899408285,
+        "false/true": 28.784250955374752,
+        "true/false": 60.426050912228796,
+        "true/true": 70.81389453895464
+      },
+      "pageErrors": []
+    }
+  ],
+  "offline": [
+    {
+      "file": "Platform01.html",
+      "mobile": false,
+      "unmodifiedStandalone": true,
+      "offline": true,
+      "pageErrors": []
+    },
+    {
+      "file": "github-public/index.html",
+      "mobile": true,
+      "unmodifiedStandalone": true,
+      "offline": true,
+      "pageErrors": []
+    }
+  ]
+}

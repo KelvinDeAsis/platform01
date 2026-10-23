@@ -17,7 +17,7 @@ The game renders cached, depth-tested directional sprites baked from the skinned
 - Walk cadence advances from actual travel at 0.635 metres per cycle, matching the baked planted-foot travel.
 - The creature slows for sharp turns instead of skating sideways at full speed.
 - Pausing freezes breathing and locomotion. Shadows use the selected pose silhouette.
-- Face art, atlas and metadata are embedded in `creature-asset.js` and bundled into `LRT.html`.
+- Face art, atlas and metadata are embedded in `creature-asset.js` and bundled into `Platform01.html`.
 
 ## Rebuild
 

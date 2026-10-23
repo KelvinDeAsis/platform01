@@ -53,7 +53,7 @@ Geometry boxes increased from 225 to 469, including 26 non-rendered furniture co
 
 ## Artifacts and reproduction
 
-- Playable: `LRT.html`.
+- Playable: `Platform01.html`.
 - Updated as-built blueprint: `LRT-map-blueprint.png`; copy in `artifacts/LRT-map-blueprint.png`.
 - Full before/after comparison: `qa/evidence/interiors/comparison.png`.
 - Three angle-review sheets and lighting review: `qa/evidence/interiors/`.

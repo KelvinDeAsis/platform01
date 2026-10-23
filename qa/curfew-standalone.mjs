@@ -1,7 +1,7 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
-const bytes=readFileSync('LRT.html'),html=bytes.toString();
+const bytes=readFileSync('Platform01.html'),html=bytes.toString();
 const marker='<script type="module">',start=html.indexOf(marker),end=html.lastIndexOf('</script>');
 if(start<0||end<start)throw Error('Missing standalone script');
 new vm.Script(html.slice(start+marker.length,end));

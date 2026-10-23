@@ -1,5 +1,9 @@
 # Platform 01
 
+Open **Platform01.html** to play offline. `Start Game.bat` launches the editable version through the local server.
+
+Folder guide: `assets/` contains media, `docs/` contains the storyboard and station blueprint, `qa/` contains verification scripts and evidence, `tests/` contains regression checks, and `github-public/` contains the hosted build. Temporary files and previous local output are preserved in `artifacts/local-work/`.
+
 Current revision (2026-10-23): collect the three randomized room fuses, install them in the generator panel, pull the separate lever, return to the ticket booth for the cassette in the red evidence pouch, then escape north. The stronger hunt begins only after securing the tape. The widened metal counter supports the radio and an exterior one-use battery (+50 percentage points, capped at 100%). Mobile movement uses a 20% larger joystick with sprint in its outer 10%, bright sprint feedback and an exhaustion state. Pause shows progression, reduced flicker and separate ambience/effects volumes. First-attempt control hints persist locally with a session fallback. 150 regression tests and 30 independent reporter checks pass. Both regenerated standalone builds pass desktop and mobile Chromium emulation. See [update verification](qa/platform-update.md).
 
 Previous release audit (2026-10-17): 108 regression tests, 26 reporter checks, 734 native scene frames and 42 navigation checks passed. Suitable for staging; live browser/device and asset permission checks remain open. See [deployment readiness](qa/deployment-readiness.md). Revision-specific counts and descriptions further below are historical.
@@ -10,7 +14,7 @@ Play begins with a five-page in-engine introduction, with an five-second minimum
 
 Ambience includes transformer hum, ventilation, rain, water drips and radio static. There are no voiceovers. The supervisor recorder retains its written transcript; the creature uses embedded breathing and jumpscare recordings with spatial footsteps.
 
-The rooms now contain censored transit maps, curfew stamps over commercial posters, ration/identity documents and transport tags, destination-zone luggage, surveillance photographs, a maintenance report concealing the failed containment programme, an analog clock and a supervisor reel recording identifying the creature as a former detainee. Power restoration announces the release of the perimeter locks. See the [current implementation and verification](qa/curfew-intro.md); the [storyboard](platform-01-storyboard.md) also contains concept scenes beyond this implementation.
+The rooms now contain censored transit maps, curfew stamps over commercial posters, ration/identity documents and transport tags, destination-zone luggage, surveillance photographs, a maintenance report concealing the failed containment programme, an analog clock and a supervisor reel recording identifying the creature as a former detainee. Power restoration announces the release of the perimeter locks. See the [current implementation and verification](qa/curfew-intro.md); the [storyboard](docs/platform-01-storyboard.md) also contains concept scenes beyond this implementation.
 
 All thirteen station areas have room-specific furniture, equipment, signage and wear, with 30 furnishing assemblies. The service-aisle wall pipes/tray were removed, furniture openings corrected and more storage and desk detail added. The full-depth blueprint includes opening-direction arrows and preserved routes. Current verification: **77 tests, 24 reporter checks, 660 native scene-state checks and a complete escape with active AI**. See the [furniture revision report](qa/furniture-revision.md) for comparisons, CPU rendering costs and the live-browser verification limitation.
 
@@ -20,7 +24,7 @@ A first-person survival horror game in a sealed European underground station. Fi
 
 ## Play
 
-Open **LRT.html** in a desktop browser. The complete game is inside that file; it needs no internet connection, downloads, or installation. Click **Enter the station** to begin.
+Open **Platform01.html** in a desktop browser. The complete game is inside that file; it needs no internet connection, downloads, or installation. Click **Enter the station** to begin.
 
 For the editable project, open **Start Game.bat** on Windows, or run `npm start` and visit **http://127.0.0.1:4178**. The project server requires Node.js. Keep its window open while playing.
 
@@ -54,7 +58,7 @@ Creature frames are decoded once and blended directly into the view, avoiding fi
 The creature is restored to its original bloated, wide-mouthed design. Its
 17,784-triangle GLB includes 23 bones and verified Walk/Idle clips. The game
 uses eight directions, twelve rig-baked walk poses and a separate idle pose,
-embedded in `creature-asset.js` and `LRT.html`. Its pixel cache is 9.94 MiB;
+embedded in `creature-asset.js` and `Platform01.html`. Its pixel cache is 9.94 MiB;
 gameplay loads no GLB or 3D library. Movement now has a body-sized footprint,
 swept collision, acceleration, braking, gradual turning, gravity and ground
 contact. Gait follows actual distance travelled and freezes on pause. Contact
@@ -77,7 +81,7 @@ Side-facing creature views now match travel direction. Player strafing uses a qu
 
 `npm test` verifies reachability, collision, movement speed, fuse/power/exit ordering, resource limits, enemy pathfinding, hiding, close pursuit, and a full escape with the enemy active.
 
-`npm run check` checks JavaScript syntax. `npm run build` rebuilds the standalone **LRT.html** after source changes.
+`npm run check` checks JavaScript syntax. `npm run build` rebuilds the standalone **Platform01.html** after source changes.
 
 No runtime dependencies or external asset downloads. Source modules: `camera.js` (angles and projection), `world.js` (station), `simulation.js` (rules and AI), `renderer.js` (first-person view), `torch-asset.js` (embedded reference hand/flashlight), `audio.js` (sound), `main.js` (input and interface). The reference grip, cache checks and offline render views are recorded in `qa/round14-flashlight.md`.
 

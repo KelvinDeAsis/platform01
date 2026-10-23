@@ -1,7 +1,7 @@
 # Deploy Platform 01
 
 Run `npm run qa` and `node qa/deployment-check.mjs` before publishing. `npm run build` produces identical standalone
-files at `LRT.html` and `github-public/index.html`. No production Node server,
+files at `Platform01.html` and `github-public/index.html`. No production Node server,
 environment variables, database, or API keys are required by the game.
 
 ## Cloudflare Workers Builds
