@@ -71,17 +71,17 @@ test('torch motion raises on equip, settles, responds to movement and stays stab
  const after={...r.updateTorchMotion(2.12,false,false,false,p)};assert.ok(Math.abs(after.lookX-before.lookX)<1,'yaw wrap must not kick the hand');
  const frozen={...r.updateTorchMotion(2.12,false,false,false,p)};assert.deepEqual(frozen,after,'a frozen clock must freeze animation');
 });
-test('the embedded grip decodes once, caches both light states and requests one redraw when ready',async()=>{
- const priorDocument=globalThis.document,priorImage=globalThis.Image;let decodes=0,redraws=0;
+test('the grip and wall tile each decode once and request a redraw',async()=>{
+ const priorDocument=globalThis.document,priorImage=globalThis.Image;const sources=[];let redraws=0;
  globalThis.document={createElement:()=>canvas()};
- globalThis.Image=class {set src(value){assert.equal(value,TORCH_ASSET);assert.ok(value.startsWith('data:image/png;base64,'));decodes++;queueMicrotask(()=>this.onload());}};
+ globalThis.Image=class {set src(value){sources.push(value);queueMicrotask(()=>this.onload());}};
  try{
   const r=new StationRenderer(canvas());r.onAssetReady=()=>redraws++;
-  assert.equal(await r.torchReady,true);assert.equal(decodes,1);assert.equal(redraws,1);
+  assert.equal(await r.torchReady,true);assert.deepEqual(sources,[TORCH_ASSET,'./assets/station-tile.png']);assert.equal(redraws,2);
   const frames=r.torchFrames;assert.notEqual(frames.on,frames.off);assert.equal(frames.on.width,192);assert.equal(frames.on.height,173);
   assert.equal(r.torchLightFrames.length,16);
   for(let i=0;i<60;i++)r.drawTorch(i/60,true,i%2===0,i%3===0,i%4===0);
-  assert.equal(r.torchFrames,frames);assert.equal(decodes,1);assert.equal(redraws,1);
+  assert.equal(r.torchFrames,frames);assert.deepEqual(sources,[TORCH_ASSET,'./assets/station-tile.png']);assert.equal(redraws,2);
  }finally{
   if(priorDocument===undefined)delete globalThis.document;else globalThis.document=priorDocument;
   if(priorImage===undefined)delete globalThis.Image;else globalThis.Image=priorImage;

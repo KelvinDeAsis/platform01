@@ -666,6 +666,17 @@ export class StationRenderer {
     this.frameCost=0;this.costSamples=0;this.qualityChangedAt=0;
     this.setFov(85);
     this.textures = [0, 1, 2, 3, 4].map(wallTexture);
+    if (typeof Image === 'function') {
+      const tile = new Image();
+      tile.onload = () => {
+        const ctx = makeCanvas(128, 128).getContext('2d');
+        ctx.drawImage(tile, 0, 0);
+        // Both camera paths may already hold a reference to this pixel buffer.
+        this.textures[0].set(ctx.getImageData(0, 0, 128, 128).data);
+        this.onAssetReady?.();
+      };
+      tile.src = './assets/station-tile.png';
+    }
     this.grit = Float32Array.from({length:4096},(_,i)=>hash(i%64,Math.floor(i/64))*8);
     this.sprites = new Map([['enemy',monsterSprite(0)]]);
     this.enemyViews = typeof Image==='function'

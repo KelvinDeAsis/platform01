@@ -13,6 +13,7 @@ for(const name of ['dragon-studio-beast-growling-463211.mp3','fuzzy-jumpscare-80
   const data=(await readFile(new URL(path,root))).toString('base64');
   embeddedAudio=embeddedAudio.replace(`'./${path}'`,`'data:audio/mpeg;base64,${data}'`);
 }
+const stationTile = 'data:image/png;base64,' + (await readFile(new URL('assets/station-tile.png', root))).toString('base64');
 const script = [
   wrap('PITCH_LIMIT, wrapYaw, applyLook, cameraBasis, projectPoint',camera),
   wrap('createInteriors',interiors),
@@ -20,7 +21,7 @@ const script = [
   wrap('createGame, updateGame, interact, reloadBattery, getTarget, drainEvents',simulation),
   wrap('TORCH_ASSET',torch),
   wrap('CREATURE_META, CREATURE_ATLAS, CREATURE_FACE',creature),
-  wrap('StationRenderer, getEnemyFrame, getEnemyView, traceGeometryRay, projectGeometrySpan, geometryMaterialFace, orientTextureU',renderer),
+  wrap('StationRenderer, getEnemyFrame, getEnemyView, traceGeometryRay, projectGeometrySpan, geometryMaterialFace, orientTextureU',renderer.replace('./assets/station-tile.png', stationTile)),
   wrap('HorrorAudio',embeddedAudio),
   moduleBody(main)
 ].join('\n\n');
