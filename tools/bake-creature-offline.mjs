@@ -10,6 +10,14 @@ const textures=[];for(const image of doc.images){const v=doc.bufferViews[image.b
 const parents=new Map();doc.nodes.forEach((n,i)=>n.children?.forEach(c=>parents.set(c,i)));
 const bind=accessor(doc.skins[0].inverseBindMatrices),inverse=doc.skins[0].joints.map((_,i)=>new Matrix4().fromArray(bind,i*16));
 const meshes=doc.meshes.flatMap(m=>m.primitives.map(p=>({name:m.name,material:p.material,position:accessor(p.attributes.POSITION),normal:accessor(p.attributes.NORMAL),uv:accessor(p.attributes.TEXCOORD_0),joints:accessor(p.attributes.JOINTS_0),weights:accessor(p.attributes.WEIGHTS_0),indices:accessor(p.indices)})));
+const occlusion=readFileSync('assets/creature/vertex-occlusion.bin');
+let offset=0;
+for(const mesh of meshes){
+ const count=mesh.position.length/3;
+ mesh.occlusion=occlusion.subarray(offset,offset+count);
+ offset+=count;
+}
+if(offset!==occlusion.length)throw Error('Rebuild vertex occlusion for the current GLB');
 const unit=new Vector3(1,1,1),vec=new Vector3(),normal=new Vector3();
 function pose(clipName,t){
  const clip=doc.animations.find(c=>c.name===clipName),nodes=doc.nodes.map(n=>({p:new Vector3().fromArray(n.translation||[0,0,0]),q:new Quaternion().fromArray(n.rotation||[0,0,0,1]),m:new Matrix4()}));
@@ -35,7 +43,10 @@ function render(parts,view,w=width,h=height,face=false){
   for(let i=0;i<m.position.length/3;i++){const j=i*3,x=m.position[j]-cx,y=m.position[j+1],z=m.position[j+2];projected[j]=((x*cs-z*sn)/spanX+.5)*W;projected[j+1]=(.5-(y-cy)/spanY)*H;projected[j+2]=x*sn+z*cs;
    const nx=m.normals[j],ny=m.normals[j+1],nz=m.normals[j+2],nlen=Math.hypot(nx,ny,nz)||1;
    // Camera-relative torch fill avoids a permanently lit side when turning.
-   lights[i]=.30+.64*Math.max(0,(nx*(sn*.75+cs*.25)+ny*.6+nz*(cs*.75-sn*.25))/nlen);
+   const key=Math.max(0,(nx*(sn*.72+cs*.45)+ny*.6+nz*(cs*.72-sn*.45))/nlen);
+   const exposed=m.occlusion[i]/255;
+   const rim=(1-Math.min(1,Math.abs(nx*sn+nz*cs)/nlen))**3;
+   lights[i]=(.33+.73*key+.12*rim)*(.62+.38*exposed);
   }
   for(let i=0;i<m.indices.length;i+=3){const a=m.indices[i],b=m.indices[i+1],c=m.indices[i+2],ax=projected[a*3],ay=projected[a*3+1],bx=projected[b*3],by=projected[b*3+1],cxp=projected[c*3],cyp=projected[c*3+1],det=(by-cyp)*(ax-cxp)+(cxp-bx)*(ay-cyp);if(Math.abs(det)<1e-7)continue;
    const x0=Math.max(0,Math.floor(Math.min(ax,bx,cxp))),x1=Math.min(W-1,Math.ceil(Math.max(ax,bx,cxp))),y0=Math.max(0,Math.floor(Math.min(ay,by,cyp))),y1=Math.min(H-1,Math.ceil(Math.max(ay,by,cyp)));

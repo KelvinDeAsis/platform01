@@ -245,9 +245,15 @@ function moveEnemy(game, dt) {
   }
   const desiredSpeed=next?Math.min(speed,Math.sqrt(2*PHYSICS.braking*remaining))*alignment:0;
   const tx=next?(next.x-enemy.x)/remaining*desiredSpeed:0,ty=next?(next.y-enemy.y)/remaining*desiredSpeed:0;
-  const vx=finite(enemy.vx),vy=finite(enemy.vy),delta=Math.hypot(tx-vx,ty-vy);
-  const blend=delta?Math.min(1,(desiredSpeed<Math.hypot(vx,vy)?PHYSICS.braking:PHYSICS.acceleration)*dt/delta):1;
-  enemy.vx=vx+(tx-vx)*blend;enemy.vy=vy+(ty-vy)*blend;
+  const vx=finite(enemy.vx),vy=finite(enemy.vy),currentSpeed=Math.hypot(vx,vy);
+  // Brake first when momentum runs across or against the next path segment.
+  const pivot=currentSpeed>.25 && next &&
+    (vx*(next.x-enemy.x)+vy*(next.y-enemy.y)) < .25*currentSpeed*remaining;
+  const targetX=pivot?0:tx,targetY=pivot?0:ty;
+  const delta=Math.hypot(targetX-vx,targetY-vy);
+  const rate=pivot||desiredSpeed<currentSpeed?PHYSICS.braking:PHYSICS.acceleration;
+  const blend=delta?Math.min(1,rate*dt/delta):1;
+  enemy.vx=vx+(targetX-vx)*blend;enemy.vy=vy+(targetY-vy)*blend;
   const oldX=enemy.x,oldY=enemy.y;
   const length=Math.hypot(enemy.vx,enemy.vy)*dt,limit=next&&length>remaining?remaining/length:1;
   moveBody(enemy,enemy.vx*dt*limit,enemy.vy*dt*limit,radius,game.player,PLAYER_RADIUS);

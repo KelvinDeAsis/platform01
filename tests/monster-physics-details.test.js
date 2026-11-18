@@ -25,6 +25,16 @@ test('monster accelerates, stays grounded, and advances gait only for travelled 
  const snapshot=JSON.stringify(g.enemy);g.phase='pause';updateGame(g,2,{});assert.equal(JSON.stringify(g.enemy),snapshot);
 });
 
+test('a chasing monster brakes sideways drift before accelerating along its route',()=>{
+ const g=createGame(),dt=1/60;g.elapsed=30;
+ Object.assign(g.player,{x:14.5,y:24.5});
+ Object.assign(g.enemy,{x:14.5,y:20.5,yaw:Math.PI/2,vx:1,vy:0,state:'chase',alert:1});
+ updateGame(g,dt,{});
+ assert.ok(Math.abs(g.enemy.vx-(1-WORLD.enemyPhysics.braking*dt))<1e-6);
+ assert.ok(Math.abs(g.enemy.vy)<1e-6);
+ updateGame(g,.35,{});assert.ok(g.enemy.vy>.1);
+});
+
 test('the moving monster cannot overlap the player or tunnel through a thin obstacle',()=>{
  const g=createGame();g.elapsed=30;Object.assign(g.enemy,{x:14.5,y:22.5,yaw:Math.PI/2});Object.assign(g.player,{x:14.5,y:23.5});
  updateGame(g,2,{});assert.equal(g.phase,'dead');assert.ok(Math.hypot(g.enemy.x-g.player.x,g.enemy.y-g.player.y)>=WORLD.enemyPhysics.radius+.18-1e-8);

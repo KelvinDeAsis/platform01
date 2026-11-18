@@ -35,6 +35,7 @@ From the project root:
 
 ```powershell
 node tools/polish-creature.mjs
+blender -b --python-exit-code 1 -P tools/bake-creature-occlusion.py
 node tools/bake-game-creature.mjs
 npm run build
 ```
