@@ -2,11 +2,11 @@
 
 A first-person survival horror game in a sealed underground station. Recover three fuses, restore power, secure the booth cassette, and escape while a creature investigates sound and light.
 
-Documentation reviewed against the source on **23 October 2026**. [Documentation index](docs/README.md) · [Current implementation](docs/current-state.md) · [Verification status](qa/current-status.md).
+[Play online](https://platform01-game.vercel.app/) · [Documentation](docs/README.md) · [Verification record](qa/current-status.md)
 
 ## Play
 
-Open [Platform01.html](Platform01.html) in a browser for the complete offline game. No installation, server, or runtime downloads are required. This replaces the former `LRT.html` filename.
+Play online using the link above. For offline play, clone or download the repository and open [Platform01.html](Platform01.html) from your local copy.
 
 For the editable version, install Node.js and run:
 
@@ -69,7 +69,7 @@ npm run check
 npm run build
 ```
 
-`npm run qa` combines syntax, regression, independent reporter checks, and the build. Results go to `qa/checks.json` and `qa/checks.log`. The latest run has **152 regression tests and 30 reporter checks passing**; browser coverage and its limits are recorded in [verification status](qa/current-status.md).
+`npm run qa` runs syntax checks, regression tests, reporter checks, and the build. Results go to `qa/checks.json` and `qa/checks.log`. See the [verification record](qa/current-status.md) for dated results and browser coverage.
 
 `npm run build` produces byte-identical `Platform01.html` and `github-public/index.html`. Edit source modules, then rebuild; do not edit either generated copy directly. `node qa/deployment-check.mjs` verifies standalone integrity and publishing configuration. Browser scripts require the local Playwright/Chrome setup described in [QA workflow](qa/WORKFLOW.md).
 
