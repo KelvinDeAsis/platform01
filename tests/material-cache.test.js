@@ -16,8 +16,10 @@ test('opaque raster writes preserve lighting, translucent blending and depth',()
     for(let i=0;i<64;i++)r.frame.data.set([9,17,25,255],i*4);r.depth.fill(Infinity);
     surface.data[3]=texelAlpha;r.rasterTriangle({...triangle,opacity,emissive},flashlight);
     const alpha=texelAlpha/255*opacity;
-    const shade=emissive?.8:Math.max(.025,Math.min(1.22,(.3+(flashlight?.4/(1+4*.043):0))/(1+2*.082+4*.004)))*.8;
-    const expected=new Uint8ClampedArray([9*(1-alpha)+(100*shade+3)*alpha,17*(1-alpha)+(150*shade+5)*alpha,25*(1-alpha)+(200*shade+4)*alpha,255]);
+    const fog=1+2*.082+4*.004,beam=flashlight?.4/(1+4*.043)/fog:0,shade=emissive?.8:Math.max(.025,Math.min(1.22,.3/fog+beam))*.8;
+    // The flashlight is slightly warm: a little more red, a little less blue.
+    const warm=emissive?0:beam*.8;
+    const expected=new Uint8ClampedArray([9*(1-alpha)+(100*(shade+warm*.07)+3)*alpha,17*(1-alpha)+(150*shade+5)*alpha,25*(1-alpha)+(200*(shade-warm*.15)+4)*alpha,255]);
     assert.deepEqual(r.frame.data.slice(36,40),expected);
     assert.equal(r.depth[9],opacity===1&&texelAlpha>0?2:Infinity);
     if(alpha>0){const front=r.frame.data.slice(36,40);r.rasterTriangle({...triangle,a:{...triangle.a,q:.25},b:{...triangle.b,q:.25},c:{...triangle.c,q:.25},opacity:1,emissive},flashlight);if(opacity===1)assert.deepEqual(r.frame.data.slice(36,40),front,'far surfaces stay occluded');}

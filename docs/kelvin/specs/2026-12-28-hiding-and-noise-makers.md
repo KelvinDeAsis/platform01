@@ -36,7 +36,7 @@ Scope size: balanced
 
 **Rules**
 
-- `game.hiding` is `null` or `{id,yaw}`. Hidden: no movement, noise, sprint or crouch; light forced off; look limited to ±0.9 rad yaw and ±0.35 rad pitch; stamina and battery recover at existing rates.
+- `game.hiding` is `null` or `{id,yaw}`. Hidden: no movement, noise, sprint or crouch; light forced off; camera fixed (see Revisions); stamina and battery recover at existing rates.
 - `enemySight` is the single visibility check, used by both the AI and the locker refusal. Hidden players are never seen or caught.
 - Leaving is refused while the creature overlaps the exit position.
 - `game.lure` rings 4 s after use for 8 s. The creature walks to it, inspects for 4 s, then resumes its patrol. Sight of the player always wins.
@@ -55,4 +55,8 @@ Scope size: balanced
 
 ## Revisions
 
-None.
+**28 December 2026, after Kelvin's playtest.** He called the locker part bad and asked for a static camera, an alarm in place of the ringing, an assets folder, and a more polished look at little performance cost.
+
+- The camera is fixed while hiding. It was ±0.9 rad sideways and ±0.35 rad up and down.
+- The three noise makers set off one station alarm (`assets/audio/station-alarm.mp3`), labelled "Set off alarm".
+- New station art and lighting, which the original scope excluded. See the [asset index](../../../assets/README.md) and [verification](../../../qa/current-status.md).

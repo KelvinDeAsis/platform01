@@ -28,9 +28,9 @@ The introduction has five pages, each with a five-second reading minimum. Comple
 
 ## When it hunts you
 
-- **Lockers.** Every wing of the station has at least one of the 13 green lockers. Stand at the door and press E (HIDE on mobile) to get in, and again to leave. Inside, it cannot find or catch you. Your flashlight stays off and you can only look out through the door.
+- **Lockers.** Every wing of the station has at least one of the 13 green lockers. Stand at the door and press E (HIDE on mobile) to get in, and again to leave. Inside, it cannot find or catch you. Your flashlight stays off and the view is fixed: you watch through the slats.
 - A locker will not open to you while the creature can see you. Break its line of sight first. You also cannot step out while it is standing against the door.
-- **Noise makers.** The security desk radio, the emergency intercom and the ticket machine each work once per run. They sound four seconds after you set them, and the creature goes to look. If it sees you, it ignores the noise.
+- **Noise makers.** The security desk radio, the emergency intercom and the ticket machine each set off a station alarm once per run. It starts four seconds after you set it, and the creature goes to look. If it sees you, it ignores the noise.
 
 ## Controls
 
@@ -65,7 +65,7 @@ Mobile fullscreen depends on the browser. The game provides a fullscreen action 
 
 The software raycaster keeps the muted olive, retro recording aesthetic. Materials, sprite pixels, lighting lookups, and rendering buffers are cached. Automatic quality starts at the existing resolution budget, then adapts to measured load. With sustained headroom, its maximum is 15% more internal width and height, approximately 32% more pixels. Low retains a 60% scale ceiling and 30 FPS target; both modes can reduce detail under load. There is no sharpening pass or guaranteed device FPS.
 
-Audio includes procedural station ambience, radio static, creature breathing, footsteps, and a jumpscare recording. There are no voiceovers. The optional supervisor recorder retains its readable transcript. See [audio assets](assets/audio/README.md) and [creature assets](assets/creature/README.md).
+Audio includes procedural station ambience, radio static, creature breathing, footsteps, a station alarm, and a jumpscare recording. There are no voiceovers. The optional supervisor recorder retains its readable transcript. See [audio assets](assets/audio/README.md) and [creature assets](assets/creature/README.md).
 
 ## Development and checks
 
@@ -90,7 +90,7 @@ For the interactive test harness, run the local server and open http://127.0.0.1
 | `simulation.js` | Gameplay, resources, objectives, creature AI |
 | `camera.js`, `renderer.js` | Camera and cached software rendering |
 | `audio.js`, `torch-asset.js`, `creature-asset.js` | Audio and embedded runtime art |
-| `assets/` | Source media, fonts, provenance; also archived/concept assets |
+| [`assets/`](assets/README.md) | Textures, locker view, sounds, fonts, and their origins; also archived/concept assets |
 | `docs/` | Current reference, storyboard, blueprint, design proposals |
 | `qa/`, `tests/` | Verification tools, evidence, regression tests |
 | `tools/` | Offline asset builders |

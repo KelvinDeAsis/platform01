@@ -19,13 +19,13 @@ Reviewed 23 October 2026 against the source at `d9df172` (documentation updates 
 | --- | --- |
 | Lockers | 13 can be entered: three in the staff room, three in maintenance, and one each by the generator, in the waiting area, on the concourse; two in signal control; two in platform service |
 | Entering | Refused while the creature can see the player, using the same sight check as the AI. Always allowed in the opening 20 seconds |
-| Inside | Never seen or caught. No movement, noise, sprint or crouch; flashlight forced off; look limited to ±0.9 rad sideways and ±0.35 rad up/down; stamina recovers |
+| Inside | Never seen or caught. No movement, noise, sprint or crouch; flashlight forced off; camera fixed straight out through the door, ignoring mouse, keys and touch; stamina recovers |
 | Leaving | Refused while the creature is against the door. Otherwise returns the player to the floor in front of it |
-| Noise makers | Security desk radio, emergency intercom, ticket machine. Once each per run |
+| Noise makers | Security desk radio, emergency intercom, ticket machine. Each sets off the same station alarm, once per run, heard from where the prop stands. Pause, mute and death stop it; resuming picks it up in place |
 | Timing | Sounds 4 seconds after use, for 8 seconds. The creature walks to it at 1.3 base speed (patrol is 0.73), inspects for 4 seconds, then resumes patrol |
 | Priority | Seeing the player always overrides a noise maker. Pulling the generator lever also replaces it |
 
-Creature chase speed, senses, pursuit memory and the final hunt are unchanged. Lockers and noise makers live in `WORLD.fixtures`, not `WORLD.objects`, because their targets sit on solid surfaces; `stand` gives the floor position. The door view is a CSS overlay (`#hide-overlay`), and the scene is brightened while hidden so an unlit creature stays readable. The [station blueprint](LRT-map-blueprint.png) predates the seven added lockers.
+Creature chase speed, senses, pursuit memory and the final hunt are unchanged. Lockers and noise makers live in `WORLD.fixtures`, not `WORLD.objects`, because their targets sit on solid surfaces; `stand` gives the floor position. The door view is a CSS overlay (`#hide-overlay`, art in `assets/ui/locker-view.webp`), and the scene is brightened while hidden so an unlit creature stays readable. The [station blueprint](LRT-map-blueprint.png) predates the seven added lockers.
 
 ## Battery and stamina
 
@@ -69,6 +69,8 @@ Graphics, Sounds, and Controls are accessible tabs with selected states, roving 
 Legacy key names preserve existing preferences. Old Reduced Flicker data is ignored. Runs are not saved across reloads; these keys are preferences/onboarding/layout history, not a saved-game system.
 
 ## Rendering and performance boundaries
+
+Walls, floor, ceiling, track and locker doors use the baked art in [`assets/textures`](../assets/README.md), loaded together at start-up with plain generated surfaces as the fallback. Light is blended smoothly between cells, corners and furniture bases carry baked shadow, lamps reflect faintly in the floor, and the flashlight is slightly warm. The floor and ceiling light grid (16 samples per cell) is computed once at start-up and again only if the station's light map changes. Distant surfaces use smaller texture copies, and floor or ceiling hidden behind walls is not shaded.
 
 Automatic starts at scale 1 and permits up to 1.15 per dimension. Low caps scale at 0.6 and rendering at 30 FPS. Scale can fall to 0.4. Baseline internal width depends on viewport aspect: `min(800, max(320, round(400 × aspect)), 640 × aspect)`; height preserves that aspect.
 

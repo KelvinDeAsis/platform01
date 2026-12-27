@@ -109,7 +109,7 @@ function updatePlayerTip(){
   if(noticeUntil&&performance.now()<noticeUntil)return;
   noticeUntil=0;document.body.dataset.noticeVisible='false';
   const text=game.hiding
-    ? touchMode?'Swipe to look around. Tap LEAVE when it is gone.':'Look around. Press E to leave when it is gone.'
+    ? touchMode?'Watch through the slats. Tap LEAVE when it is gone.':'Watch through the slats. Press E to leave when it is gone.'
     :game.tape
     ? 'Evidence secured. Reach the north exit.'
     :game.power?'Recover the tape at the ticket booth.'
@@ -486,7 +486,7 @@ document.addEventListener('pointerlockchange',()=>{
 });
 document.addEventListener('pointerlockerror',()=>{pointerAttempt=false;pointerFallback();});
 function look(dx,dy) {
-  if(screen!=='playing'||game.phase!=='playing')return;
+  if(screen!=='playing'||game.phase!=='playing'||game.hiding)return; // the view through a locker door is fixed
   applyLook(game.player,dx,dy,sensitivity);
 }
 function mouseLook(dx,dy,limit=mouseDeltaLimit){

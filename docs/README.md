@@ -13,6 +13,7 @@ Reviewed 23 October 2026. Start with the maintained references below. QA snapsho
 | [Hiding places and noise makers](kelvin/specs/2026-12-28-hiding-and-noise-makers.md) | Scope, rules, evidence and done checks for the December 2026 change |
 | [QA workflow](../qa/WORKFLOW.md) | Reproduce checks and interpret evidence |
 | [Current verification](../qa/current-status.md) | Fresh checks, existing browser evidence, limits |
+| [Asset index](../assets/README.md) | Every texture, sound and font, its size, and the tool that makes it |
 | [Audio inventory](../assets/audio/README.md) | Shipped effects versus unused supervisor recording |
 | [Creature assets](../assets/creature/README.md) | Current atlas metadata, rebuilding, historical validation |
 

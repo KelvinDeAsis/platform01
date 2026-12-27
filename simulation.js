@@ -4,8 +4,6 @@ import { wrapYaw } from './camera.js';
 const PLAYER_RADIUS = 0.18;
 const PHYSICS = WORLD.enemyPhysics;
 const GRACE_SECONDS = 20;
-// Hiding limits the view to what the locker door allows, in radians.
-const HIDE_YAW = 0.9, HIDE_PITCH = 0.35;
 // A set noise maker leaves time to get away, rings, then is inspected.
 const LURE_DELAY = 4, LURE_RING = 8, LURE_TRAVEL = 30, LURE_INSPECT = 4;
 const PATROL = [
@@ -133,17 +131,15 @@ function movePlayer(game, dt, input) {
   game.noise = !game.moving ? 0 : game.crouching ? 0.04 : game.sprinting ? 1 : 0.3;
 }
 
-// Inside a locker only looking and recovery continue. The body stays put, so
-// nothing the player holds down can make noise or move them through the door.
+// Inside a locker only recovery continues. The view is fixed, straight out
+// through the door, and nothing the player holds down can move or make noise.
 function stayHidden(game, dt, input) {
   const player=game.player,motion=game.locomotion;
-  const turned=wrapYaw(player.yaw+clamp(finite(input.turn),-1,1)*1.85*dt-game.hiding.yaw);
-  player.yaw=wrapYaw(game.hiding.yaw+clamp(turned,-HIDE_YAW,HIDE_YAW));
-  player.pitch=clamp(finite(player.pitch),-HIDE_PITCH,HIDE_PITCH);
+  player.yaw=game.hiding.yaw;player.pitch=0;
   game.moving=game.sprinting=game.crouching=false;game.noise=0;
   game._sprintHeld=Boolean(input.sprint);
   game.stamina=Math.min(100,clamp(finite(game.stamina),0,100)+10*dt);
-  motion.speed=motion.forward=motion.strafe=0;motion.amount*=Math.exp(-dt*14);
+  motion.speed=motion.forward=motion.strafe=0;motion.amount=0;
 }
 
 function forgetEnemy(game) {
@@ -323,7 +319,7 @@ export function updateGame(game, dt, input = {}) {
     else movePlayer(game, step, input);
     if(game.lure&&!game.lure.rung&&game.elapsed>=game.lure.startsAt){
       game.lure.rung=true;
-      game.events.push({type:'ring',text:`${game.lure.name} is sounding.`});
+      game.events.push({type:'ring',text:`Alarm sounding: ${game.lure.name.toLowerCase()}.`});
     }
 
     if (game.flashlight) {
@@ -416,7 +412,7 @@ export function interact(game) {
   } else if (target.type === 'lure') {
     game.usedLures.add(target.id);
     game.lure={id:target.id,name:target.name,x:target.x,y:target.y,near:{...target.near},startsAt:game.elapsed+LURE_DELAY,endsAt:game.elapsed+LURE_DELAY+LURE_RING,rung:false,heard:false};
-    event={type:'lure',text:'It will sound in a few seconds. Get away from here.'};
+    event={type:'lure',text:'The alarm goes off in a few seconds. Get away from here.'};
   } else if (target.type === 'fuse') {
     game.collected.add(target.id);
     game.fuses++;

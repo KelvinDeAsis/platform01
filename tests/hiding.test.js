@@ -43,12 +43,11 @@ test('entering a locker hides the player, turns the light off and stops movement
   assert.ok(Math.abs(game.stamina-50)<1e-6);assert.ok(game.battery>50);
 });
 
-test('looking from inside is limited to the door slats',()=>{
+test('the view from inside a locker is fixed, however the player turns or tilts',()=>{
   const {game,locker}=hiddenGame();
-  for(const [yaw,pitch] of [[2.5,1.2],[-2.5,-1.2]]){
-    game.player.yaw=locker.yaw+yaw;game.player.pitch=pitch;updateGame(game,1/60,{});
-    const off=Math.atan2(Math.sin(game.player.yaw-locker.yaw),Math.cos(game.player.yaw-locker.yaw));
-    assert.ok(Math.abs(off)<=.9+1e-9);assert.ok(Math.sign(off)===Math.sign(yaw));assert.ok(Math.abs(game.player.pitch)<=.35+1e-9);
+  for(const [yaw,pitch] of [[.2,.1],[2.5,1.2],[-2.5,-1.2]]){
+    game.player.yaw=locker.yaw+yaw;game.player.pitch=pitch;updateGame(game,1/60,{turn:1,forward:1});
+    assert.equal(game.player.yaw,locker.yaw);assert.equal(game.player.pitch,0);assert.equal(game.locomotion.amount,0,'no leftover walking sway');
   }
 });
 
@@ -151,14 +150,43 @@ test('new lockers keep every creature patrol leg and wing connected at body widt
   }
 });
 
-test('noise makers are audible only while ringing, and stop for pause, mute and death',()=>{
-  const audio=new HorrorAudio(),sounds=[];audio.ready=true;audio.context={state:'running',currentTime:0};
-  audio.droneGain=audio.airGain={gain:{setTargetAtTime(){}}};audio._tone=x=>sounds.push(x);audio._noise=x=>sounds.push(x);audio._creakClock=audio._dripClock=100;
-  const state=(extra={})=>({phase:'playing',player:{x:10,y:10,yaw:0},elapsed:10,lure:{id:'lure-intercom',x:17,y:18,rung:true,endsAt:14},...extra});
-  const heard=s=>{sounds.length=0;for(let i=0;i<10;i++)audio.update(s,.1);return sounds.length;};
-  assert.ok(heard(state())>=1);
-  assert.equal(heard(state({lure:{...state().lure,rung:false}})),0);assert.equal(heard(state({elapsed:15})),0);assert.equal(heard(state({lure:null})),0);
-  assert.equal(heard(state({phase:'dead'})),0);audio.muted=true;assert.equal(heard(state()),0);audio.muted=false;audio.paused=true;assert.equal(heard(state()),0);
+// Every noise maker plays the one station alarm, placed where the prop stands.
+function alarmRig({recording=true}={}){
+  const param=()=>({value:0,targets:[],setTargetAtTime(v){this.value=v;this.targets.push(v);},setValueAtTime(){},linearRampToValueAtTime(){}});
+  const node=()=>({connect(n){return n;},disconnect(){}}),started=[],tones=[];
+  const audio=new HorrorAudio();audio.ready=true;audio.droneGain=audio.airGain={gain:param()};audio._creakClock=audio._dripClock=100;
+  audio.context={state:'running',currentTime:0,createGain:()=>({...node(),gain:param()}),
+    createBufferSource:()=>({...node(),start(at,offset){started.push({source:this,offset});},stop(at){this.stoppedAt=at;}})};
+  audio.sampleBuffers=recording?{alarm:{duration:8.9}}:{};audio._tone=x=>tones.push(x);audio._noise=x=>tones.push(x);
+  const state=(extra={})=>({phase:'playing',player:{x:10,y:10,yaw:0},elapsed:10,lure:{id:'lure-intercom',x:17,y:18,rung:true,startsAt:10,endsAt:18},...extra});
+  return {audio,state,started,tones,hear:s=>{for(let i=0;i<10;i++)audio.update(s,.1);}};
+}
+
+test('a noise maker plays the station alarm once from the start, and never before it goes off',()=>{
+  const {audio,state,started,hear}=alarmRig();
+  hear(state({lure:null}));hear(state({lure:{...state().lure,rung:false}}));assert.equal(started.length,0);
+  hear(state());hear(state({elapsed:14}));assert.equal(started.length,1);assert.equal(started[0].offset,0);assert.equal(started[0].source.buffer,audio.sampleBuffers.alarm);
+  hear(state({elapsed:18.4}));assert.equal(started.length,1,'an alarm that has ended does not start again');
+  hear(state({elapsed:40,lure:{...state().lure,id:'lure-radio',startsAt:40,endsAt:48}}));assert.equal(started.length,2);
+});
+
+test('pause, mute, death and a cleared alarm all silence it, and resuming keeps its place',()=>{
+  for(const stop of [a=>a.setPaused(true),a=>a.setMuted(true)]){
+    const {audio,state,started,hear}=alarmRig();hear(state());stop(audio);
+    assert.ok(Number.isFinite(started[0].source.stoppedAt));assert.equal(audio._alarmVoice,null);
+    hear(state({elapsed:13}));assert.equal(started.length,1);
+    audio.setPaused(false);audio.setMuted(false);hear(state({elapsed:13}));assert.equal(started.length,2);assert.equal(started[1].offset,3);
+  }
+  for(const after of [{phase:'dead'},{phase:'won'},{lure:null}]){const {audio,state,started,hear}=alarmRig();hear(state());hear(state(after));assert.ok(Number.isFinite(started[0].source.stoppedAt));assert.equal(audio._alarmVoice,null);}
+});
+
+test('a two-tone stand-in sounds if the alarm recording cannot load',()=>{
+  const {state,tones,hear}=alarmRig({recording:false});hear(state());assert.ok(tones.length>=2);assert.equal(new Set(tones.map(t=>t.frequency)).size,2);
+  tones.length=0;hear(state({lure:null}));hear(state({elapsed:19}));assert.equal(tones.length,0);
+});
+
+test('all three noise makers are labelled as alarms',()=>{
+  assert.equal(lures.length,3);assert.deepEqual([...new Set(lures.map(l=>l.action))],['Set off alarm']);
 });
 
 test('props respond when pressed against off-centre, and never while facing away',()=>{

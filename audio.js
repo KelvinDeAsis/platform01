@@ -1,8 +1,9 @@
 import { WORLD, clearSight } from './world.js';
 
-const CREATURE_AUDIO = {
+const SAMPLES = {
   breath: './assets/audio/dragon-studio-beast-growling-463211.mp3',
   jumpscare: './assets/audio/fuzzy-jumpscare-80560.mp3',
+  alarm: './assets/audio/station-alarm.mp3',
 };
 
 /** Station ambience and positional creature audio; silent before a user gesture. */
@@ -27,7 +28,7 @@ export class HorrorAudio {
     this._dripClock=1.2;this._announcementClock=4;this._announcementIndex=0;this._radioClock=0;this._lureClock=0;
     this.onCaption=null;
     this.sampleBuffers={};this.sampleErrors={};this._sampleLoad=null;
-    this._breathVoice=null;this._lastEnemyDistance=null;this._occlusionClock=0;
+    this._breathVoice=null;this._alarmVoice=null;this._lastEnemyDistance=null;this._occlusionClock=0;
     this._creatureBlocked=false;this._deathPlayed=false;
   }
 
@@ -157,7 +158,7 @@ export class HorrorAudio {
 
   _loadSamples(){
     if(this._sampleLoad)return this._sampleLoad;
-    this._sampleLoad=Promise.all(Object.entries(CREATURE_AUDIO).map(async([name,url])=>{
+    this._sampleLoad=Promise.all(Object.entries(SAMPLES).map(async([name,url])=>{
       try{
         const response=await fetch(url);
         if(!response.ok)throw Error(`Audio load failed: ${response.status}`);
@@ -252,25 +253,33 @@ export class HorrorAudio {
     this._lastEnemyDistance=travel;
   }
 
-  // The noise maker keeps a fixed place in the station, so it can be heard
-  // from the direction it is in. It fades with distance but never to nothing.
-  _updateLure(state,dt){
-    const lure=state.lure,active=lure?.rung&&state.elapsed<lure.endsAt&&state.phase==='playing'&&state.player;
-    if(!active){this._lureClock=0;return;}
-    this._lureClock-=dt;
-    if(this.lurePanner)this._positionCreature(this.lurePanner,state.player,lure,1.2,state);
-    if(this._lureClock>0||this.muted)return;
-    this._lureClock=.62;
-    const output=this.lurePanner;
-    if(lure.id==='lure-radio'){
-      this._noise({duration:.46,gain:.2,frequency:1500,q:2.5,attack:.02,output});
-      this._tone({frequency:640,endFrequency:880,duration:.34,gain:.07,wave:'triangle',output});
-    }else if(lure.id==='lure-intercom'){
-      this._tone({frequency:415,duration:.4,gain:.13,wave:'square',output});
-    }else{
-      this._tone({frequency:930,duration:.2,gain:.11,wave:'triangle',output});
-      this._tone({frequency:700,duration:.24,gain:.11,wave:'triangle',delay:.26,output});
+  // Every noise maker sets off the same station alarm from its own fixed place,
+  // so it can be heard from the direction it is in. It fades with distance but
+  // never to nothing. Its echo is left to ring out when it ends by itself.
+  _updateAlarm(state,dt){
+    const lure=state.lure,sounding=lure?.rung&&state.player&&!this.muted;
+    if(!sounding){this._silenceAlarm();return;}
+    if(this.lurePanner)this._positionCreature(this.lurePanner,state.player,lure,1.6,state);
+    if(state.elapsed>=lure.endsAt||this._alarmVoice?.id===lure.id)return;
+    if(this.sampleBuffers.alarm){
+      // Resuming from pause picks the siren up where it would have been.
+      const ctx=this.context,source=ctx.createBufferSource(),gain=ctx.createGain();
+      source.buffer=this.sampleBuffers.alarm;gain.gain.value=.62;source.connect(gain).connect(this.lurePanner);
+      this._alarmVoice=this._trackVoice(source,[source,gain]);this._alarmVoice.id=lure.id;this._alarmVoice.gain=gain;
+      source.start(0,Math.max(0,state.elapsed-lure.startsAt));return;
     }
+    // Plain two-tone stand-in if the recording could not be loaded.
+    this._lureClock-=dt;
+    if(this._lureClock>0)return;
+    this._lureClock=1;
+    for(const [frequency,delay] of [[960,0],[760,.5]])this._tone({frequency,duration:.48,gain:.12,wave:'square',delay,output:this.lurePanner});
+  }
+
+  _silenceAlarm(){
+    this._lureClock=0;const voice=this._alarmVoice;if(!voice)return;
+    this._alarmVoice=null;
+    const time=this.context?.currentTime||0;
+    voice.gain.gain.setTargetAtTime(0,time,.02);try{voice.source.stop(time+.1);}catch{}
   }
 
   _monsterFootstep(){
@@ -302,13 +311,13 @@ export class HorrorAudio {
 
   setMuted(muted) {
     this.muted = Boolean(muted);
-    if(this.muted){this.silenceSpeech();this._silenceCreature();}
+    if(this.muted){this.silenceSpeech();this._silenceCreature();this._silenceAlarm();}
     this._applyMix();
   }
 
   setPaused(paused) {
     this.paused = Boolean(paused);
-    if(this.paused){this.silenceSpeech();this._silenceCreature();}
+    if(this.paused){this.silenceSpeech();this._silenceCreature();this._silenceAlarm();}
     this._stepClock = 0;
     this._applyMix();
   }
@@ -341,10 +350,11 @@ export class HorrorAudio {
       this._stepClock = 0;
       this._heartClock = 0;
       this._chaseClock = 0;
+      this._silenceAlarm();
       return;
     }
 
-    this._updateLure(state,elapsed);
+    this._updateAlarm(state,elapsed);
     if (state.moving) {
       const interval = state.crouching ? 0.83 : state.sprinting ? 0.37 : 0.57;
       this._stepClock += elapsed;
@@ -551,7 +561,7 @@ export class HorrorAudio {
       source.onended=null;try{source.stop();}catch{}
       for(const node of nodes){try{node.disconnect();}catch{}}
     }
-    this._voices.clear();this._breathVoice=null;
+    this._voices.clear();this._breathVoice=null;this._alarmVoice=null;
   }
 
   dispose() {

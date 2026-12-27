@@ -8,8 +8,11 @@ Reviewed against `audio.js` and `build.mjs` on 23 October 2026. [Current game re
 | --- | --- |
 | `dragon-studio-beast-growling-463211.mp3` | Creature breathing/growling |
 | `fuzzy-jumpscare-80560.mp3` | Jumpscare effect |
+| `station-alarm.mp3` | Alarm set off by the three noise makers: 960/760 Hz two-tone siren, 8 seconds plus echo |
 
-Both files are stored in this folder. Source play loads them from `assets/audio/`; the build embeds their bytes in both standalone HTML copies. [Recorded source/license information](game-sound-sources.md) identifies the supplied effects.
+`station-alarm.mp3` was added on 28 December 2026. It is synthesised by `tools/make-alarm.py`; no recording is used.
+
+All three files are stored in this folder. Source play loads them from `assets/audio/`; the build embeds their bytes in both standalone HTML copies. [Recorded source/license information](game-sound-sources.md) identifies the two supplied effects.
 
 Station hum, ventilation, rain, drips, footsteps, radio static, and generator sounds are synthesized by the audio module. Master, ambience, and effects gains are saved through the Sounds tab. There are no voiceovers.
 

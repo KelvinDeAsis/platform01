@@ -29,10 +29,15 @@ async function scenario(name,viewport,mobile){
   assert.equal(await page.evaluate(()=>__qa.screen),'playing');
   await place('locker-concourse');await page.waitForTimeout(250);
   assert.match(await text(page,'prompt'),/Hide · Locker/);if(mobile)assert.equal(await text(page,'touch-interact'),'HIDE');
-  await shot('1-prompt');await use();await page.waitForTimeout(350);
+  await shot('1-prompt');await use();await page.waitForTimeout(500); // the door takes a third of a second to close
   const inside=await page.evaluate(()=>({hiding:__qa.game.hiding?.id,light:__qa.game.flashlight,overlay:getComputedStyle(document.getElementById('hide-overlay')).opacity}));
   assert.deepEqual(inside,{hiding:'locker-concourse',light:false,overlay:'1'});assert.match(await text(page,'prompt'),/Leave · Locker/);
-  await shot('2-hidden');
+  // The camera must not move for mouse, arrow keys or a swipe.
+  const view=()=>page.evaluate(()=>[__qa.game.player.yaw,__qa.game.player.pitch]),fixed=await view();
+  if(mobile)await page.evaluate(()=>{const c=document.getElementById('scene');for(const [type,x] of [['pointerdown',500],['pointermove',300],['pointerup',300]])c.dispatchEvent(new PointerEvent(type,{pointerId:7,pointerType:'touch',clientX:x*innerWidth/844,clientY:120,bubbles:true}));});
+  else{await page.mouse.move(300,300);await page.mouse.move(900,500,{steps:6});await page.keyboard.down('ArrowLeft');await page.waitForTimeout(120);await page.keyboard.up('ArrowLeft');}
+  await page.waitForTimeout(60);assert.deepEqual(await view(),fixed);
+  await page.waitForTimeout(900);await shot('2-hidden');
   if(!mobile){await page.keyboard.press('KeyF');assert.match(await text(page,'notification'),/stays off/);await page.keyboard.down('KeyW');await page.waitForTimeout(300);await page.keyboard.up('KeyW');}
   await page.evaluate(()=>Object.assign(__qa.game.enemy,{x:10.5,y:23.2,yaw:Math.PI/2,path:[],pathTimer:0,vx:0,vy:0}));await page.waitForTimeout(200);await shot('3-creature-outside');
   await page.evaluate(()=>Object.assign(__qa.game.enemy,{x:10.7,y:24.6,yaw:Math.PI/2,path:[],pathTimer:0,vx:0,vy:0}));
@@ -43,11 +48,12 @@ async function scenario(name,viewport,mobile){
   assert.equal(await page.evaluate(()=>__qa.game.hiding),null);assert.equal(await page.evaluate(()=>getComputedStyle(document.getElementById('hide-overlay')).visibility),'hidden');
   await place('locker-signal-east',{x:23.5,y:11.5});await page.waitForTimeout(150);await use();await page.waitForTimeout(40);
   assert.match(await text(page,'notification'),/can see you/);assert.equal(await page.evaluate(()=>__qa.game.hiding),null);await shot('5-refused');
-  await place('lure-intercom',{x:14.5,y:5.5});await page.waitForTimeout(150);assert.match(await text(page,'prompt'),/Ring · Emergency intercom/);
+  await place('lure-intercom',{x:14.5,y:5.5});await page.waitForTimeout(150);assert.match(await text(page,'prompt'),/Set off alarm · Emergency intercom/);
   await shot('6-intercom');await use();
   await page.evaluate(()=>{Object.assign(__qa.game.player,{x:1.5,y:40});__qa.game.flashlight=false;});
   await page.waitForFunction(()=>__qa.game.lure?.rung,null,{timeout:9000});await page.waitForTimeout(250);
-  assert.match(await text(page,'notification'),/intercom is sounding/i);assert.equal(await page.evaluate(()=>__qa.game.enemy.lured),true);
+  assert.match(await text(page,'notification'),/Alarm sounding: emergency intercom/i);assert.equal(await page.evaluate(()=>__qa.game.enemy.lured),true);
+  assert.deepEqual(await page.evaluate(()=>[Boolean(__qa.audio.sampleBuffers.alarm),__qa.audio._alarmVoice?.id]),[true,'lure-intercom']);
   report.views[name]={viewport,mobile,errors,audioReady:await page.evaluate(()=>__qa.audio.ready)};assert.deepEqual(errors,[]);await context.close();
 }
 async function tour(){

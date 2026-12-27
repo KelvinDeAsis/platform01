@@ -360,7 +360,7 @@ test('joystick outer ten percent is precise and exhaustion requires leaving the 
  h.window.emit('pagehide');assert.equal(h.state().touchMove.forward,0);assert.equal(h.state().touchSprint,false);
 });
 
-test('a locker is entered and left with E, limits looking and keeps the flashlight off',()=>{
+test('a locker is entered and left with E, fixes the camera and keeps the flashlight off',()=>{
  const h=controls();h.lock();h.run("{const l=game.objects.find(o=>o.id==='locker-concourse');Object.assign(game.player,{...l.stand,yaw:Math.PI/2,pitch:0});updateHUD();}");
  assert.equal(h.element('prompt').textContent,'[ E ]  Hide · Locker');
  h.window.emit('keydown',{code:'KeyE'});h.frame(200);
@@ -368,7 +368,7 @@ test('a locker is entered and left with E, limits looking and keeps the flashlig
  const before=h.state();h.window.emit('keydown',{code:'KeyW'});h.window.emit('keydown',{code:'ShiftLeft'});h.window.emit('keydown',{code:'KeyF'});
  for(let i=0;i<20;i++)h.move(200);h.frame(300);
  assert.deepEqual([h.state().x,h.state().y],[before.x,before.y]);assert.equal(h.run('game.flashlight'),false);
- assert.ok(Math.abs(angleDelta(h.state().yaw,-Math.PI/2))<=.9+1e-9);
+ assert.ok(Math.abs(angleDelta(h.state().yaw,-Math.PI/2))<1e-9,'the mouse cannot turn the view');assert.equal(h.state().pitch,0);
  h.window.emit('keydown',{code:'Escape'});h.frame(400);assert.equal(h.state().screen,'pause');assert.equal(h.document.body.dataset.hiding,'true','pausing does not open the door');
  h.element('resume-button').emit('click');h.window.emit('keydown',{code:'KeyE',repeat:true});assert.ok(h.run('game.hiding'),'a held key cannot bounce the door');
  h.window.emit('keydown',{code:'KeyE'});h.frame(500);
@@ -382,5 +382,5 @@ test('touch players get HIDE and LEAVE labels, and restarting clears the locker 
  h.element('touch-pause').emit('click',{detail:0});h.element('restart-button').emit('click');h.frame(300);assert.equal(h.document.body.dataset.hiding,'false');
  h.element('intro-skip').emit('click');assert.equal(h.run('game.hiding'),null);
  h.run("{const l=game.objects.find(o=>o.id==='lure-ticket-machine');Object.assign(game.player,{...l.stand,yaw:0,pitch:0});updateHUD();}");
- assert.equal(use.textContent,'USE');assert.equal(h.element('prompt').textContent,'Trip alarm · Ticket machine');
+ assert.equal(use.textContent,'USE');assert.equal(h.element('prompt').textContent,'Set off alarm · Ticket machine');
 });

@@ -1,5 +1,20 @@
 # Current verification status
 
+## Station art, fixed locker camera and alarm — 28 December 2026
+
+Applies to branch `feat/hiding-and-lures`, after Kelvin's playtest. The section below records the first version of the lockers.
+
+| Check | Result |
+| --- | --- |
+| `npm run qa` | Passed: 11 syntax checks, 174 regression tests, 30 reporter checks, standalone build |
+| `node qa/deployment-check.mjs` | Passed: identical release copies, 6,894,142 bytes each |
+| `node qa/hiding-browser.mjs` | Passed at 1280×720, 844×390 and 390×780. The view does not move for mouse, arrow key or swipe; the alarm recording loads and plays. [Results](evidence/hiding/results.json) |
+| `node qa/platform-update-browser.mjs` | Passed on both standalone files, desktop and mobile |
+| Frame cost against `97b1a25` | Five views at 711×400, power on, creature in view, headless Chrome on one PC. Tilted camera (most play): 33.0 → 24.5 ms. Exactly level camera: 16.3 → 17.1 ms, worst view +16% |
+| Renderer start-up | 482 → 498 ms |
+
+Not verified: the alarm by ear (only its level and spectrum were checked), a real phone, and difficulty with human players. No independent audit was performed.
+
 ## Hiding places and noise makers — 28 December 2026
 
 Applies to branch `feat/hiding-and-lures`. Sections below this one record the October pass.

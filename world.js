@@ -271,9 +271,9 @@ export const WORLD = {
   fixtures: [
     ...lockerSpots,
     // near is the creature-width position from which it inspects the noise.
-    {id:'lure-radio',type:'lure',x:9.31,y:2.09,height:.85,mounted:true,name:'Security desk radio',action:'Turn up',stand:{x:9.31,y:2.45},near:{x:9.5,y:2.5}},
-    {id:'lure-intercom',type:'lure',x:17.68,y:18.45,height:1.3,mounted:true,name:'Emergency intercom',action:'Ring',stand:{x:18.05,y:18.45},near:{x:18.5,y:18.5}},
-    {id:'lure-ticket-machine',type:'lure',x:15.12,y:23.9,height:1.3,mounted:true,name:'Ticket machine',action:'Trip alarm',stand:{x:14.75,y:23.9},near:{x:14.5,y:23.5}},
+    {id:'lure-radio',type:'lure',x:9.31,y:2.09,height:.85,mounted:true,name:'Security desk radio',action:'Set off alarm',stand:{x:9.31,y:2.45},near:{x:9.5,y:2.5}},
+    {id:'lure-intercom',type:'lure',x:17.68,y:18.45,height:1.3,mounted:true,name:'Emergency intercom',action:'Set off alarm',stand:{x:18.05,y:18.45},near:{x:18.5,y:18.5}},
+    {id:'lure-ticket-machine',type:'lure',x:15.12,y:23.9,height:1.3,mounted:true,name:'Ticket machine',action:'Set off alarm',stand:{x:14.75,y:23.9},near:{x:14.5,y:23.5}},
   ],
   objects: [
     { id: 'fuse-staff', type: 'fuse', x: 3.5, y: 2.5, name: 'Staff room fuse', color: '#e9bd57', candidates:[{x:3.5,y:2.5,clue:'Spare fuse beside the staff desk.'},{x:4.5,y:3.5,clue:'Spare fuse by the staff storage.'},{x:3.5,y:4.5,clue:'Spare fuse beside the break-room equipment.'}] },
