@@ -1,0 +1,42 @@
+{
+  "build": "Platform01.html",
+  "scope": "Headless Chrome, emulated phones, test accessor. Not a physical device.",
+  "sizes": {
+    "portrait-small": {
+      "viewport": "320x568",
+      "screens": 13,
+      "pageErrors": 0
+    },
+    "laptop": {
+      "viewport": "1024x640",
+      "screens": 13,
+      "pageErrors": 0
+    },
+    "landscape": {
+      "viewport": "844x390",
+      "screens": 13,
+      "pageErrors": 0
+    },
+    "window": {
+      "viewport": "820x620",
+      "screens": 13,
+      "pageErrors": 0
+    },
+    "portrait": {
+      "viewport": "390x780",
+      "screens": 13,
+      "pageErrors": 0
+    },
+    "desktop": {
+      "viewport": "1440x810",
+      "screens": 13,
+      "pageErrors": 0
+    },
+    "landscape-small": {
+      "viewport": "667x320",
+      "screens": 13,
+      "pageErrors": 0
+    }
+  },
+  "failures": []
+}

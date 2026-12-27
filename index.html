@@ -27,57 +27,91 @@
       </header>
 
       <main class="menu-content">
-        <div class="eyebrow"><span class="fine-rule"></span> CURFEW IN EFFECT / 02:17</div>
-        <h1 id="game-title">Platform 01<span class="title-period">.</span></h1>
-        <div class="game-subtitle"><span>THE LAST TRAIN</span><span class="subtitle-rule"></span><span class="file-id">02:17 AM</span></div>
-        <p class="story">Erased from the maps. Sealed beneath the city.<br />You were sent to turn the power back on.</p>
-        <div class="mission"><span class="mission-label">YOUR ASSIGNMENT</span><p>Recover three fuses. Restore the emergency circuit.<br />Pull the lever. Recover the booth tape. Escape north.</p></div>
-        <button id="start-button" class="primary-button"><span>ENTER THE STATION</span><span class="button-arrow" aria-hidden="true">↗</span></button>
-        <button id="mobile-fullscreen-play" class="text-button mobile-only">PLAY FULLSCREEN</button><div class="menu-controls" aria-label="Game controls">
-          <span><kbd>W A S D</kbd> Move</span><span><kbd>MOUSE</kbd> Look</span><span><kbd>E</kbd> Interact</span>
-          <span><kbd>SHIFT</kbd> Run</span><span><kbd>C</kbd> Crouch</span><span><kbd>F</kbd> Flashlight</span><span><kbd>R</kbd> Reload</span><span><kbd>ESC</kbd> Pause</span>
+        <div class="menu-lead">
+          <h1 id="game-title">Platform 01<span class="title-period">.</span></h1>
+          <div class="game-subtitle"><span>THE LAST TRAIN</span><span class="subtitle-rule"></span><span class="curfew">CURFEW 02:17</span></div>
+          <p class="story">Erased from the maps. Sealed beneath the city.<br /> You were sent to turn the power back on.</p>
         </div>
-        <p class="audio-notice"><span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Headphones recommended. Contains sudden sounds and flashing lights.</p>
-        <p class="creator-credit">Created by <strong>Vinny</strong></p>
+        <div class="menu-actions">
+          <div class="mission"><span class="label">YOUR ASSIGNMENT</span><p>Recover three fuses. Restore the emergency circuit.<br /> Pull the lever. Recover the booth tape. Escape north.</p></div>
+          <button id="start-button" class="primary-button"><span>ENTER THE STATION</span><svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></button>
+          <button id="mobile-fullscreen-play" class="secondary-button mobile-only">PLAY FULLSCREEN</button>
+          <div class="key-list menu-controls" aria-label="Game controls">
+            <span><kbd>W A S D</kbd> Move</span><span><kbd>MOUSE</kbd> Look</span><span><kbd>E</kbd> Interact</span><span><kbd>SHIFT</kbd> Run</span>
+            <span><kbd>C</kbd> Crouch</span><span><kbd>F</kbd> Flashlight</span><span><kbd>R</kbd> Reload</span><span><kbd>ESC</kbd> Pause</span>
+          </div>
+        </div>
+        <p class="audio-notice">Headphones recommended. Contains sudden sounds and flashing lights.</p>
       </main>
 
-      <footer class="menu-footer"><span class="footer-location">SERVICE SUSPENDED <span class="footer-divider">/</span> NO FURTHER DEPARTURES</span><div class="footer-actions"><button id="mute-button" class="text-button" aria-pressed="false">SOUND ON</button><span aria-hidden="true">/</span><button id="fullscreen-button" class="text-button">FULLSCREEN</button></div></footer>
-      <div class="scene-label" aria-hidden="true"><span class="scene-marker"></span><div>PLATFORM 01<span>LAST DEPARTURE CANCELLED</span></div></div>
+      <footer class="menu-footer"><p class="creator-credit">Created by <strong>Vinny</strong></p><span class="footer-location">SERVICE SUSPENDED / NO FURTHER DEPARTURES</span><div class="footer-actions"><button id="mute-button" class="text-button" aria-pressed="false">SOUND ON</button><button id="fullscreen-button" class="text-button">FULLSCREEN</button></div></footer>
     </section>
 
     <section id="intro" class="intro-screen" hidden aria-labelledby="intro-title">
       <div id="intro-fade" class="intro-fade" aria-hidden="true"></div>
-      <div class="intro-top"><span>PLATFORM 01 / WORK ORDER 017</span><span id="intro-counter">01 / 05</span></div>
-      <div class="intro-copy"><p id="intro-tag" class="eyebrow"></p><h2 id="intro-title"></h2><p id="intro-text"></p></div>
-      <div class="intro-controls"><button id="intro-pause" class="text-button" aria-pressed="false">PAUSE</button><button id="intro-next" class="text-button" disabled>NEXT (5s)</button><button hidden disabled id="intro-skip" class="text-button">SKIP INTRO / ENTER STATION</button></div>
+      <div class="intro-top"><span>PLATFORM 01 / WORK ORDER 017<span id="intro-tag" class="intro-tag"></span></span><span id="intro-counter">01 / 05</span></div>
+      <div class="intro-copy"><h2 id="intro-title"></h2><p id="intro-text"></p></div>
+      <div class="intro-controls"><button id="intro-pause" class="secondary-button" aria-pressed="false">PAUSE</button><button id="intro-next" class="secondary-button" disabled>NEXT (5s)</button><button hidden disabled id="intro-skip" class="secondary-button">SKIP INTRO / ENTER STATION</button></div>
       <div class="intro-track" aria-hidden="true"><span id="intro-progress"></span></div>
     </section>
     <p id="audio-caption" class="audio-caption" aria-live="polite"></p>
 
     <div id="hud" hidden>
-      <div class="hud-top"><div class="hud-brand"><span class="brand-symbol" aria-hidden="true"></span><span>PLATFORM 01 <span class="hud-brand-sub">FIELD RECORDING</span></span></div><div class="recording"><span class="record-dot"></span> REC <span id="clock">02:17:00</span></div></div>
+      <div class="hud-top"><div class="hud-brand"><span class="brand-symbol" aria-hidden="true"></span><span class="hud-brand-sub">FIELD RECORDING</span></div><div class="recording"><span class="record-dot"></span> REC <span id="clock">02:17:00</span></div></div>
       <div id="crosshair" class="crosshair" aria-hidden="true"></div>
-      <div class="hud-bottom"><div class="objective-block"><span class="hud-label">CURRENT OBJECTIVE</span><p id="objective">Find the missing fuses</p><span id="fuse-count" class="fuse-count">FUSES &nbsp; 0 / 3</span></div><div class="status-block"><span id="spare-batteries" class="hud-label">SPARES 0</span><div id="mobile-battery"><div class="status-row"><span class="hud-label">FLASHLIGHT</span><span id="battery-value">100%</span></div><div class="meter battery-meter"><span id="battery-fill" style="width:100%"></span></div></div><div id="mobile-stamina"><div class="status-row stamina-label"><span class="hud-label">STAMINA</span><span id="stamina-value">100%</span></div><div id="stamina-meter" class="meter stamina-meter" role="progressbar" aria-label="Stamina" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="stamina-fill" style="width:100%"></span></div></div></div></div>
+      <div class="objective-block"><span class="label">OBJECTIVE</span><p id="objective">Find the missing fuses</p><span id="fuse-count" class="fuse-count">FUSES &nbsp; 0 / 3</span></div>
+      <div class="status-block">
+        <div id="mobile-battery"><div class="status-row"><span class="label">FLASHLIGHT</span><span id="battery-value">100%</span></div><div class="meter battery-meter"><span id="battery-fill" style="width:100%"></span></div></div>
+        <span id="spare-batteries" class="label">SPARES 0</span>
+        <div id="mobile-stamina"><div class="status-row"><span class="label">STAMINA</span><span id="stamina-value">100%</span></div><div id="stamina-meter" class="meter stamina-meter" role="progressbar" aria-label="Stamina" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="stamina-fill" style="width:100%"></span></div></div>
+      </div>
       <p id="control-hints" class="control-hints" hidden aria-live="polite"></p>
       <div id="prompt" class="interaction-prompt" hidden></div>
-      <aside id="player-tips" aria-label="Player tips"><span class="hud-label">FIELD TIPS</span><p id="notification" aria-live="polite"></p></aside>
+      <aside id="player-tips" aria-label="Player tips"><p id="notification" aria-live="polite"></p></aside>
       <p id="fallback" class="pointer-fallback" hidden>Click to look around. Press Esc to pause.</p>
       <div id="touch-controls" class="touch-controls" aria-label="Touch controls">
         <div id="touch-look" class="touch-look-area" aria-label="Swipe to look"></div>
         <div id="touch-move" class="touch-pad" aria-label="Drag to move"><div id="touch-stick"><span id="touch-move-thumb" class="touch-pad-center"></span></div></div>
-        <div class="touch-actions"><button id="touch-interact" aria-label="Interact">USE</button><button id="touch-reload" aria-label="Reload flashlight battery">RELOAD</button><button id="touch-light" aria-label="Toggle flashlight">LIGHT</button><button id="touch-crouch" aria-label="Toggle crouch" aria-pressed="false">CROUCH</button></div><button id="touch-pause" aria-label="Pause game">PAUSE</button>
+        <div class="touch-actions"><button id="touch-interact" aria-label="Interact">USE</button><button id="touch-reload" aria-label="Reload flashlight battery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h15v8H3zM21 10.5v3M11.5 9.5 9 12.3h3.2L9.8 14.7"/></svg>RELOAD</button><button id="touch-light" aria-label="Toggle flashlight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5h8.5l4-3v11l-4-3H2.5zM18.5 9l2.5-1.5M19 12h3M18.5 15l2.5 1.5"/></svg>LIGHT</button><button id="touch-crouch" aria-label="Toggle crouch" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.5l6 6 6-6M12 11.5v-8M5 17.5h14"/></svg>CROUCH</button></div>
+        <button id="touch-pause" aria-label="Pause game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>PAUSE</button>
       </div>
     </div>
 
     <section id="pause" class="dialog-screen" hidden aria-labelledby="pause-title">
-      <div class="dialog-panel pause-panel"><span class="eyebrow">FIELD RECORDING INTERRUPTED</span><h2 id="pause-title">Signal paused<span class="title-period">.</span></h2><p id="pause-objective" class="dialog-description"></p><p id="pause-progress"></p><button id="resume-button" class="primary-button"><span>RESUME RECORDING</span><span class="button-arrow" aria-hidden="true">↗</span></button><div class="settings-tabs" role="tablist" aria-label="Settings categories"><button id="tab-graphics" role="tab" aria-controls="panel-graphics" aria-selected="true" tabindex="0">Graphics</button><button id="tab-sounds" role="tab" aria-controls="panel-sounds" aria-selected="false" tabindex="-1">Sounds</button><button id="tab-controls" role="tab" aria-controls="panel-controls" aria-selected="false" tabindex="-1">Controls</button></div><div class="settings" id="panel-graphics" role="tabpanel" aria-labelledby="tab-graphics" ><label for="graphics"><span>GRAPHICS</span><select id="graphics" aria-label="Graphics quality"><option value="auto">AUTOMATIC</option><option value="low">LOW / 30 FPS</option></select></label><label for="fov"><span class="fov-label">FIELD OF VIEW <output id="fov-value" for="fov">100°</output></span><input id="fov" type="range" min="60" max="110" step="1" value="100" aria-label="Field of view" /></label><button id="pause-fullscreen" class="text-button">ENTER FULLSCREEN</button><button id="reset-screen" class="text-button mobile-only">RESET SCREEN</button></div><div class="settings" id="panel-sounds" role="tabpanel" aria-labelledby="tab-sounds" hidden><label for="volume"><span>SOUND VOLUME</span><input id="volume" type="range" min="0" max="1" step="0.05" value="0.5" /></label><label for="ambience-volume"><span>AMBIENCE VOLUME</span><input id="ambience-volume" type="range" min="0" max="1" step="0.05" value="1" /></label><label for="effects-volume"><span>EFFECTS VOLUME</span><input id="effects-volume" type="range" min="0" max="1" step="0.05" value="1" /></label></div><div class="settings" id="panel-controls" role="tabpanel" aria-labelledby="tab-controls" hidden><label for="sensitivity"><span>LOOK SENSITIVITY</span><input id="sensitivity" type="range" min="0.6" max="2" step="0.1" value="1" /></label><p class="pause-controls">WASD move · E interact · F flashlight<br />R reload · Shift run · C crouch · Esc resume</p></div><div class="pause-menu-actions"><button id="restart-button" class="text-button restart-button">RESTART FROM THE BEGINNING</button><button id="pause-menu-button" class="text-button menu-button">MAIN MENU</button></div></div>
+      <div class="dialog-panel pause-panel">
+        <div class="pause-main">
+          <h2 id="pause-title">Signal paused<span class="title-period">.</span></h2>
+          <p id="pause-objective" class="dialog-description"></p>
+          <ol id="pause-progress" aria-label="Progress"></ol>
+          <button id="resume-button" class="primary-button"><span>RESUME RECORDING</span><svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></button>
+          <div class="pause-menu-actions"><button id="restart-button" class="secondary-button">RESTART FROM THE BEGINNING</button><button id="pause-menu-button" class="secondary-button">MAIN MENU</button></div>
+        </div>
+        <div class="pause-settings">
+          <div class="settings-tabs" role="tablist" aria-label="Settings categories"><button id="tab-graphics" role="tab" aria-controls="panel-graphics" aria-selected="true" tabindex="0">Graphics</button><button id="tab-sounds" role="tab" aria-controls="panel-sounds" aria-selected="false" tabindex="-1">Sounds</button><button id="tab-controls" role="tab" aria-controls="panel-controls" aria-selected="false" tabindex="-1">Controls</button></div>
+          <div class="settings" id="panel-graphics" role="tabpanel" aria-labelledby="tab-graphics">
+            <label for="graphics"><span>Quality</span><select id="graphics" aria-label="Graphics quality"><option value="auto">Automatic</option><option value="low">Low / 30 FPS</option></select></label>
+            <label for="fov"><span>Field of view</span><output id="fov-value" for="fov"></output><input id="fov" type="range" min="60" max="110" step="1" value="100" aria-label="Field of view" /></label>
+            <div class="settings-buttons"><button id="pause-fullscreen" class="secondary-button">ENTER FULLSCREEN</button><button id="reset-screen" class="secondary-button mobile-only">RESET SCREEN</button></div>
+          </div>
+          <div class="settings" id="panel-sounds" role="tabpanel" aria-labelledby="tab-sounds" hidden>
+            <label for="volume"><span>Sound volume</span><output id="volume-value" for="volume"></output><input id="volume" type="range" min="0" max="1" step="0.05" value="0.5" /></label>
+            <label for="ambience-volume"><span>Ambience</span><output id="ambience-volume-value" for="ambience-volume"></output><input id="ambience-volume" type="range" min="0" max="1" step="0.05" value="1" /></label>
+            <label for="effects-volume"><span>Effects</span><output id="effects-volume-value" for="effects-volume"></output><input id="effects-volume" type="range" min="0" max="1" step="0.05" value="1" /></label>
+          </div>
+          <div class="settings" id="panel-controls" role="tabpanel" aria-labelledby="tab-controls" hidden>
+            <label for="sensitivity"><span>Look sensitivity</span><output id="sensitivity-value" for="sensitivity"></output><input id="sensitivity" type="range" min="0.6" max="2" step="0.1" value="1" /></label>
+            <div class="key-list pause-controls"><span><kbd>W A S D</kbd> Move</span><span><kbd>MOUSE</kbd> Look</span><span><kbd>E</kbd> Interact</span><span><kbd>SHIFT</kbd> Run</span><span><kbd>C</kbd> Crouch</span><span><kbd>F</kbd> Flashlight</span><span><kbd>R</kbd> Reload</span><span><kbd>ESC</kbd> Resume</span></div>
+            <p class="touch-help">Left thumb moves; push to the outer edge to sprint. Right thumb looks. Reload uses a spare battery.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="confirm-menu" class="dialog-screen confirm-screen" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirm-menu-title" aria-describedby="confirm-menu-text"><div class="dialog-panel"><span class="eyebrow">LEAVE RECORDING</span><h2 id="confirm-menu-title">Return to main menu?</h2><p id="confirm-menu-text" class="dialog-description">Current progress will be lost.</p><button id="cancel-menu" class="primary-button">CANCEL</button><button id="confirm-menu-button" class="text-button menu-button">RETURN TO MAIN MENU</button></div></section>
+    <section id="confirm-menu" class="dialog-screen confirm-screen" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirm-menu-title" aria-describedby="confirm-menu-text"><div class="dialog-panel"><h2 id="confirm-menu-title">Return to main menu?</h2><p id="confirm-menu-text" class="dialog-description">Current progress will be lost.</p><button id="cancel-menu" class="primary-button">CANCEL</button><button id="confirm-menu-button" class="secondary-button">RETURN TO MAIN MENU</button></div></section>
 
-    <section id="note" class="dialog-screen note-screen" hidden aria-labelledby="note-title"><article class="note-paper"><span class="note-eyebrow">PLATFORM 01 · INTERNAL RECORD</span><h2 id="note-title">Station log</h2><div id="note-body" class="note-body"></div><div class="note-footer"><span>DO NOT REMOVE FROM STATION</span><button id="close-note" class="text-button">CLOSE RECORD <kbd>E</kbd></button></div></article></section>
+    <section id="note" class="dialog-screen note-screen" hidden aria-labelledby="note-title"><article class="note-paper"><header class="note-header"><h2 id="note-title">Station log</h2><span>PLATFORM 01 · INTERNAL RECORD</span></header><div id="note-body" class="note-body"></div><div class="note-footer"><span id="note-more">DO NOT REMOVE FROM STATION</span><button id="close-note">CLOSE RECORD <kbd>E</kbd></button></div></article></section>
 
-    <section id="ending" class="dialog-screen ending-screen" hidden aria-labelledby="ending-title"><div class="dialog-panel ending-panel"><span id="ending-eyebrow" class="eyebrow">RECORDING ENDED</span><h2 id="ending-title">Signal restored<span class="title-period">.</span></h2><p id="ending-text" class="ending-description">You made it to the north gate.</p><button id="ending-restart" class="primary-button"><span>RETURN TO THE STATION</span><span class="button-arrow" aria-hidden="true">↗</span></button><button id="ending-menu-button" class="text-button menu-button">MAIN MENU</button><p class="creator-credit">Created by <strong>Vinny</strong></p><span class="ending-footer">PLATFORM 01 / CIVIL TRANSIT</span></div></section>
+    <section id="ending" class="dialog-screen ending-screen" hidden aria-labelledby="ending-title"><div class="dialog-panel ending-panel"><h2 id="ending-title">Signal restored<span class="title-period">.</span></h2><p id="ending-eyebrow" class="ending-status">RECORDING ENDED</p><p id="ending-text" class="ending-description">You made it to the north gate.</p><button id="ending-restart" class="primary-button"><span>RETURN TO THE STATION</span><svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></button><button id="ending-menu-button" class="secondary-button">MAIN MENU</button><p class="creator-credit">Created by <strong>Vinny</strong></p></div></section>
 
     <script type="module" src="./main.js"></script>
   </body>

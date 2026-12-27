@@ -2,19 +2,19 @@
   "build": "Platform01.html",
   "scope": "Headless Chrome with a test accessor; emulated touch, no physical device or human listening.",
   "views": {
-    "mobile-portrait": {
+    "mobile-landscape": {
       "viewport": {
-        "width": 390,
-        "height": 780
+        "width": 844,
+        "height": 390
       },
       "mobile": true,
       "errors": [],
       "audioReady": true
     },
-    "mobile-landscape": {
+    "mobile-portrait": {
       "viewport": {
-        "width": 844,
-        "height": 390
+        "width": 390,
+        "height": 780
       },
       "mobile": true,
       "errors": [],

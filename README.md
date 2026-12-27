@@ -59,7 +59,7 @@ The smaller battery on the booth counter adds **one spare** even at full charge.
 
 Objective, progression, Resume, Restart, and Main Menu remain outside the category panels. Tabs support arrow keys, Home/End, and visible keyboard focus. Preferences save locally; existing choices are retained. Reduced Flicker has been removed because station lighting is steady after its smooth startup transition.
 
-Mobile fullscreen depends on the browser. The game provides a fullscreen action and fallback help; Reset Screen restores its viewport without restarting the run. Current mobile behavior and the **unimplemented** redesign images are distinguished in the [mobile UI proposal](docs/mobile-ui-proposal.md).
+Mobile fullscreen depends on the browser. The game provides a fullscreen action and fallback help; Reset Screen restores its viewport without restarting the run. The [mobile UI proposal](docs/mobile-ui-proposal.md) says which of its ideas are in the game.
 
 ## Rendering and audio
 

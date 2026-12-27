@@ -69,6 +69,19 @@ menuGame.player = {...WORLD.spawn,pitch:.02};
 document.body.dataset.screen = screen;
 document.body.dataset.touch=String(touchMode);
 
+// Settings sliders: range, and how the value reads beside the label.
+const percent=value=>`${Math.round(value*100)}%`;
+const SLIDERS={
+  fov:[60,110,value=>`${value}°`],
+  volume:[0,1,percent],'ambience-volume':[0,1,percent],'effects-volume':[0,1,percent],
+  sensitivity:[.6,2,value=>`${value.toFixed(1)}×`],
+};
+function refreshSlider(id){
+  const input=$(id),[min,max,read]=SLIDERS[id],value=Number(input.value);
+  $(`${id}-value`).textContent=read(value);
+  input.style.backgroundSize=`${(value-min)/(max-min)*100}% 4px,100% 4px`;
+}
+
 try {
   const saved = JSON.parse(localStorage.getItem('lrt-settings') || '{}');
   sensitivity = Number.isFinite(saved.sensitivity) ? Math.max(.6,Math.min(2,saved.sensitivity)) : 1;
@@ -80,6 +93,7 @@ try {
   for(const id of ['ambience-volume','effects-volume'])$(id).value=Number.isFinite(saved[id])?Math.max(0,Math.min(1,saved[id])):1;
 } catch { /* Private browsing may deny persistent storage. */ }
 refreshFov();
+for(const id in SLIDERS)refreshSlider(id);
 $('graphics').value=graphics;
 renderer.setGraphics?.(graphics);
 audio.setVolume(Number($('volume').value));
@@ -94,7 +108,7 @@ function refreshFov() {
   renderer.setFov(fieldOfView);
   renderDirty=true;
   $('fov').value=fieldOfView;
-  $('fov-value').textContent=`${fieldOfView}°`;
+  refreshSlider('fov');
   $('fov').setAttribute('aria-valuetext',`${fieldOfView} degrees`);
 }
 function refreshMute() {
@@ -120,6 +134,7 @@ function updatePlayerTip(){
         ? 'Follow the signs: STAFF ROOM, SIGNAL CONTROL, PLATFORM SERVICE BAY.'
         : 'Read the maintenance notice at the TICKETS booth. Nearby notes show READ.';
   if($('notification').textContent!==text)$('notification').textContent=text;
+  document.body.dataset.tipRepeats=String(text.includes(currentObjective().replace(/\.$/,'')));
 }
 function showScreen(value) {
   screen = value;
@@ -198,7 +213,7 @@ function beginGameplay() {
   updateHUD();
   updatePlayerTip();
   if(!controlsSeen){
-    $('control-hints').textContent=touchMode?'Left thumb moves; outer edge sprints. Right thumb looks. Light, Reload, Crouch and Use work while moving. Pause shows your objective.':'WASD move · Mouse look · Shift sprint · C crouch · F light · R reload · E use · Esc pause';
+    $('control-hints').textContent=touchMode?'Left thumb moves; push to the outer edge to sprint. Right thumb looks. Pause shows your objective.':'WASD move · Mouse look · Shift sprint · C crouch · F light · R reload · E use · Esc pause';
     $('control-hints').hidden=false;hintUntil=game.elapsed+9;
   }
 }
@@ -292,7 +307,12 @@ function openNote(event) {
   $('note-title').textContent = event.title || 'Station log';
   const escape=text=>text.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   $('note-body').innerHTML = (event.text||'').split(/\n\n/).map(text=>`<p>${escape(text)}</p>`).join('');
-  showScreen('note'); releaseMouse(); $('close-note').focus();
+  showScreen('note'); releaseMouse(); $('note-body').scrollTop=0; showNoteMore(); $('close-note').focus();
+}
+// Long notes scroll inside the paper; the footer says so until the end shows.
+function showNoteMore(){
+  const body=$('note-body'),more=body.scrollHeight-body.clientHeight-body.scrollTop>24;
+  $('note-more').textContent=more?'SCROLL DOWN FOR MORE':'DO NOT REMOVE FROM STATION';
 }
 function finish() {
   const won = game.phase === 'won';
@@ -322,7 +342,16 @@ function currentObjective(){
 function updateProgress(){
   $('pause-objective').textContent=currentObjective();
   const steps=[[game.fuses===3,`Collect three fuses (${game.fuses}/3)`],[game.installed,'Install fuses'],[game.power,'Pull generator lever'],[game.tape,'Recover booth tape'],[game.phase==='won','Reach north exit']];
-  $('pause-progress').textContent=steps.map(([done,text])=>`${done?'Complete':'Pending'} — ${text}`).join('\n');
+  const current=steps.findIndex(([done])=>!done);
+  $('pause-progress').innerHTML=steps.map(([done,text],i)=>`<li data-state="${done?'done':i===current?'now':'later'}">${text}<span class="visually-hidden">${done?', done':i===current?', current':', not started'}</span></li>`).join('');
+}
+// The touch button names what it will do; anything unusual stays USE.
+function touchVerb(target){
+  if(target?.type==='locker')return game.hiding?'LEAVE':'HIDE';
+  if(target?.type==='note')return target.audioText?'LISTEN':'READ';
+  if(['fuse','battery','tape'].includes(target?.type))return 'TAKE';
+  if(target?.type==='lever'&&!game.power)return 'PULL';
+  return target?.type==='exit'&&game.tape?'ESCAPE':'USE';
 }
 function updateHUD() {
   $('objective').textContent=currentObjective();
@@ -331,27 +360,31 @@ function updateHUD() {
   document.querySelector('.hud-brand-sub').textContent = room;
   $('fuse-count').textContent = `FUSES   ${game.fuses} / 3`;
   $('battery-value').textContent = `${Math.ceil(game.battery)}%${game.flashlight ? '' : ' · OFF'}`;
-  $('spare-batteries').textContent = `SPARES ${game.spareBatteries}`;
+  const batteryLow=game.battery<20,reloadReady=batteryLow&&game.spareBatteries>0;
+  $('spare-batteries').textContent = `SPARES ${game.spareBatteries}${reloadReady&&!touchMode?' · PRESS R':''}`;
+  $('spare-batteries').dataset.ready=String(reloadReady);
+  document.body.dataset.batteryLow=String(batteryLow);
+  $('touch-reload').dataset.state=reloadReady?'ready':game.spareBatteries?'':'empty';
   $('battery-fill').style.width = `${game.battery}%`;
   $('stamina-fill').style.width = `${game.stamina}%`;
   $('stamina-meter').setAttribute('aria-valuenow',String(Math.round(game.stamina)));
   $('stamina-meter').dataset.exhausted=String(game.sprintExhausted);
   $('stamina-value').textContent=game.sprintExhausted&&game.stamina<25?'RECOVER':`${Math.ceil(game.stamina)}%`;
-  $('battery-fill').style.backgroundColor = game.battery < 20 ? '#b67555' : '';
+  $('battery-fill').style.backgroundColor = batteryLow ? '#dd8f6b' : '';
   const seconds = 2*3600 + 17*60 + Math.floor(game.elapsed);
   $('clock').textContent = [Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60].map(n=>n.toString().padStart(2,'0')).join(':');
   const now=performance.now(),progress=`${game.fuses}/${game.installed}/${game.power}/${game.tape}`;
   if(progress!==objectiveKey){objectiveKey=progress;objectiveUntil=now+5000;}
   if(game.battery!==resourceBattery){batteryUntil=now+3000;resourceBattery=game.battery;}
   if(game.stamina!==resourceStamina){staminaUntil=now+3000;resourceStamina=game.stamina;}
-  document.body.dataset.batteryVisible=String(now<batteryUntil||game.battery<20);
+  document.body.dataset.batteryVisible=String(now<batteryUntil||batteryLow);
   document.body.dataset.staminaVisible=String(now<staminaUntil||game.stamina<25||game.sprintExhausted);
   document.body.dataset.objectiveVisible=String(now<objectiveUntil||game.power&&!game.tape);
   refreshRunIndicator();
   $('touch-light').setAttribute('aria-pressed',String(game.flashlight));
   const target = screen === 'playing' ? getTarget(game) : null;
   $('touch-interact').hidden=!target;
-  $('touch-interact').textContent=target?.type==='locker'?game.hiding?'LEAVE':'HIDE':'USE';
+  $('touch-interact').textContent=touchVerb(target);
   if (target) {
     const action = {fuse:'Recover',battery:'Collect',tape:'Secure evidence',note:target.audioText?'Listen':'Read',generator:game.installed?'Inspect':'Install fuses',lever:game.power?'Inspect':'Pull lever',exit:game.tape?'Escape':'Inspect',locker:game.hiding?'Leave':'Hide',lure:target.action}[target.type];
     $('prompt').textContent = `${touchMode?'':'[ E ]  '}${action} · ${target.name}`; $('prompt').hidden = false;
@@ -371,6 +404,7 @@ $('cancel-menu').addEventListener('click',cancelMainMenu);
 $('confirm-menu-button').addEventListener('click',returnToMainMenu);
 $('ending-menu-button').addEventListener('click',returnToMainMenu);
 $('close-note').addEventListener('click',resume);
+$('note-body').addEventListener('scroll',showNoteMore,{passive:true});
 $('mute-button').addEventListener('click',()=>{muted=!muted;audio.setMuted(muted);refreshMute();saveSettings();});
 function standaloneDisplay(){return window.navigator?.standalone===true||window.matchMedia?.('(display-mode: standalone)').matches===true;}
 function fullscreenElement(){return document.fullscreenElement||document.webkitFullscreenElement;}
@@ -430,11 +464,11 @@ async function resetMobileScreen(){
 $('reset-screen').addEventListener('click',resetMobileScreen);
 $('sensitivity').addEventListener('input',e=>{
   const value=Number(e.target.value);sensitivity=Number.isFinite(value)?Math.max(.6,Math.min(2,value)):1;
-  e.target.value=sensitivity;saveSettings();
+  e.target.value=sensitivity;refreshSlider('sensitivity');saveSettings();
 });
 $('fov').addEventListener('input',e=>{const value=Number(e.target.value);fieldOfView=Number.isFinite(value)?Math.max(60,Math.min(110,Math.round(value))):100;refreshFov();saveSettings();});
-$('volume').addEventListener('input',e=>{audio.setVolume(Number(e.target.value));saveSettings();});
-for(const id of ['ambience-volume','effects-volume'])$(id).addEventListener('input',()=>{audio.setMix(Number($('ambience-volume').value),Number($('effects-volume').value));saveSettings();});
+$('volume').addEventListener('input',e=>{audio.setVolume(Number(e.target.value));refreshSlider('volume');saveSettings();});
+for(const id of ['ambience-volume','effects-volume'])$(id).addEventListener('input',()=>{audio.setMix(Number($('ambience-volume').value),Number($('effects-volume').value));refreshSlider(id);saveSettings();});
 $('graphics').addEventListener('change',e=>{
   graphics=e.target.value==='low'?'low':'auto';e.target.value=graphics;
   renderer.setGraphics?.(graphics);renderDirty=true;saveSettings();
@@ -463,6 +497,9 @@ window.addEventListener('keydown',e=>{
     e.preventDefault();return;
   }
   if (screen==='note' && (code==='KeyE'||code==='Enter') && !e.repeat) {e.preventDefault();resume();return;}
+  if (screen==='note' && ['ArrowDown','ArrowUp','PageDown','PageUp'].includes(code)) {
+    e.preventDefault();$('note-body').scrollTop+=(code.endsWith('Down')?1:-1)*(code.startsWith('Page')?240:60);return;
+  }
   if (screen!=='playing'||game.phase!=='playing') return;
   if (['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab'].includes(code)) e.preventDefault();
   keys.add(code);

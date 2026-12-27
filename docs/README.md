@@ -21,7 +21,7 @@ Reviewed 23 October 2026. Start with the maintained references below. QA snapsho
 
 | Document | Scope |
 | --- | --- |
-| [Mobile UI proposal](mobile-ui-proposal.md) | Proposed HUD, two images, requirements; not implemented |
+| [Mobile UI proposal](mobile-ui-proposal.md) | Proposed HUD, two images, requirements; partly implemented |
 | [Mobile image prompts](mobile-ui-image-prompts.md) | Built-in image-generation input and final refinement records |
 | [Storyboard](platform-01-storyboard.md) | Implemented opening summary followed by unimplemented narrative treatments |
 | [Station blueprint](LRT-map-blueprint.png) | Retained layout illustration; source geometry/objectives are authoritative; predates the seven lockers added in December 2026 |
