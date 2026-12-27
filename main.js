@@ -108,7 +108,9 @@ function notify(text,seconds=4) {
 function updatePlayerTip(){
   if(noticeUntil&&performance.now()<noticeUntil)return;
   noticeUntil=0;document.body.dataset.noticeVisible='false';
-  const text=game.tape
+  const text=game.hiding
+    ? touchMode?'Watch through the slats. Tap LEAVE when it is gone.':'Watch through the slats. Press E to leave when it is gone.'
+    :game.tape
     ? 'Evidence secured. Reach the north exit.'
     :game.power?'Recover the tape at the ticket booth.'
     :game.installed?'Three fuses installed. Pull the generator lever.'
@@ -282,6 +284,7 @@ function reload(){
 }
 function toggleLight() {
   if (screen !== 'playing'||game.phase!=='playing') return;
+  if (game.hiding) {notify('Your flashlight stays off in the locker.',3);return;}
   if (!game.flashlight && game.battery < 2) {notify('Battery recovering. Keep the flashlight off.',3);return;}
   game.flashlight = !game.flashlight; audio.play('light'); updateHUD();
 }
@@ -298,7 +301,7 @@ function finish() {
   const mins = Math.floor(game.elapsed / 60), secs = Math.floor(game.elapsed % 60).toString().padStart(2,'0');
   $('ending-text').textContent = won
     ? `The civil-defence gate opens onto cold rain.\nBehind you, the containment doors begin to open.\n\nEvidence secured · Three fuses recovered · Escaped in ${mins}:${secs}`
-    : `It heard you before you heard it.\nBreak line of sight. Switch off the flashlight. Crouch.\n\nFuses recovered: ${game.fuses} / 3\nTape ${game.tape?'recovered':'not recovered'} · Escape incomplete`;
+    : `It heard you before you heard it.\nBreak line of sight, then hide in a locker.\nNo locker? Light off, crouch, stay still.\n\nFuses recovered: ${game.fuses} / 3\nTape ${game.tape?'recovered':'not recovered'} · Escape incomplete`;
   showScreen('ending'); releaseMouse(); $('ending-restart').focus();
 }
 function handleEvents() {
@@ -308,7 +311,7 @@ function handleEvents() {
       audio.play('death'); endingAt = performance.now() + 1050; clearControls(); releaseMouse();
     } else if (event.type === 'won') {audio.play('won');finish();}
     else if (event.type === 'ambience') {audio.play('whisper');}
-    else if (event.type === 'danger') {audio.play('whisper');notify('Break line of sight. Switch off the flashlight, crouch and stay quiet.',8);}
+    else if (event.type === 'danger') {audio.play('whisper');notify('Break line of sight, then hide in a locker. Or switch off the flashlight, crouch and stay quiet.',8);}
     else if (event.type === 'exhausted') {joystickNeedsRelease=true;resetTouchSprint();notify('Recover stamina',2.5);}
     else {audio.play(event.type);if(event.text)notify(event.text,event.type==='power'?8:4.5);}
   }
@@ -348,8 +351,9 @@ function updateHUD() {
   $('touch-light').setAttribute('aria-pressed',String(game.flashlight));
   const target = screen === 'playing' ? getTarget(game) : null;
   $('touch-interact').hidden=!target;
+  $('touch-interact').textContent=target?.type==='locker'?game.hiding?'LEAVE':'HIDE':'USE';
   if (target) {
-    const action = {fuse:'Recover',battery:'Collect',tape:'Secure evidence',note:target.audioText?'Listen':'Read',generator:game.installed?'Inspect':'Install fuses',lever:game.power?'Inspect':'Pull lever',exit:game.tape?'Escape':'Inspect'}[target.type];
+    const action = {fuse:'Recover',battery:'Collect',tape:'Secure evidence',note:target.audioText?'Listen':'Read',generator:game.installed?'Inspect':'Install fuses',lever:game.power?'Inspect':'Pull lever',exit:game.tape?'Escape':'Inspect',locker:game.hiding?'Leave':'Hide',lure:target.action}[target.type];
     $('prompt').textContent = `${touchMode?'':'[ E ]  '}${action} · ${target.name}`; $('prompt').hidden = false;
     $('crosshair').classList.add('active');
   } else {$('prompt').hidden = true;$('crosshair').classList.remove('active');}
@@ -482,7 +486,7 @@ document.addEventListener('pointerlockchange',()=>{
 });
 document.addEventListener('pointerlockerror',()=>{pointerAttempt=false;pointerFallback();});
 function look(dx,dy) {
-  if(screen!=='playing'||game.phase!=='playing')return;
+  if(screen!=='playing'||game.phase!=='playing'||game.hiding)return; // the view through a locker door is fixed
   applyLook(game.player,dx,dy,sensitivity);
 }
 function mouseLook(dx,dy,limit=mouseDeltaLimit){
@@ -656,6 +660,8 @@ function frame(now) {
     const periods=Math.floor((now-renderTime+.5)/interval);
     renderTime=periods>0?Math.min(now,renderTime+periods*interval):now;renderDirty=false;
   }
+  const hidden=String(Boolean(game.hiding)&&['playing','pause','confirm-menu'].includes(screen));
+  if(document.body.dataset.hiding!==hidden)document.body.dataset.hiding=hidden;
   const fear=screen==='playing'?(game.chaseIntensity||0):0;
   $('chase-overlay').style.opacity=String(fear*.72);
   canvas.style.transform=reducedMotion||fear<.001?'none':`translate(${(Math.sin(now*.031)+Math.sin(now*.053)*.4)*fear*2.5}px,${Math.sin(now*.039)*fear*1.8}px) scale(1.012)`;

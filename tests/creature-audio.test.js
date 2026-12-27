@@ -43,8 +43,8 @@ test('samples decode once after start, with a mono crossfaded growl buffer',asyn
  try{
   assert.equal(a.context,null);assert.equal(urls.length,0);
   await Promise.all([a.start(),a.start()]);await a._sampleLoad;await a.start();
-  assert.equal(urls.length,2);assert.ok(urls.some(s=>s.endsWith('dragon-studio-beast-growling-463211.mp3')));
-  assert.ok(urls.some(s=>s.endsWith('fuzzy-jumpscare-80560.mp3')));assert.equal(a.context.decodes,2);
+  assert.equal(urls.length,3);assert.ok(urls.some(s=>s.endsWith('station-alarm.mp3')));assert.ok(urls.some(s=>s.endsWith('dragon-studio-beast-growling-463211.mp3')));
+  assert.ok(urls.some(s=>s.endsWith('fuzzy-jumpscare-80560.mp3')));assert.equal(a.context.decodes,3);
   assert.equal(a.sampleBuffers.breath.numberOfChannels,1);assert.equal(a.sampleBuffers.breath.length,940);
   const samples=a.sampleBuffers.breath.getChannelData(0);
   assert.ok(Math.abs(samples[0]-samples.at(-1))<.08,'loop seam follows adjacent source samples');
@@ -56,7 +56,7 @@ test('samples decode once after start, with a mono crossfaded growl buffer',asyn
 test('sample load failure is contained and death retains its procedural fallback',async()=>{
  const previousFetch=globalThis.fetch;globalThis.fetch=async()=>{throw Error('unavailable');};
  const {a}=fixture();a.sampleBuffers={};
- try{await a._loadSamples();assert.deepEqual(Object.keys(a.sampleErrors).sort(),['breath','jumpscare']);a.play('death');assert.equal(a._voices.size,3);a.play('death');assert.equal(a._voices.size,3);}
+ try{await a._loadSamples();assert.deepEqual(Object.keys(a.sampleErrors).sort(),['alarm','breath','jumpscare']);a.play('death');assert.equal(a._voices.size,3);a.play('death');assert.equal(a._voices.size,3);}
  finally{a.dispose();globalThis.fetch=previousFetch;}
 });
 

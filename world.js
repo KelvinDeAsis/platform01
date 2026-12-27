@@ -123,6 +123,34 @@ const workshopStorage=[
     propPart(`maintenance-locker-foot-${i}`,'metal-frame',x+.06,7.44,x+.54,7.84,0,.055,{metres:true}),
   ]),
 ];
+// Extra lockers reuse the maintenance locker model against a free wall. They
+// give each dead-end wing a hiding place without narrowing creature routes.
+const wallLocker=(id,x,y,face)=>{
+  const north=face==='north',w=north?.60:.55,d=north?.55:.60,frontAxis=north?'y':'x';
+  return [
+    propPart(`wall-locker-${id}`,'cabinet',x,y,x+w,y+d,.055,1.78,{metres:true,frontAxis}),
+    north?propPart(`wall-locker-${id}-door`,'locker-door',x+.014,y-.03,x+w-.014,y+.005,.075,1.74,{metres:true,face,frontAxis})
+      :propPart(`wall-locker-${id}-door`,'locker-door',x-.03,y+.014,x+.005,y+d-.014,.075,1.74,{metres:true,face,frontAxis}),
+    propPart(`wall-locker-${id}-foot`,'metal-frame',x+.06,y+.06,x+w-.06,y+d-.06,0,.055,{metres:true}),
+  ];
+};
+const wallLockers=[
+  ['generator',23.80,4.38,'north'],['waiting',11.38,13.20,'west'],
+  ['signal-east',27.38,9.15,'west'],['signal-south',24.20,15.38,'north'],
+  ['concourse',10.20,25.38,'north'],['service',26.60,25.38,'north'],
+  ['service-aisle',20.60,25.38,'north'],
+];
+// x/y is the view through the door, just outside the solid leaf. Leaving puts
+// the player at stand, a verified free position facing back into the room.
+const lockerSpot=(id,doorX,doorY,face)=>{
+  const dx=face==='west'?-1:0,dy=face==='north'?-1:0,x=doorX+dx*.03,y=doorY+dy*.03;
+  return {id:`locker-${id}`,type:'locker',name:'Locker',x,y,yaw:Math.atan2(dy,dx),height:1.3,mounted:true,stand:{x:x+dx*.37,y:y+dy*.37}};
+};
+const lockerSpots=[
+  ...[0,1,2].map(i=>lockerSpot(`staff-${i+1}`,11.075,1.2+i*.635+.3075,'west')),
+  ...[17.2,17.86,18.52].map((x,i)=>lockerSpot(`maintenance-${i+1}`,x+.30,7.35,'north')),
+  ...wallLockers.map(([id,x,y,face])=>face==='north'?lockerSpot(id,x+.30,y-.03,face):lockerSpot(id,x-.03,y+.30,face)),
+];
 const exitParts=[
   propPart('exit','exit-panel',13.25,1.06,14.48,1.14,0,2.15,{metres:true,frontAxis:'y',face:'south'}),
   propPart('exit-right','exit-panel',14.51,1.06,15.75,1.14,0,2.15,{metres:true,frontAxis:'y',face:'south'}),
@@ -212,6 +240,7 @@ export const WORLD = {
     ...benchParts('waiting-bench-north', 'Waiting bench', 7.2, 10.1, 9.4, 10.65),
     ...benchParts('waiting-bench-south', 'Waiting bench', 7.2, 13.7, 9.4, 14.25,'north'),
     ...lockerParts,
+    ...wallLockers.flatMap(spot=>wallLocker(...spot)),
     { id: 'signal-relays', type: 'cabinet', name: 'Signal relays', x1: 20.4, y1: 9.15, x2: 22.4, y2: 9.75, base: 0, height: .92, solid: true, frontAxis: 'y' },
     { id: 'control-cabinet', type: 'cabinet', name: 'Electrical cabinet', x1: 20.4, y1: 15.15, x2: 22.0, y2: 15.75, base: 0, height: .92, solid: true, frontAxis: 'y' },
     { id: 'platform-crate', type: 'crate', name: 'Maintenance crate', x1: 6.05, y1: 17.2, x2: 6.8, y2: 17.95, base: 0, height: .46, solid: true },
@@ -237,6 +266,15 @@ export const WORLD = {
     { id: 'sign-maintenance', type: 'sign', name: 'MAINTENANCE', detail: 'EMERGENCY CIRCUIT', x1: 27.965, y1: 2.3, x2: 27.99, y2: 3.85, base: .61, height: .23, solid: false, face: 'west', frontAxis: 'x' },
 
   ],
+  // Usable surfaces on solid props. Unlike objects, x/y is a point on the prop
+  // rather than walkable floor; stand is the floor position used to reach it.
+  fixtures: [
+    ...lockerSpots,
+    // near is the creature-width position from which it inspects the noise.
+    {id:'lure-radio',type:'lure',x:9.31,y:2.09,height:.85,mounted:true,name:'Security desk radio',action:'Set off alarm',stand:{x:9.31,y:2.45},near:{x:9.5,y:2.5}},
+    {id:'lure-intercom',type:'lure',x:17.68,y:18.45,height:1.3,mounted:true,name:'Emergency intercom',action:'Set off alarm',stand:{x:18.05,y:18.45},near:{x:18.5,y:18.5}},
+    {id:'lure-ticket-machine',type:'lure',x:15.12,y:23.9,height:1.3,mounted:true,name:'Ticket machine',action:'Set off alarm',stand:{x:14.75,y:23.9},near:{x:14.5,y:23.5}},
+  ],
   objects: [
     { id: 'fuse-staff', type: 'fuse', x: 3.5, y: 2.5, name: 'Staff room fuse', color: '#e9bd57', candidates:[{x:3.5,y:2.5,clue:'Spare fuse beside the staff desk.'},{x:4.5,y:3.5,clue:'Spare fuse by the staff storage.'},{x:3.5,y:4.5,clue:'Spare fuse beside the break-room equipment.'}] },
     { id: 'fuse-control', type: 'fuse', x: 26.5, y: 10.5, name: 'Signal control fuse', color: '#e9bd57', candidates:[{x:26.5,y:10.5,clue:'Spare fuse by the signal desk.'},{x:24.5,y:11.5,clue:'Spare fuse below the signal diagram.'},{x:19.5,y:10.5,clue:'Spare fuse beside the relay rack.'}] },
@@ -257,7 +295,7 @@ export const WORLD = {
     },
     {
       id: 'note-ward', type: 'note', x: 1.28, y: 14.45, name: 'A guard\u2019s warning',
-      text: 'It stopped outside the ticket office again.\n\nI switched off the flashlight, crouched behind the partition, and held still. It passed.\n\nIt follows light. It follows footsteps. Break its line of sight before you hide. A corner is worth more than a locked door.\n\nI can still hear it breathing.',
+      text: 'It stopped outside the ticket office again.\n\nI switched off the flashlight, crouched behind the partition, and held still. It passed.\n\nIt follows light. It follows footsteps. Break its line of sight before you hide. A corner is worth more than a locked door.\n\nThe lockers still open. It walks straight past, as long as it did not see me climb in. And it goes to noise: the desk radio, the intercom, the ticket machine. Each one worked once.\n\nI can still hear it breathing.',
       color: '#ccbfa5',
     },
     {

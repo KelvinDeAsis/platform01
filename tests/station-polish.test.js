@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {existsSync,readFileSync} from 'node:fs';
 import {WORLD,canOccupy,findPath} from '../world.js';
 import {createGame,getTarget} from '../simulation.js';
 import {StationRenderer} from '../renderer.js';
@@ -71,19 +72,29 @@ test('torch motion raises on equip, settles, responds to movement and stays stab
  const after={...r.updateTorchMotion(2.12,false,false,false,p)};assert.ok(Math.abs(after.lookX-before.lookX)<1,'yaw wrap must not kick the hand');
  const frozen={...r.updateTorchMotion(2.12,false,false,false,p)};assert.deepEqual(frozen,after,'a frozen clock must freeze animation');
 });
-test('the grip and wall tile each decode once and request a redraw',async()=>{
+test('the grip and station art each decode once, and the art appears in one redraw',async()=>{
  const priorDocument=globalThis.document,priorImage=globalThis.Image;const sources=[];let redraws=0;
  globalThis.document={createElement:()=>canvas()};
  globalThis.Image=class {set src(value){sources.push(value);queueMicrotask(()=>this.onload());}};
  try{
   const r=new StationRenderer(canvas());r.onAssetReady=()=>redraws++;
-  assert.equal(await r.torchReady,true);assert.deepEqual(sources,[TORCH_ASSET,'./assets/station-tile.png']);assert.equal(redraws,2);
+  assert.equal(await r.torchReady,true);assert.equal(await r.artReady,true);assert.equal(redraws,2);
+  const decoded=[...sources];assert.equal(new Set(decoded).size,decoded.length);assert.ok(decoded.includes(TORCH_ASSET));
+  const files=decoded.filter(source=>source!==TORCH_ASSET);assert.ok(files.length>=10);
+  for(const file of files)assert.ok(existsSync(new URL('../'+file,import.meta.url)),`${file} must exist`);
   const frames=r.torchFrames;assert.notEqual(frames.on,frames.off);assert.equal(frames.on.width,192);assert.equal(frames.on.height,173);
   assert.equal(r.torchLightFrames.length,16);
   for(let i=0;i<60;i++)r.drawTorch(i/60,true,i%2===0,i%3===0,i%4===0);
-  assert.equal(r.torchFrames,frames);assert.deepEqual(sources,[TORCH_ASSET,'./assets/station-tile.png']);assert.equal(redraws,2);
+  assert.equal(r.torchFrames,frames);assert.deepEqual(sources,decoded);assert.equal(redraws,2);
  }finally{
   if(priorDocument===undefined)delete globalThis.document;else globalThis.document=priorDocument;
   if(priorImage===undefined)delete globalThis.Image;else globalThis.Image=priorImage;
+ }
+});
+
+test('the single-file build carries all of its art, sound and fonts inside it',()=>{
+ for(const file of ['Platform01.html','github-public/index.html']){
+  const html=readFileSync(new URL('../'+file,import.meta.url),'utf8');
+  assert.doesNotMatch(html,/["'`(]\.\/assets\//,`${file} must not request an asset`);
  }
 });

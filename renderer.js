@@ -7,6 +7,30 @@ const TAU = Math.PI * 2;
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 const fract = (v) => v - Math.floor(v);
 const hash = (x, y) => fract(Math.sin(x * 127.1 + y * 311.7) * 43758.5453);
+// Baked floor and ceiling light samples per world unit.
+const GROUND_RES=16;
+// Picks a smaller texture copy once source pixels outnumber screen pixels.
+const mipLevel=ratio=>ratio<1.7?0:ratio<3.4?1:ratio<6.8?2:3;
+const CORNER_SHADE=.52;
+// The torch is slightly warm against the station's cool light.
+const WARM_R=.07,WARM_B=.15;
+// Two box passes in each direction: a cheap, smooth blur.
+function softened(source,w,h,radius){
+  let from=source,to=new Float32Array(w*h);const span=radius*2+1;
+  for(let pass=0;pass<4;pass++){
+    const rows=pass%2===0,lines=rows?h:w,count=rows?w:h,step=rows?1:w,jump=rows?w:1;
+    for(let line=0;line<lines;line++){
+      const start=line*jump;let sum=from[start]*(radius+1);
+      for(let k=0;k<radius;k++)sum+=from[start+Math.min(count-1,k)*step];
+      for(let k=0;k<count;k++){
+        sum+=from[start+Math.min(count-1,k+radius)*step]-(k?from[start+Math.max(0,k-radius-1)*step]:from[start]);
+        to[start+k*step]=sum/span;
+      }
+    }
+    if(pass===0){from=to;to=new Float32Array(w*h);}else [from,to]=[to,from];
+  }
+  return from;
+}
 const makeCanvas = (w, h) => {
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
@@ -188,6 +212,8 @@ function monsterSprite(phase, view = 0) {
   }
   return c;
 }
+
+const FURNITURE=/^(cabinet|crate|kiosk|generator|door-metal|booth|booth-wall|bench-frame|locker-door|interior-(painted|drawers|enamel|fridge|wood|rack|vending|printer|bin|luggage|safety)|story-luggage|cardboard|tunnel-rib)$/;
 
 function surfaceTexture(type, face, label='') {
   const c = makeCanvas(type === 'train' && face === 'side' ? 1024 : type==='wall-message'?864:type.startsWith('story-')||['booth-title','exit-sign','interior-diagram','interior-roster'].includes(type)?512:256,
@@ -476,7 +502,7 @@ function surfaceTexture(type, face, label='') {
       const h=c.height;ctx.fillStyle='#617568';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#253e31';ctx.lineWidth=7;ctx.strokeRect(5,5,w-10,h-10);
       if(face==='front'){
         ctx.fillStyle='#243c2e';for(let y=141;y<255;y+=24)ctx.fillRect(35,y,w-70,12);
-        ctx.fillStyle='#c5bc94';ctx.fillRect(86,50,84,54);ctx.fillStyle='#344434';ctx.textAlign='center';ctx.font='bold 36px monospace';ctx.fillText(label||'01',128,91);
+        ctx.fillStyle='#c5bc94';ctx.fillRect(86,50,84,54);ctx.fillStyle='#344434';ctx.textAlign='center';ctx.font='bold 36px monospace';if(label)ctx.fillText(label,128,91);
         ctx.fillStyle='#1d372a';ctx.fillRect(190,363,19,144);ctx.fillStyle='#b1ad8b';ctx.fillRect(194,372,5,114);
         ctx.strokeStyle='#9c8968';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(31,471);ctx.lineTo(120,444);ctx.lineTo(157,471);ctx.stroke();
       }
@@ -582,6 +608,20 @@ function surfaceTexture(type, face, label='') {
       ctx.fillStyle=i%3?'#a5a28a66':'#77533870';ctx.fillRect(x,y,2+hash(i,63)*9,1+hash(i,64)*3);
     }
   }
+  // Painted furniture: light catches the top edge, dirt gathers low down, and
+  // broad mottling keeps large panels from reading as one flat colour.
+  if(FURNITURE.test(type)&&(face==='front'||face==='side')){
+    const h=c.height,fade=ctx.createLinearGradient(0,0,0,h);
+    fade.addColorStop(0,'#d9e2c414');fade.addColorStop(.3,'#00000000');fade.addColorStop(.72,'#0a100c2e');fade.addColorStop(1,'#0a0d0a8c');
+    ctx.fillStyle=fade;ctx.fillRect(0,0,w,h);
+    for(let i=0;i<16;i++){
+      const r=26+hash(i,81)*58,x=hash(i,82)*w,y=hash(i,83)*h,blot=ctx.createRadialGradient(x,y,0,x,y,r),tone=i%3?'#10170f':'#b3b797';
+      blot.addColorStop(0,tone+(i%3?'30':'16'));blot.addColorStop(1,tone+'00');ctx.fillStyle=blot;ctx.fillRect(x-r,y-r,r*2,r*2);
+    }
+    for(let i=0;i<7;i++){const x=hash(i,84)*w,top=hash(i,85)*h*.5,run=ctx.createLinearGradient(0,top,0,h);run.addColorStop(0,'#141a1200');run.addColorStop(.3,'#141a122c');run.addColorStop(1,'#141a1208');ctx.fillStyle=run;ctx.fillRect(x,top,2+hash(i,86)*5,h-top);}
+    ctx.fillStyle='#dfe6c838';ctx.fillRect(0,0,w,3);ctx.fillStyle='#dfe6c81c';ctx.fillRect(0,0,3,h);
+    ctx.fillStyle='#060a0766';ctx.fillRect(0,h-5,w,5);ctx.fillStyle='#060a0740';ctx.fillRect(w-4,0,4,h);
+  }
   // Scratches and corrosion are generated once at construction, not per ray.
   if(!type.startsWith('corpse-')){ctx.globalAlpha=.18;for(let i=0;i<180;i++){const x=hash(i,2)*w,y=hash(i,7)*c.height;ctx.fillStyle=i%3?'#1f342a':'#b0a57c';ctx.fillRect(x,y,1+hash(i,9)*8,1+hash(i,11)*4);}ctx.globalAlpha=1;}
   return {data:ctx.getImageData(0,0,w,c.height).data,width:w,height:c.height};
@@ -644,6 +684,57 @@ function wallTexture(style) {
   return ctx.getImageData(0, 0, 128, 128).data;
 }
 
+// Finished surface art, baked offline by tools/bake-station-art.py. Sizes are
+// declared here so a decoded image is copied once at a known resolution.
+const art=name=>({
+  'wall-clean-a':'./assets/textures/wall-clean-a.webp','wall-clean-b':'./assets/textures/wall-clean-b.webp',
+  'wall-clean-c':'./assets/textures/wall-clean-c.webp','wall-cracked':'./assets/textures/wall-cracked.webp',
+  'wall-broken':'./assets/textures/wall-broken.webp','wall-rust':'./assets/textures/wall-rust.webp',
+  'wall-tunnel':'./assets/textures/wall-tunnel.webp',floor:'./assets/textures/floor.webp',
+  ceiling:'./assets/textures/ceiling.webp','ceiling-lamp':'./assets/textures/ceiling-lamp.webp',
+  track:'./assets/textures/track.webp','locker-door':'./assets/textures/locker-door.webp'
+})[name];
+const WALL_ART=['wall-clean-a','wall-cracked','wall-broken','wall-rust','wall-tunnel','wall-clean-b','wall-clean-c'];
+const GROUND_ART=[['floor',512,512],['ceiling',512,512],['ceiling-lamp',256,256],['track',640,128]];
+
+function wallStyle(cellX,cellY){
+  const h=Math.abs(cellX*7+cellY*13);
+  return cellY>=32?4:h%17===0?3:h%7===0?1:h%11===0?2:[0,5,6][(cellX*5+cellY*3)%3];
+}
+// Wall pixels are either square or twice as tall as they are wide.
+const wallWidth=data=>{const n=data.length/4,root=Math.sqrt(n);return Number.isInteger(root)?root:Math.sqrt(n/2);};
+
+// Smaller copies stop fine tile joints shimmering in the distance, and read
+// less memory there than the full-size texture would.
+function withMips(surface,levels=3){
+  const mips=[surface];
+  for(let n=0;n<levels;n++){
+    const from=mips[n],width=from.width>>1,height=from.height>>1,data=new Uint8ClampedArray(width*height*4);
+    if(width<8||height<8)break;
+    for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+      const a=(y*2*from.width+x*2)*4,b=a+from.width*4,o=(y*width+x)*4;
+      for(let c=0;c<4;c++)data[o+c]=(from.data[a+c]+from.data[a+4+c]+from.data[b+c]+from.data[b+4+c]+2)>>2;
+    }
+    mips.push({data,width,height});
+  }
+  while(mips.length<=levels)mips.push(mips[mips.length-1]);
+  surface.mips=mips;return surface;
+}
+
+// Plain stand-ins for the first frames, before the art has decoded.
+function plainGround(name){
+  const width=name==='track'?160:64,height=name==='track'?32:64,data=new Uint8ClampedArray(width*height*4);
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+    const i=(y*width+x)*4,grit=(hash(x,y)-.5)*8;let colour;
+    if(name==='floor')colour=x%16===0||y%16===0?[48,56,47]:((x>>4)+(y>>4))%2?[114,119,102]:[103,109,94];
+    else if(name==='track'){const wx=1+x/32;colour=Math.abs(wx-2.45)<.065||Math.abs(wx-4.45)<.065?[143,154,139]:wx>5.45&&wx<5.8?[177,149,73]:y%11<2?[60,53,40]:[29,36,30];}
+    else if(name==='ceiling-lamp'&&x>26&&x<36&&y>7&&y<57)colour=[178,192,149];
+    else colour=x%32===0||y%32===0?[34,43,37]:[65,74,62];
+    for(let c=0;c<3;c++)data[i+c]=colour[c]+grit;data[i+3]=255;
+  }
+  return withMips({data,width,height});
+}
+
 export class StationRenderer {
   constructor(canvas) {
     this.canvas = canvas;
@@ -666,18 +757,10 @@ export class StationRenderer {
     this.frameCost=0;this.costSamples=0;this.qualityChangedAt=0;
     this.setFov(85);
     this.textures = [0, 1, 2, 3, 4].map(wallTexture);
-    if (typeof Image === 'function') {
-      const tile = new Image();
-      tile.onload = () => {
-        const ctx = makeCanvas(128, 128).getContext('2d');
-        ctx.drawImage(tile, 0, 0);
-        // Both camera paths may already hold a reference to this pixel buffer.
-        this.textures[0].set(ctx.getImageData(0, 0, 128, 128).data);
-        this.onAssetReady?.();
-      };
-      tile.src = './assets/station-tile.png';
-    }
-    this.grit = Float32Array.from({length:4096},(_,i)=>hash(i%64,Math.floor(i/64))*8);
+    this.textures.push(this.textures[0],this.textures[0]);
+    this.wallMips=new WeakMap();
+    this.ground=Object.fromEntries(GROUND_ART.map(([name])=>[name,plainGround(name)]));
+    this.artReady=typeof Image==='function'?this.loadArt():Promise.resolve(false);
     this.sprites = new Map([['enemy',monsterSprite(0)]]);
     this.enemyViews = typeof Image==='function'
       ? Array.from({length:8},()=>Array(8).fill(this.sprites.get('enemy')))
@@ -740,6 +823,7 @@ export class StationRenderer {
       for (const l of WORLD.lights || []) value += (l.strength || .35) / (1 + ((x + .5 - l.x) ** 2 + (y + .5 - l.y) ** 2) * .38);
       return y>=32 ? .045 : Math.min(.72, value);
     }));
+    this.bakeGround();
     this.resize();
     this.bodyMeshes=WORLD.geometry.some(box=>box.id==='corpse-head')?(WORLD.meshes||[]).filter(m=>!m.id.startsWith('interior-')):[];
     this.sceneMeshes=[...this.bodyMeshes,...(WORLD.meshes||[]).filter(m=>m.id.startsWith('interior-'))];
@@ -755,6 +839,100 @@ export class StationRenderer {
       const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,length=Math.hypot(nx,ny,nz)||1;
       this.meshShades.set(f,.72+.28*Math.abs((nx*-.3+ny*.4+nz*.85)/length));
     }
+  }
+  loadArt(){
+    const load=(name,width,height)=>new Promise((resolve,reject)=>{
+      const image=new Image();
+      image.onload=()=>{const ctx=makeCanvas(width,height).getContext('2d');ctx.drawImage(image,0,0,width,height);resolve({name,ctx,width,height});};
+      image.onerror=()=>reject(new Error(`Art failed to load: ${name}`));
+      image.src=art(name);
+    });
+    const pixels=({ctx,width,height})=>({data:ctx.getImageData(0,0,width,height).data,width,height});
+    // Applied together, so the station never appears half finished.
+    return Promise.all([...WALL_ART.map(name=>load(name,256,512)),...GROUND_ART.map(entry=>load(...entry)),load('locker-door',256,768)]).then(images=>{
+      const byName=new Map(images.map(image=>[image.name,image]));
+      this.textures=WALL_ART.map(name=>pixels(byName.get(name)).data);
+      this.wallFaces=null;for(const data of this.textures)this.wallSurface(data);
+      for(const [name] of GROUND_ART)this.ground[name]=withMips(pixels(byName.get(name)));
+      // Every locker shares one door; numbered ones get their plate lettering.
+      const door=byName.get('locker-door'),blank=withMips(pixels(door));
+      Object.assign(this.surfaces.get('locker-door-front')||{},blank);
+      for(const box of WORLD.geometry.filter(box=>box.type==='locker-door'&&box.label)){
+        const canvas=makeCanvas(256,768),ctx=canvas.getContext('2d');
+        ctx.drawImage(door.ctx.canvas,0,0);ctx.fillStyle='#2b382e';ctx.textAlign='center';ctx.font='bold 34px monospace';ctx.fillText(box.label,128,89);
+        Object.assign(this.surfaces.get(`${box.id}-front`),withMips(pixels({ctx,width:256,height:768})));
+      }
+      this.onAssetReady?.();return true;
+    }).catch(error=>{console.error(error);return false;});
+  }
+  wallSurface(data){
+    let surface=this.wallMips.get(data);
+    if(!surface){const width=wallWidth(data);surface=withMips({data,width,height:data.length/4/width});this.wallMips.set(data,surface);}
+    return surface;
+  }
+  // Light that never moves is baked once: corners and the floor under
+  // furniture darken, and each ceiling lamp leaves a soft pool.
+  bakeGround(){
+    const R=GROUND_RES,mw=WORLD.map[0].length,mh=WORLD.map.length,w=mw*R,h=mh*R;
+    this.mapWidth=mw;this.mapHeight=mh;
+    this.solidCells=new Uint8Array(mw*mh);this.lampCells=new Uint8Array(mw*mh);
+    // Mostly the plain ceiling panels; a water-stained one here and there.
+    this.panels=Uint8Array.from({length:mw*mh},(_,i)=>{const n=hash(i%mw+3,Math.floor(i/mw)+11);return n<.13?1:n<.45?0:n<.74?2:3;});
+    const walls=new Float32Array(w*h),pool=new Float32Array(w*h);
+    for(let y=0;y<mh;y++)for(let x=0;x<mw;x++){
+      if(isWall(x,y)){this.solidCells[y*mw+x]=1;for(let j=0;j<R;j++)walls.fill(1,(y*R+j)*w+x*R,(y*R+j)*w+x*R+R);continue;}
+      if(y>=32||(x+y)%5!==0)continue;
+      this.lampCells[y*mw+x]=1;
+      const reach=3*R,cx=(x+.49)*R,cy=(y+.5)*R,half=.38*R;
+      for(let j=Math.max(0,Math.floor(cy-reach));j<Math.min(h,cy+reach);j++)for(let i=Math.max(0,Math.floor(cx-reach));i<Math.min(w,cx+reach);i++){
+        const dx=(i+.5-cx)/R,dy=Math.max(0,Math.abs(j+.5-cy)-half)/R;pool[j*w+i]+=Math.exp(-(dx*dx+dy*dy)*.95);
+      }
+    }
+    const props=walls.slice();
+    for(const box of WORLD.geometry){
+      const base=box.base||0,height=box.height;
+      if(box.render===false||base>.32||height<.1||(box.opacity??1)<1||box.pickupId||box.candidateIndex!==undefined)continue;
+      const weight=Math.min(1,.35+height)*(1-base*1.6);
+      for(let j=Math.max(0,Math.floor(box.y1*R));j<Math.min(h,Math.ceil(box.y2*R));j++)for(let i=Math.max(0,Math.floor(box.x1*R));i<Math.min(w,Math.ceil(box.x2*R));i++)props[j*w+i]=Math.max(props[j*w+i],weight);
+    }
+    const shade=(solid,near,far)=>{
+      const tight=softened(solid,w,h,3),wide=softened(solid,w,h,9),out=new Float32Array(w*h);
+      for(let i=0;i<out.length;i++)out[i]=Math.max(.2,1-tight[i]*near-wide[i]*far)*(.84+Math.min(1.1,pool[i])*.4);
+      return out;
+    };
+    this.floorShade=shade(props,.58,.42);this.ceilingShade=shade(walls,.36,.44);
+  }
+  // Light at the corners of map cells, averaged over the open cells around
+  // each one, so brightness slides across walls instead of stepping.
+  cornerLight(){
+    if(this.cornerSource===this.lightmap)return this.corners;
+    const vw=this.lightmap[0].length+1,vh=this.lightmap.length+1,out=new Float32Array(vw*vh);
+    for(let y=0;y<vh;y++)for(let x=0;x<vw;x++){
+      let sum=0,count=0;
+      for(let j=y-1;j<=y;j++)for(let i=x-1;i<=x;i++)if(this.lightmap[j]?.[i]!==undefined&&!isWall(i,j)){sum+=this.lightmap[j][i];count++;}
+      out[y*vw+x]=count?sum/count:.16;
+    }
+    this.cornerWidth=vw;this.cornerSource=this.lightmap;return this.corners=out;
+  }
+  lightAt(x,y){
+    const corners=this.cornerLight(),vw=this.cornerWidth,ix=clamp(Math.floor(x),0,vw-2),iy=clamp(Math.floor(y),0,corners.length/vw-2);
+    const fx=clamp(x-ix,0,1),fy=clamp(y-iy,0,1),i=iy*vw+ix;
+    return (corners[i]*(1-fx)+corners[i+1]*fx)*(1-fy)+(corners[i+vw]*(1-fx)+corners[i+vw+1]*fx)*fy;
+  }
+  // Ends of one wall face. An end that meets another wall is an inside corner.
+  wallEnds(openX,openY,side,wallX,wallY){
+    const corners=this.cornerLight(),vw=this.cornerWidth,edgeX=side?openX:Math.max(openX,wallX),edgeY=side?Math.max(openY,wallY):openY;
+    const low=corners[edgeY*vw+edgeX],high=corners[side?edgeY*vw+edgeX+1:(edgeY+1)*vw+edgeX];
+    const lowWall=side?isWall(openX-1,openY):isWall(openX,openY-1),highWall=side?isWall(openX+1,openY):isWall(openX,openY+1);
+    return [low*(lowWall?CORNER_SHADE:1),high*(highWall?CORNER_SHADE:1)];
+  }
+  // A polished floor mirrors the lamps. Called only where the reflected ray
+  // lands on a lamp cell; walls between the two block it.
+  lampGloss(wx,wy,rx,ry){
+    const across=1-Math.abs(rx-(rx|0)-.49)/.44,along=1-Math.max(0,Math.abs(ry-(ry|0)-.5)-.12)/.37;
+    if(across<=0||along<=0)return 0;
+    for(let k=.2;k<1;k+=.2)if(this.solidCells[((wy+(ry-wy)*k)|0)*this.mapWidth+((wx+(rx-wx)*k)|0)])return 0;
+    return across*across*across*along*along*(3-2*along);
   }
   loadCreature(){
     if(this.creatureRequested||typeof Image!=='function')return this.creatureReady;
@@ -871,6 +1049,9 @@ export class StationRenderer {
   materialFaces(box,game){
     return this.geometryMaterials[(box.type==='fuse-slot'||box.type==='power-status')?Number(game.installed||game.power):Number(game.power)].get(box);
   }
+  lightsStarting(){
+    const game=this.lightGame;return Boolean(game?.power&&game.powerAt!==null&&game.elapsed-game.powerAt<4);
+  }
   stationAmbient(light,x,y){
     const game=this.lightGame;
     if(!game?.power)return light*.38+.025;
@@ -900,6 +1081,7 @@ export class StationRenderer {
     this.shadowBounds={left:Math.max(0,Math.floor(left)-2),right:Math.min(this.width,Math.ceil(right)+2),top:Math.max(0,Math.floor(top)-2),bottom:Math.min(this.height,Math.ceil(bottom)+2)};
   }
   walkBob(game,time,menu=false){
+    if(game.hiding&&!menu)return 0; // standing still, braced against the door
     const m=game.locomotion;if(menu||!m)return Math.sin(time*1.3)*this.height*.0012;
     const side=Math.abs(m.strafe),amplitude=game.crouching?.0011:game.sprinting?.0028:.0022;
     return Math.sin(m.phase*2)*this.height*amplitude*m.amount*(1-side*.55)+Math.sin(time*1.3)*this.height*.00035;
@@ -928,19 +1110,17 @@ export class StationRenderer {
     this.prepareShadowBounds({x:p.x,y:p.y,eye:game.crouching&&!menu?WORLD.crouchEyeHeight:WORLD.eyeHeight,basis:cameraBasis(yaw,0),projection,centerY:horizon});
     const eye = game.crouching && !menu ? WORLD.crouchEyeHeight : WORLD.eyeHeight;
     const flashlight = menu || (game.flashlight && game.battery > 0);
-    const pixelColor = (i, r, g, b, shade) => {
-      data[i] = r * shade + 3;
-      data[i + 1] = g * shade + 5;
-      data[i + 2] = b * shade + 4;
-      data[i + 3] = 255;
-    };
-    const surfacePixel = (i,r,g,b,shade,opacity=1) => {
-      if(opacity>=1){pixelColor(i,r,g,b,shade);return;}
-      data[i]=data[i]*(1-opacity)+(r*shade+3)*opacity;
-      data[i+1]=data[i+1]*(1-opacity)+(g*shade+5)*opacity;
-      data[i+2]=data[i+2]*(1-opacity)+(b*shade+4)*opacity;
+    const surfacePixel = (i,r,g,b,shade,opacity,warm) => {
+      const red=r*(shade+warm*WARM_R)+3,green=g*shade+5,blue=b*(shade-warm*WARM_B)+4;
+      if(opacity>=1){data[i]=red;data[i+1]=green;data[i+2]=blue;}
+      else{
+        const under=1-opacity;
+        data[i]=data[i]*under+red*opacity;data[i+1]=data[i+1]*under+green*opacity;data[i+2]=data[i+2]*under+blue*opacity;
+      }
       data[i+3]=255;
     };
+    const bounds=this.shadowBounds,shadowOn=Boolean(bounds&&this.creatureShadow);
+    const castAt=(x,y,wx,wy,z)=>shadowOn&&x>=bounds.left&&x<=bounds.right&&y>=bounds.top&&y<=bounds.bottom?monsterShadowAt(this.creatureShadow,wx,wy,z,true):1;
     const rayColumns=this.rayColumns;
     for (let x = 0; x < W; x++) {
       const nx = 2 * (x+.5) / W - 1, rayX = forwardX + planeX * nx, rayY = forwardY + planeY * nx;
@@ -999,19 +1179,21 @@ export class StationRenderer {
         if(transparent!==(pass===1))continue;
         const {box}=hit,span=projectGeometrySpan(box,hit.distance,horizon,eye,projection,H);
         const materialFace=geometryMaterialFace(box,hit.face);
-        const surface=this.materialFaces(box,game)[materialFace],opacity=box.opacity??1;
+        const faces=this.materialFaces(box,game),full=faces[materialFace],opacity=box.opacity??1;
+        const across=hit.side?box.x2-box.x1:box.y2-box.y1;
+        const surface=full.mips?full.mips[mipLevel(full.width/across*hit.distance/projection)]:full;
         const u=orientTextureU(hit.side,rayX,rayY,hit.u);
         const sx=clamp(Math.floor(u*surface.width),0,surface.width-1);
-        const light=this.lightmap[Math.floor(hit.hitY-rayY*.01)]?.[Math.floor(hit.hitX-rayX*.01)]||.16;
-        const ambient=this.stationAmbient(light,hit.hitX,hit.hitY);
+        const ambient=this.stationAmbient(this.lightAt(hit.hitX,hit.hitY),hit.hitX,hit.hitY);
         const beamFalloff=flashlight?1/(1+hit.distance*hit.distance*.043):0;
         const fog=1/(1+hit.distance*.082+hit.distance*hit.distance*.004),sideShade=hit.side?.8:1;
         const textureScaleY=surface.height/(span.bottom-span.top);
         for(let y=span.start;y<span.end;y++){
           if(hit.distance>this.depth[y*W+x]+.001)continue;
           const sy=clamp(Math.floor((y+.5-span.top)*textureScaleY),0,surface.height-1),ti=(sy*surface.width+sx)*4;
-          const shade=box.emissive?.8:clamp((ambient+this.wallBeam[y*W+x]*beamFalloff*monsterShadowAt(this.shadowBounds&&x>=this.shadowBounds.left&&x<=this.shadowBounds.right&&y>=this.shadowBounds.top&&y<=this.shadowBounds.bottom?this.creatureShadow:null,hit.hitX,hit.hitY,eye+(horizon-y-.5)*hit.distance/projection,true))*fog,.025,1.22)*sideShade;
-          surfacePixel((y*W+x)*4,surface.data[ti],surface.data[ti+1],surface.data[ti+2],shade,opacity);
+          const beam=beamFalloff?this.wallBeam[y*W+x]*beamFalloff*castAt(x,y,hit.hitX,hit.hitY,eye+(horizon-y-.5)*hit.distance/projection):0;
+          const shade=box.emissive?.8:clamp((ambient+beam)*fog,.025,1.22)*sideShade;
+          surfacePixel((y*W+x)*4,surface.data[ti],surface.data[ti+1],surface.data[ti+2],shade,opacity,box.emissive?0:beam*fog*sideShade);
           if(opacity>=1)this.depth[y*W+x]=hit.distance;
         }
         const base=box.base||0,topHeight=base+box.height;
@@ -1020,7 +1202,8 @@ export class StationRenderer {
           const capHeight=capFace==='top'?topHeight:base;
           const nearD=Math.max(.01,hit.entryDistance),nearY=horizon+(eye-capHeight)*projection/nearD;
           const farY=horizon+(eye-capHeight)*projection/hit.exitDistance;
-          const topSurface=this.materialFaces(box,game)[capFace];
+          const topSurface=faces[capFace],midX=(box.x1+box.x2)/2,midY=(box.y1+box.y2)/2;
+          const ambient=this.stationAmbient(this.lightAt(midX,midY),midX,midY),capShade=capFace==='bottom'?.65:1;
           const capScaleX=topSurface.width/(box.x2-box.x1),capScaleY=topSurface.height/(box.y2-box.y1);
           for(let y=Math.max(0,Math.ceil(Math.min(nearY,farY)-.5));y<Math.min(H,Math.ceil(Math.max(nearY,farY)-.5));y++){
             const d=(eye-capHeight)*projection/(y+.5-horizon);
@@ -1028,10 +1211,10 @@ export class StationRenderer {
             const wx=p.x+rayX*d,wy=p.y+rayY*d;
             const sx=clamp(Math.floor((wx-box.x1)*capScaleX),0,topSurface.width-1);
             const sy=clamp(Math.floor((wy-box.y1)*capScaleY),0,topSurface.height-1),ti=(sy*topSurface.width+sx)*4;
-            const light=this.lightmap[Math.floor(wy)]?.[Math.floor(wx)]||.16;
-            const ambient=this.stationAmbient(light,wx,wy);
-            const shade=clamp((ambient+(flashlight?this.wallBeam[y*W+x]/(1+d*d*.043)*monsterShadowAt(this.shadowBounds&&x>=this.shadowBounds.left&&x<=this.shadowBounds.right&&y>=this.shadowBounds.top&&y<=this.shadowBounds.bottom?this.creatureShadow:null,wx,wy,capHeight,true):0))/(1+d*.082+d*d*.004),.025,1.22);
-            surfacePixel((y*W+x)*4,topSurface.data[ti],topSurface.data[ti+1],topSurface.data[ti+2],box.emissive?.8:shade*(capFace==='bottom'?.65:1),opacity);
+            const capFog=1/(1+d*.082+d*d*.004);
+            const beam=flashlight?this.wallBeam[y*W+x]/(1+d*d*.043)*castAt(x,y,wx,wy,capHeight):0;
+            const shade=clamp((ambient+beam)*capFog,.025,1.22);
+            surfacePixel((y*W+x)*4,topSurface.data[ti],topSurface.data[ti+1],topSurface.data[ti+2],box.emissive?.8:shade*capShade,opacity,box.emissive?0:beam*capFog*capShade);
             if(opacity>=1)this.depth[y*W+x]=d;
           }
         }
@@ -1045,62 +1228,26 @@ export class StationRenderer {
       const distance = (floor ? eye : WORLD.ceilingHeight - eye) * projection / Math.max(.1, Math.abs(rowY - horizon));
 
       const stepX = distance * planeX * 2 / W, stepY = distance * planeY * 2 / W;
-      let wx = p.x + distance * (forwardX - planeX + planeX/W), wy = p.y + distance * (forwardY - planeY + planeY/W);
-      const beamFalloff=flashlight?1/(1+distance*distance*.043):0;
-      const fog=1/(1+distance*.082+distance*distance*.004);
-      for (let x = 0; x < W; x++, wx += stepX, wy += stepY) {
-        if(rowY>=rayColumns[x].top&&rowY<rayColumns[x].bottom)continue;
-        const depthIndex=y*W+x;
-        if(distance>=this.depth[depthIndex])continue;
-        this.depth[depthIndex]=distance;
-        const u = fract(wx), v = fract(wy), grit = this.grit[((Math.floor(wy*32)&63)<<6)+(Math.floor(wx*32)&63)];
-        let r, g, b;
-        if (floor) {
-          const grout = u < .018 || v < .018 || Math.abs(u - .5) < .008 || Math.abs(v - .5) < .008;
-          const checker = (Math.floor(wx * 2) + Math.floor(wy * 2)) % 2;
-          r = grout ? 48 : 103 + checker * 11; g = grout ? 56 : 109 + checker * 10; b = grout ? 47 : 94 + checker * 8;
-          // The track bed, sleepers, rails and tactile edge anchor the actual
-          // volumetric train in the south platform rather than a floating card.
-          if(wy>17&&wy<47&&wx>1&&wx<6){
-            r=29+grit*2;g=36+grit*2;b=30+grit;
-            if(fract(wy*3)<.19){r=60;g=53;b=40;}
-            if(Math.abs(wx-2.45)<.065||Math.abs(wx-4.45)<.065){r=143;g=154;b=139;}
-          }
-          if(wx>5.45&&wx<5.8&&wy>17&&wy<31.8){r=177;g=149;b=73;if(Math.floor(wy*12)%2===0)r-=22;}
-        } else {
-          const seam = u < .027 || v < .027;
-          r = seam ? 34 : 65; g = seam ? 43 : 74; b = seam ? 37 : 62;
-          if(wy>=32){r=24;g=30;b=25;}
-          if (wy<32 && u > .43 && u < .55 && v > .12 && v < .88 && (Math.floor(wx) + Math.floor(wy)) % 5 === 0 && distance < 17) {
-            const shine = this.stationAmbient(.48,wx,wy);
-            pixelColor((y * W + x) * 4, 178, 192, 149, shine); continue;
-          }
-        }
-        const light=this.lightmap[Math.floor(wy)]?.[Math.floor(wx)]||.16;
-        const ambient=this.stationAmbient(light,wx,wy);
-        const shade=distance>25?.025:clamp((ambient*(floor?monsterShadowAt(this.shadowBounds&&x>=this.shadowBounds.left&&x<=this.shadowBounds.right&&y>=this.shadowBounds.top&&y<=this.shadowBounds.bottom?this.creatureShadow:null,wx,wy):1)+this.floorBeam[y*W+x]*beamFalloff*monsterShadowAt(this.shadowBounds&&x>=this.shadowBounds.left&&x<=this.shadowBounds.right&&y>=this.shadowBounds.top&&y<=this.shadowBounds.bottom?this.creatureShadow:null,wx,wy,floor?0:WORLD.ceilingHeight,true))*fog,.025,1.22);
-        pixelColor((y * W + x) * 4, r + grit, g + grit, b + grit, shade);
-      }
+      const wx = p.x + distance * (forwardX - planeX + planeX/W), wy = p.y + distance * (forwardY - planeY + planeY/W);
+      this.drawGroundRow(y,floor,distance,wx,wy,stepX,stepY,{p,eye,projection,flashlight,columns:rayColumns});
     }
     for (let x = 0; x < W; x++) {
       const {nx,rayX,rayY,cellX,cellY,side,distance,wallH,top,bottom}=rayColumns[x];
       const hitX = p.x + rayX * distance, hitY = p.y + rayY * distance;
-      let u = fract(side ? hitX : hitY);
-      u=orientTextureU(side,rayX,rayY,u);
-      const h = Math.abs(cellX * 7 + cellY * 13);
-      const style = cellY>=32 ? 4 : h % 17 === 0 ? 3 : h % 7 === 0 ? 1 : h % 11 === 0 ? 2 : 0;
-      const texture = this.textures[style];
-      const tx = clamp(Math.floor(u * 128),0,127);
-      const light=this.lightmap[Math.floor(hitY-rayY*.01)]?.[Math.floor(hitX-rayX*.01)]||.16;
-      const ambient=this.stationAmbient(light,hitX,hitY);
+      const along=clamp(side?hitX-cellX:hitY-cellY,0,1),u=orientTextureU(side,rayX,rayY,along);
+      const [low,high]=this.wallEnds(side?cellX:cellX-(rayX<0?-1:1),side?cellY-(rayY<0?-1:1):cellY,side,cellX,cellY);
+      const full=this.wallSurface(this.textures[wallStyle(cellX,cellY)]||this.textures[0]);
+      const texture=full.mips[mipLevel(full.width*distance/projection)];
+      const tx = clamp(Math.floor(u * texture.width),0,texture.width-1);
+      const ambient=this.stationAmbient(low+(high-low)*along,hitX,hitY);
       const beamFalloff=flashlight?1/(1+distance*distance*.043):0;
       const fog=1/(1+distance*.082+distance*distance*.004),sideShade=side?.8:1;
-      const wallTextureScaleY=128/wallH;
+      const wallTextureScaleY=texture.height/wallH;
       for (let y = Math.max(0, Math.ceil(top-.5)); y < Math.min(H, Math.ceil(bottom-.5)); y++) {
         if(distance>=this.depth[y*W+x])continue;
-        const ty = clamp(Math.floor((y+.5 - top) * wallTextureScaleY), 0, 127), ti = (ty * 128 + tx) * 4;
-        const shade=clamp((ambient+this.wallBeam[y*W+x]*beamFalloff*monsterShadowAt(this.shadowBounds&&x>=this.shadowBounds.left&&x<=this.shadowBounds.right&&y>=this.shadowBounds.top&&y<=this.shadowBounds.bottom?this.creatureShadow:null,hitX,hitY,eye+(horizon-y-.5)*distance/projection,true))*fog,.025,1.22)*sideShade;
-        pixelColor((y * W + x) * 4, texture[ti], texture[ti + 1], texture[ti + 2], shade);
+        const ty = clamp(Math.floor((y+.5 - top) * wallTextureScaleY), 0, texture.height-1), ti = (ty * texture.width + tx) * 4;
+        const beam=beamFalloff?this.wallBeam[y*W+x]*beamFalloff*castAt(x,y,hitX,hitY,eye+(horizon-y-.5)*distance/projection):0;
+        surfacePixel((y * W + x) * 4, texture.data[ti], texture.data[ti + 1], texture.data[ti + 2], clamp((ambient+beam)*fog,.025,1.22)*sideShade,1,beam*fog*sideShade);
         this.depth[y*W+x]=distance;
       }
       // Low furniture covers only its projected body. The far wall remains
@@ -1237,8 +1384,7 @@ export class StationRenderer {
           if((a.z>=.04)!==(b.z>=.04)){const q=(.04-a.z)/(b.z-a.z);clipped.push({x:a.x+(b.x-a.x)*q,y:a.y+(b.y-a.y)*q,z:.04,u:a.u+(b.u-a.u)*q,v:a.v+(b.v-a.v)*q});}
         }
         if(clipped.length<3)continue;
-        const mid=face[2],light=this.lightmap[Math.floor(mid.y)]?.[Math.floor(mid.x)]||.16;
-        const ambient=this.stationAmbient(light,mid.x,mid.y);
+        const mid=face[2],ambient=this.stationAmbient(this.lightAt(mid.x,mid.y),mid.x,mid.y);
         const vertices2=clipped.map(v=>({x:W*.5+v.x/v.z*projection,y:H*.5+bob-v.y/v.z*projection,q:1/v.z,u:v.u/v.z,v:v.v/v.z}));
         for(let i=1;i<vertices2.length-1;i++){const a=vertices2[0],b=vertices2[i],c=vertices2[i+1];triangles.push({a,b,c,surface,opacity:mesh.opacity??1,emissive:false,ambient,shadeFactor:this.meshShades.get(face),midDepth:3/(a.q+b.q+c.q)});}
       }
@@ -1257,22 +1403,96 @@ export class StationRenderer {
   litSideFaces(box,face,vertices){
     // A long train/booth face can span several differently lit map cells.
     // Cache pieces at cell boundaries, retaining full-face texture coordinates.
-    // This matches the level raycaster's hit-cell shading without doing a
-    // world-space lighting lookup for every triangle pixel.
+    // Light is sampled at both ends of each piece and blended between them,
+    // which matches the level raycaster without a lookup for every pixel.
     this.sideFaceCache??=new WeakMap();
-    let cache=this.sideFaceCache.get(box);if(!cache){cache={};this.sideFaceCache.set(box,cache);}
+    let cache=this.sideFaceCache.get(box);if(!cache||cache.source!==this.lightmap){cache={source:this.lightmap};this.sideFaceCache.set(box,cache);}
     if(cache[face])return cache[face];
     const [a,b,c,d]=vertices,axis=Math.abs(b[0]-a[0])>.000001?0:1;
     const span=b[axis]-a[axis],lo=Math.min(a[axis],b[axis]),hi=Math.max(a[axis],b[axis]),cuts=[0,1];
     for(let cell=Math.floor(lo)+1;cell<hi-.000001;cell++)cuts.push((cell-a[axis])/span);
     cuts.sort((x,y)=>x-y);
-    const nx=face==='west'?-1:face==='east'?1:0,ny=face==='north'?-1:face==='south'?1:0;
-    const at=(v,w,t)=>v.map((value,i)=>value+(w[i]-value)*t),pieces=[];
+    const at=(v,w,t)=>{const point=v.map((value,i)=>value+(w[i]-value)*t);point.push(this.lightAt(point[0],point[1]));return point;},pieces=[];
     for(let i=1;i<cuts.length;i++){
-      const low=at(a,b,cuts[i-1]),high=at(a,b,cuts[i]);
-      pieces.push({vertices:[low,high,at(d,c,cuts[i]),at(d,c,cuts[i-1])],x:(low[0]+high[0])*.5+nx*.001,y:(low[1]+high[1])*.5+ny*.001});
+      pieces.push([at(a,b,cuts[i-1]),at(a,b,cuts[i]),at(d,c,cuts[i]),at(d,c,cuts[i-1])]);
     }
     return cache[face]=pieces;
+  }
+  // Baked shade times cell light, at floor resolution. Rebuilt only if the
+  // station's light layout itself is replaced.
+  groundLight(floor){
+    if(this.groundSource!==this.lightmap){
+      const w=this.mapWidth*GROUND_RES,h=this.mapHeight*GROUND_RES;
+      this.floorLight=new Float32Array(w*h);this.ceilingLight=new Float32Array(w*h);
+      for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+        const i=y*w+x,light=this.lightAt((x+.5)/GROUND_RES,(y+.5)/GROUND_RES);
+        this.floorLight[i]=light*this.floorShade[i];this.ceilingLight[i]=light*this.ceilingShade[i];
+      }
+      this.groundSource=this.lightmap;
+    }
+    return floor?this.floorLight:this.ceilingLight;
+  }
+  // One screen row of floor or ceiling. Distance is constant along the row, so
+  // detail level, fog and beam falloff are settled once and only texture and
+  // light are looked up per pixel. Both camera paths use it, so they agree.
+  drawGroundRow(y,floor,t,wx,wy,stepX,stepY,{p,eye,projection,flashlight,columns}){
+    const W=this.width,data=this.frame.data,depth=this.depth,mw=this.mapWidth,mh=this.mapHeight,solid=this.solidCells,lamps=this.lampCells;
+    const fog=1/(1+t*.082+t*t*.004),beamFalloff=flashlight?fog/(1+t*t*.043):0,rowY=y+.5,far=t>25;
+    // Rows compress with distance, so grazing floor needs coarser detail than
+    // its width alone suggests.
+    const footprint=t/projection*Math.max(1,t*.45),level=mipLevel(256*footprint),coarse=mipLevel(128*footprint);
+    const main=this.ground[floor?'floor':'ceiling'].mips[level],pixels=main.data,size=main.width,scale=size/2,mask=size-1;
+    const track=this.ground.track.mips[coarse],lampArt=this.ground['ceiling-lamp'].mips[level],panels=this.panels;
+    const light=this.groundLight(floor),lw=mw*GROUND_RES,beamShape=this.floorBeam;
+    const mirror=1+WORLD.ceilingHeight/eye,mirrorX=stepX*mirror,mirrorY=stepY*mirror,sheen=floor?t/(t+2.2)*.5:0;
+    let rx=p.x+(wx-p.x)*mirror,ry=p.y+(wy-p.y)*mirror;
+    const bounds=this.shadowBounds,shadowRow=bounds&&y>=bounds.top&&y<=bounds.bottom?this.creatureShadow:null,surfaceZ=floor?0:WORLD.ceilingHeight;
+    // Outside the few seconds of generator start-up, station light is a plain
+    // scale and offset for the whole row.
+    const starting=this.lightsStarting(),gain=this.stationAmbient(1,1,1)-this.stationAmbient(0,1,1),lift=this.stationAmbient(0,1,1);
+    for(let x=0;x<W;x++,wx+=stepX,wy+=stepY,rx+=mirrorX,ry+=mirrorY){
+      if(columns){const column=columns[x];if(rowY>=column.top&&rowY<column.bottom)continue;}
+      const index=y*W+x;
+      if(columns&&t>=depth[index])continue;
+      depth[index]=t;
+      const i=index*4;
+      // Walls always cover ground outside the open cells, so skip its shading.
+      const cellX=wx|0,cellY=wy|0,cell=cellY*mw+cellX;
+      if(far||!(wx>=0&&wy>=0&&wx<mw&&wy<mh)||solid[cell]){data[i]=5;data[i+1]=7;data[i+2]=6;data[i+3]=255;continue;}
+      let art=pixels,ti,tint=1,polished=false;
+      if(floor){
+        if(wx>1&&wx<6&&wy>17&&wy<47){
+          // The tactile strip ends with the platform; past it the ballast carries on.
+          art=track.data;ti=(((wy*track.height|0)%track.height)*track.width+(((wy>=31.8&&wx>5.2?wx-2:wx)-1)/5*track.width|0))*4;
+        }else{polished=true;ti=(((wy*scale|0)&mask)*size+((wx*scale|0)&mask))*4;}
+      }else if(lamps[cell]){
+        const u=wx-cellX,v=wy-cellY;art=lampArt.data;ti=((v*lampArt.height|0)*lampArt.width+(u*lampArt.width|0))*4;
+        if(u>.43&&u<.55&&v>.12&&v<.88){
+          const glow=this.stationAmbient(.48,wx,wy);
+          data[i]=art[ti]*glow+3;data[i+1]=art[ti+1]*glow+5;data[i+2]=art[ti+2]*glow+4;data[i+3]=255;continue;
+        }
+      }else{
+        const panel=panels[cell];
+        ti=((((wy-cellY+(panel>>1))*scale|0)&mask)*size+(((wx-cellX+(panel&1))*scale|0)&mask))*4;if(wy>=32)tint=.4;
+      }
+      // Offsetting alternate pixels by half a sample hides the light grid.
+      const lit=light[(wy*GROUND_RES+(x+y&1)*.5|0)*lw+(wx*GROUND_RES+(y&1)*.5|0)];
+      let ambient=(starting?this.stationAmbient(lit,wx,wy):lit*gain+lift)*fog,beam=beamFalloff?beamShape[index]*beamFalloff:0,contact=1;
+      if(shadowRow&&x>=bounds.left&&x<=bounds.right){
+        if(beam)beam*=monsterShadowAt(shadowRow,wx,wy,surfaceZ,true);
+        if(floor){contact=monsterShadowAt(shadowRow,wx,wy);ambient*=contact;}
+      }
+      const total=ambient+beam,shade=(total<.025?.025:total>1.22?1.22:total)*tint;
+      let red=art[ti]*(shade+beam*WARM_R)+3,green=art[ti+1]*shade+5,blue=art[ti+2]*(shade-beam*WARM_B)+4;
+      if(polished&&rx>=0&&ry>=0&&rx<mw&&ry<mh&&lamps[(ry|0)*mw+(rx|0)]){
+        const gloss=this.lampGloss(wx,wy,rx,ry);
+        if(gloss){
+          const glow=gloss*sheen*this.stationAmbient(.48,rx,ry)*art[ti+1]/110*contact;
+          red+=172*glow;green+=186*glow;blue+=150*glow;
+        }
+      }
+      data[i]=red;data[i+1]=green;data[i+2]=blue;data[i+3]=255;
+    }
   }
   renderPitched(game,time,{menu=false}={}){
     // True pinhole projection. A pitched ray changes horizontal direction by
@@ -1291,33 +1511,11 @@ export class StationRenderer {
       const rz=basis.sp+vertical*basis.cp,rf=basis.cp-vertical*basis.sp;
       const floor=rz<0,t=Math.min(1e6,Math.abs((floor?-eye:WORLD.ceilingHeight-eye)/(rz||1e-9)));
       const stepX=-basis.sy*t/projection,stepY=basis.cy*t/projection;
-      let wx=p.x+t*(basis.cy*rf-basis.sy*(.5-W*.5)/projection);
-      let wy=p.y+t*(basis.sy*rf+basis.cy*(.5-W*.5)/projection);
-      const fog=1/(1+t*.082+t*t*.004),beamFalloff=flashlight?1/(1+t*t*.043):0;
-      for(let x=0;x<W;x++,wx+=stepX,wy+=stepY){
-        const index=y*W+x,i=index*4,u=fract(wx),v=fract(wy);
-        const grit=this.grit[((Math.floor(wy*32)&63)<<6)+(Math.floor(wx*32)&63)];
-        let r,g,b,lamp=false;
-        if(floor){
-          const grout=u<.018||v<.018||Math.abs(u-.5)<.008||Math.abs(v-.5)<.008;
-          const checker=(Math.floor(wx*2)+Math.floor(wy*2))%2;
-          r=grout?48:103+checker*11;g=grout?56:109+checker*10;b=grout?47:94+checker*8;
-          if(wy>17&&wy<47&&wx>1&&wx<6){r=29+grit*2;g=36+grit*2;b=30+grit;if(fract(wy*3)<.19){r=60;g=53;b=40;}if(Math.abs(wx-2.45)<.065||Math.abs(wx-4.45)<.065){r=143;g=154;b=139;}}
-          if(wx>5.45&&wx<5.8&&wy>17&&wy<31.8){r=177;g=149;b=73;if(Math.floor(wy*12)%2===0)r-=22;}
-        }else{
-          const seam=u<.027||v<.027;r=seam?34:65;g=seam?43:74;b=seam?37:62;
-          if(wy>=32){r=24;g=30;b=25;}
-          if(wy<32&&u>.43&&u<.55&&v>.12&&v<.88&&(Math.floor(wx)+Math.floor(wy))%5===0&&t<17){r=178;g=192;b=149;lamp=true;}
-        }
-        const light=this.lightmap[Math.floor(wy)]?.[Math.floor(wx)]||.16;
-        const ambient=this.stationAmbient(light,wx,wy);
-        const shade=lamp?(this.stationAmbient(.48,wx,wy)):t>25?.025:clamp((ambient*(floor?monsterShadowAt(this.shadowBounds&&x>=this.shadowBounds.left&&x<=this.shadowBounds.right&&y>=this.shadowBounds.top&&y<=this.shadowBounds.bottom?this.creatureShadow:null,wx,wy):1)+this.floorBeam[index]*beamFalloff*monsterShadowAt(this.shadowBounds&&x>=this.shadowBounds.left&&x<=this.shadowBounds.right&&y>=this.shadowBounds.top&&y<=this.shadowBounds.bottom?this.creatureShadow:null,wx,wy,floor?0:WORLD.ceilingHeight,true))*fog,.025,1.22);
-        const noise=lamp?0:grit;
-        data[i]=(r+noise)*shade+3;data[i+1]=(g+noise)*shade+5;data[i+2]=(b+noise)*shade+4;data[i+3]=255;depth[index]=t;
-      }
+      const wx=p.x+t*(basis.cy*rf-basis.sy*(.5-W*.5)/projection),wy=p.y+t*(basis.sy*rf+basis.cy*(.5-W*.5)/projection);
+      this.drawGroundRow(y,floor,t,wx,wy,stepX,stepY,{p,eye,projection,flashlight,columns:null});
     }
     const opaque=[],transparent=[],near=.04;
-    const emit=(world,surface,opacity=1,emissive=false,shadeFactor=1,lightSample=null,noCreatureShadow=false)=>{
+    const emit=(world,surface,opacity=1,emissive=false,shadeFactor=1,noCreatureShadow=false,density=0)=>{
       if(!surface)return;
       let mx=0,my=0,mz=0;for(const v of world){mx+=v.x;my+=v.y;mz+=v.z;}mx/=world.length;my/=world.length;mz/=world.length;
       const dx=mx-p.x,dy=my-p.y,dz=mz-eye,horizontal=dx*basis.cy+dy*basis.sy;
@@ -1327,6 +1525,8 @@ export class StationRenderer {
       if(cameraDepth+radius<near||Math.abs(-dx*basis.sy+dy*basis.cy)>farDepth*this.planeScale+radius
         ||Math.abs(dz*basis.cp-horizontal*basis.sp)>farDepth*this.planeScale*H/W+radius)return;
       const vertices=world.map(vertex=>projectPoint(vertex,p,eye,basis));
+      const level=world[0].l===undefined?this.stationAmbient(this.lightAt(mx,my),mx,my):0;
+      vertices.forEach((vertex,i)=>{vertex.l=world[i].l===undefined?level:this.stationAmbient(world[i].l,mx,my);});
       // Clip before perspective division, including faces crossing the camera.
       const clipped=[];
       for(let i=0;i<vertices.length;i++){
@@ -1334,23 +1534,25 @@ export class StationRenderer {
         if(a.z>=near)clipped.push(a);
         if((a.z>=near)!==(b.z>=near)){
           const q=(near-a.z)/(b.z-a.z);
-          clipped.push({x:a.x+(b.x-a.x)*q,y:a.y+(b.y-a.y)*q,z:near,u:a.u+(b.u-a.u)*q,v:a.v+(b.v-a.v)*q});
+          clipped.push({x:a.x+(b.x-a.x)*q,y:a.y+(b.y-a.y)*q,z:near,u:a.u+(b.u-a.u)*q,v:a.v+(b.v-a.v)*q,l:a.l+(b.l-a.l)*q});
         }
       }
       if(clipped.length<3)return;
-      const light=this.lightmap[Math.floor(lightSample?.y??my)]?.[Math.floor(lightSample?.x??mx)]||.16;
-      const ambient=this.stationAmbient(light,mx,my);
-      const projected=clipped.map(v=>({x:W*.5+v.x/v.z*projection,y:centerY-v.y/v.z*projection,q:1/v.z,u:v.u/v.z,v:v.v/v.z}));
+      const projected=clipped.map(v=>({x:W*.5+v.x/v.z*projection,y:centerY-v.y/v.z*projection,q:1/v.z,u:v.u/v.z,v:v.v/v.z,l:v.l/v.z}));
+      const uneven=clipped.some(v=>Math.abs(v.l-clipped[0].l)>.0005),ambient=clipped[0].l,lod=density/projection;
       for(let i=1;i<projected.length-1;i++){
         const a=projected[0],b=projected[i],c=projected[i+1];
         const midDepth=3/(a.q+b.q+c.q);
-        (opacity<1?transparent:opaque).push({a,b,c,surface,opacity,emissive,shadeFactor,ambient,midDepth,noCreatureShadow});
+        (opacity<1?transparent:opaque).push({a,b,c,surface,opacity,emissive,shadeFactor,ambient,uneven,lod,midDepth,noCreatureShadow});
       }
     };
-    const quad=(coordinates,surface,opacity=1,emissive=false,shadeFactor=1,lightSample=null,noCreatureShadow=false)=>emit(
-      coordinates.map(([x,y,z,u,v])=>({x,y,z,u,v})),surface,opacity,emissive,shadeFactor,lightSample,noCreatureShadow);
-    if(!this.wallFaces){
-      this.wallFaces=[];
+    const quad=(coordinates,surface,opacity=1,emissive=false,shadeFactor=1,noCreatureShadow=false)=>{
+      if(!surface)return;
+      const [a,b]=coordinates,density=surface.mips?surface.width*Math.abs(b[3]-a[3])/(Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])||1):0;
+      emit(coordinates.map(([x,y,z,u,v,l])=>({x,y,z,u,v,l})),surface,opacity,emissive,shadeFactor,noCreatureShadow,density);
+    };
+    if(!this.wallFaces||this.wallFacesSource!==this.lightmap){
+      this.wallFaces=[];this.wallFacesSource=this.lightmap;
       for(let y=0;y<WORLD.map.length;y++)for(let x=0;x<WORLD.map[y].length;x++){
         if(isWall(x,y))continue;
         const z=WORLD.ceilingHeight;
@@ -1359,11 +1561,11 @@ export class StationRenderer {
           [0,-1,[[x+1,y,0,0,1],[x,y,0,1,1],[x,y,z,1,0],[x+1,y,z,0,0]]],
           [0,1,[[x,y+1,0,0,1],[x+1,y+1,0,1,1],[x+1,y+1,z,1,0],[x,y+1,z,0,0]]]];
         for(const [dx,dy,vertices] of sides)if(isWall(x+dx,y+dy)){
-          const cx=x+dx,cy=y+dy,h=Math.abs(cx*7+cy*13),style=cy>=32?4:h%17===0?3:h%7===0?1:h%11===0?2:0;
+          const cx=x+dx,cy=y+dy,[low,high]=this.wallEnds(x,y,dy?1:0,cx,cy);
           // Match orientTextureU in the level raycaster. Otherwise the entire
           // wall texture reverses as soon as vertical look selects this path.
-          for(const vertex of vertices)vertex[3]=1-vertex[3];
-          this.wallFaces.push({vertices,dx,dy,x:x+.5,y:y+.5,surface:{data:this.textures[style],width:128,height:128}});
+          for(const vertex of vertices){vertex[3]=1-vertex[3];vertex[5]=(dy?vertex[0]>x:vertex[1]>y)?high:low;}
+          this.wallFaces.push({vertices,dx,dy,x:x+.5,y:y+.5,surface:this.wallSurface(this.textures[wallStyle(cx,cy)]||this.textures[0])});
         }
       }
     }
@@ -1371,7 +1573,7 @@ export class StationRenderer {
       if(Math.hypot(wall.x-p.x,wall.y-p.y)>35)continue;
       // The camera must be on the open side of this wall boundary.
       const v=wall.vertices[0];if((p.x-v[0])*wall.dx+(p.y-v[1])*wall.dy>0)continue;
-      quad(wall.vertices,wall.surface,1,false,wall.dy?.8:1,wall);
+      quad(wall.vertices,wall.surface,1,false,wall.dy?.8:1);
     }
     const materials=this.geometryMaterials[game.power?1:0];
     for(const box of WORLD.geometry){
@@ -1384,7 +1586,7 @@ export class StationRenderer {
       const inside=p.x>=x1&&p.x<=x2&&p.y>=y1&&p.y<=y2&&eye>=z1&&eye<=z2;
       const side=(face,vertices,factor=1)=>{
         const material=surface(geometryMaterialFace(box,face));
-        for(const piece of this.litSideFaces(box,face,vertices))quad(piece.vertices,material,opacity,box.emissive,factor,piece);
+        for(const piece of this.litSideFaces(box,face,vertices))quad(piece,material,opacity,box.emissive,factor);
       };
       if(p.x<x1||inside)side('west',[[x1,y1,z1,0,1],[x1,y2,z1,1,1],[x1,y2,z2,1,0],[x1,y1,z2,0,0]]);
       if(p.x>x2||inside)side('east',[[x2,y2,z1,0,1],[x2,y1,z1,1,1],[x2,y1,z2,1,0],[x2,y2,z2,0,0]]);
@@ -1402,7 +1604,7 @@ export class StationRenderer {
       const e=game.enemy,tex=this.enemyTexture(e,p),{width,height}=this.enemySize,base=this.enemyBase(tex)+(e.z||0);
       const dx=-basis.sy*width/2,dy=basis.cy*width/2;
       quad([[e.x-dx,e.y-dy,base,0,1],[e.x+dx,e.y+dy,base,1,1],[e.x+dx,e.y+dy,base+height,1,0],[e.x-dx,e.y-dy,base+height,0,0]],
-        {data:this.spritePixels.get(tex),width:tex.width,height:tex.height},1,false,1.65,null,true);
+        {data:this.spritePixels.get(tex),width:tex.width,height:tex.height},1,false,1.65,true);
     }
     opaque.sort((a,b)=>a.midDepth-b.midDepth);for(const triangle of opaque)this.rasterTriangle(triangle,flashlight);
     transparent.sort((a,b)=>b.midDepth-a.midDepth);for(const triangle of transparent)this.rasterTriangle(triangle,flashlight);
@@ -1414,14 +1616,18 @@ export class StationRenderer {
   }
   rasterTriangle(triangle,flashlight){
     const W=this.width,H=this.height,data=this.frame.data,depth=this.depth;
-      let {a,b,c}=triangle;const {surface,opacity,emissive,shadeFactor,ambient}=triangle;
+      let {a,b,c}=triangle;const {opacity,emissive,shadeFactor,uneven}=triangle;let {surface,ambient}=triangle;
       let area=(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
       if(Math.abs(area)<1e-6)return;if(area<0){const swap=b;b=c;c=swap;area=-area;}
       const minX=Math.max(0,Math.ceil(Math.min(a.x,b.x,c.x)-.5)),maxX=Math.min(W-1,Math.floor(Math.max(a.x,b.x,c.x)-.5));
       const minY=Math.max(0,Math.ceil(Math.min(a.y,b.y,c.y)-.5)),maxY=Math.min(H-1,Math.floor(Math.max(a.y,b.y,c.y)-.5));
       if(minX>maxX||minY>maxY)return;
+      // Most triangles sit at one detail level; only long walls span several.
+      const mips=triangle.lod?surface.mips:null,lod=triangle.lod;let mixed=false;
+      if(mips){const near=mipLevel(lod/Math.max(a.q,b.q,c.q)),far=mipLevel(lod/Math.min(a.q,b.q,c.q));surface=mips[near];mixed=near!==far;}
       const inv=1/area;
       const ax=-(c.y-b.y)*inv,ay=(c.x-b.x)*inv,bx=-(a.y-c.y)*inv,by=(a.x-c.x)*inv;
+      const la=uneven?a.l-c.l:0,lb=uneven?b.l-c.l:0,lStep=ax*la+bx*lb;
       const qa=a.q-c.q,qb=b.q-c.q,ua=a.u-c.u,ub=b.u-c.u,va=a.v-c.v,vb=b.v-c.v;
       const qStep=ax*qa+bx*qb,uStep=ax*ua+bx*ub,vStep=ax*va+bx*vb;
       const tlA=c.y<b.y||(c.y===b.y&&c.x>b.x),tlB=a.y<c.y||(a.y===c.y&&a.x>c.x),tlC=b.y<a.y||(b.y===a.y&&b.x>a.x);
@@ -1439,12 +1645,13 @@ export class StationRenderer {
         const start=Math.max(minX,Math.ceil(left-.5)),end=Math.min(maxX,Math.floor(right-.5));
         let wa=((c.x-b.x)*(py-b.y)-(c.y-b.y)*(start+.5-b.x))*inv;
         let wb=((a.x-c.x)*(py-c.y)-(a.y-c.y)*(start+.5-c.x))*inv;
-        let q=c.q+wa*qa+wb*qb,u=c.u+wa*ua+wb*ub,v=c.v+wa*va+wb*vb;
-        for(let x=start;x<=end;x++,wa+=ax,wb+=bx,q+=qStep,u+=uStep,v+=vStep){
+        let q=c.q+wa*qa+wb*qb,u=c.u+wa*ua+wb*ub,v=c.v+wa*va+wb*vb,l=uneven?c.l+wa*la+wb*lb:0;
+        for(let x=start;x<=end;x++,wa+=ax,wb+=bx,q+=qStep,u+=uStep,v+=vStep,l+=lStep){
           const wc=1-wa-wb;
           if(wa<-1e-8||wb<-1e-8||wc<-1e-8||Math.abs(wa)<1e-8&&!tlA||Math.abs(wb)<1e-8&&!tlB||Math.abs(wc)<1e-8&&!tlC)continue;
           const d=1/q,index=y*W+x;
           if(d>depth[index]+.0001)continue;
+          if(mixed)surface=mips[mipLevel(lod*d)];if(uneven)ambient=l*d;
           const tx=clamp(Math.floor(u*d*surface.width),0,surface.width-1),ty=clamp(Math.floor(v*d*surface.height),0,surface.height-1),ti=(ty*surface.width+tx)*4;
           const alpha=surface.data[ti+3]/255*opacity;if(alpha<=0)continue;
           let cast=1,contact=1;
@@ -1453,17 +1660,17 @@ export class StationRenderer {
             const rf=b.cp-j*b.sp,wx=cam.x+d*(b.cy*rf-b.sy*k),wy=cam.y+d*(b.sy*rf+b.cy*k),wz=cam.eye+d*(b.sp+j*b.cp);
             cast=monsterShadowAt(this.shadowBounds&&x>=this.shadowBounds.left&&x<=this.shadowBounds.right&&y>=this.shadowBounds.top&&y<=this.shadowBounds.bottom?this.creatureShadow:null,wx,wy,wz,true);contact=monsterShadowAt(this.shadowBounds&&x>=this.shadowBounds.left&&x<=this.shadowBounds.right&&y>=this.shadowBounds.top&&y<=this.shadowBounds.bottom?this.creatureShadow:null,wx,wy,wz);
           }
-          const shade=emissive?.8:clamp((ambient*contact+(flashlight?this.wallBeam[index]*cast/(1+d*d*.043):0))/(1+d*.082+d*d*.004),.025,1.22)*shadeFactor;
+          const fog=1/(1+d*.082+d*d*.004),beam=flashlight?this.wallBeam[index]*cast/(1+d*d*.043)*fog:0;
+          const shade=emissive?.8:clamp(ambient*contact*fog+beam,.025,1.22)*shadeFactor,warm=emissive?0:beam*shadeFactor;
+          const red=surface.data[ti]*(shade+warm*WARM_R)+3,green=surface.data[ti+1]*shade+5,blue=surface.data[ti+2]*(shade-warm*WARM_B)+4;
           const target=index*4,inverse=1-alpha;
           // Opaque station surfaces do not need destination reads or blending.
           if(alpha===1){
-            data[target]=surface.data[ti]*shade+3;
-            data[target+1]=surface.data[ti+1]*shade+5;
-            data[target+2]=surface.data[ti+2]*shade+4;
+            data[target]=red;data[target+1]=green;data[target+2]=blue;
           }else{
-            data[target]=data[target]*inverse+(surface.data[ti]*shade+3)*alpha;
-            data[target+1]=data[target+1]*inverse+(surface.data[ti+1]*shade+5)*alpha;
-            data[target+2]=data[target+2]*inverse+(surface.data[ti+2]*shade+4)*alpha;
+            data[target]=data[target]*inverse+red*alpha;
+            data[target+1]=data[target+1]*inverse+green*alpha;
+            data[target+2]=data[target+2]*inverse+blue*alpha;
           }
           if(opacity>=1&&surface.data[ti+3]>0)depth[index]=d;
         }

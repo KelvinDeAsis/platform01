@@ -11,6 +11,7 @@ assert.deepEqual(published, standalone, 'Published game is stale; run npm run bu
 const config = JSON.parse(configBytes.toString());
 assert.equal(config.name, 'platform01');
 assert.equal(config.assets.directory, './github-public');
+assert.ok(config.previews && typeof config.previews === 'object', 'Cloudflare pull request previews need a previews block');
 const vercel = JSON.parse((await read('vercel.json')).toString());
 assert.equal(vercel.framework, null);
 assert.equal(vercel.buildCommand, 'npm run build');
