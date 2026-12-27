@@ -26,13 +26,19 @@ Open http://127.0.0.1:4178 and keep the server running. On Windows, [Start Game.
 
 The introduction has five pages, each with a five-second reading minimum. Complete it once to unlock Skip on later attempts in the same browser. Simulation, creature detection, and battery use wait until gameplay begins. Pause and readable notes freeze gameplay.
 
+## When it hunts you
+
+- **Lockers.** Every wing of the station has at least one of the 13 green lockers. Stand at the door and press E (HIDE on mobile) to get in, and again to leave. Inside, it cannot find or catch you. Your flashlight stays off and you can only look out through the door.
+- A locker will not open to you while the creature can see you. Break its line of sight first. You also cannot step out while it is standing against the door.
+- **Noise makers.** The security desk radio, the emergency intercom and the ticket machine each work once per run. They sound four seconds after you set them, and the creature goes to look. If it sees you, it ignores the noise.
+
 ## Controls
 
 | Action | Desktop | Mobile |
 | --- | --- | --- |
 | Move | WASD; up/down arrows also move | Drag left half |
 | Look | Mouse; drag fallback; left/right arrows turn | Swipe right half |
-| Interact/read | E | Contextual USE |
+| Interact/read/hide | E | Contextual USE, HIDE or LEAVE |
 | Flashlight | F | LIGHT |
 | Reload flashlight battery | R | RELOAD |
 | Sprint | Hold Shift while moving | Push joystick into outer 10% |

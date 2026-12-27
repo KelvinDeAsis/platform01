@@ -9,6 +9,8 @@ Reviewed 23 October 2026. Start with the maintained references below. QA snapsho
 | [README](../README.md) | Play, controls, settings, development, folder guide |
 | [Current implementation](current-state.md) | Exact gameplay/mobile/rendering behavior and persistence |
 | [Deployment](../DEPLOY.md) | Build, static hosts, acceptance, rollback |
+| [Decisions](kelvin/decisions.md) | Design choices, who made them, and when to revisit |
+| [Hiding places and noise makers](kelvin/specs/2026-12-28-hiding-and-noise-makers.md) | Scope, rules, evidence and done checks for the December 2026 change |
 | [QA workflow](../qa/WORKFLOW.md) | Reproduce checks and interpret evidence |
 | [Current verification](../qa/current-status.md) | Fresh checks, existing browser evidence, limits |
 | [Audio inventory](../assets/audio/README.md) | Shipped effects versus unused supervisor recording |
@@ -21,7 +23,7 @@ Reviewed 23 October 2026. Start with the maintained references below. QA snapsho
 | [Mobile UI proposal](mobile-ui-proposal.md) | Proposed HUD, two images, requirements; not implemented |
 | [Mobile image prompts](mobile-ui-image-prompts.md) | Built-in image-generation input and final refinement records |
 | [Storyboard](platform-01-storyboard.md) | Implemented opening summary followed by unimplemented narrative treatments |
-| [Station blueprint](LRT-map-blueprint.png) | Retained layout illustration; source geometry/objectives are authoritative |
+| [Station blueprint](LRT-map-blueprint.png) | Retained layout illustration; source geometry/objectives are authoritative; predates the seven lockers added in December 2026 |
 | [Flashlight prompt](../assets/flashlight-hand-prompt.md) | Original reference-asset generation provenance |
 | [Opening concept prompt](../assets/curfew-opening-prompt.md) | Archived concept, not the current in-engine introduction |
 | [Cinematic image prompts](../assets/cinematics/prompts.md) | Unused concept images |

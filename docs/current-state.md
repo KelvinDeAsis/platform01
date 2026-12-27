@@ -1,6 +1,6 @@
 # Current implementation
 
-Reviewed 23 October 2026 against the source at `d9df172` (documentation updates follow that commit). This is the current behavior reference. Historical reports and concept images do not override it.
+Reviewed 23 October 2026 against the source at `d9df172` (documentation updates follow that commit). Hiding places and noise makers were added on 28 December 2026. This is the current behavior reference. Historical reports and concept images do not override it.
 
 ## Gameplay and station cleanup
 
@@ -12,6 +12,20 @@ Reviewed 23 October 2026 against the source at `d9df172` (documentation updates 
 - The booth maintenance notice sits to the right of the evidence compartment so the closed/open compartment does not cover it. Its interaction target follows the moved notice. The radio is supported on the metal counter assembly.
 - The generator lever is raised with its interaction target at height 1.42. Installation visibly fills the three sockets and shows READY before lever activation.
 - Player-facing instructions use “flashlight.” Internal legacy names such as `torch-asset.js` remain valid identifiers.
+
+## Hiding places and noise makers
+
+| Rule | Implemented behavior |
+| --- | --- |
+| Lockers | 13 can be entered: three in the staff room, three in maintenance, and one each by the generator, in the waiting area, on the concourse; two in signal control; two in platform service |
+| Entering | Refused while the creature can see the player, using the same sight check as the AI. Always allowed in the opening 20 seconds |
+| Inside | Never seen or caught. No movement, noise, sprint or crouch; flashlight forced off; look limited to ±0.9 rad sideways and ±0.35 rad up/down; stamina recovers |
+| Leaving | Refused while the creature is against the door. Otherwise returns the player to the floor in front of it |
+| Noise makers | Security desk radio, emergency intercom, ticket machine. Once each per run |
+| Timing | Sounds 4 seconds after use, for 8 seconds. The creature walks to it at 1.3 base speed (patrol is 0.73), inspects for 4 seconds, then resumes patrol |
+| Priority | Seeing the player always overrides a noise maker. Pulling the generator lever also replaces it |
+
+Creature chase speed, senses, pursuit memory and the final hunt are unchanged. Lockers and noise makers live in `WORLD.fixtures`, not `WORLD.objects`, because their targets sit on solid surfaces; `stand` gives the floor position. The door view is a CSS overlay (`#hide-overlay`), and the scene is brightened while hidden so an unlit creature stays readable. The [station blueprint](LRT-map-blueprint.png) predates the seven added lockers.
 
 ## Battery and stamina
 
@@ -33,7 +47,7 @@ These are CSS/input dimensions, not pixels inferred from a scaled screenshot.
 
 - Left half accepts movement; right half accepts looking. Independent pointers support simultaneous movement, looking, and actions.
 - Joystick appears during contact. Ring diameter 148.8 CSS px, thumb diameter 48 px, travel radius 52.8 px. Extent ≥0.9 (47.52 px) requests sprint. Bright feedback follows actual sprinting; exhaustion uses a dashed state and requires leaving the edge before restarting.
-- Action buttons are 56 × 56 CSS px in a 2 × 2 grid with 12 px gaps: Reload above Light; contextual Use above Crouch. Pause is separate at top right. Labels currently say LIGHT and USE, including for a readable note.
+- Action buttons are 56 × 56 CSS px in a 2 × 2 grid with 12 px gaps: Reload above Light; contextual Use above Crouch. Pause is separate at top right. Labels currently say LIGHT and USE, including for a readable note; at a locker, USE becomes HIDE or LEAVE.
 - Safe-area insets protect controls near cutouts. Visual joystick position is clamped; input origin remains the actual finger-down position.
 - Resource meters appear during changes and briefly afterward, or at low levels. Because flashlight charge changes continuously while on, its meter can remain visible. Spares remain above it. Objectives appear briefly on changes and remain available in Pause.
 - First-attempt hints last nine gameplay seconds. Completion is saved, with an in-memory fallback if storage fails.

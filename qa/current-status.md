@@ -1,5 +1,21 @@
 # Current verification status
 
+## Hiding places and noise makers — 28 December 2026
+
+Applies to branch `feat/hiding-and-lures`. Sections below this one record the October pass.
+
+| Check | Result |
+| --- | --- |
+| `npm run qa` | Passed: 11 syntax checks, 170 regression tests, 30 reporter checks, standalone build |
+| `node qa/deployment-check.mjs` | Passed: identical release copies, 6,480,606 bytes each |
+| `node qa/hiding-browser.mjs` | Passed at 1280×720, 844×390 and 390×780: enter, look out, refusals, leave, set off a noise maker. No page errors. [Results](evidence/hiding/results.json) |
+| `node qa/platform-update-browser.mjs` | Passed on both standalone files, desktop and mobile |
+| Existing prompts | 26,274 sampled aim positions around existing objects, desktop and mobile aiming: no existing prompt changed |
+| Frame cost, before and after | Within 0.1 ms in five views, headless Chrome on one PC |
+| `node qa/mobile-immersive-browser.mjs` | **Fails, and fails identically on `6be0cf6`.** It has two out-of-date steps: it expects a run at 452.47 px without waiting a frame, and its own joystick movement walks the player away from the object before the 320×568 check. A temporary copy with those two steps corrected passes on both builds. The retained script is unchanged |
+
+Not verified: a real phone, the sounds by ear, and difficulty with human players. Scripted players were caught less often (10 of 36 runs before, 2 of 36 after) but did not win clearly more often (4, then 5) because they stalled until the time limit. They hardly used the noise makers, so those are covered by tests and the browser check only. No independent audit was performed.
+
 Updated 23 October 2026. Game source/build baseline: `d9df172` (rename and folder organization). This pass updates documentation and adds mobile UI concept images; it does not change gameplay or ship the proposed HUD.
 
 ## Checks rerun in this documentation pass

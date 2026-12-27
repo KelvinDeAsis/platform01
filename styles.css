@@ -162,3 +162,9 @@ body[data-touch="true"] #player-tips .hud-label{display:none}
 body[data-touch="true"] #notification{margin:0;font-size:10px}
 
 .settings-tabs{display:flex;gap:8px;margin-bottom:12px}.settings-tabs button{flex:1;padding:12px 8px;background:transparent;border:1px solid var(--line);color:#9aa28d;font:10px var(--mono)}.settings-tabs button[aria-selected="true"]{background:#cabd9415;border-color:#cabd94;color:var(--paper)}.settings[role="tabpanel"]{min-height:160px}.settings-tabs button:focus-visible{outline:2px solid #e4d2a5;outline-offset:2px}#spare-batteries{display:block;margin-bottom:8px}body[data-touch="true"] .touch-actions{flex-wrap:wrap;max-width:210px}
+/* View through a locker door: pressed-steel louvres with open gaps. */
+#hide-overlay{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .16s ease-out,visibility 0s .16s;background:linear-gradient(90deg,#060907 0 9%,transparent 9% 91%,#060907 91%),linear-gradient(180deg,#060907 0 7%,transparent 7% 79%,#060907 79%),repeating-linear-gradient(180deg,#0b100c 0 2.6vh,#222a22 2.6vh 3vh,transparent 3vh 11.4vh,#050705 11.4vh 12vh)}
+body[data-hiding="true"] #hide-overlay{opacity:1;visibility:visible;transition:opacity .16s ease-out}
+/* Eyes adjust in the dark: keep an unlit creature readable between slats. */
+body[data-hiding="true"] #scene{filter:brightness(1.75)}
+@media(prefers-reduced-motion:reduce){#hide-overlay,body[data-hiding="true"] #hide-overlay{transition:none}}

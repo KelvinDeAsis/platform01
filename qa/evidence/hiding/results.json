@@ -1,0 +1,52 @@
+{
+  "build": "Platform01.html",
+  "scope": "Headless Chrome with a test accessor; emulated touch, no physical device or human listening.",
+  "views": {
+    "desktop": {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "mobile": false,
+      "errors": [],
+      "audioReady": true
+    },
+    "mobile-portrait": {
+      "viewport": {
+        "width": 390,
+        "height": 780
+      },
+      "mobile": true,
+      "errors": [],
+      "audioReady": true
+    },
+    "mobile-landscape": {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "mobile": true,
+      "errors": [],
+      "audioReady": true
+    }
+  },
+  "spots": [
+    "locker-staff-1",
+    "locker-staff-2",
+    "locker-staff-3",
+    "locker-maintenance-1",
+    "locker-maintenance-2",
+    "locker-maintenance-3",
+    "locker-generator",
+    "locker-waiting",
+    "locker-signal-east",
+    "locker-signal-south",
+    "locker-concourse",
+    "locker-service",
+    "locker-service-aisle",
+    "lure-radio",
+    "lure-intercom",
+    "lure-ticket-machine"
+  ],
+  "passed": true
+}

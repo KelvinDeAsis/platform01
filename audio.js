@@ -24,7 +24,7 @@ export class HorrorAudio {
     this._creakClock = 8 + Math.random() * 8;
     this._threat = 0;
     this._phase = 'menu';
-    this._dripClock=1.2;this._announcementClock=4;this._announcementIndex=0;this._radioClock=0;
+    this._dripClock=1.2;this._announcementClock=4;this._announcementIndex=0;this._radioClock=0;this._lureClock=0;
     this.onCaption=null;
     this.sampleBuffers={};this.sampleErrors={};this._sampleLoad=null;
     this._breathVoice=null;this._lastEnemyDistance=null;this._occlusionClock=0;
@@ -149,7 +149,10 @@ export class HorrorAudio {
       p.connect(this.creatureFilter);return p;
     };
     this.breathPanner=makePanner();this.footPanner=makePanner();
-    this._ambientNodes.push(this.creatureBus,this.creatureFilter,this.breathPanner,this.footPanner);
+    this.lurePanner=ctx.createPanner();this.lurePanner.panningModel='HRTF';this.lurePanner.distanceModel='linear';
+    this.lurePanner.refDistance=2;this.lurePanner.maxDistance=46;this.lurePanner.rolloffFactor=.8;
+    this.lurePanner.connect(this.effects);
+    this._ambientNodes.push(this.creatureBus,this.creatureFilter,this.breathPanner,this.footPanner,this.lurePanner);
   }
 
   _loadSamples(){
@@ -249,6 +252,27 @@ export class HorrorAudio {
     this._lastEnemyDistance=travel;
   }
 
+  // The noise maker keeps a fixed place in the station, so it can be heard
+  // from the direction it is in. It fades with distance but never to nothing.
+  _updateLure(state,dt){
+    const lure=state.lure,active=lure?.rung&&state.elapsed<lure.endsAt&&state.phase==='playing'&&state.player;
+    if(!active){this._lureClock=0;return;}
+    this._lureClock-=dt;
+    if(this.lurePanner)this._positionCreature(this.lurePanner,state.player,lure,1.2,state);
+    if(this._lureClock>0||this.muted)return;
+    this._lureClock=.62;
+    const output=this.lurePanner;
+    if(lure.id==='lure-radio'){
+      this._noise({duration:.46,gain:.2,frequency:1500,q:2.5,attack:.02,output});
+      this._tone({frequency:640,endFrequency:880,duration:.34,gain:.07,wave:'triangle',output});
+    }else if(lure.id==='lure-intercom'){
+      this._tone({frequency:415,duration:.4,gain:.13,wave:'square',output});
+    }else{
+      this._tone({frequency:930,duration:.2,gain:.11,wave:'triangle',output});
+      this._tone({frequency:700,duration:.24,gain:.11,wave:'triangle',delay:.26,output});
+    }
+  }
+
   _monsterFootstep(){
     // A heavier, louder impact than the player's .08 walking noise; both
     // components share the floor-level HRTF source and wall muffling.
@@ -320,6 +344,7 @@ export class HorrorAudio {
       return;
     }
 
+    this._updateLure(state,elapsed);
     if (state.moving) {
       const interval = state.crouching ? 0.83 : state.sprinting ? 0.37 : 0.57;
       this._stepClock += elapsed;
@@ -381,7 +406,7 @@ export class HorrorAudio {
   resetStory(){
     this._silenceCreature();this._stopVoices();this._deathPlayed=false;
     this._stepClock=this._heartClock=this._chaseClock=0;
-    this._announcementClock=4;this._announcementIndex=0;this._radioClock=0;this._dripClock=1.2;this.silenceSpeech();
+    this._announcementClock=4;this._announcementIndex=0;this._radioClock=0;this._lureClock=0;this._dripClock=1.2;this.silenceSpeech();
   }
   silenceSpeech(){this._speaking=false;}
 
@@ -406,6 +431,19 @@ export class HorrorAudio {
       case 'pickup':
         this._noise({ duration: 0.12, gain: 0.042, frequency: 1450 });
         this._tone({ frequency: 510, endFrequency: 480, duration: 0.28, gain: 0.026, wave: 'triangle' });
+        break;
+      case 'hide':
+        this._noise({duration:.10,gain:.07,frequency:900,q:3,attack:.004});
+        this._noise({duration:.22,gain:.10,frequency:330,attack:.006,delay:.16});
+        this._tone({frequency:92,endFrequency:48,duration:.2,gain:.08,delay:.16});
+        break;
+      case 'leave':
+        this._noise({duration:.14,gain:.06,frequency:760,q:3,attack:.02});
+        this._tone({frequency:190,endFrequency:130,duration:.32,gain:.018,wave:'triangle',attack:.08,delay:.05});
+        break;
+      case 'lure':
+        this._noise({duration:.05,gain:.08,frequency:1900,attack:.002});
+        this._noise({duration:.05,gain:.06,frequency:1300,attack:.002,delay:.12});
         break;
       case 'install':
         this._noise({duration:.16,gain:.06,frequency:780});break;

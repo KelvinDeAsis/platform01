@@ -476,7 +476,7 @@ function surfaceTexture(type, face, label='') {
       const h=c.height;ctx.fillStyle='#617568';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#253e31';ctx.lineWidth=7;ctx.strokeRect(5,5,w-10,h-10);
       if(face==='front'){
         ctx.fillStyle='#243c2e';for(let y=141;y<255;y+=24)ctx.fillRect(35,y,w-70,12);
-        ctx.fillStyle='#c5bc94';ctx.fillRect(86,50,84,54);ctx.fillStyle='#344434';ctx.textAlign='center';ctx.font='bold 36px monospace';ctx.fillText(label||'01',128,91);
+        ctx.fillStyle='#c5bc94';ctx.fillRect(86,50,84,54);ctx.fillStyle='#344434';ctx.textAlign='center';ctx.font='bold 36px monospace';if(label)ctx.fillText(label,128,91);
         ctx.fillStyle='#1d372a';ctx.fillRect(190,363,19,144);ctx.fillStyle='#b1ad8b';ctx.fillRect(194,372,5,114);
         ctx.strokeStyle='#9c8968';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(31,471);ctx.lineTo(120,444);ctx.lineTo(157,471);ctx.stroke();
       }

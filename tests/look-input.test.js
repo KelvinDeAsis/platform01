@@ -359,3 +359,28 @@ test('joystick outer ten percent is precise and exhaustion requires leaving the 
  move(52.8);assert.equal(h.state().touchSprint,false);move(40);move(52.8);assert.equal(h.state().touchSprint,true);
  h.window.emit('pagehide');assert.equal(h.state().touchMove.forward,0);assert.equal(h.state().touchSprint,false);
 });
+
+test('a locker is entered and left with E, limits looking and keeps the flashlight off',()=>{
+ const h=controls();h.lock();h.run("{const l=game.objects.find(o=>o.id==='locker-concourse');Object.assign(game.player,{...l.stand,yaw:Math.PI/2,pitch:0});updateHUD();}");
+ assert.equal(h.element('prompt').textContent,'[ E ]  Hide · Locker');
+ h.window.emit('keydown',{code:'KeyE'});h.frame(200);
+ assert.equal(h.document.body.dataset.hiding,'true');assert.equal(h.element('prompt').textContent,'[ E ]  Leave · Locker');
+ const before=h.state();h.window.emit('keydown',{code:'KeyW'});h.window.emit('keydown',{code:'ShiftLeft'});h.window.emit('keydown',{code:'KeyF'});
+ for(let i=0;i<20;i++)h.move(200);h.frame(300);
+ assert.deepEqual([h.state().x,h.state().y],[before.x,before.y]);assert.equal(h.run('game.flashlight'),false);
+ assert.ok(Math.abs(angleDelta(h.state().yaw,-Math.PI/2))<=.9+1e-9);
+ h.window.emit('keydown',{code:'Escape'});h.frame(400);assert.equal(h.state().screen,'pause');assert.equal(h.document.body.dataset.hiding,'true','pausing does not open the door');
+ h.element('resume-button').emit('click');h.window.emit('keydown',{code:'KeyE',repeat:true});assert.ok(h.run('game.hiding'),'a held key cannot bounce the door');
+ h.window.emit('keydown',{code:'KeyE'});h.frame(500);
+ assert.equal(h.document.body.dataset.hiding,'false');assert.equal(h.run('game.hiding'),null);
+});
+
+test('touch players get HIDE and LEAVE labels, and restarting clears the locker view',()=>{
+ const h=controls({coarse:true});h.run("{const l=game.objects.find(o=>o.id==='locker-concourse');Object.assign(game.player,{...l.stand,yaw:Math.PI/2,pitch:0});updateHUD();}");
+ const use=h.element('touch-interact');assert.equal(use.hidden,false);assert.equal(use.textContent,'HIDE');
+ use.emit('pointerdown',{pointerType:'touch',pointerId:3});assert.equal(use.textContent,'LEAVE');h.frame(200);assert.equal(h.document.body.dataset.hiding,'true');
+ h.element('touch-pause').emit('click',{detail:0});h.element('restart-button').emit('click');h.frame(300);assert.equal(h.document.body.dataset.hiding,'false');
+ h.element('intro-skip').emit('click');assert.equal(h.run('game.hiding'),null);
+ h.run("{const l=game.objects.find(o=>o.id==='lure-ticket-machine');Object.assign(game.player,{...l.stand,yaw:0,pitch:0});updateHUD();}");
+ assert.equal(use.textContent,'USE');assert.equal(h.element('prompt').textContent,'Trip alarm · Ticket machine');
+});

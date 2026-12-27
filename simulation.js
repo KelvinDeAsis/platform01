@@ -4,6 +4,10 @@ import { wrapYaw } from './camera.js';
 const PLAYER_RADIUS = 0.18;
 const PHYSICS = WORLD.enemyPhysics;
 const GRACE_SECONDS = 20;
+// Hiding limits the view to what the locker door allows, in radians.
+const HIDE_YAW = 0.9, HIDE_PITCH = 0.35;
+// A set noise maker leaves time to get away, rings, then is inspected.
+const LURE_DELAY = 4, LURE_RING = 8, LURE_TRAVEL = 30, LURE_INSPECT = 4;
 const PATROL = [
   { x: 8.5, y: 12.5 }, { x: 14.5, y: 5.5 },
   { x: 19.5, y: 10.5 }, { x: 14.5, y: 19.5 },
@@ -28,7 +32,7 @@ export function createGame() {
   if(layout===previousLayout)layout=(layout+1)%count;
   previousLayout=layout;
   let choice=layout;
-  const objects=WORLD.objects.map(object=>{
+  const objects=[...WORLD.objects,...WORLD.fixtures].map(object=>{
     if(object.type!=='fuse')return {...object};
     const candidateIndex=choice%object.candidates.length;choice=Math.floor(choice/object.candidates.length);
     return {...object,...object.candidates[candidateIndex],candidateIndex};
@@ -36,6 +40,7 @@ export function createGame() {
   return {
     objects, layout, installed:false, tape:false, finalHunt:false,
     powerAt:null, tapeAt:null, mobile:false,
+    hiding:null, lure:null, usedLures:new Set(),
     player: { ...WORLD.spawn, pitch: 0 },
     phase: 'playing',
     fuses: 0,
@@ -56,7 +61,7 @@ export function createGame() {
       vx:0,vy:0,vz:0,z:0,grounded:true,radius:PHYSICS.radius,distanceTravelled:0,
       path: [], pathTimer: 0, patrolIndex: 0, alert: 0,
       lastKnown: null, lastSeen: null, searchTimer: 0, walkCycle: 0, moving: false, animationTime: 0,
-      investigateTarget: null, investigationTimer: 0, noiseCooldown: 0,
+      investigateTarget: null, investigationTimer: 0, noiseCooldown: 0, lured: false,
     },
     events: [],
     crouching: false,
@@ -128,10 +133,23 @@ function movePlayer(game, dt, input) {
   game.noise = !game.moving ? 0 : game.crouching ? 0.04 : game.sprinting ? 1 : 0.3;
 }
 
+// Inside a locker only looking and recovery continue. The body stays put, so
+// nothing the player holds down can make noise or move them through the door.
+function stayHidden(game, dt, input) {
+  const player=game.player,motion=game.locomotion;
+  const turned=wrapYaw(player.yaw+clamp(finite(input.turn),-1,1)*1.85*dt-game.hiding.yaw);
+  player.yaw=wrapYaw(game.hiding.yaw+clamp(turned,-HIDE_YAW,HIDE_YAW));
+  player.pitch=clamp(finite(player.pitch),-HIDE_PITCH,HIDE_PITCH);
+  game.moving=game.sprinting=game.crouching=false;game.noise=0;
+  game._sprintHeld=Boolean(input.sprint);
+  game.stamina=Math.min(100,clamp(finite(game.stamina),0,100)+10*dt);
+  motion.speed=motion.forward=motion.strafe=0;motion.amount*=Math.exp(-dt*14);
+}
+
 function forgetEnemy(game) {
   const enemy=game.enemy;
   enemy.state='patrol';enemy.lastKnown=null;enemy.lastSeen=null;enemy.searchTimer=0;
-  enemy.investigateTarget=null;enemy.investigationTimer=0;enemy.alert=0;
+  enemy.investigateTarget=null;enemy.investigationTimer=0;enemy.lured=false;enemy.alert=0;
   enemy.path=[];enemy.pathTimer=0;enemy.noiseCooldown=5;game._chaseAnnounced=false;
 }
 
@@ -145,28 +163,44 @@ function approximateSoundGoal(enemy, player) {
   return {x:enemy.x,y:enemy.y};
 }
 
-function enemyGoal(game, dt) {
+// The one visibility rule, shared by the AI and by the locker refusal, so the
+// message a player gets always matches what the creature can actually see.
+function enemySight(game) {
   const enemy = game.enemy;
   const player = game.player;
   const distance = distanceTo(enemy, player);
-  const lineOfSight = distance < 14 && clearSight(enemy.x, enemy.y, player.x, player.y);
+  const lineOfSight = !game.hiding && distance < 14 && clearSight(enemy.x, enemy.y, player.x, player.y);
   const beamFacingEnemy = distance < 0.001 ||
     ((enemy.x - player.x) * Math.cos(player.yaw) + (enemy.y - player.y) * Math.sin(player.yaw)) / distance > 0.55;
   const detectionRange = game.flashlight ? (beamFacingEnemy ? 13 : 8)
     : game.crouching ? 2.15 : 4.8;
   const facingPlayer=distance<.001?1:((player.x-enemy.x)*Math.cos(enemy.yaw)+(player.y-enemy.y)*Math.sin(enemy.yaw))/distance;
   const seesPlayer = lineOfSight && distance < detectionRange && (distance<1.65||facingPlayer>Math.cos(Math.PI*70/180));
+  return {distance, seesPlayer};
+}
+
+function enemyGoal(game, dt) {
+  const enemy = game.enemy;
+  const player = game.player;
+  const {distance, seesPlayer} = enemySight(game);
   const hearingRange = (game.noise >= 0.8 ? 11.25 : game.noise >= 0.2 ? 4.75 : 1)*(game.finalHunt?1.2:1);
   const hearsPlayer = game.noise > 0 && distance < hearingRange;
   enemy.noiseCooldown=Math.max(0,enemy.noiseCooldown-dt);
+  // A noise made before the creature wakes still draws it once it does.
+  const lure=game.lure,luring=lure?.rung&&!lure.heard&&game.elapsed<Math.max(lure.endsAt,GRACE_SECONDS+1);
 
   if (seesPlayer) {
     enemy.alert = clamp(enemy.alert + dt * 1.25 * (game.flashlight ? 1.25 : 0.9)*(game.finalHunt?1.25:1), 0, 1);
     enemy.lastKnown = { x: player.x, y: player.y };
     enemy.lastSeen = { ...enemy.lastKnown };
     enemy.searchTimer = game.finalHunt?6:4;
-    enemy.investigateTarget=null;enemy.investigationTimer=0;
+    enemy.investigateTarget=null;enemy.investigationTimer=0;enemy.lured=false;
     enemy.state = distance < 5 || enemy.alert > 0.65 ? 'chase' : 'stalk';
+  } else if (luring) {
+    lure.heard=true;enemy.lured=true;enemy.state='investigate';enemy.alert=.2;
+    enemy.investigateTarget={...lure.near};enemy.investigationTimer=LURE_TRAVEL;
+    enemy.lastKnown=null;enemy.lastSeen=null;enemy.searchTimer=0;
+    enemy.path=[];enemy.pathTimer=0;
   } else if (enemy.lastSeen && enemy.searchTimer>0) {
     // Sound never refreshes pursuit memory or reveals a moving hidden player.
     enemy.searchTimer=Math.max(0,enemy.searchTimer-dt);
@@ -175,10 +209,11 @@ function enemyGoal(game, dt) {
     enemy.lastKnown={...enemy.lastSeen};
     if(enemy.searchTimer===0)forgetEnemy(game);
   } else if(enemy.investigationTimer>0&&enemy.investigateTarget){
+    if(enemy.lured&&distanceTo(enemy,enemy.investigateTarget)<.6)enemy.investigationTimer=Math.min(enemy.investigationTimer,LURE_INSPECT);
     enemy.investigationTimer=Math.max(0,enemy.investigationTimer-dt);
     enemy.state='investigate';
     enemy.alert=Math.max(0,enemy.alert-dt*.15);
-    if(enemy.investigationTimer===0){enemy.investigateTarget=null;enemy.state='patrol';enemy.path=[];enemy.pathTimer=0;enemy.alert=0;}
+    if(enemy.investigationTimer===0){enemy.investigateTarget=null;enemy.lured=false;enemy.state='patrol';enemy.path=[];enemy.pathTimer=0;enemy.alert=0;}
   } else if (hearsPlayer&&enemy.noiseCooldown===0) {
     enemy.state='investigate';
     enemy.investigateTarget=approximateSoundGoal(enemy,player);
@@ -234,7 +269,7 @@ function moveEnemy(game, dt) {
   }
   while(enemy.path.length&&distanceTo(enemy,enemy.path[0])<(enemy.path.length===1?.015:.06))enemy.path.shift();
   const next=enemy.path[0],remaining=next?distanceTo(enemy,next):0;
-  const speed=((enemy.state==='chase'?2.35:enemy.state==='stalk'?1.04:enemy.state==='search'?1.05:.73)+game.fuses*.075)*1.25;
+  const speed=((enemy.state==='chase'?2.35:enemy.state==='stalk'?1.04:enemy.state==='search'?1.05:enemy.lured?1.3:.73)+game.fuses*.075)*1.25;
   // Turn before accelerating out of corners. The old velocity-first update
   // let the creature travel sideways while its torso caught up with its path.
   let alignment=1;
@@ -256,7 +291,7 @@ function moveEnemy(game, dt) {
   enemy.vx=vx+(targetX-vx)*blend;enemy.vy=vy+(targetY-vy)*blend;
   const oldX=enemy.x,oldY=enemy.y;
   const length=Math.hypot(enemy.vx,enemy.vy)*dt,limit=next&&length>remaining?remaining/length:1;
-  moveBody(enemy,enemy.vx*dt*limit,enemy.vy*dt*limit,radius,game.player,PLAYER_RADIUS);
+  moveBody(enemy,enemy.vx*dt*limit,enemy.vy*dt*limit,radius,game.hiding?null:game.player,PLAYER_RADIUS);
   const dx=enemy.x-oldX,dy=enemy.y-oldY,travelled=Math.hypot(dx,dy);
   if(Math.abs(dx-enemy.vx*dt*limit)>.0001){enemy.vx=dx/dt;enemy.pathTimer=0;}
   if(Math.abs(dy-enemy.vy*dt*limit)>.0001){enemy.vy=dy/dt;enemy.pathTimer=0;}
@@ -269,7 +304,7 @@ function moveEnemy(game, dt) {
   const pursuing=enemy.state==='chase';
   game.chaseIntensity+=(Number(pursuing)-game.chaseIntensity)*(1-Math.exp(-dt/(pursuing?.28:2.8)));
   game.threat += (targetThreat - game.threat) * Math.min(1, dt * 2.5);
-  if (distance < PHYSICS.radius+PLAYER_RADIUS+.045 && clearSight(enemy.x, enemy.y, game.player.x, game.player.y)) {
+  if (!game.hiding && distance < PHYSICS.radius+PLAYER_RADIUS+.045 && clearSight(enemy.x, enemy.y, game.player.x, game.player.y)) {
     game.phase = 'dead';
     game.events.push({ type: 'dead', text: 'The last train never left.' });
   }
@@ -284,7 +319,12 @@ export function updateGame(game, dt, input = {}) {
     const step = Math.min(1 / 60, remaining);
     remaining -= step;
     game.elapsed += step;
-    movePlayer(game, step, input);
+    if(game.hiding)stayHidden(game,step,input);
+    else movePlayer(game, step, input);
+    if(game.lure&&!game.lure.rung&&game.elapsed>=game.lure.startsAt){
+      game.lure.rung=true;
+      game.events.push({type:'ring',text:`${game.lure.name} is sounding.`});
+    }
 
     if (game.flashlight) {
       game.battery = Math.max(0, game.battery - 0.28 * step);
@@ -305,11 +345,13 @@ export function updateGame(game, dt, input = {}) {
 
 export function getTarget(game) {
   if (game.phase !== 'playing') return null;
+  if (game.hiding) return game.objects.find(object => object.id === game.hiding.id) ?? null;
   const player = game.player;
   let closest = null;
   let closestDistance = Infinity;
   for (const object of game.objects) {
-    if (!['fuse', 'generator', 'lever', 'exit', 'note', 'battery', 'tape'].includes(object.type)) continue;
+    if (!['fuse', 'generator', 'lever', 'exit', 'note', 'battery', 'tape', 'locker', 'lure'].includes(object.type)) continue;
+    if (game.usedLures.has(object.id)) continue;
     if(object.type==='tape'&&(!game.power||game.elapsed-game.powerAt<3.5))continue;
     if (game.collected.has(object.id)||(game.readNotes.has(object.id)&&!object.repeatable)) continue;
     const distance = distanceTo(player, object);
@@ -322,10 +364,10 @@ export function getTarget(game) {
     const horizontal=((object.x-player.x)*Math.cos(player.yaw)+(object.y-player.y)*Math.sin(player.yaw));
     // A forgiving horizontal cone keeps keyboard-only play usable. At pitched
     // views use the real 3D angle, so looking down targets the floor beneath us.
-    const facing=Math.abs(player.pitch||0)>.1
+    const facing=object.stand ? fixtureFacing(player,object,distance) : Math.abs(player.pitch||0)>.1
       ? (horizontal*Math.cos(player.pitch)+dz*Math.sin(player.pitch))/length
       : distance < .25 ? 1 : horizontal/distance;
-    const pickup=['fuse','battery','tape'].includes(object.type);
+    const pickup=['fuse','battery','tape','locker'].includes(object.type);
     if (facing < (game.mobile&&pickup?.48:.68) || !clearSight(player.x, player.y, object.x, object.y)) continue;
     const priorityDistance=distance+(1-facing)*2+(object.type==='note'?.1:0);
     if(priorityDistance>=closestDistance)continue;
@@ -335,11 +377,47 @@ export function getTarget(game) {
   return closest;
 }
 
+// Lockers and noise makers are upright surfaces. Judge aim against the surface
+// itself, so pressing up to one off-centre or looking up or down still works,
+// and one just behind the player's shoulder never takes over the prompt.
+function fixtureFacing(player, object, distance) {
+  const depth=Math.hypot(object.x-object.stand.x,object.y-object.stand.y);
+  const nx=(object.x-object.stand.x)/depth,ny=(object.y-object.stand.y)/depth;
+  const dx=object.x-player.x,dy=object.y-player.y,cos=Math.cos(player.yaw),sin=Math.sin(player.yaw);
+  const straight=cos*nx+sin*ny,ahead=dx*nx+dy*ny>0;
+  if(straight<=0||!ahead)return -1;
+  return Math.abs(dy*nx-dx*ny)<=.3?straight:Math.min(straight,(dx*cos+dy*sin)/Math.max(distance,.001));
+}
+
+function enterLocker(game, locker) {
+  if(game.elapsed>=GRACE_SECONDS&&enemySight(game).seesPlayer)
+    return {type:'locked',text:'It can see you. Break its line of sight first.'};
+  game.hiding={id:locker.id,yaw:locker.yaw};
+  Object.assign(game.player,{x:locker.x,y:locker.y,yaw:locker.yaw,pitch:0});
+  game.flashlight=false;game.noise=0;
+  return {type:'hide',text:'Hidden. Your flashlight is off. Wait for it to pass.'};
+}
+
+function leaveLocker(game, locker) {
+  // Stepping out into its body would be an unavoidable death, so wait instead.
+  if(game.elapsed>=GRACE_SECONDS&&distanceTo(game.enemy,locker.stand)<PHYSICS.radius+PLAYER_RADIUS+.15)
+    return {type:'locked',text:'It is right outside. Wait.'};
+  game.hiding=null;
+  Object.assign(game.player,{x:locker.stand.x,y:locker.stand.y,pitch:0});
+  return {type:'leave',text:'Out of the locker. Your flashlight is off.'};
+}
+
 export function interact(game) {
   const target = getTarget(game);
   if (!target) return null;
   let event;
-  if (target.type === 'fuse') {
+  if (target.type === 'locker') {
+    event = game.hiding ? leaveLocker(game, target) : enterLocker(game, target);
+  } else if (target.type === 'lure') {
+    game.usedLures.add(target.id);
+    game.lure={id:target.id,name:target.name,x:target.x,y:target.y,near:{...target.near},startsAt:game.elapsed+LURE_DELAY,endsAt:game.elapsed+LURE_DELAY+LURE_RING,rung:false,heard:false};
+    event={type:'lure',text:'It will sound in a few seconds. Get away from here.'};
+  } else if (target.type === 'fuse') {
     game.collected.add(target.id);
     game.fuses++;
     event = { type: 'pickup', id: target.id, text: `Fuse recovered — ${game.fuses} / 3.` };
@@ -368,7 +446,7 @@ export function interact(game) {
       game.powerAt=game.elapsed;
       if(!['chase','stalk','search'].includes(game.enemy.state)){
         game.enemy.investigateTarget={x:target.x,y:target.y};
-        game.enemy.investigationTimer=2.3;game.enemy.state='investigate';
+        game.enemy.investigationTimer=2.3;game.enemy.state='investigate';game.enemy.lured=false;
         game.enemy.pathTimer=0;game.enemy.path=[];
       }
       event = { type: 'power', text: 'Generator starting. Containment locks released. Recover the tape at the ticket booth.' };

@@ -174,6 +174,12 @@ body[data-touch="true"] #player-tips .hud-label{display:none}
 body[data-touch="true"] #notification{margin:0;font-size:10px}
 
 .settings-tabs{display:flex;gap:8px;margin-bottom:12px}.settings-tabs button{flex:1;padding:12px 8px;background:transparent;border:1px solid var(--line);color:#9aa28d;font:10px var(--mono)}.settings-tabs button[aria-selected="true"]{background:#cabd9415;border-color:#cabd94;color:var(--paper)}.settings[role="tabpanel"]{min-height:160px}.settings-tabs button:focus-visible{outline:2px solid #e4d2a5;outline-offset:2px}#spare-batteries{display:block;margin-bottom:8px}body[data-touch="true"] .touch-actions{flex-wrap:wrap;max-width:210px}
+/* View through a locker door: pressed-steel louvres with open gaps. */
+#hide-overlay{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .16s ease-out,visibility 0s .16s;background:linear-gradient(90deg,#060907 0 9%,transparent 9% 91%,#060907 91%),linear-gradient(180deg,#060907 0 7%,transparent 7% 79%,#060907 79%),repeating-linear-gradient(180deg,#0b100c 0 2.6vh,#222a22 2.6vh 3vh,transparent 3vh 11.4vh,#050705 11.4vh 12vh)}
+body[data-hiding="true"] #hide-overlay{opacity:1;visibility:visible;transition:opacity .16s ease-out}
+/* Eyes adjust in the dark: keep an unlit creature readable between slats. */
+body[data-hiding="true"] #scene{filter:brightness(1.75)}
+@media(prefers-reduced-motion:reduce){#hide-overlay,body[data-hiding="true"] #hide-overlay{transition:none}}
 
 </style>
   </head>
@@ -181,6 +187,7 @@ body[data-touch="true"] #notification{margin:0;font-size:10px}
     <section id="fullscreen-help" class="dialog-screen" hidden role="dialog" aria-modal="true" aria-labelledby="fullscreen-help-title"><div class="dialog-panel"><h2 id="fullscreen-help-title">Play fullscreen</h2><p>This browser does not support fullscreen for this game.</p><p>On iPhone: Share → Add to Home Screen → Open as Web App → Add. Then launch the game from its Home Screen icon.</p><button id="fullscreen-help-close" class="primary-button">CONTINUE</button></div></section>
     <p id="display-status" role="status"></p>
     <canvas id="scene" aria-label="First-person view of Platform 01, a sealed underground station"></canvas>
+    <div id="hide-overlay" aria-hidden="true"></div>
     <div id="chase-overlay" aria-hidden="true"></div>
     <div class="film-grain" aria-hidden="true"></div>
     <div class="vignette" aria-hidden="true"></div>
@@ -632,6 +639,34 @@ const workshopStorage=[
     propPart(`maintenance-locker-foot-${i}`,'metal-frame',x+.06,7.44,x+.54,7.84,0,.055,{metres:true}),
   ]),
 ];
+// Extra lockers reuse the maintenance locker model against a free wall. They
+// give each dead-end wing a hiding place without narrowing creature routes.
+const wallLocker=(id,x,y,face)=>{
+  const north=face==='north',w=north?.60:.55,d=north?.55:.60,frontAxis=north?'y':'x';
+  return [
+    propPart(`wall-locker-${id}`,'cabinet',x,y,x+w,y+d,.055,1.78,{metres:true,frontAxis}),
+    north?propPart(`wall-locker-${id}-door`,'locker-door',x+.014,y-.03,x+w-.014,y+.005,.075,1.74,{metres:true,face,frontAxis})
+      :propPart(`wall-locker-${id}-door`,'locker-door',x-.03,y+.014,x+.005,y+d-.014,.075,1.74,{metres:true,face,frontAxis}),
+    propPart(`wall-locker-${id}-foot`,'metal-frame',x+.06,y+.06,x+w-.06,y+d-.06,0,.055,{metres:true}),
+  ];
+};
+const wallLockers=[
+  ['generator',23.80,4.38,'north'],['waiting',11.38,13.20,'west'],
+  ['signal-east',27.38,9.15,'west'],['signal-south',24.20,15.38,'north'],
+  ['concourse',10.20,25.38,'north'],['service',26.60,25.38,'north'],
+  ['service-aisle',20.60,25.38,'north'],
+];
+// x/y is the view through the door, just outside the solid leaf. Leaving puts
+// the player at stand, a verified free position facing back into the room.
+const lockerSpot=(id,doorX,doorY,face)=>{
+  const dx=face==='west'?-1:0,dy=face==='north'?-1:0,x=doorX+dx*.03,y=doorY+dy*.03;
+  return {id:`locker-${id}`,type:'locker',name:'Locker',x,y,yaw:Math.atan2(dy,dx),height:1.3,mounted:true,stand:{x:x+dx*.37,y:y+dy*.37}};
+};
+const lockerSpots=[
+  ...[0,1,2].map(i=>lockerSpot(`staff-${i+1}`,11.075,1.2+i*.635+.3075,'west')),
+  ...[17.2,17.86,18.52].map((x,i)=>lockerSpot(`maintenance-${i+1}`,x+.30,7.35,'north')),
+  ...wallLockers.map(([id,x,y,face])=>face==='north'?lockerSpot(id,x+.30,y-.03,face):lockerSpot(id,x-.03,y+.30,face)),
+];
 const exitParts=[
   propPart('exit','exit-panel',13.25,1.06,14.48,1.14,0,2.15,{metres:true,frontAxis:'y',face:'south'}),
   propPart('exit-right','exit-panel',14.51,1.06,15.75,1.14,0,2.15,{metres:true,frontAxis:'y',face:'south'}),
@@ -721,6 +756,7 @@ const WORLD = {
     ...benchParts('waiting-bench-north', 'Waiting bench', 7.2, 10.1, 9.4, 10.65),
     ...benchParts('waiting-bench-south', 'Waiting bench', 7.2, 13.7, 9.4, 14.25,'north'),
     ...lockerParts,
+    ...wallLockers.flatMap(spot=>wallLocker(...spot)),
     { id: 'signal-relays', type: 'cabinet', name: 'Signal relays', x1: 20.4, y1: 9.15, x2: 22.4, y2: 9.75, base: 0, height: .92, solid: true, frontAxis: 'y' },
     { id: 'control-cabinet', type: 'cabinet', name: 'Electrical cabinet', x1: 20.4, y1: 15.15, x2: 22.0, y2: 15.75, base: 0, height: .92, solid: true, frontAxis: 'y' },
     { id: 'platform-crate', type: 'crate', name: 'Maintenance crate', x1: 6.05, y1: 17.2, x2: 6.8, y2: 17.95, base: 0, height: .46, solid: true },
@@ -746,6 +782,15 @@ const WORLD = {
     { id: 'sign-maintenance', type: 'sign', name: 'MAINTENANCE', detail: 'EMERGENCY CIRCUIT', x1: 27.965, y1: 2.3, x2: 27.99, y2: 3.85, base: .61, height: .23, solid: false, face: 'west', frontAxis: 'x' },
 
   ],
+  // Usable surfaces on solid props. Unlike objects, x/y is a point on the prop
+  // rather than walkable floor; stand is the floor position used to reach it.
+  fixtures: [
+    ...lockerSpots,
+    // near is the creature-width position from which it inspects the noise.
+    {id:'lure-radio',type:'lure',x:9.31,y:2.09,height:.85,mounted:true,name:'Security desk radio',action:'Turn up',stand:{x:9.31,y:2.45},near:{x:9.5,y:2.5}},
+    {id:'lure-intercom',type:'lure',x:17.68,y:18.45,height:1.3,mounted:true,name:'Emergency intercom',action:'Ring',stand:{x:18.05,y:18.45},near:{x:18.5,y:18.5}},
+    {id:'lure-ticket-machine',type:'lure',x:15.12,y:23.9,height:1.3,mounted:true,name:'Ticket machine',action:'Trip alarm',stand:{x:14.75,y:23.9},near:{x:14.5,y:23.5}},
+  ],
   objects: [
     { id: 'fuse-staff', type: 'fuse', x: 3.5, y: 2.5, name: 'Staff room fuse', color: '#e9bd57', candidates:[{x:3.5,y:2.5,clue:'Spare fuse beside the staff desk.'},{x:4.5,y:3.5,clue:'Spare fuse by the staff storage.'},{x:3.5,y:4.5,clue:'Spare fuse beside the break-room equipment.'}] },
     { id: 'fuse-control', type: 'fuse', x: 26.5, y: 10.5, name: 'Signal control fuse', color: '#e9bd57', candidates:[{x:26.5,y:10.5,clue:'Spare fuse by the signal desk.'},{x:24.5,y:11.5,clue:'Spare fuse below the signal diagram.'},{x:19.5,y:10.5,clue:'Spare fuse beside the relay rack.'}] },
@@ -766,7 +811,7 @@ const WORLD = {
     },
     {
       id: 'note-ward', type: 'note', x: 1.28, y: 14.45, name: 'A guard\u2019s warning',
-      text: 'It stopped outside the ticket office again.\n\nI switched off the flashlight, crouched behind the partition, and held still. It passed.\n\nIt follows light. It follows footsteps. Break its line of sight before you hide. A corner is worth more than a locked door.\n\nI can still hear it breathing.',
+      text: 'It stopped outside the ticket office again.\n\nI switched off the flashlight, crouched behind the partition, and held still. It passed.\n\nIt follows light. It follows footsteps. Break its line of sight before you hide. A corner is worth more than a locked door.\n\nThe lockers still open. It walks straight past, as long as it did not see me climb in. And it goes to noise: the desk radio, the intercom, the ticket machine. Each one worked once.\n\nI can still hear it breathing.',
       color: '#ccbfa5',
     },
     {
@@ -1086,6 +1131,10 @@ const { createGame, updateGame, interact, reloadBattery, getTarget, drainEvents 
 const PLAYER_RADIUS = 0.18;
 const PHYSICS = WORLD.enemyPhysics;
 const GRACE_SECONDS = 20;
+// Hiding limits the view to what the locker door allows, in radians.
+const HIDE_YAW = 0.9, HIDE_PITCH = 0.35;
+// A set noise maker leaves time to get away, rings, then is inspected.
+const LURE_DELAY = 4, LURE_RING = 8, LURE_TRAVEL = 30, LURE_INSPECT = 4;
 const PATROL = [
   { x: 8.5, y: 12.5 }, { x: 14.5, y: 5.5 },
   { x: 19.5, y: 10.5 }, { x: 14.5, y: 19.5 },
@@ -1110,7 +1159,7 @@ function createGame() {
   if(layout===previousLayout)layout=(layout+1)%count;
   previousLayout=layout;
   let choice=layout;
-  const objects=WORLD.objects.map(object=>{
+  const objects=[...WORLD.objects,...WORLD.fixtures].map(object=>{
     if(object.type!=='fuse')return {...object};
     const candidateIndex=choice%object.candidates.length;choice=Math.floor(choice/object.candidates.length);
     return {...object,...object.candidates[candidateIndex],candidateIndex};
@@ -1118,6 +1167,7 @@ function createGame() {
   return {
     objects, layout, installed:false, tape:false, finalHunt:false,
     powerAt:null, tapeAt:null, mobile:false,
+    hiding:null, lure:null, usedLures:new Set(),
     player: { ...WORLD.spawn, pitch: 0 },
     phase: 'playing',
     fuses: 0,
@@ -1138,7 +1188,7 @@ function createGame() {
       vx:0,vy:0,vz:0,z:0,grounded:true,radius:PHYSICS.radius,distanceTravelled:0,
       path: [], pathTimer: 0, patrolIndex: 0, alert: 0,
       lastKnown: null, lastSeen: null, searchTimer: 0, walkCycle: 0, moving: false, animationTime: 0,
-      investigateTarget: null, investigationTimer: 0, noiseCooldown: 0,
+      investigateTarget: null, investigationTimer: 0, noiseCooldown: 0, lured: false,
     },
     events: [],
     crouching: false,
@@ -1210,10 +1260,23 @@ function movePlayer(game, dt, input) {
   game.noise = !game.moving ? 0 : game.crouching ? 0.04 : game.sprinting ? 1 : 0.3;
 }
 
+// Inside a locker only looking and recovery continue. The body stays put, so
+// nothing the player holds down can make noise or move them through the door.
+function stayHidden(game, dt, input) {
+  const player=game.player,motion=game.locomotion;
+  const turned=wrapYaw(player.yaw+clamp(finite(input.turn),-1,1)*1.85*dt-game.hiding.yaw);
+  player.yaw=wrapYaw(game.hiding.yaw+clamp(turned,-HIDE_YAW,HIDE_YAW));
+  player.pitch=clamp(finite(player.pitch),-HIDE_PITCH,HIDE_PITCH);
+  game.moving=game.sprinting=game.crouching=false;game.noise=0;
+  game._sprintHeld=Boolean(input.sprint);
+  game.stamina=Math.min(100,clamp(finite(game.stamina),0,100)+10*dt);
+  motion.speed=motion.forward=motion.strafe=0;motion.amount*=Math.exp(-dt*14);
+}
+
 function forgetEnemy(game) {
   const enemy=game.enemy;
   enemy.state='patrol';enemy.lastKnown=null;enemy.lastSeen=null;enemy.searchTimer=0;
-  enemy.investigateTarget=null;enemy.investigationTimer=0;enemy.alert=0;
+  enemy.investigateTarget=null;enemy.investigationTimer=0;enemy.lured=false;enemy.alert=0;
   enemy.path=[];enemy.pathTimer=0;enemy.noiseCooldown=5;game._chaseAnnounced=false;
 }
 
@@ -1227,28 +1290,44 @@ function approximateSoundGoal(enemy, player) {
   return {x:enemy.x,y:enemy.y};
 }
 
-function enemyGoal(game, dt) {
+// The one visibility rule, shared by the AI and by the locker refusal, so the
+// message a player gets always matches what the creature can actually see.
+function enemySight(game) {
   const enemy = game.enemy;
   const player = game.player;
   const distance = distanceTo(enemy, player);
-  const lineOfSight = distance < 14 && clearSight(enemy.x, enemy.y, player.x, player.y);
+  const lineOfSight = !game.hiding && distance < 14 && clearSight(enemy.x, enemy.y, player.x, player.y);
   const beamFacingEnemy = distance < 0.001 ||
     ((enemy.x - player.x) * Math.cos(player.yaw) + (enemy.y - player.y) * Math.sin(player.yaw)) / distance > 0.55;
   const detectionRange = game.flashlight ? (beamFacingEnemy ? 13 : 8)
     : game.crouching ? 2.15 : 4.8;
   const facingPlayer=distance<.001?1:((player.x-enemy.x)*Math.cos(enemy.yaw)+(player.y-enemy.y)*Math.sin(enemy.yaw))/distance;
   const seesPlayer = lineOfSight && distance < detectionRange && (distance<1.65||facingPlayer>Math.cos(Math.PI*70/180));
+  return {distance, seesPlayer};
+}
+
+function enemyGoal(game, dt) {
+  const enemy = game.enemy;
+  const player = game.player;
+  const {distance, seesPlayer} = enemySight(game);
   const hearingRange = (game.noise >= 0.8 ? 11.25 : game.noise >= 0.2 ? 4.75 : 1)*(game.finalHunt?1.2:1);
   const hearsPlayer = game.noise > 0 && distance < hearingRange;
   enemy.noiseCooldown=Math.max(0,enemy.noiseCooldown-dt);
+  // A noise made before the creature wakes still draws it once it does.
+  const lure=game.lure,luring=lure?.rung&&!lure.heard&&game.elapsed<Math.max(lure.endsAt,GRACE_SECONDS+1);
 
   if (seesPlayer) {
     enemy.alert = clamp(enemy.alert + dt * 1.25 * (game.flashlight ? 1.25 : 0.9)*(game.finalHunt?1.25:1), 0, 1);
     enemy.lastKnown = { x: player.x, y: player.y };
     enemy.lastSeen = { ...enemy.lastKnown };
     enemy.searchTimer = game.finalHunt?6:4;
-    enemy.investigateTarget=null;enemy.investigationTimer=0;
+    enemy.investigateTarget=null;enemy.investigationTimer=0;enemy.lured=false;
     enemy.state = distance < 5 || enemy.alert > 0.65 ? 'chase' : 'stalk';
+  } else if (luring) {
+    lure.heard=true;enemy.lured=true;enemy.state='investigate';enemy.alert=.2;
+    enemy.investigateTarget={...lure.near};enemy.investigationTimer=LURE_TRAVEL;
+    enemy.lastKnown=null;enemy.lastSeen=null;enemy.searchTimer=0;
+    enemy.path=[];enemy.pathTimer=0;
   } else if (enemy.lastSeen && enemy.searchTimer>0) {
     // Sound never refreshes pursuit memory or reveals a moving hidden player.
     enemy.searchTimer=Math.max(0,enemy.searchTimer-dt);
@@ -1257,10 +1336,11 @@ function enemyGoal(game, dt) {
     enemy.lastKnown={...enemy.lastSeen};
     if(enemy.searchTimer===0)forgetEnemy(game);
   } else if(enemy.investigationTimer>0&&enemy.investigateTarget){
+    if(enemy.lured&&distanceTo(enemy,enemy.investigateTarget)<.6)enemy.investigationTimer=Math.min(enemy.investigationTimer,LURE_INSPECT);
     enemy.investigationTimer=Math.max(0,enemy.investigationTimer-dt);
     enemy.state='investigate';
     enemy.alert=Math.max(0,enemy.alert-dt*.15);
-    if(enemy.investigationTimer===0){enemy.investigateTarget=null;enemy.state='patrol';enemy.path=[];enemy.pathTimer=0;enemy.alert=0;}
+    if(enemy.investigationTimer===0){enemy.investigateTarget=null;enemy.lured=false;enemy.state='patrol';enemy.path=[];enemy.pathTimer=0;enemy.alert=0;}
   } else if (hearsPlayer&&enemy.noiseCooldown===0) {
     enemy.state='investigate';
     enemy.investigateTarget=approximateSoundGoal(enemy,player);
@@ -1316,7 +1396,7 @@ function moveEnemy(game, dt) {
   }
   while(enemy.path.length&&distanceTo(enemy,enemy.path[0])<(enemy.path.length===1?.015:.06))enemy.path.shift();
   const next=enemy.path[0],remaining=next?distanceTo(enemy,next):0;
-  const speed=((enemy.state==='chase'?2.35:enemy.state==='stalk'?1.04:enemy.state==='search'?1.05:.73)+game.fuses*.075)*1.25;
+  const speed=((enemy.state==='chase'?2.35:enemy.state==='stalk'?1.04:enemy.state==='search'?1.05:enemy.lured?1.3:.73)+game.fuses*.075)*1.25;
   // Turn before accelerating out of corners. The old velocity-first update
   // let the creature travel sideways while its torso caught up with its path.
   let alignment=1;
@@ -1338,7 +1418,7 @@ function moveEnemy(game, dt) {
   enemy.vx=vx+(targetX-vx)*blend;enemy.vy=vy+(targetY-vy)*blend;
   const oldX=enemy.x,oldY=enemy.y;
   const length=Math.hypot(enemy.vx,enemy.vy)*dt,limit=next&&length>remaining?remaining/length:1;
-  moveBody(enemy,enemy.vx*dt*limit,enemy.vy*dt*limit,radius,game.player,PLAYER_RADIUS);
+  moveBody(enemy,enemy.vx*dt*limit,enemy.vy*dt*limit,radius,game.hiding?null:game.player,PLAYER_RADIUS);
   const dx=enemy.x-oldX,dy=enemy.y-oldY,travelled=Math.hypot(dx,dy);
   if(Math.abs(dx-enemy.vx*dt*limit)>.0001){enemy.vx=dx/dt;enemy.pathTimer=0;}
   if(Math.abs(dy-enemy.vy*dt*limit)>.0001){enemy.vy=dy/dt;enemy.pathTimer=0;}
@@ -1351,7 +1431,7 @@ function moveEnemy(game, dt) {
   const pursuing=enemy.state==='chase';
   game.chaseIntensity+=(Number(pursuing)-game.chaseIntensity)*(1-Math.exp(-dt/(pursuing?.28:2.8)));
   game.threat += (targetThreat - game.threat) * Math.min(1, dt * 2.5);
-  if (distance < PHYSICS.radius+PLAYER_RADIUS+.045 && clearSight(enemy.x, enemy.y, game.player.x, game.player.y)) {
+  if (!game.hiding && distance < PHYSICS.radius+PLAYER_RADIUS+.045 && clearSight(enemy.x, enemy.y, game.player.x, game.player.y)) {
     game.phase = 'dead';
     game.events.push({ type: 'dead', text: 'The last train never left.' });
   }
@@ -1366,7 +1446,12 @@ function updateGame(game, dt, input = {}) {
     const step = Math.min(1 / 60, remaining);
     remaining -= step;
     game.elapsed += step;
-    movePlayer(game, step, input);
+    if(game.hiding)stayHidden(game,step,input);
+    else movePlayer(game, step, input);
+    if(game.lure&&!game.lure.rung&&game.elapsed>=game.lure.startsAt){
+      game.lure.rung=true;
+      game.events.push({type:'ring',text:`${game.lure.name} is sounding.`});
+    }
 
     if (game.flashlight) {
       game.battery = Math.max(0, game.battery - 0.28 * step);
@@ -1387,11 +1472,13 @@ function updateGame(game, dt, input = {}) {
 
 function getTarget(game) {
   if (game.phase !== 'playing') return null;
+  if (game.hiding) return game.objects.find(object => object.id === game.hiding.id) ?? null;
   const player = game.player;
   let closest = null;
   let closestDistance = Infinity;
   for (const object of game.objects) {
-    if (!['fuse', 'generator', 'lever', 'exit', 'note', 'battery', 'tape'].includes(object.type)) continue;
+    if (!['fuse', 'generator', 'lever', 'exit', 'note', 'battery', 'tape', 'locker', 'lure'].includes(object.type)) continue;
+    if (game.usedLures.has(object.id)) continue;
     if(object.type==='tape'&&(!game.power||game.elapsed-game.powerAt<3.5))continue;
     if (game.collected.has(object.id)||(game.readNotes.has(object.id)&&!object.repeatable)) continue;
     const distance = distanceTo(player, object);
@@ -1404,10 +1491,10 @@ function getTarget(game) {
     const horizontal=((object.x-player.x)*Math.cos(player.yaw)+(object.y-player.y)*Math.sin(player.yaw));
     // A forgiving horizontal cone keeps keyboard-only play usable. At pitched
     // views use the real 3D angle, so looking down targets the floor beneath us.
-    const facing=Math.abs(player.pitch||0)>.1
+    const facing=object.stand ? fixtureFacing(player,object,distance) : Math.abs(player.pitch||0)>.1
       ? (horizontal*Math.cos(player.pitch)+dz*Math.sin(player.pitch))/length
       : distance < .25 ? 1 : horizontal/distance;
-    const pickup=['fuse','battery','tape'].includes(object.type);
+    const pickup=['fuse','battery','tape','locker'].includes(object.type);
     if (facing < (game.mobile&&pickup?.48:.68) || !clearSight(player.x, player.y, object.x, object.y)) continue;
     const priorityDistance=distance+(1-facing)*2+(object.type==='note'?.1:0);
     if(priorityDistance>=closestDistance)continue;
@@ -1417,11 +1504,47 @@ function getTarget(game) {
   return closest;
 }
 
+// Lockers and noise makers are upright surfaces. Judge aim against the surface
+// itself, so pressing up to one off-centre or looking up or down still works,
+// and one just behind the player's shoulder never takes over the prompt.
+function fixtureFacing(player, object, distance) {
+  const depth=Math.hypot(object.x-object.stand.x,object.y-object.stand.y);
+  const nx=(object.x-object.stand.x)/depth,ny=(object.y-object.stand.y)/depth;
+  const dx=object.x-player.x,dy=object.y-player.y,cos=Math.cos(player.yaw),sin=Math.sin(player.yaw);
+  const straight=cos*nx+sin*ny,ahead=dx*nx+dy*ny>0;
+  if(straight<=0||!ahead)return -1;
+  return Math.abs(dy*nx-dx*ny)<=.3?straight:Math.min(straight,(dx*cos+dy*sin)/Math.max(distance,.001));
+}
+
+function enterLocker(game, locker) {
+  if(game.elapsed>=GRACE_SECONDS&&enemySight(game).seesPlayer)
+    return {type:'locked',text:'It can see you. Break its line of sight first.'};
+  game.hiding={id:locker.id,yaw:locker.yaw};
+  Object.assign(game.player,{x:locker.x,y:locker.y,yaw:locker.yaw,pitch:0});
+  game.flashlight=false;game.noise=0;
+  return {type:'hide',text:'Hidden. Your flashlight is off. Wait for it to pass.'};
+}
+
+function leaveLocker(game, locker) {
+  // Stepping out into its body would be an unavoidable death, so wait instead.
+  if(game.elapsed>=GRACE_SECONDS&&distanceTo(game.enemy,locker.stand)<PHYSICS.radius+PLAYER_RADIUS+.15)
+    return {type:'locked',text:'It is right outside. Wait.'};
+  game.hiding=null;
+  Object.assign(game.player,{x:locker.stand.x,y:locker.stand.y,pitch:0});
+  return {type:'leave',text:'Out of the locker. Your flashlight is off.'};
+}
+
 function interact(game) {
   const target = getTarget(game);
   if (!target) return null;
   let event;
-  if (target.type === 'fuse') {
+  if (target.type === 'locker') {
+    event = game.hiding ? leaveLocker(game, target) : enterLocker(game, target);
+  } else if (target.type === 'lure') {
+    game.usedLures.add(target.id);
+    game.lure={id:target.id,name:target.name,x:target.x,y:target.y,near:{...target.near},startsAt:game.elapsed+LURE_DELAY,endsAt:game.elapsed+LURE_DELAY+LURE_RING,rung:false,heard:false};
+    event={type:'lure',text:'It will sound in a few seconds. Get away from here.'};
+  } else if (target.type === 'fuse') {
     game.collected.add(target.id);
     game.fuses++;
     event = { type: 'pickup', id: target.id, text: `Fuse recovered — ${game.fuses} / 3.` };
@@ -1450,7 +1573,7 @@ function interact(game) {
       game.powerAt=game.elapsed;
       if(!['chase','stalk','search'].includes(game.enemy.state)){
         game.enemy.investigateTarget={x:target.x,y:target.y};
-        game.enemy.investigationTimer=2.3;game.enemy.state='investigate';
+        game.enemy.investigationTimer=2.3;game.enemy.state='investigate';game.enemy.lured=false;
         game.enemy.pathTimer=0;game.enemy.path=[];
       }
       event = { type: 'power', text: 'Generator starting. Containment locks released. Recover the tape at the ticket booth.' };
@@ -1978,7 +2101,7 @@ function surfaceTexture(type, face, label='') {
       const h=c.height;ctx.fillStyle='#617568';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#253e31';ctx.lineWidth=7;ctx.strokeRect(5,5,w-10,h-10);
       if(face==='front'){
         ctx.fillStyle='#243c2e';for(let y=141;y<255;y+=24)ctx.fillRect(35,y,w-70,12);
-        ctx.fillStyle='#c5bc94';ctx.fillRect(86,50,84,54);ctx.fillStyle='#344434';ctx.textAlign='center';ctx.font='bold 36px monospace';ctx.fillText(label||'01',128,91);
+        ctx.fillStyle='#c5bc94';ctx.fillRect(86,50,84,54);ctx.fillStyle='#344434';ctx.textAlign='center';ctx.font='bold 36px monospace';if(label)ctx.fillText(label,128,91);
         ctx.fillStyle='#1d372a';ctx.fillRect(190,363,19,144);ctx.fillStyle='#b1ad8b';ctx.fillRect(194,372,5,114);
         ctx.strokeStyle='#9c8968';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(31,471);ctx.lineTo(120,444);ctx.lineTo(157,471);ctx.stroke();
       }
@@ -3066,7 +3189,7 @@ class HorrorAudio {
     this._creakClock = 8 + Math.random() * 8;
     this._threat = 0;
     this._phase = 'menu';
-    this._dripClock=1.2;this._announcementClock=4;this._announcementIndex=0;this._radioClock=0;
+    this._dripClock=1.2;this._announcementClock=4;this._announcementIndex=0;this._radioClock=0;this._lureClock=0;
     this.onCaption=null;
     this.sampleBuffers={};this.sampleErrors={};this._sampleLoad=null;
     this._breathVoice=null;this._lastEnemyDistance=null;this._occlusionClock=0;
@@ -3191,7 +3314,10 @@ class HorrorAudio {
       p.connect(this.creatureFilter);return p;
     };
     this.breathPanner=makePanner();this.footPanner=makePanner();
-    this._ambientNodes.push(this.creatureBus,this.creatureFilter,this.breathPanner,this.footPanner);
+    this.lurePanner=ctx.createPanner();this.lurePanner.panningModel='HRTF';this.lurePanner.distanceModel='linear';
+    this.lurePanner.refDistance=2;this.lurePanner.maxDistance=46;this.lurePanner.rolloffFactor=.8;
+    this.lurePanner.connect(this.effects);
+    this._ambientNodes.push(this.creatureBus,this.creatureFilter,this.breathPanner,this.footPanner,this.lurePanner);
   }
 
   _loadSamples(){
@@ -3291,6 +3417,27 @@ class HorrorAudio {
     this._lastEnemyDistance=travel;
   }
 
+  // The noise maker keeps a fixed place in the station, so it can be heard
+  // from the direction it is in. It fades with distance but never to nothing.
+  _updateLure(state,dt){
+    const lure=state.lure,active=lure?.rung&&state.elapsed<lure.endsAt&&state.phase==='playing'&&state.player;
+    if(!active){this._lureClock=0;return;}
+    this._lureClock-=dt;
+    if(this.lurePanner)this._positionCreature(this.lurePanner,state.player,lure,1.2,state);
+    if(this._lureClock>0||this.muted)return;
+    this._lureClock=.62;
+    const output=this.lurePanner;
+    if(lure.id==='lure-radio'){
+      this._noise({duration:.46,gain:.2,frequency:1500,q:2.5,attack:.02,output});
+      this._tone({frequency:640,endFrequency:880,duration:.34,gain:.07,wave:'triangle',output});
+    }else if(lure.id==='lure-intercom'){
+      this._tone({frequency:415,duration:.4,gain:.13,wave:'square',output});
+    }else{
+      this._tone({frequency:930,duration:.2,gain:.11,wave:'triangle',output});
+      this._tone({frequency:700,duration:.24,gain:.11,wave:'triangle',delay:.26,output});
+    }
+  }
+
   _monsterFootstep(){
     // A heavier, louder impact than the player's .08 walking noise; both
     // components share the floor-level HRTF source and wall muffling.
@@ -3362,6 +3509,7 @@ class HorrorAudio {
       return;
     }
 
+    this._updateLure(state,elapsed);
     if (state.moving) {
       const interval = state.crouching ? 0.83 : state.sprinting ? 0.37 : 0.57;
       this._stepClock += elapsed;
@@ -3423,7 +3571,7 @@ class HorrorAudio {
   resetStory(){
     this._silenceCreature();this._stopVoices();this._deathPlayed=false;
     this._stepClock=this._heartClock=this._chaseClock=0;
-    this._announcementClock=4;this._announcementIndex=0;this._radioClock=0;this._dripClock=1.2;this.silenceSpeech();
+    this._announcementClock=4;this._announcementIndex=0;this._radioClock=0;this._lureClock=0;this._dripClock=1.2;this.silenceSpeech();
   }
   silenceSpeech(){this._speaking=false;}
 
@@ -3448,6 +3596,19 @@ class HorrorAudio {
       case 'pickup':
         this._noise({ duration: 0.12, gain: 0.042, frequency: 1450 });
         this._tone({ frequency: 510, endFrequency: 480, duration: 0.28, gain: 0.026, wave: 'triangle' });
+        break;
+      case 'hide':
+        this._noise({duration:.10,gain:.07,frequency:900,q:3,attack:.004});
+        this._noise({duration:.22,gain:.10,frequency:330,attack:.006,delay:.16});
+        this._tone({frequency:92,endFrequency:48,duration:.2,gain:.08,delay:.16});
+        break;
+      case 'leave':
+        this._noise({duration:.14,gain:.06,frequency:760,q:3,attack:.02});
+        this._tone({frequency:190,endFrequency:130,duration:.32,gain:.018,wave:'triangle',attack:.08,delay:.05});
+        break;
+      case 'lure':
+        this._noise({duration:.05,gain:.08,frequency:1900,attack:.002});
+        this._noise({duration:.05,gain:.06,frequency:1300,attack:.002,delay:.12});
         break;
       case 'install':
         this._noise({duration:.16,gain:.06,frequency:780});break;
@@ -3684,7 +3845,9 @@ function notify(text,seconds=4) {
 function updatePlayerTip(){
   if(noticeUntil&&performance.now()<noticeUntil)return;
   noticeUntil=0;document.body.dataset.noticeVisible='false';
-  const text=game.tape
+  const text=game.hiding
+    ? touchMode?'Swipe to look around. Tap LEAVE when it is gone.':'Look around. Press E to leave when it is gone.'
+    :game.tape
     ? 'Evidence secured. Reach the north exit.'
     :game.power?'Recover the tape at the ticket booth.'
     :game.installed?'Three fuses installed. Pull the generator lever.'
@@ -3858,6 +4021,7 @@ function reload(){
 }
 function toggleLight() {
   if (screen !== 'playing'||game.phase!=='playing') return;
+  if (game.hiding) {notify('Your flashlight stays off in the locker.',3);return;}
   if (!game.flashlight && game.battery < 2) {notify('Battery recovering. Keep the flashlight off.',3);return;}
   game.flashlight = !game.flashlight; audio.play('light'); updateHUD();
 }
@@ -3874,7 +4038,7 @@ function finish() {
   const mins = Math.floor(game.elapsed / 60), secs = Math.floor(game.elapsed % 60).toString().padStart(2,'0');
   $('ending-text').textContent = won
     ? `The civil-defence gate opens onto cold rain.\nBehind you, the containment doors begin to open.\n\nEvidence secured · Three fuses recovered · Escaped in ${mins}:${secs}`
-    : `It heard you before you heard it.\nBreak line of sight. Switch off the flashlight. Crouch.\n\nFuses recovered: ${game.fuses} / 3\nTape ${game.tape?'recovered':'not recovered'} · Escape incomplete`;
+    : `It heard you before you heard it.\nBreak line of sight, then hide in a locker.\nNo locker? Light off, crouch, stay still.\n\nFuses recovered: ${game.fuses} / 3\nTape ${game.tape?'recovered':'not recovered'} · Escape incomplete`;
   showScreen('ending'); releaseMouse(); $('ending-restart').focus();
 }
 function handleEvents() {
@@ -3884,7 +4048,7 @@ function handleEvents() {
       audio.play('death'); endingAt = performance.now() + 1050; clearControls(); releaseMouse();
     } else if (event.type === 'won') {audio.play('won');finish();}
     else if (event.type === 'ambience') {audio.play('whisper');}
-    else if (event.type === 'danger') {audio.play('whisper');notify('Break line of sight. Switch off the flashlight, crouch and stay quiet.',8);}
+    else if (event.type === 'danger') {audio.play('whisper');notify('Break line of sight, then hide in a locker. Or switch off the flashlight, crouch and stay quiet.',8);}
     else if (event.type === 'exhausted') {joystickNeedsRelease=true;resetTouchSprint();notify('Recover stamina',2.5);}
     else {audio.play(event.type);if(event.text)notify(event.text,event.type==='power'?8:4.5);}
   }
@@ -3924,8 +4088,9 @@ function updateHUD() {
   $('touch-light').setAttribute('aria-pressed',String(game.flashlight));
   const target = screen === 'playing' ? getTarget(game) : null;
   $('touch-interact').hidden=!target;
+  $('touch-interact').textContent=target?.type==='locker'?game.hiding?'LEAVE':'HIDE':'USE';
   if (target) {
-    const action = {fuse:'Recover',battery:'Collect',tape:'Secure evidence',note:target.audioText?'Listen':'Read',generator:game.installed?'Inspect':'Install fuses',lever:game.power?'Inspect':'Pull lever',exit:game.tape?'Escape':'Inspect'}[target.type];
+    const action = {fuse:'Recover',battery:'Collect',tape:'Secure evidence',note:target.audioText?'Listen':'Read',generator:game.installed?'Inspect':'Install fuses',lever:game.power?'Inspect':'Pull lever',exit:game.tape?'Escape':'Inspect',locker:game.hiding?'Leave':'Hide',lure:target.action}[target.type];
     $('prompt').textContent = `${touchMode?'':'[ E ]  '}${action} · ${target.name}`; $('prompt').hidden = false;
     $('crosshair').classList.add('active');
   } else {$('prompt').hidden = true;$('crosshair').classList.remove('active');}
@@ -4232,6 +4397,8 @@ function frame(now) {
     const periods=Math.floor((now-renderTime+.5)/interval);
     renderTime=periods>0?Math.min(now,renderTime+periods*interval):now;renderDirty=false;
   }
+  const hidden=String(Boolean(game.hiding)&&['playing','pause','confirm-menu'].includes(screen));
+  if(document.body.dataset.hiding!==hidden)document.body.dataset.hiding=hidden;
   const fear=screen==='playing'?(game.chaseIntensity||0):0;
   $('chase-overlay').style.opacity=String(fear*.72);
   canvas.style.transform=reducedMotion||fear<.001?'none':`translate(${(Math.sin(now*.031)+Math.sin(now*.053)*.4)*fear*2.5}px,${Math.sin(now*.039)*fear*1.8}px) scale(1.012)`;

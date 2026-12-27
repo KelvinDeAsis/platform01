@@ -27,6 +27,7 @@ These are machine-specific development paths, not game runtime dependencies. On 
 
 ```powershell
 $env:PLATFORM_QA_OUTPUT = 'qa/evidence/local-browser-review'
+node qa/hiding-browser.mjs
 node qa/platform-update-browser.mjs
 Remove-Item Env:PLATFORM_QA_OUTPUT
 node qa/mobile-immersive-browser.mjs
