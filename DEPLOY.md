@@ -32,6 +32,9 @@ The included `wrangler.jsonc` defines the `platform01` static worker and serves 
 | Root directory | / |
 | Build command | npm run build |
 | Deploy command | npx wrangler deploy |
+| Preview command (other branches) | npx wrangler preview |
+
+The preview command needs the `previews` block in `wrangler.jsonc`. It is empty because previews need no settings of their own; without it, every pull request build fails.
 
 Cloudflare deployment requires the host/account setup; it is not part of the local QA command. Neither this documentation update nor a configuration file proves a Cloudflare deployment exists.
 
