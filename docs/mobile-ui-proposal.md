@@ -1,6 +1,6 @@
 # Mobile UI proposal
 
-**Design proposal, 23 October 2026. Not implemented.** Based on the supplied mobile landscape screenshot and the current `main.js`, `index.html`, and `styles.css`. The images are generated mockups, not gameplay verification screenshots. [Current behavior](current-state.md#current-mobile-ui) is documented separately.
+**Design proposal, 23 October 2026. Partly implemented on 28 December 2026:** icons with labels, contextual actions (READ, TAKE and others), the amber Reload outline, and labels of at least 11 px. Not implemented: the single flashlight/spares strip, the slim stamina bar near movement, the quieter joystick. The text and images below are the original proposal. Based on the supplied mobile landscape screenshot and the current `main.js`, `index.html`, and `styles.css`. The images are generated mockups, not gameplay verification screenshots. [Current behavior](current-state.md#current-mobile-ui) is documented separately.
 
 ## Recommendation
 

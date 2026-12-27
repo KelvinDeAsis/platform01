@@ -27,11 +27,14 @@ These are machine-specific development paths, not game runtime dependencies. On 
 
 ```powershell
 $env:PLATFORM_QA_OUTPUT = 'qa/evidence/local-browser-review'
+node qa/ui-browser.mjs
 node qa/hiding-browser.mjs
 node qa/platform-update-browser.mjs
 Remove-Item Env:PLATFORM_QA_OUTPUT
 node qa/mobile-immersive-browser.mjs
 ```
+
+The interface check opens every screen at seven window sizes and fails on text under 11 px, contrast under 4.5:1, controls under 44 px, anything off the sides, overlapping readouts, or a main button that is not on screen. It writes about 90 screenshots; keep only `results.json` as evidence.
 
 The platform check covers both standalone files, desktop/mobile progression, inventory/reload, retry, settings, and unmodified offline-file startup. Its scenario matrix injects a test accessor; distinguish those integration checks from its unmodified startup checks and from unaided human play.
 

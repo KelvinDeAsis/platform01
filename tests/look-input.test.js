@@ -384,3 +384,45 @@ test('touch players get HIDE and LEAVE labels, and restarting clears the locker 
  h.run("{const l=game.objects.find(o=>o.id==='lure-ticket-machine');Object.assign(game.player,{...l.stand,yaw:0,pitch:0});updateHUD();}");
  assert.equal(use.textContent,'USE');assert.equal(h.element('prompt').textContent,'Set off alarm · Ticket machine');
 });
+
+test('the touch button names its action, and a low battery points at the spare',()=>{
+ const h=controls({coarse:true}),verb=target=>h.run(`touchVerb(${JSON.stringify(target)})`);
+ for(const type of ['fuse','battery','tape'])assert.equal(verb({type}),'TAKE');
+ assert.equal(verb({type:'note'}),'READ');assert.equal(verb({type:'note',audioText:'x'}),'LISTEN');
+ assert.equal(verb({type:'lever'}),'PULL');assert.equal(verb({type:'exit'}),'USE');assert.equal(verb({type:'generator'}),'USE');assert.equal(verb(null),'USE');
+ const reload=h.element('touch-reload');h.run('game.battery=15;game.spareBatteries=0;updateHUD()');
+ assert.equal(reload.dataset.state,'empty');assert.equal(h.document.body.dataset.batteryLow,'true');
+ h.run('game.spareBatteries=1;updateHUD()');assert.equal(reload.dataset.state,'ready');assert.equal(h.element('spare-batteries').textContent,'SPARES 1');
+ h.run('game.battery=80;updateHUD()');assert.equal(reload.dataset.state,'');assert.equal(h.document.body.dataset.batteryLow,'false');
+ const desk=controls();desk.run('game.battery=15;game.spareBatteries=1;updateHUD()');assert.equal(desk.element('spare-batteries').textContent,'SPARES 1 · PRESS R');
+});
+
+test('pause lists each step with its state, and sliders show their value',()=>{
+ const h=controls();h.run('game.fuses=3;game.installed=true;pause()');
+ const states=[...h.element('pause-progress').innerHTML.matchAll(/data-state="(\w+)">([^<]+)<span[^>]*>([^<]+)/g)].map(m=>m.slice(1));
+ assert.deepEqual(states.map(s=>s[0]),['done','done','now','later','later']);assert.deepEqual(states[2],['now','Pull generator lever',', current']);
+ const set=(id,value)=>{const e=h.element(id);e.value=value;e.emit('input',{target:e});return h.element(id+'-value').textContent;};
+ assert.equal(set('volume','.35'),'35%');assert.equal(h.element('volume').style.backgroundSize,'35% 4px,100% 4px');
+ assert.equal(set('fov','90'),'90°');assert.equal(set('sensitivity','1.4'),'1.4×');assert.equal(set('effects-volume','0'),'0%');
+});
+
+test('a note opens at its first line and the arrow keys scroll it',()=>{
+ const h=controls(),body=h.element('note-body');h.lock();Object.assign(body,{scrollTop:400,scrollHeight:900,clientHeight:300});
+ h.run("openNote({title:'Log',text:'One\\n\\nTwo'})");
+ assert.equal(body.scrollTop,0);assert.equal(h.element('note-more').textContent,'SCROLL DOWN FOR MORE');
+ h.window.emit('keydown',{code:'ArrowDown'});assert.equal(body.scrollTop,60);h.window.emit('keydown',{code:'PageUp'});assert.equal(body.scrollTop,-180,'the browser clamps this to 0');
+ body.scrollTop=600;body.emit('scroll');assert.equal(h.element('note-more').textContent,'DO NOT REMOVE FROM STATION');
+ h.window.emit('keydown',{code:'KeyE'});assert.equal(h.state().screen,'playing');
+});
+
+test('the standing tip stays quiet when it would only repeat the objective',()=>{
+ const h=controls(),repeats=()=>{h.run('noticeUntil=0;updatePlayerTip()');return h.document.body.dataset.tipRepeats;};
+ assert.equal(repeats(),'false');h.run('game.fuses=3;game.installed=game.power=true');assert.equal(repeats(),'true');
+ h.run('game.tape=true');assert.equal(repeats(),'true');
+});
+
+test('no interface text is set below 11px',()=>{
+ const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+ const sizes=[...css.matchAll(/font(?:-size)?:[^;}]*?([\d.]+)px/g)].map(m=>Number(m[1]));
+ assert.ok(sizes.length>40);assert.ok(Math.min(...sizes)>=11,`smallest is ${Math.min(...sizes)}px`);
+});

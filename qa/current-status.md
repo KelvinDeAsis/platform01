@@ -1,5 +1,21 @@
 # Current verification status
 
+## Interface repair — 28 December 2026
+
+Applies to branch `feat/ui-polish`. The section below records the station art, fixed locker camera and alarm.
+
+| Check | Result |
+| --- | --- |
+| `npm run qa` | Passed: 11 syntax checks, 179 regression tests, 30 reporter checks, standalone build |
+| `node qa/ui-browser.mjs` | Passed: 91 screens at 1440×810, 1024×640, 820×620, 844×390, 667×320, 390×780 and 320×568. The build before this change fails it. [Results](evidence/ui/results.json) |
+| `node qa/deployment-check.mjs` | Passed: identical release copies, 6,892,478 bytes each |
+| `node qa/hiding-browser.mjs` | Passed at 1280×720, 844×390 and 390×780. [Results](evidence/hiding/results.json) |
+| `node qa/platform-update-browser.mjs` | Passed on both standalone files, desktop and mobile |
+| HUD cost | One HUD update with layout: 0.22 → 0.27 ms, run several times a second, not every frame. Frame rate level within noise, headless Chrome on one PC |
+
+Not verified: a real phone, Safari or Firefox, a screen reader, and human players. No independent audit was performed.
+
+
 ## Station art, fixed locker camera and alarm — 28 December 2026
 
 Applies to branch `feat/hiding-and-lures`, after Kelvin's playtest. The section below records the first version of the lockers.

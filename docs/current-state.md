@@ -41,23 +41,32 @@ Creature chase speed, senses, pursuit memory and the final hunt are unchanged. L
 | Restart | Charge resets to 100%, spares to zero; run state resets |
 | Sprint stamina | −12.5 points/second while sprinting; +10 while not sprinting; exhaustion recovery threshold 25% |
 
+## Interface
+
+One type scale runs through every screen: labels 13 px (12 px on phones, 11 px on touch buttons), sentences 15–17 px, nothing smaller than 11 px. Labels and readouts are typewriter, sentences are sans, titles are serif, notes are handwritten. Text passes 4.5:1 against the dark screens and the note paper. Buttons and sliders are at least 44 px tall.
+
+- **HUD, desktop:** location, objective, fuse count and a standing tip at top left; flashlight, spares and stamina at bottom left; clock at top right. The centre and the flashlight hand stay clear. A fixed shade behind the readouts keeps them legible against lit walls. A standing tip that would only repeat the objective is hidden.
+- **Notices** (warnings, pickups) appear in a centred box, separate from standing tips. The crosshair ring widens when something can be used. Below 20% charge with a spare in hand, the spares line turns amber and says PRESS R.
+- **Pause:** progress checklist, Resume, Restart and Main Menu on the left, settings on the right; one column on upright phones. Sliders show their value. Restart still acts at once, without a confirmation.
+- **Notes** open at the first line. Only the writing scrolls, so the title and Close stay on screen; the footer reads SCROLL DOWN FOR MORE until the end is visible. Arrow and Page keys scroll.
+
 ## Current mobile UI
 
 These are CSS/input dimensions, not pixels inferred from a scaled screenshot.
 
 - Left half accepts movement; right half accepts looking. Independent pointers support simultaneous movement, looking, and actions.
 - Joystick appears during contact. Ring diameter 148.8 CSS px, thumb diameter 48 px, travel radius 52.8 px. Extent ≥0.9 (47.52 px) requests sprint. Bright feedback follows actual sprinting; exhaustion uses a dashed state and requires leaving the edge before restarting.
-- Action buttons are 56 × 56 CSS px in a 2 × 2 grid with 12 px gaps: Reload above Light; contextual Use above Crouch. Pause is separate at top right. Labels currently say LIGHT and USE, including for a readable note; at a locker, USE becomes HIDE or LEAVE.
+- Action buttons are 56 × 56 CSS px in a 2 × 2 grid with 12 px gaps: Reload above Light; contextual Use above Crouch. Pause is separate at top right. Reload, Light, Crouch and Pause show an icon above their label. The contextual button is filled and names its action: HIDE, LEAVE, READ, LISTEN, TAKE, PULL, ESCAPE, otherwise USE. Reload dims with no spares and gains an amber outline below 20% charge when there is one.
 - Safe-area insets protect controls near cutouts. Visual joystick position is clamped; input origin remains the actual finger-down position.
-- Resource meters appear during changes and briefly afterward, or at low levels. Because flashlight charge changes continuously while on, its meter can remain visible. Spares remain above it. Objectives appear briefly on changes and remain available in Pause.
+- Resource meters appear during changes and briefly afterward, or at low levels. Because flashlight charge changes continuously while on, its meter can remain visible. Spares remain below it. Held sideways, stamina sits beside the flashlight. Objectives appear briefly on changes and remain available in Pause.
 - First-attempt hints last nine gameplay seconds. Completion is saved, with an in-memory fallback if storage fails.
 - Mobile pickup facing threshold is 0.48 versus desktop 0.68; the 1.5-unit distance limit and obstruction checks remain.
 - Pause, pointer cancellation/lost capture, focus loss, visibility change, resize, orientation/fullscreen changes, and page interruption clear held controls. Reset Screen does not reload the game or reset progress/FOV.
-- The [mobile UI proposal](mobile-ui-proposal.md) is design work only. Its icons, compact HUD, and contextual READ label are not implemented.
+- Parts of the [mobile UI proposal](mobile-ui-proposal.md) are now in the game: icons with labels, contextual actions, the amber Reload outline and the hidden empty Use slot. The slim stamina bar near movement and the quieter joystick are not.
 
 ## Settings and persistence
 
-Graphics, Sounds, and Controls are accessible tabs with selected states, roving focus, arrow/Home/End navigation, and a scrollable pause panel. Objective/progress and Resume/Restart/Main Menu are outside those panels. The [README](../README.md#pause-settings) lists the settings in each tab.
+Graphics, Sounds, and Controls are accessible tabs with selected states, roving focus, arrow/Home/End navigation, and a scrollable pause screen. Objective/progress and Resume/Restart/Main Menu are outside those panels. The [README](../README.md#pause-settings) lists the settings in each tab.
 
 | Storage key | Contents |
 | --- | --- |
